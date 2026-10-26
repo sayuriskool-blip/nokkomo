@@ -44,6 +44,7 @@ Sayuri's internship AI project: a reusable workflow that runs from this folder i
 - Decisions (2026-10-24, from Sayuri):
   - Publish to **smokingpenguin23**, the Nokkomo marketing Instagram account Sayuri owns; **@nokkomomints is ALWAYS tagged as collaborator**. No caption by default. (The kit's "don't post Noki on your own accounts" means personal accounts; posting to smokingpenguin23 is Sayuri's decision and is allowed.)
   - **Update 2026-10-25: posting is manual** (`config.json` → `posting: "manual"`). Sayuri couldn't get through Meta developer registration, so she posts from her phone. After every batch, send ALL its videos in one `SendUserFile` call so she can download them from the conversation. Finished videos are copied to `Noki videos/Not posted yet/`; when she says one is posted, `workflow/scripts/mark_posted.sh <run> [link]` moves it to `Noki videos/Posted/`.
+  - **GitHub:** this folder is the private repo `sayuriskool-blip/nokkomo` (one repo for everything; videos are git-ignored). After every batch: commit + push, and attach that batch's videos to a release `batch-<MM-DD>` (see `noki-publish` step 7).
   - Posting only through Meta's official Instagram API (`workflow/scripts/ig_publish.py`, setup in `workflow/SETUP-instagram.md`); never through the Instagram website.
   - Engine: hybrid. HyperFrames + Noki kit images by default; optional Kling AI clips only in approval mode, always under the real bottle/captions/end tag.
   - Runs on demand only (no schedule).
