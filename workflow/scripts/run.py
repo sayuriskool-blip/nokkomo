@@ -24,7 +24,7 @@ for _s in (sys.stdout, sys.stderr):
 
 WF = Path(__file__).resolve().parents[1]
 RUNS = WF / "runs"
-SHORTS = WF.parent / "noki-shorts"
+SHORTS = WF.parent / "videos" / "noki-shorts"
 STATUSES = {"idea", "approved", "building", "rendered", "checked", "held", "revising", "awaiting-approval", "posted", "failed"}
 
 

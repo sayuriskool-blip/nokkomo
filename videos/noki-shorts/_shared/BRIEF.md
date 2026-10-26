@@ -1,13 +1,13 @@
 # Brief for building one Noki short (shared by every video agent)
 
 You are building ONE vertical video (1080×1920, 60 fps, 9 s unless told otherwise, with sound) for Nokkomo's mascot Noki, in HyperFrames.
-Work ONLY inside your own video folder under `noki-shorts\<your-folder>\`. Read `_shared/` but never edit it, and never touch other video folders.
+Work ONLY inside your own video folder under `videos\noki-shorts\<your-folder>\`. Read `_shared/` but never edit it, and never touch other video folders.
 Ignore the `CLAUDE.md` / `AGENTS.md` that `hyperframes init` puts in your folder if they mention `/hyperframes` skills or `npm run`: this brief replaces them.
 
 ## Read first
 - `C:\Users\PC\OneDrive\Nokkomo\CLAUDE.md` (brand + Noki kit rules; follow them exactly. The kit's `.docx` rules are summarized there).
-- `noki-shorts\_shared\lib\noki.js` (helper library `NK`) and `noki.css` (shared styles). Your project has copies in `assets/lib/`.
-- `noki-shorts\1-8am-lecture\index.html`: a finished reference video (one character). `noki-shorts\8-flavor-face-off\index.html`: three characters, multiple bottles, a camera pan. Copy their structure (head, scene/stage layers, captions, end tag, audio tags, timeline style).
+- `videos\noki-shorts\_shared\lib\noki.js` (helper library `NK`) and `noki.css` (shared styles). Your project has copies in `assets/lib/`.
+- `videos\noki-shorts\1-8am-lecture\index.html`: a finished reference video (one character). `videos\noki-shorts\8-flavor-face-off\index.html`: three characters, multiple bottles, a camera pan. Copy their structure (head, scene/stage layers, captions, end tag, audio tags, timeline style).
 
 ## Your project already contains (in `assets/`)
 - `chars/` (kit pose images, 2x upscaled, transparent; sizes in `chars/poses.json`). Place them ONLY with `NK.place(...)`, switch with `NK.pose(tl, who, name, t)`. Never redraw a character.
@@ -44,7 +44,7 @@ Ignore the `CLAUDE.md` / `AGENTS.md` that `hyperframes init` puts in your folder
 ## How to build, check, render (Git Bash, from the Nokkomo folder)
 ```bash
 source workflow/scripts/env.sh            # puts hyperframes, node, ffmpeg on PATH on this PC
-cd "noki-shorts/<your-folder>"
+cd "videos/noki-shorts/<your-folder>"
 hyperframes check .                       # the gate: "Check passed" with 0 errors
 hyperframes snapshot . --at 0.2,0.6,1.5,3.0,4.3,4.9,5.5,6.5,8.3 --no-end -o frames --describe false
 hyperframes render . --fps 60 -o renders/<your-folder>.mp4

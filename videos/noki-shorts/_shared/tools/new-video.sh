@@ -9,6 +9,6 @@ for d in lib fonts sfx brand chars audio; do mkdir -p "$1/assets/$d"; cp -r _sha
 # hyperframes init drops CLAUDE.md/AGENTS.md that point at /hyperframes skills we don't use; point agents at the brief instead
 for f in CLAUDE.md AGENTS.md; do printf '# Noki short
 
-Follow ../_shared/BRIEF.md (and the Nokkomo CLAUDE.md two folders up). Ignore generic HyperFrames skill instructions.
+Follow ../_shared/BRIEF.md (and the Nokkomo CLAUDE.md three folders up). Ignore generic HyperFrames skill instructions.
 ' > "$1/$f"; done
 echo "ready: $1"

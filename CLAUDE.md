@@ -9,20 +9,20 @@ Nokkomo makes **Mouth Watering Mints**: fizzy, sugar-free mints for dry mouth.
 
 ## Noki, the penguin mascot (use the Noki kit)
 - The mascot is **Noki**. Grandma and Grandpa are also Nokkomo characters. Use them only for Nokkomo work.
-- Source of truth: `Noki kit for Sayuri (Nokkomo University)/`. Its `NOKI RULES.docx` and `START HERE - how to use these files.docx` are summarized in this file; read them (e.g. unzip `word/document.xml`) only if something here is unclear.
+- Source of truth: `brand/noki-kit/`. Its `NOKI RULES.docx` and `START HERE - how to use these files.docx` are summarized in this file; read them (e.g. unzip `word/document.xml`) only if something here is unclear.
 - Use the kit's images directly; don't redraw Noki by hand or in code. Every kit image has been cut out to a transparent PNG:
   - `flat-sheet-noki.png`, `flat-sheet-grandma.png`, `flat-sheet-grandpa.png`, `family-lineup.png`: full sheets.
   - `poses/`: one file per pose, e.g. `noki-front.png`, `noki-wave.png`, `noki-laugh.png`, `noki-surprised.png`, `noki-blowing-bubble.png`, `noki-side.png`, `noki-back.png`, `noki-three-quarter.png`, plus `noki-detail-*` close-ups. Grandma and Grandpa have the same set (`grandma-skeptical`, `grandpa-asleep`, and so on).
   - `_originals (with backgrounds)/`: the files exactly as the kit was sent.
 - Every pose change has to fit the beat. Don't use `noki-blowing-bubble.png` (eyes closed, reads as asleep) unless the scene is actually about sleeping or dozing off; never drop it in as a filler or transition pose. When nothing new is happening, keep the current pose.
-- Extra expressions (the user OK'd making them here in Claude): `poses/noki-tired.png` (droopy eyes), `noki-dry-mouth.png` (droopy eyes, beak open, cracked dry tongue out, sweat drop), `noki-parched.png` (> < eyes, tongue out, sweating), `grandpa-dry-mouth.png` and `grandma-dry-mouth.png`. They are face-only edits of the kit's own poses (`noki-front`, `grandpa-surprised`, `grandma-surprised`), drawn by `noki-shorts/_shared/tools/make-expressions.py` in the kit's thick-outline flat style; body, hair and outline stay untouched. Add new faces the same way: always edit an original kit pose, never an edit of an edit.
+- Extra expressions (the user OK'd making them here in Claude): `poses/noki-tired.png` (droopy eyes), `noki-dry-mouth.png` (droopy eyes, beak open, cracked dry tongue out, sweat drop), `noki-parched.png` (> < eyes, tongue out, sweating), `grandpa-dry-mouth.png` and `grandma-dry-mouth.png`. They are face-only edits of the kit's own poses (`noki-front`, `grandpa-surprised`, `grandma-surprised`), drawn by `videos/noki-shorts/_shared/tools/make-expressions.py` in the kit's thick-outline flat style; body, hair and outline stay untouched. Add new faces the same way: always edit an original kit pose, never an edit of an edit.
 - For any dry-mouth beat, use these faces (not `surprised`) and push the camera in on the face so the tongue reads at phone size.
 - Character rules (posts get rejected without them):
   - **EXACTLY two short, thick hair strands** from one point on every head: black for Noki, gray for Grandma and Grandpa. Nothing may cover them, so no hats.
   - Flat 2D, thick black outline, flat colors, big black eyes with a white sparkle, pink blush.
   - Glasses sit low on the beak: Grandma's are gold, Grandpa's brown.
   - Flippers are rounded paddles. Never draw fingers.
-- The older penguin in `ai gens/Nokkomo 8s Ad/` (a traced SVG rig from the earlier Halloween and Kling ads) is the previous character design. Don't use it for new work.
+- The older penguin in `videos/ai-experiments/old-penguin-8s-ad/` (a traced SVG rig from the earlier Halloween and Kling ads) is the previous character design. Don't use it for new work.
 
 ## Bottles
 - Use the kit's bottle PNGs (`bottle-strawberry.png`, `-lemon`, `-watermelon`, `-passionfruit`, now transparent). Paste them in; **never let AI or code redraw a bottle**, because it garbles the label.
@@ -56,7 +56,7 @@ Sayuri's internship AI project: a reusable workflow that runs from this folder i
 - Brand look: sky-blue backgrounds with polka-dot bubbles (the kit's light blue is #92C6E2), chunky white rounded type with a navy shadow; flavor colors on the bottles.
 - Flavors: Strawberry, Lemon, Watermelon, Passion Fruit. Sugar-free, made with xylitol.
 - Tagline used so far: "Dry mouth? Not today." / "fizzy · sugar-free · 4 flavors".
-- Brand assets (logo, product photos, brand brief) are in `Nokkomo — Intern Brand Kit/`. Use the real logo (`nokkomo logo.png`), not placeholder type.
+- Brand assets (logo, product photos, brand brief) are in `brand/brand-kit/`. Use the real logo (`nokkomo logo.png`), not placeholder type.
 
 ## Rules from the brand kit
 - Tag @nokkomomints and point people to nokkomomints.com (link in bio).
@@ -65,13 +65,22 @@ Sayuri's internship AI project: a reusable workflow that runs from this folder i
 - Say the name out loud in videos that have voiceover.
 
 ## Folders
-- `Noki kit for Sayuri (Nokkomo University)/` — the Noki kit (see above).
-- `penguin-trick-or-treat/` — HyperFrames ad "Noki goes trick-or-treating" (12s, 1080×1920). Built from the kit's pose images and bottles. Renders are in `renders/` (latest: `noki-trick-or-treat-12s-v2.mp4`), storyboard frames in `storyboard*/`. `tools/make-audio.mjs` generates its music bed and custom sound effects.
+Reorganized 2026-10-25 (the folder is the private GitHub repo `sayuriskool-blip/nokkomo`; keep this layout):
+```
+brand/        noki-kit/ (Noki kit + "Sayuri_s work" delivery folder) · brand-kit/ (logo, photos, brief)
+videos/       noki-shorts/ (the series) · one-offs/ (trick-or-treat, cotton-mouth, nokkomo-ad) · ai-experiments/
+workflow/     the automation (scripts, config, runs, ideas history, setup guides) + .claude/skills/noki-*
+docs/         other Nokkomo documents (genius-project/)
+Noki videos/  PC only, git-ignored: Posted/ and Not posted yet/
+uploaded vids/ PC only, git-ignored: raw phone footage
+```
+- `brand/noki-kit/` — the Noki kit (see above).
+- `videos/one-offs/trick-or-treat/` — HyperFrames ad "Noki goes trick-or-treating" (12s, 1080×1920). Built from the kit's pose images and bottles. Renders are in `renders/` (latest: `noki-trick-or-treat-12s-v2.mp4`), storyboard frames in `storyboard*/`. `tools/make-audio.mjs` generates its music bed and custom sound effects.
 - `workflow/` — the video workflow (config, scripts, runs, ideas history, setup guides); `.claude/skills/noki-*` — its skills.
-- `noki-shorts/` — the 9-second Noki shorts series (one HyperFrames project per idea, numbered: `1-8am-lecture` … `8-flavor-face-off` and on). `_shared/` holds the common kit: `lib/noki.js` (the `NK` helper library: place/pose characters, bottle, mint, fizz, rays, end tag) and `noki.css`, upscaled poses in `chars/`, music beds and effects in `audio/` (made by `tools/make-audio.mjs`), `tools/new-video.sh` to scaffold a new short, and `BRIEF.md`, the build brief every short follows (beat sheet, rules, check/render commands).
-- `cotton-mouth/` — "cotton mouth, taken literally" Noki short (9s).
-- `ai gens/` — AI-generated videos and projects (Kling clips, HyperFrames ads).
-- `ai gens/Nokkomo 8s Ad/` — earlier vertical HyperFrames ad with the old traced penguin rig (12s; older 8s versions in `renders/` and `_archive/`).
+- `videos/noki-shorts/` — the 9-second Noki shorts series (one HyperFrames project per idea, numbered: `1-8am-lecture` … `8-flavor-face-off` and on). `_shared/` holds the common kit: `lib/noki.js` (the `NK` helper library: place/pose characters, bottle, mint, fizz, rays, end tag) and `noki.css`, upscaled poses in `chars/`, music beds and effects in `audio/` (made by `tools/make-audio.mjs`), `tools/new-video.sh` to scaffold a new short, and `BRIEF.md`, the build brief every short follows (beat sheet, rules, check/render commands).
+- `videos/one-offs/cotton-mouth/` — "cotton mouth, taken literally" Noki short (9s).
+- `videos/ai-experiments/` — AI-generated videos and projects (Kling clips, HyperFrames ads).
+- `videos/ai-experiments/old-penguin-8s-ad/` — earlier vertical HyperFrames ad with the old traced penguin rig (12s; older 8s versions in `renders/` and `_archive/`).
 
 ## Rendering HyperFrames ads on this PC
 - The HyperFrames CLI is installed globally under Pinokio's miniconda Node. Put `C:\pinokio\bin\miniconda` on PATH (it isn't by default).

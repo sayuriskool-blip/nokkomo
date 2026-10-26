@@ -16,7 +16,7 @@ Exit code: 0 = pass, 1 = fail. Report shape: {"pass", "errors", "warnings", "fac
 With --json OUT.json the report is written there and a human summary goes to stdout;
 without --json the JSON goes to stdout and the summary to stderr.
 
-Rules come from C:\\Users\\PC\\OneDrive\\Nokkomo\\CLAUDE.md and noki-shorts\\_shared\\BRIEF.md.
+Rules come from C:\\Users\\PC\\OneDrive\\Nokkomo\\CLAUDE.md and videos\\noki-shorts\\_shared\\BRIEF.md.
 Python 3.10+, standard library only.
 """
 from __future__ import annotations
@@ -39,9 +39,9 @@ CHECKER_VERSION = "1.0.0"
 
 # ---------------------------------------------------------------- environment
 NOKKOMO_ROOT = Path(__file__).resolve().parents[2]
-KIT_DIR = NOKKOMO_ROOT / "Noki kit for Sayuri (Nokkomo University)"
-BRAND_KIT_LOGO = NOKKOMO_ROOT / "Nokkomo — Intern Brand Kit" / "nokkomo logo.png"
-SHARED_BRAND = NOKKOMO_ROOT / "noki-shorts" / "_shared" / "brand"
+KIT_DIR = NOKKOMO_ROOT / "brand/noki-kit"
+BRAND_KIT_LOGO = NOKKOMO_ROOT / "brand/brand-kit" / "nokkomo logo.png"
+SHARED_BRAND = NOKKOMO_ROOT / "videos" / "noki-shorts" / "_shared" / "brand"
 MINICONDA = Path(r"C:\pinokio\bin\miniconda")
 WINGET_FFMPEG_GLOB = r"C:\Users\PC\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_*\ffmpeg-*\bin"
 
@@ -1137,8 +1137,8 @@ def check_composition(project: Path, report: Report, dump_text: bool = False) ->
     # ---- old traced rig
     if any(n.id == "pSvg" for d in docs for n in d.root.walk()) or re.search(r"(?<![\w-])#?pSvg(?![\w-])", corpus_text):
         report.error("old_rig", "the old traced penguin rig (svg#pSvg) is used; new work must use the Noki kit poses")
-    if re.search(r"Nokkomo 8s Ad|ai[ _-]gens[\\/]", corpus_text, re.I):
-        report.error("old_rig", "the project references 'ai gens/Nokkomo 8s Ad' (the old character design)")
+    if re.search(r"Nokkomo 8s Ad|old-penguin-8s-ad|ai[ _-]gens[\\/]", corpus_text, re.I):
+        report.error("old_rig", "the project references 'videos/ai-experiments/old-penguin-8s-ad' (the old character design)")
 
     # ---- bottle
     for m in re.finditer(r"bottle-([a-z]+)\.png", corpus_text):

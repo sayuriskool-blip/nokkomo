@@ -7,16 +7,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
     <title>fixture: blowing bubble without sleep</title>
-    <link rel="stylesheet" href="../../../../noki-shorts/_shared/lib/noki.css" />
-    <script src="../../../../noki-shorts/_shared/lib/gsap.min.js"></script>
-    <script src="../../../../noki-shorts/_shared/lib/noki.js"></script>
+    <link rel="stylesheet" href="../../../../videos/noki-shorts/_shared/lib/noki.css" />
+    <script src="../../../../videos/noki-shorts/_shared/lib/gsap.min.js"></script>
+    <script src="../../../../videos/noki-shorts/_shared/lib/noki.js"></script>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1080" data-height="1920">
       <div id="scene" class="clip layer" data-start="0" data-duration="9" data-track-index="0">
         <div id="stage" class="layer">
           <div id="cast"></div>
-          <div class="bottle" style="left:120px;top:1050px;width:130px;height:228px"><img src="../../../../noki-shorts/_shared/brand/bottle-strawberry.png" alt="Nokkomo strawberry bottle" /></div>
+          <div class="bottle" style="left:120px;top:1050px;width:130px;height:228px"><img src="../../../../videos/noki-shorts/_shared/brand/bottle-strawberry.png" alt="Nokkomo strawberry bottle" /></div>
           <div id="fizz" class="word" style="left:560px;top:820px">FIZZ!</div>
         </div>
       </div>
@@ -25,14 +25,14 @@
       <div id="cap2" class="clip cap" data-start="5.1" data-duration="2.2" data-track-index="1">mouth: watered</div>
       <div id="cap3" class="clip cap" data-start="7.3" data-duration="1.7" data-track-index="1">group project? done.</div>
       <div id="endtag" class="clip layer" data-start="7.3" data-duration="1.7" data-track-index="2">
-        <img id="logo" src="../../../../noki-shorts/_shared/brand/nokkomo-logo.png" alt="Nokkomo, Mouth Watering Mints" />
+        <img id="logo" src="../../../../videos/noki-shorts/_shared/brand/nokkomo-logo.png" alt="Nokkomo, Mouth Watering Mints" />
         <div id="handle">@nokkomomints · nokkomomints.com</div>
       </div>
-      <audio id="a-music" src="../../../../noki-shorts/_shared/audio/music-gym.wav" data-start="0" data-duration="9" data-track-index="10"></audio>
+      <audio id="a-music" src="../../../../videos/noki-shorts/_shared/audio/music-gym.wav" data-start="0" data-duration="9" data-track-index="10"></audio>
     </div>
 
     <script>
-      const KIT = "../../../../Noki kit for Sayuri (Nokkomo University)/poses/";
+      const KIT = "../../../../brand/noki-kit/poses/";
       // poses as plain images; the eyes-closed bubble pose is dropped in as a "transition"
       ["front", "blowing-bubble", "dry-mouth", "laugh", "wave"].forEach((p, i) => {
         const img = NK.el("img", "pose", "cast", { left: "250px", top: "700px", width: "580px" });

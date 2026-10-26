@@ -36,7 +36,7 @@
   },
 
   "delivery": {
-    "onedrive_folder": "Noki kit for Sayuri (Nokkomo University)/Sayuri_s work (drop your ideas and videos here)",
+    "onedrive_folder": "brand/noki-kit/Sayuri_s work (drop your ideas and videos here)",
     "drive_parent_folder_id": "1malvDBtRTnEV-YabzYoitN7Fb5LUzRhI",
     "_drive_note": "Google Drive 'Sayuri's work (drop your ideas and videos here)' in the shared Noki kit. Folder naming: 'MM-DD <title> video', containing the video and '<folder> - storyboard and plot.docx'.",
     "storyboard_doc": true,

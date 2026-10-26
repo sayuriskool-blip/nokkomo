@@ -22,5 +22,5 @@ description: Generate new Noki (Nokkomo Mints penguin) short-video ideas in the 
     "characters": ["noki"], "wow_caption": "mouth: watered 💧", "payoff_caption": "leg day? done.", "music_mood": "gym"}
    ```
    `caption` shows from frame 0, `wow_caption` at the 5.1 s payoff (default `mouth: watered 💧`, or `mouths:` for a group), `payoff_caption` with the end tag. `flavor` is one flavor or a list (e.g. all four for a group idea). `characters` uses `noki`, `grandma`, `grandpa`.
-   `music_mood` must be one of the beds in `noki-shorts/_shared/audio/` (lecture, grandma, party, wake, coffee, present, gym); pick the closest.
+   `music_mood` must be one of the beds in `videos/noki-shorts/_shared/audio/` (lecture, grandma, party, wake, coffee, present, gym); pick the closest.
 4. Logging ideas: `noki-make` adds each idea to `workflow/ideas/history.md` once its video is rendered (status "made"); `noki-publish` changes it to "posted". Ideas that are only pitched go under "Ideas pitched but not made yet".

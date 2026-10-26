@@ -124,14 +124,14 @@ Then `echo $?` prints `0`. This check only reads; it never posts anything.
 First a dry run. It prints exactly what would be sent and sends nothing:
 
 ```bash
-"$WF_PY" workflow/scripts/ig_publish.py noki-shorts/7-the-gym/renders/7-the-gym.mp4 \
+"$WF_PY" workflow/scripts/ig_publish.py videos/noki-shorts/7-the-gym/renders/7-the-gym.mp4 \
   --expect-username smokingpenguin23 --collaborator nokkomomints --dry-run
 ```
 
 Then the real post. **This publishes a public Reel**, so use a video you're happy to have up:
 
 ```bash
-"$WF_PY" workflow/scripts/ig_publish.py noki-shorts/7-the-gym/renders/7-the-gym.mp4 \
+"$WF_PY" workflow/scripts/ig_publish.py videos/noki-shorts/7-the-gym/renders/7-the-gym.mp4 \
   --expect-username smokingpenguin23 --collaborator nokkomomints --result-json first-post.json
 echo "exit code: $?"
 ```

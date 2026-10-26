@@ -24,8 +24,8 @@
     "payoff_caption": "why not all four?",
     "music_mood": "party"
   },
-  "project": "noki-shorts/8-flavor-face-off",
-  "video": "noki-shorts/8-flavor-face-off/renders/8-flavor-face-off.mp4",
+  "project": "videos/noki-shorts/8-flavor-face-off",
+  "video": "videos/noki-shorts/8-flavor-face-off/renders/8-flavor-face-off.mp4",
   "check": {
     "pass": true,
     "errors": [],
@@ -36,7 +36,7 @@
     ],
     "checker_facts": {
       "video": {
-        "path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\noki-shorts\\8-flavor-face-off\\renders\\8-flavor-face-off.mp4",
+        "path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\8-flavor-face-off\\renders\\8-flavor-face-off.mp4",
         "size_bytes": 8885403,
         "width": 1080,
         "height": 1920,

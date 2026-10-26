@@ -19,7 +19,7 @@ From your phone: start the session on a PC with Remote Control on (Claude app �
 - `workflow/config.json`: the decisions (account, collaborator, no caption, engine, Kling cap, delivery folders). Change settings here.
 - `workflow/runs/<date>-<title>/run.json`: one folder per video: idea, status, project, render, brand check, revisions, delivery, Instagram result, log.
 - `workflow/ideas/history.md`: everything already made, so ideas don't repeat.
-- `noki-shorts/<N>-<slug>/`: the HyperFrames project and renders for each video. `noki-shorts/_shared/` is the engine (kit poses, NK library, music, `BRIEF.md`).
+- `videos/noki-shorts/<N>-<slug>/`: the HyperFrames project and renders for each video. `videos/noki-shorts/_shared/` is the engine (kit poses, NK library, music, `BRIEF.md`).
 - `.claude/skills/noki-*`: the workflow steps Claude follows (`noki-auto`, `noki-approve`, `noki-ideas`, `noki-make`, `noki-check`, `noki-publish`).
 - Finished videos + storyboard docs also land in `Noki kit…/Sayuri_s work…/<MM-DD title video>/` on OneDrive and the matching Google Drive folder.
 

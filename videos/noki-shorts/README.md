@@ -1,0 +1,18 @@
+# Noki shorts
+
+The main 9-second Noki series. One folder per video, numbered in the order they were made:
+
+| # | Video | Flavor | Characters |
+|---|---|---|---|
+| 1 | [8am lecture](1-8am-lecture) | Strawberry | Noki |
+| 2 | [Grandma's house](2-grandmas-house) | Lemon | Noki, Grandma |
+| 3 | [Halloween party](3-halloween-party) | Watermelon | Noki |
+| 4 | [Waking up](4-waking-up) | Passion Fruit | Grandpa, Noki |
+| 5 | [Coffee overload](5-coffee-overload) | Lemon | Noki |
+| 6 | [The presentation](6-the-presentation) | Strawberry | Noki |
+| 7 | [The gym](7-the-gym) | Watermelon | Noki |
+| 8 | [Flavor face-off](8-flavor-face-off) | all four | Noki, Grandma, Grandpa |
+
+Each folder has `index.html` (the video), `assets/` (its copy of the shared kit) and, on the PC only, `renders/`.
+
+**[`_shared/`](_shared)** is the engine: `BRIEF.md` (how every short is built), `lib/noki.js` (the NK helper library), upscaled poses in `chars/`, music and sound effects, and `tools/new-video.sh` to start a new short. The full list of videos, including what's posted, is in [`../../workflow/ideas/history.md`](../../workflow/ideas/history.md).

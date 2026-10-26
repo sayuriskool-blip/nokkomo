@@ -5,10 +5,10 @@
   "facts": {
     "checker_version": "1.0.0",
     "checked_at": "2026-10-25T14:48:30-07:00",
-    "project": "C:\\Users\\PC\\OneDrive\\Nokkomo\\noki-shorts\\8-flavor-face-off",
-    "video_path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\noki-shorts\\8-flavor-face-off\\renders\\8-flavor-face-off.mp4",
+    "project": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\8-flavor-face-off",
+    "video_path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\8-flavor-face-off\\renders\\8-flavor-face-off.mp4",
     "video": {
-      "path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\noki-shorts\\8-flavor-face-off\\renders\\8-flavor-face-off.mp4",
+      "path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\8-flavor-face-off\\renders\\8-flavor-face-off.mp4",
       "size_bytes": 8885403,
       "width": 1080,
       "height": 1920,
@@ -122,7 +122,7 @@
         }
       },
       "version": "0.8.185",
-      "report": "C:\\Users\\PC\\OneDrive\\Nokkomo\\noki-shorts\\8-flavor-face-off\\.hyperframes\\artifacts\\checks\\ac79b381-3ab1-4dc8-9c07-68c8ae6f6dac.json",
+      "report": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\8-flavor-face-off\\.hyperframes\\artifacts\\checks\\ac79b381-3ab1-4dc8-9c07-68c8ae6f6dac.json",
       "error_findings": []
     }
   }

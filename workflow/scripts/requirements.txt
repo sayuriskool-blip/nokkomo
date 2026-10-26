@@ -1,4 +1,4 @@
 # Python deps for the Noki workflow scripts (installed into %USERPROFILE%\.nokkomo\workflow-deps\venv by bootstrap.sh)
 requests>=2.31,<3
-# pillow: only for noki-shorts/_shared/tools/make-expressions.py (new character faces)
+# pillow: only for videos/noki-shorts/_shared/tools/make-expressions.py (new character faces)
 pillow>=10

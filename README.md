@@ -1,16 +1,25 @@
 # Nokkomo
 
-Everything for Nokkomo **Mouth Watering Mints** content: the Noki video workflow, every video project, and the brand and Noki kits. Private repo.
+Everything for Nokkomo **Mouth Watering Mints** content: the Noki character and brand kits, every video project, and the automation that makes new videos. Private repo.
+
+**Looking for the finished videos?** They're under **[Releases](../../releases)**, one per batch (e.g. "10-22 batch"), ready to download.
+
+## What's where
 
 | Folder | What's in it |
 |---|---|
-| `workflow/` + `.claude/skills/` | The idea → video → check → deliver workflow (start at `workflow/README.md`) |
-| `noki-shorts/` | The 9-second Noki shorts, one HyperFrames project per video, plus `_shared/` |
-| `penguin-trick-or-treat/`, `cotton-mouth/`, `nokkomo-ad/`, `ai gens/` | Earlier video projects |
-| `Noki kit for Sayuri (Nokkomo University)/` | The Noki character kit (poses, bottles) and delivered storyboard docs |
-| `Nokkomo — Intern Brand Kit/` | Logo, product photos, brand brief |
-| `Noki videos/` | On the PC only: `Posted/` and `Not posted yet/` |
-| `CLAUDE.md` | Brand and character rules |
+| 📁 [`brand/`](brand) | Everything the videos are made *from* |
+| &nbsp;&nbsp;↳ [`noki-kit/`](brand/noki-kit) | Noki, Grandma and Grandpa: poses, bottles, rules, plus `Sayuri_s work/` (delivered videos' storyboard docs) |
+| &nbsp;&nbsp;↳ [`brand-kit/`](brand/brand-kit) | Logo, product photos, brand brief, signs |
+| 📁 [`videos/`](videos) | Every video project (the source that renders the MP4s) |
+| &nbsp;&nbsp;↳ [`noki-shorts/`](videos/noki-shorts) | The 9-second Noki series, numbered `1-8am-lecture`, `2-grandmas-house`, … and `_shared/` (the engine) |
+| &nbsp;&nbsp;↳ [`one-offs/`](videos/one-offs) | Standalone ads: trick-or-treat, cotton mouth, the first Nokkomo ad |
+| &nbsp;&nbsp;↳ [`ai-experiments/`](videos/ai-experiments) | Early AI / old-penguin experiments (not used for new work) |
+| 📁 [`workflow/`](workflow) | The automation: idea → video → brand check → deliver. Start at [`workflow/README.md`](workflow/README.md) |
+| 📁 [`docs/`](docs) | Other Nokkomo documents |
+| 📄 [`CLAUDE.md`](CLAUDE.md) | The brand and character rules every video follows |
+| 📁 `.claude/skills/` | The Claude skills that run the workflow (`noki-auto`, `noki-approve`, …) |
 
-## Videos
-Videos aren't committed (they'd bloat the repo). Each batch of finished videos is a **[Release](../../releases)** named `<MM-DD> batch`, with every video attached for download.
+## Not in the repo
+- **MP4 videos** (too big to commit): finished ones are in Releases; on the PC they're in `Noki videos/Posted/` and `Noki videos/Not posted yet/`.
+- **Raw phone footage** (`uploaded vids/`) and **credentials**: PC only.
