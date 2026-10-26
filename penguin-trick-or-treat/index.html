@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Noki goes trick-or-treating</title>
+    <script src="assets/lib/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Lilita One"; src: url("assets/fonts/lilita-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Luckiest Guy"; src: url("assets/fonts/luckiest-guy-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Fredoka"; src: url("assets/fonts/fredoka-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+      @font-face { font-family: "Fredoka"; src: url("assets/fonts/fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+
+      :root {
+        --night-top: #120a2b;
+        --night-bottom: #3a1c6b;
+        --moon: #ffe9a8;
+        --pumpkin: #ff7a1a;
+        --pink: #ff4f9a;
+        --aqua: #5ef2d1;
+        --yellow: #ffd23f;
+        --ink: #120a2b;
+        --navy: #0d2b4f;
+        --sky: #92c6e2;
+        --font-display: "Lilita One", "Fredoka", sans-serif;
+        --font-body: "Fredoka", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--night-top); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font-body); }
+      .layer { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      .abs { position: absolute; }
+
+      /* ---------- sky ---------- */
+      #sky { background: linear-gradient(180deg, var(--night-top) 0%, #24124d 45%, var(--night-bottom) 100%); }
+      #moon { left: 640px; top: 170px; width: 330px; height: 330px; border-radius: 50%;
+        background: radial-gradient(circle at 38% 36%, #fff8dc 0%, var(--moon) 55%, #f3c96b 100%);
+        box-shadow: 0 0 120px 40px rgba(255, 220, 140, 0.25); }
+      .crater { position: absolute; border-radius: 50%; background: rgba(214, 170, 90, 0.35); }
+      .star { position: absolute; border-radius: 50%; background: #fff; }
+      .bat { position: absolute; width: 120px; height: 60px; }
+
+      /* ---------- world (camera) ---------- */
+      #ground { left: 0; top: 1480px; width: 1080px; height: 440px; background: linear-gradient(180deg, #2b1752 0%, #1a0d36 100%); }
+      #sidewalk { left: 0; top: 1480px; width: 1080px; height: 60px; background: #4a3378; }
+      #house { left: 560px; top: 700px; width: 560px; height: 790px; }
+      #door-light { left: 720px; top: 1150px; width: 180px; height: 330px; border-radius: 90px 90px 0 0; background: radial-gradient(ellipse at 50% 60%, #fff2b0 0%, #ffb648 60%, #ff8a2a 100%); }
+      #door { left: 720px; top: 1150px; width: 180px; height: 330px; border-radius: 90px 90px 0 0;
+        background: linear-gradient(180deg, #7a3b1d, #5a2a12); border: 8px solid #3a1a0a; transform-origin: 0% 50%; }
+      #door .knob { position: absolute; right: 22px; top: 170px; width: 22px; height: 22px; border-radius: 50%; background: var(--yellow); }
+      #door .wreath { position: absolute; left: 45px; top: 60px; width: 74px; height: 74px; border-radius: 50%; border: 14px solid var(--pumpkin); }
+      #bell { left: 655px; top: 1248px; width: 34px; height: 34px; border-radius: 50%; background: var(--yellow); border: 6px solid #8a5a10; }
+
+      #peng { left: 330px; top: 1081px; width: 360px; height: 414px; }
+      #peng-inner { width: 100%; height: 100%; transform-origin: 50% 100%; }
+      #peng #pail { width: 130px; height: 120px; overflow: visible; }
+
+      #bowl { left: 620px; top: 1130px; width: 360px; height: 260px; transform-origin: 50% 100%; }
+      #bowl svg { width: 100%; height: 100%; overflow: visible; }
+
+      /* the real bottle from the Noki kit, clipped to its outline */
+      .bottle { width: 120px; height: 210px; }
+      .bottle img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      .pose { position: absolute; display: block; }
+      #pail { left: -35px; top: 285px; width: 130px; height: 120px; }
+      #sweat { left: 600px; top: 1150px; width: 34px; height: 46px; }
+      .bottle svg { width: 100%; height: 100%; overflow: visible; }
+      #bottle { left: 0; top: 0; }
+
+      #bulb { left: 450px; top: 860px; width: 120px; height: 160px; }
+      /* Nokkomo mint: white oval tablet, domed face, flat side edge */
+      #mint { left: 0; top: 0; width: 40px; height: 30px; border-radius: 50%;
+        background: radial-gradient(ellipse at 40% 35%, #ffffff 0%, #ffffff 55%, #ececec 100%);
+        box-shadow: 0 5px 0 #d2d2d2, 0 6px 0 #9a9a9a; }
+      .puff { position: absolute; border-radius: 50%; background: #c9b8a0; }
+      .bubble { position: absolute; border-radius: 50%; border: 5px solid rgba(255, 255, 255, 0.9); background: rgba(94, 242, 209, 0.25); }
+      .heart { position: absolute; width: 64px; height: 60px; }
+      .spark { position: absolute; width: 40px; height: 40px; }
+
+      /* ---------- type ---------- */
+      .cap { position: absolute; left: 60px; width: 960px; text-align: center; font-family: var(--font-display);
+        font-size: 96px; line-height: 1.02; color: #fff; letter-spacing: 0.01em;
+        text-shadow: 0 8px 0 var(--navy), 5px 5px 0 var(--navy), -5px 5px 0 var(--navy), 5px -3px 0 var(--navy), -5px -3px 0 var(--navy), 0 16px 24px rgba(0,0,0,0.45); }
+      .cap .hl { color: var(--yellow); }
+      .cap .pk { color: #ff8fbf; }
+      .cap .aq { color: var(--aqua); }
+      .bubble-say { position: absolute; padding: 18px 30px; background: #fff; color: var(--ink); border-radius: 40px;
+        font-family: var(--font-display); font-size: 56px; border: 6px solid var(--ink); white-space: nowrap; }
+      .bubble-say::after { content: ""; position: absolute; width: 34px; height: 34px; background: #fff; border-right: 6px solid var(--ink); border-bottom: 6px solid var(--ink); }
+      #say-trick::after { left: 60px; bottom: -22px; transform: rotate(45deg); }
+      #say-ding { background: var(--yellow); }
+      #say-ding::after { background: var(--yellow); right: 50px; bottom: -22px; transform: rotate(45deg); }
+      #fizz-word { font-family: "Luckiest Guy", var(--font-display); font-size: 150px; color: var(--pink); letter-spacing: 0.04em;
+        text-shadow: 0 8px 0 #fff, 6px 0 0 #fff, -6px 0 0 #fff, 0 -6px 0 #fff, 0 16px 0 var(--ink); }
+
+      /* ---------- end card (brand look: light blue with bubbles) ---------- */
+      #endcard { background: radial-gradient(circle at 50% 30%, #b8dcf0 0%, var(--sky) 55%, #6fb0d6 100%); clip-path: circle(0% at 50% 60%); }
+      .dot { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.32); }
+      .dot.dk { background: rgba(40, 110, 170, 0.18); }
+      #logo { left: 300px; top: 120px; width: 480px; height: 480px; }
+      #tag { left: 60px; top: 630px; width: 960px; text-align: center; font-family: var(--font-display); font-size: 80px; line-height: 1.05; color: var(--navy);
+        text-shadow: 0 6px 0 #fff, 3px 3px 0 #fff, -3px 3px 0 #fff; }
+      #details { left: 0; top: 830px; width: 1080px; text-align: center; font-family: var(--font-body); font-weight: 700; font-size: 46px; color: var(--navy); letter-spacing: 0.02em; }
+      #bottles { left: 120px; top: 910px; width: 840px; height: 260px; display: flex; justify-content: space-between; align-items: flex-end; }
+      #bottles .bottle { width: 150px; height: 260px; }
+      #handle { left: 190px; top: 1185px; width: 700px; padding: 14px 0; border-radius: 60px; background: var(--navy); color: #fff; text-align: center;
+        font-family: var(--font-body); font-weight: 700; font-size: 40px; }
+      #end-peng { left: 420px; top: 1240px; width: 240px; height: 300px; transform-origin: 50% 100%; }
+      .end-pumpkin { position: absolute; width: 120px; height: 100px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920">
+
+      <!-- ===== Scene: street, 0 – 10.6s ===== -->
+      <div id="scene" class="clip layer" data-start="0" data-duration="10.6" data-track-index="0">
+        <div id="sky" class="layer">
+          <div id="moon" class="abs">
+            <div class="crater" style="left:80px;top:90px;width:60px;height:60px"></div>
+            <div class="crater" style="left:190px;top:170px;width:84px;height:84px"></div>
+            <div class="crater" style="left:120px;top:230px;width:40px;height:40px"></div>
+          </div>
+          <div id="stars"></div>
+          <svg id="bat1" class="bat" viewBox="0 0 120 60"><path d="M60 22 C50 8 34 6 18 10 C26 16 28 24 22 32 C32 28 40 32 46 40 C50 32 54 30 60 34 C66 30 70 32 74 40 C80 32 88 28 98 32 C92 24 94 16 102 10 C86 6 70 8 60 22Z" fill="#0b0618"/></svg>
+          <svg id="bat2" class="bat" viewBox="0 0 120 60"><path d="M60 22 C50 8 34 6 18 10 C26 16 28 24 22 32 C32 28 40 32 46 40 C50 32 54 30 60 34 C66 30 70 32 74 40 C80 32 88 28 98 32 C92 24 94 16 102 10 C86 6 70 8 60 22Z" fill="#0b0618"/></svg>
+        </div>
+
+        <div id="world" class="layer">
+          <svg id="house" class="abs" viewBox="0 0 560 790" data-layout-allow-overflow>
+            <polygon points="-20,250 280,40 600,250" fill="#2a1450"/>
+            <polygon points="10,250 280,70 560,250" fill="#3b1d6b"/>
+            <rect x="20" y="250" width="540" height="540" fill="#4a2a80"/>
+            <rect x="20" y="250" width="540" height="24" fill="#2a1450"/>
+            <rect x="370" y="330" width="130" height="150" rx="14" fill="#ffcf5a"/>
+            <rect x="370" y="330" width="130" height="150" rx="14" fill="none" stroke="#2a1450" stroke-width="12"/>
+            <line x1="435" y1="330" x2="435" y2="480" stroke="#2a1450" stroke-width="10"/>
+            <line x1="370" y1="405" x2="500" y2="405" stroke="#2a1450" stroke-width="10"/>
+            <path d="M372 332 L420 332 M372 332 L372 380 M372 332 L410 370" stroke="#fff" stroke-width="3" opacity="0.7"/>
+            <path d="M392 332 Q384 344 372 350 M408 332 Q396 358 372 366" stroke="#fff" stroke-width="3" fill="none" opacity="0.7"/>
+            <rect x="358" y="398" width="26" height="40" rx="6" fill="#ffd77a"/>
+            <rect x="130" y="768" width="240" height="22" fill="#5c3a92"/>
+            <g transform="translate(40,700)">
+              <ellipse cx="45" cy="50" rx="52" ry="40" fill="#ff7a1a"/>
+              <path d="M45 10 q4 -14 14 -16" stroke="#3c7a2a" stroke-width="8" fill="none" stroke-linecap="round"/>
+              <polygon points="22,40 34,26 40,44" fill="#ffe27a"/><polygon points="68,40 56,26 50,44" fill="#ffe27a"/>
+              <path d="M18 58 Q45 82 72 58 L64 62 L58 56 L50 64 L42 56 L34 64 L26 56Z" fill="#ffe27a"/>
+            </g>
+            <g transform="translate(420,700)">
+              <ellipse cx="45" cy="50" rx="52" ry="40" fill="#ff7a1a"/>
+              <path d="M45 10 q4 -14 14 -16" stroke="#3c7a2a" stroke-width="8" fill="none" stroke-linecap="round"/>
+              <circle cx="30" cy="38" r="9" fill="#ffe27a"/><circle cx="60" cy="38" r="9" fill="#ffe27a"/>
+              <ellipse cx="45" cy="64" rx="18" ry="10" fill="#ffe27a"/>
+            </g>
+          </svg>
+          <div id="door-light" class="abs"></div>
+          <div id="door" class="abs"><div class="wreath"></div><div class="knob"></div></div>
+          <div id="bell" class="abs"></div>
+          <div id="ground" class="abs" data-layout-allow-overflow></div>
+          <div id="sidewalk" class="abs" data-layout-allow-overflow></div>
+
+          <div id="peng" class="abs">
+            <svg id="pail" class="abs" viewBox="0 0 130 120">
+              <path d="M17 34 Q65 -30 113 34" stroke="#0d0d0d" stroke-width="7" fill="none"/>
+              <ellipse cx="65" cy="72" rx="58" ry="44" fill="#ff7a1a" stroke="#0d0d0d" stroke-width="6"/>
+              <path d="M42 34 Q34 72 42 112 M88 34 Q96 72 88 112" stroke="#d9600a" stroke-width="5" fill="none"/>
+              <polygon points="42,62 55,47 60,66" fill="#2a1450"/><polygon points="88,62 75,47 70,66" fill="#2a1450"/>
+              <path d="M40 82 Q65 102 90 82 L82 88 L74 80 L66 90 L58 80 L50 90 L42 82Z" fill="#2a1450"/>
+              <ellipse cx="65" cy="32" rx="54" ry="10" fill="#b84400" stroke="#0d0d0d" stroke-width="5"/>
+            </svg>
+            <div id="peng-inner"></div>
+          </div>
+          <svg id="sweat" class="abs" viewBox="0 0 34 46"><path d="M17 2 Q31 24 29 32 Q26 44 17 44 Q8 44 5 32 Q3 24 17 2Z" fill="#8fd8ff" stroke="#0d0d0d" stroke-width="3"/></svg>
+          <div id="bowl" class="abs"></div>
+          <div id="bottle" class="abs bottle"></div>
+          <div id="mint" class="abs"></div>
+          <div id="puffs"></div>
+          <div id="bubbles" data-layout-allow-overflow></div>
+          <div id="hearts"></div>
+          <div id="sparks"></div>
+
+          <svg id="bulb" class="abs" viewBox="0 0 120 160" data-layout-allow-overflow>
+            <g stroke="#ffd23f" stroke-width="8" stroke-linecap="round">
+              <line x1="60" y1="2" x2="60" y2="-26"/><line x1="12" y1="24" x2="-8" y2="6"/><line x1="108" y1="24" x2="128" y2="6"/>
+              <line x1="-4" y1="68" x2="-30" y2="68"/><line x1="124" y1="68" x2="150" y2="68"/>
+            </g>
+            <path d="M60 14 C28 14 12 40 12 64 C12 86 30 98 38 112 L82 112 C90 98 108 86 108 64 C108 40 92 14 60 14Z" fill="#fff3a0" stroke="#120a2b" stroke-width="6"/>
+            <rect x="38" y="114" width="44" height="30" rx="6" fill="#b8b8c8" stroke="#120a2b" stroke-width="6"/>
+          </svg>
+
+          <div id="say-trick" class="bubble-say" style="left:140px; top:880px;">trick or treat!</div>
+          <div id="say-ding" class="bubble-say" style="left:520px; top:1080px;">ding dong!</div>
+          <div id="fizz-word" class="abs" style="left:560px; top:760px;">FIZZ!</div>
+        </div>
+      </div>
+
+      <!-- ===== Captions (centered near the top, on screen from the first second) ===== -->
+      <div id="cap1" class="clip cap" style="top:300px" data-start="0" data-duration="3.15" data-track-index="1">noki's first<br><span class="hl">halloween</span> 🎃</div>
+      <div id="cap2" class="clip cap" style="top:300px" data-start="3.15" data-duration="1.05" data-track-index="1">every. single.<br><span class="hl">house.</span></div>
+      <div id="cap3" class="clip cap" style="top:300px" data-start="4.2" data-duration="1.5" data-track-index="1">mouth: drier<br>than a <span class="hl">mummy</span></div>
+      <div id="cap4" class="clip cap" style="top:300px" data-start="5.7" data-duration="0.95" data-track-index="1">wait...</div>
+      <div id="cap5" class="clip cap" style="top:300px" data-start="6.65" data-duration="1.4" data-track-index="1">good thing i<br>brought <span class="pk">my own</span></div>
+      <div id="cap6" class="clip cap" style="top:300px" data-start="8.05" data-duration="1.15" data-track-index="1">mouth:<br><span class="aq">watered</span> 💧</div>
+      <div id="cap7" class="clip cap" style="top:300px" data-start="9.2" data-duration="1.0" data-track-index="1">one for the<br><span class="hl">next penguin</span></div>
+
+      <!-- ===== End card, 10 – 12s ===== -->
+      <div id="endcard" class="clip layer" data-start="10" data-duration="2" data-track-index="2">
+        <div id="dots"></div>
+        <img id="logo" class="abs" src="assets/brand/nokkomo-logo.png" alt="Nokkomo, Mouth Watering Mints" />
+        <div id="tag" class="abs">the sugar-free pick<br>for the candy bowl 🎃</div>
+        <div id="details" class="abs">fizzy · sugar-free · 4 flavors</div>
+        <div id="bottles" class="abs"></div>
+        <div id="handle" class="abs">@nokkomomints · nokkomomints.com</div>
+        <div id="end-peng" class="abs"></div>
+      </div>
+
+      <!-- ===== Sound ===== -->
+      <audio id="a-music" src="assets/audio/music.wav" data-start="0" data-duration="12" data-volume="0.55" data-fade-out="0.4" data-track-index="10"></audio>
+      <audio id="a-wind" src="assets/sfx/wind.mp3" data-start="0" data-duration="3.2" data-volume="0.22" data-fade-out="0.6" data-track-index="11"></audio>
+      <audio id="a-step1" src="assets/sfx/click-soft.mp3" data-start="0.12" data-duration="0.36" data-volume="0.3" data-track-index="12"></audio>
+      <audio id="a-step2" src="assets/sfx/click-soft.mp3" data-start="0.62" data-duration="0.36" data-volume="0.3" data-track-index="13"></audio>
+      <audio id="a-step3" src="assets/sfx/click-soft.mp3" data-start="1.12" data-duration="0.36" data-volume="0.3" data-track-index="12"></audio>
+      <audio id="a-say" src="assets/sfx/pop.mp3" data-start="0.45" data-duration="0.72" data-volume="0.35" data-track-index="14"></audio>
+      <audio id="a-ding" src="assets/audio/dingdong.wav" data-start="1.72" data-duration="1.2" data-volume="0.75" data-track-index="15"></audio>
+      <audio id="a-door" src="assets/sfx/whoosh-short.mp3" data-start="2.2" data-duration="0.57" data-volume="0.35" data-track-index="16"></audio>
+      <audio id="a-bowl" src="assets/sfx/pop.mp3" data-start="2.5" data-duration="0.72" data-volume="0.5" data-track-index="14"></audio>
+      <audio id="a-zoom" src="assets/sfx/whoosh.mp3" data-start="3.1" data-duration="0.57" data-volume="0.35" data-track-index="16"></audio>
+      <audio id="a-wah" src="assets/audio/wahwah.wav" data-start="4.05" data-duration="1.2" data-volume="0.55" data-track-index="17"></audio>
+      <audio id="a-idea" src="assets/sfx/chime.mp3" data-start="5.72" data-duration="1.0" data-volume="0.45" data-fade-out="0.3" data-track-index="18"></audio>
+      <audio id="a-out" src="assets/sfx/whoosh-short.mp3" data-start="6.6" data-duration="0.57" data-volume="0.4" data-track-index="16"></audio>
+      <audio id="a-shine" src="assets/sfx/sparkle.mp3" data-start="6.85" data-duration="1.0" data-volume="0.45" data-fade-out="0.3" data-track-index="19"></audio>
+      <audio id="a-mint" src="assets/sfx/pop.mp3" data-start="7.88" data-duration="0.72" data-volume="0.6" data-track-index="14"></audio>
+      <audio id="a-fizz" src="assets/sfx/fizz.mp3" data-start="7.95" data-duration="1.3" data-volume="0.7" data-fade-out="0.4" data-track-index="20"></audio>
+      <audio id="a-love" src="assets/sfx/sparkle.mp3" data-start="8.3" data-duration="0.9" data-volume="0.3" data-fade-out="0.3" data-track-index="19"></audio>
+      <audio id="a-toss" src="assets/sfx/whoosh-short.mp3" data-start="9.25" data-duration="0.57" data-volume="0.4" data-track-index="16"></audio>
+      <audio id="a-land" src="assets/sfx/pop.mp3" data-start="9.78" data-duration="0.72" data-volume="0.5" data-track-index="14"></audio>
+      <audio id="a-wipe" src="assets/sfx/whoosh.mp3" data-start="10.0" data-duration="0.57" data-volume="0.45" data-track-index="16"></audio>
+      <audio id="a-logo" src="assets/sfx/chime.mp3" data-start="10.3" data-duration="1.7" data-volume="0.5" data-fade-out="0.5" data-track-index="18"></audio>
+    </div>
+
+    <script>
+      // ---------- deterministic helpers ----------
+      let seed = 7;
+      const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+      // ---------- Noki: the kit's own pose images (Noki kit/poses), lined up at the feet ----------
+      // w,h = image size; fx = centre of the feet; b = lowest painted row.
+      const POSES = {
+        front:     { src: "noki-front.png",          w: 290, h: 376, fx: 144.5, b: 365 },
+        wave:      { src: "noki-wave.png",           w: 283, h: 366, fx: 145.5, b: 355 },
+        waveM:     { src: "noki-wave.png",           w: 283, h: 366, fx: 145.5, b: 355, mirror: true },
+        laugh:     { src: "noki-laugh.png",          w: 260, h: 367, fx: 123.5, b: 356 },
+        surprised: { src: "noki-surprised.png",      w: 248, h: 364, fx: 127.5, b: 353 },
+      };
+      function buildNoki(containerId, prefix, scale, anchorX, footY, names) {
+        const box = document.getElementById(containerId);
+        names.forEach((n) => {
+          const P = POSES[n], img = document.createElement("img");
+          img.id = `${prefix}-${n}`;
+          img.className = "pose";
+          img.src = `assets/noki/${P.src}`;
+          img.alt = "";
+          const fx = P.mirror ? P.w - P.fx : P.fx;
+          Object.assign(img.style, { width: `${P.w * scale}px`, height: `${P.h * scale}px`, left: `${anchorX - fx * scale}px`, top: `${footY - P.b * scale}px` });
+          if (P.mirror) img.style.transform = "scaleX(-1)";
+          box.appendChild(img);
+        });
+      }
+
+      // Bottles from the Noki kit, cut out to transparent PNGs. Never redrawn.
+      const bottleIMG = (flavor) => `<img src="assets/brand/bottle-${flavor}.png" alt="Nokkomo ${flavor} bottle" />`;
+
+      const bowlSVG = `
+        <svg viewBox="0 0 360 260">
+          <g transform="rotate(-18 90 70)"><rect x="40" y="48" width="110" height="44" rx="6" fill="#5a2e14"/><rect x="72" y="48" width="46" height="44" fill="#d83a3a"/></g>
+          <g transform="rotate(14 250 60)"><rect x="200" y="40" width="112" height="44" rx="6" fill="#5a2e14"/><rect x="232" y="40" width="48" height="44" fill="#3a7bd5"/></g>
+          <line x1="170" y1="70" x2="160" y2="-40" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="158" cy="-58" r="40" fill="#ff4f9a"/><path d="M158 -58 m-26 0 a26 26 0 1 1 26 26 a16 16 0 1 1 -16 -16" stroke="#fff" stroke-width="7" fill="none"/>
+          <line x1="268" y1="80" x2="292" y2="-6" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="296" cy="-22" r="30" fill="#5ef2d1"/><path d="M296 -22 m-18 0 a18 18 0 1 1 18 18" stroke="#fff" stroke-width="6" fill="none"/>
+          <polygon points="60,104 92,104 76,52" fill="#ffd23f"/><polygon points="64,98 88,98 76,72" fill="#ff7a1a"/><polygon points="70,96 82,96 76,84" fill="#fff"/>
+          <polygon points="290,108 320,108 305,62" fill="#ffd23f"/><polygon points="294,102 316,102 305,80" fill="#ff7a1a"/>
+          <ellipse cx="128" cy="96" rx="30" ry="18" fill="#9b5de5"/><polygon points="96,96 82,84 82,108" fill="#9b5de5"/><polygon points="160,96 174,84 174,108" fill="#9b5de5"/>
+          <ellipse cx="226" cy="98" rx="28" ry="17" fill="#ffd23f"/><polygon points="196,98 182,86 182,110" fill="#ffd23f"/><polygon points="256,98 270,86 270,110" fill="#ffd23f"/>
+          <line x1="40" y1="100" x2="22" y2="-40" stroke="#c9a46a" stroke-width="8"/>
+          <g transform="rotate(-10 30 -60)"><rect x="-38" y="-96" width="140" height="66" rx="10" fill="#fff" stroke="#120a2b" stroke-width="5"/>
+            <text x="32" y="-70" text-anchor="middle" font-family="Lilita One" font-size="27" fill="#e3263b">100%</text>
+            <text x="32" y="-42" text-anchor="middle" font-family="Lilita One" font-size="27" fill="#e3263b">SUGAR</text></g>
+          <path d="M8 100 Q180 120 352 100 Q340 250 180 258 Q20 250 8 100Z" fill="#ff7a1a"/>
+          <path d="M100 112 Q92 180 104 250 M260 112 Q268 180 256 250" stroke="#e0600a" stroke-width="8" fill="none"/>
+          <polygon points="118,150 146,128 152,162" fill="#2a1450"/><polygon points="242,150 214,128 208,162" fill="#2a1450"/>
+          <path d="M110 186 Q180 236 250 186 L236 196 L222 184 L206 200 L190 186 L174 200 L158 186 L142 200 L126 188Z" fill="#2a1450"/>
+          <ellipse cx="180" cy="102" rx="174" ry="18" fill="none" stroke="#c24a00" stroke-width="10"/>
+        </svg>`;
+
+      const sparkSVG = `<svg viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16Z" fill="#ffd23f"/></svg>`;
+      const heartSVG = `<svg viewBox="0 0 64 60"><path d="M32 56 L8 32 C-4 20 4 2 20 4 C26 5 30 9 32 14 C34 9 38 5 44 4 C60 2 68 20 56 32 Z" fill="#ff5c8a" stroke="#6a0a2a" stroke-width="4" stroke-linejoin="round"/></svg>`;
+
+      buildNoki("peng-inner", "p", 1.1, 180, 409, ["front", "wave", "waveM", "laugh", "surprised"]);
+      buildNoki("end-peng", "e", 0.75, 120, 290, ["wave"]);
+      document.getElementById("bowl").innerHTML = bowlSVG;
+      document.getElementById("bottle").innerHTML = bottleIMG("strawberry");
+      document.getElementById("bottles").innerHTML = ["strawberry", "lemon", "watermelon", "passionfruit"]
+        .map((f) => `<div class="bottle">${bottleIMG(f)}</div>`).join("");
+
+      // stars
+      const stars = document.getElementById("stars");
+      for (let i = 0; i < 46; i++) {
+        const s = document.createElement("div");
+        s.className = "star";
+        const r = 2 + rand() * 5;
+        Object.assign(s.style, { left: `${rand() * 1060}px`, top: `${30 + rand() * 900}px`, width: `${r}px`, height: `${r}px`, opacity: 0.4 + rand() * 0.6 });
+        stars.appendChild(s);
+      }
+
+      // end-card bubbles
+      const dots = document.getElementById("dots");
+      for (let i = 0; i < 26; i++) {
+        const d = document.createElement("div");
+        d.className = i % 3 === 0 ? "dot dk" : "dot";
+        const r = 14 + rand() * 46;
+        Object.assign(d.style, { left: `${rand() * 1080 - r}px`, top: `${rand() * 1900 - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        dots.appendChild(d);
+      }
+
+      // dry-mouth dust puffs, by the beak
+      const puffs = document.getElementById("puffs");
+      [[560, 1280, 40], [600, 1245, 54], [640, 1300, 34], [530, 1315, 30]].forEach(([x, y, r]) => {
+        const d = document.createElement("div");
+        d.className = "puff";
+        Object.assign(d.style, { left: `${x - r}px`, top: `${y - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        puffs.appendChild(d);
+      });
+
+      // fizz bubbles around the head
+      const bubbles = document.getElementById("bubbles");
+      const bubbleEls = [];
+      for (let i = 0; i < 24; i++) {
+        const a = (i / 24) * Math.PI * 2 + rand() * 0.3;
+        const dist = 150 + rand() * 170;
+        const r = 12 + rand() * 30;
+        const b = document.createElement("div");
+        b.className = "bubble";
+        if (i % 3 === 1) b.style.background = "rgba(255,79,154,0.35)";
+        Object.assign(b.style, { left: `${510 - r}px`, top: `${1230 - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        bubbles.appendChild(b);
+        bubbleEls.push({ el: b, dx: Math.cos(a) * dist, dy: Math.sin(a) * dist * 0.9 - 40 });
+      }
+
+      const hearts = document.getElementById("hearts");
+      const heartEls = [[370, 1010], [600, 970], [690, 1070]].map(([x, y]) => {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = heartSVG;
+        Object.assign(h.style, { left: `${x}px`, top: `${y}px` });
+        hearts.appendChild(h);
+        return h;
+      });
+
+      const sparks = document.getElementById("sparks");
+      const sparkEls = [[250, 980], [430, 960], [255, 1170], [440, 1150], [340, 915]].map(([x, y]) => {
+        const s = document.createElement("div");
+        s.className = "spark";
+        s.innerHTML = sparkSVG;
+        Object.assign(s.style, { left: `${x}px`, top: `${y}px` });
+        sparks.appendChild(s);
+        return s;
+      });
+
+      // ---------- initial states (outside the timeline, so frame 0 is right) ----------
+      gsap.set(["#bulb", "#bottle", "#mint", "#say-trick", "#say-ding", "#fizz-word", ".puff", ".bubble", ".heart", ".spark"], { opacity: 0 });
+      gsap.set("#door-light", { opacity: 0 });
+      gsap.set(["#p-wave", "#p-waveM", "#p-laugh", "#p-surprised", "#sweat"], { opacity: 0 });
+      gsap.set("#bowl", { opacity: 0, scale: 0.25, x: 130, y: 110 });
+      gsap.set("#bulb", { scale: 0, transformOrigin: "50% 100%" });
+      gsap.set("#world", { transformOrigin: "660px 1300px" });
+      gsap.set("#bottle", { x: 300, y: 1321, scale: 0.3, rotation: -20, transformOrigin: "50% 50%" });
+      gsap.set("#bat1", { x: -160, y: 560 });
+      gsap.set("#bat2", { x: 1100, y: 420, scale: 0.7 });
+      gsap.set("#peng", { x: -760 });
+
+      // ---------- timeline ----------
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
+      const pose = (name, t) => {
+        ["front", "wave", "waveM", "laugh", "surprised"].forEach((n) => tl.set(`#p-${n}`, { opacity: n === name ? 1 : 0 }, t));
+      };
+
+      // twinkle
+      document.querySelectorAll(".star").forEach((s, i) => {
+        tl.to(s, { opacity: 0.15, duration: 0.6, yoyo: true, repeat: 7, ease: "sine.inOut" }, (i % 7) * 0.2);
+      });
+
+      // bats cross the moon
+      tl.to("#bat1", { x: 1180, y: 380, duration: 3.2, ease: "none" }, 0);
+      tl.to("#bat2", { x: -200, y: 260, duration: 3.6, ease: "none" }, 0.4);
+      ["#bat1", "#bat2"].forEach((b, i) => tl.to(b, { scaleY: 0.4, duration: 0.12, yoyo: true, repeat: 25, ease: "sine.inOut" }, i * 0.05));
+
+      // 0 – 1.5  waddle in
+      tl.to("#peng", { x: 0, duration: 1.45, ease: "none" }, 0);
+      for (let i = 0; i < 6; i++) {
+        const t = i * 0.25;
+        tl.to("#peng-inner", { y: -22, rotation: i % 2 ? 6 : -6, duration: 0.125, ease: "sine.out" }, t);
+        tl.to("#peng-inner", { y: 0, duration: 0.125, ease: "sine.in" }, t + 0.125);
+      }
+      tl.to("#peng-inner", { rotation: 0, duration: 0.15 }, 1.5);
+      tl.fromTo("#say-trick", { opacity: 0, scale: 0.5, transformOrigin: "20% 100%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, 0.45);
+      tl.to("#say-trick", { opacity: 0, duration: 0.2 }, 1.55);
+
+      // 1.5 – 2.5  ring the bell
+      pose("waveM", 1.5);
+      tl.to("#bell", { scale: 1.35, duration: 0.08, yoyo: true, repeat: 3 }, 1.72);
+      tl.fromTo("#say-ding", { opacity: 0, scale: 0.4, transformOrigin: "80% 100%" }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.4)" }, 1.75);
+      tl.to("#say-ding", { rotation: 4, duration: 0.08, yoyo: true, repeat: 5 }, 1.85);
+      pose("front", 2.1);
+      tl.to("#say-ding", { opacity: 0, duration: 0.15 }, 2.35);
+
+      // 2.2 – 3.0  door opens, bowl comes out
+      tl.to("#door", { scaleX: 0.1, duration: 0.3, ease: "power3.inOut" }, 2.2);
+      tl.to("#door-light", { opacity: 1, duration: 0.25 }, 2.25);
+      tl.to("#bowl", { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.45, ease: "back.out(1.6)" }, 2.5);
+      tl.to("#peng-inner", { y: -40, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.out" }, 2.62);
+
+      // 3.1 – 3.7  camera push in on the bowl
+      tl.to("#world", { scale: 1.45, x: -60, y: -40, duration: 0.6, ease: "power3.inOut" }, 3.1);
+      tl.to("#bowl", { rotation: -3, duration: 0.15, yoyo: true, repeat: 3, transformOrigin: "50% 100%" }, 3.5);
+
+      // 4.0 – 5.6  sugar everywhere, dry mouth
+      pose("surprised", 4.0);
+      tl.to("#peng-inner", { scaleY: 0.93, scaleX: 1.04, duration: 0.3 }, 4.0);
+      tl.fromTo("#sweat", { opacity: 0, y: -10 }, { opacity: 1, y: 30, duration: 0.9, ease: "power1.in", immediateRender: false }, 4.15);
+      tl.to("#sweat", { opacity: 0, duration: 0.2 }, 5.4);
+      tl.fromTo(".puff", { opacity: 0.9, scale: 0.3, x: 0, y: 0 }, { opacity: 0, scale: 1.5, x: 40, y: -40, duration: 0.7, stagger: 0.1, ease: "power1.out", immediateRender: false }, 4.3);
+      tl.fromTo(".puff", { opacity: 0.9, scale: 0.3, x: 0, y: 0 }, { opacity: 0, scale: 1.5, x: 40, y: -40, duration: 0.6, stagger: 0.1, ease: "power1.out", immediateRender: false }, 5.05);
+
+      // 5.7 – 6.6  idea
+      pose("front", 5.7);
+      tl.to("#peng-inner", { scaleY: 1, scaleX: 1, duration: 0.2, ease: "back.out(3)" }, 5.7);
+      tl.to("#bulb", { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 5.72);
+      tl.to("#bulb", { opacity: 0, scale: 0.6, duration: 0.2 }, 6.5);
+
+      // 6.2 – 7.2  dig in the pail, bottle out
+      tl.to("#peng-inner", { rotation: -6, duration: 0.2, yoyo: true, repeat: 1 }, 6.2);
+      pose("wave", 6.6);
+      tl.to("#bottle", { opacity: 1, duration: 0.05 }, 6.6);
+      tl.to("#bottle", { x: 310, y: 1115, scale: 0.85, rotation: -8, duration: 0.45, ease: "back.out(1.7)" }, 6.6);
+      sparkEls.forEach((s, i) => {
+        tl.fromTo(s, { opacity: 0, scale: 0, rotation: 0 }, { opacity: 1, scale: 1.3, rotation: 90, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 6.85 + i * 0.05);
+        tl.to(s, { opacity: 0, scale: 0.4, duration: 0.25 }, 7.5 + i * 0.03);
+      });
+
+      // 7.5 – 8.0  pop a mint
+      tl.set("#mint", { x: 352, y: 1120 }, 7.5);
+      tl.to("#mint", { opacity: 1, duration: 0.05 }, 7.5);
+      tl.to("#bottle", { rotation: 22, duration: 0.15, yoyo: true, repeat: 1 }, 7.45);
+      tl.to("#mint", { x: 500, rotation: 360, duration: 0.4, ease: "none" }, 7.5);
+      tl.to("#mint", { y: 1040, duration: 0.2, ease: "power2.out" }, 7.5);
+      tl.to("#mint", { y: 1266, duration: 0.2, ease: "power2.in" }, 7.7);
+      tl.to("#mint", { opacity: 0, duration: 0.04 }, 7.9);
+      pose("laugh", 7.98);
+      tl.to("#bottle", { x: 245, y: 1278, rotation: 0, duration: 0.3, ease: "power2.in" }, 7.98);
+
+      // 8.0 – 9.1  FIZZ
+      bubbleEls.forEach(({ el, dx, dy }, i) => {
+        tl.fromTo(el, { opacity: 0, scale: 0.2, x: 0, y: 0 }, { opacity: 1, scale: 1, x: dx, y: dy, duration: 0.45, ease: "power3.out", immediateRender: false }, 8.0 + (i % 6) * 0.03);
+        tl.to(el, { y: dy - 120, opacity: 0, duration: 0.6, ease: "power1.in" }, 8.55 + (i % 5) * 0.06);
+      });
+      tl.fromTo("#fizz-word", { opacity: 0, scale: 0.3, rotation: -12, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, rotation: -6, duration: 0.25, ease: "back.out(3)", immediateRender: false }, 8.0);
+      tl.to("#fizz-word", { opacity: 0, scale: 1.2, duration: 0.2 }, 8.85);
+      heartEls.forEach((h, i) => {
+        tl.fromTo(h, { opacity: 0, y: 40, scale: 0.4 }, { opacity: 1, y: -60, scale: 1, duration: 0.5, ease: "back.out(2)", immediateRender: false }, 8.25 + i * 0.12);
+        tl.to(h, { opacity: 0, y: -140, duration: 0.3 }, 9.0 + i * 0.05);
+      });
+      tl.to("#peng-inner", { y: -60, duration: 0.15, yoyo: true, repeat: 3, ease: "sine.out" }, 8.4);
+
+      // 9.2 – 9.9  toss a bottle into the bowl
+      pose("wave", 9.2);
+      pose("laugh", 9.65);
+      tl.to("#bottle", { x: 735, duration: 0.55, ease: "none" }, 9.25);
+      tl.to("#bottle", { y: 820, duration: 0.25, ease: "power2.out" }, 9.25);
+      tl.to("#bottle", { y: 1050, duration: 0.3, ease: "power2.in" }, 9.5);
+      tl.to("#bottle", { rotation: 360, scale: 0.8, duration: 0.55, ease: "none" }, 9.25);
+      tl.to("#bowl", { scaleY: 0.92, duration: 0.08, yoyo: true, repeat: 1 }, 9.8);
+
+      // 10.0 – 12  end card
+      tl.fromTo("#endcard", { clipPath: "circle(0% at 50% 60%)" }, { clipPath: "circle(120% at 50% 60%)", duration: 0.45, ease: "power2.in" }, 10.0);
+      tl.from("#logo", { scale: 0.3, rotation: -25, opacity: 0, duration: 0.45, ease: "back.out(1.8)" }, 10.2);
+      tl.from("#tag", { opacity: 0, y: 30, duration: 0.3 }, 10.45);
+      tl.from("#details", { opacity: 0, y: 20, duration: 0.25 }, 10.6);
+      tl.from("#bottles .bottle", { y: 120, opacity: 0, duration: 0.35, stagger: 0.07, ease: "back.out(1.8)" }, 10.55);
+      tl.from("#handle", { opacity: 0, y: 20, duration: 0.25 }, 10.8);
+      tl.from("#end-peng", { y: 320, duration: 0.4, ease: "back.out(1.4)" }, 10.4);
+      tl.to("#end-peng", { rotation: 5, duration: 0.18, yoyo: true, repeat: 5, ease: "sine.inOut" }, 10.85);
+      tl.to("#logo", { rotation: 4, duration: 0.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 11.0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,191 @@
+{
+  "id": "2026-10-25-flavor-face-off",
+  "created": "2026-10-25T14:43:16",
+  "mode": "approval",
+  "status": "checked",
+  "title": "Flavor face-off",
+  "idea": {
+    "title": "Flavor face-off",
+    "slug": "flavor-face-off",
+    "caption": "the group chat picking a flavor:",
+    "beats": [
+      "Hook: Noki, Grandma and Grandpa each slam down a different Nokkomo bottle and argue in speech bubbles",
+      "The argument escalates absurdly; everyone's mouth is dry from arguing (dry-mouth faces)",
+      "Wow: all four bottles fizz at once into a rainbow fountain of bubbles",
+      "Payoff: everyone laughs; all four bottles lined up"
+    ],
+    "who": "the friend who can never decide",
+    "flavor": "all four",
+    "characters": [
+      "noki",
+      "grandma",
+      "grandpa"
+    ],
+    "payoff_caption": "why not all four?",
+    "music_mood": "party"
+  },
+  "project": "noki-shorts/8-flavor-face-off",
+  "video": "noki-shorts/8-flavor-face-off/renders/8-flavor-face-off.mp4",
+  "check": {
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "visual": "PASS (strip.png + full-res payoff frame): caption readable and uncovered in all 8 frames; faces clear (wow bubbles are translucent and fan outward); Noki, Grandma, Grandpa match the kit (two hair strands, thick outline, gold/brown glasses); all four bottle labels read NOKKOMO; dry mouth reads in the 2.2x/2x push-ins on Noki and Grandpa (Grandma uses surprised + sweat drop); only the handle bar and table front sit near/below y 1536.",
+    "notes": [
+      "brand_check reported bottle flavors as (dynamic) because NK.bottle is called through a helper, so it did not md5-verify the bottles; verified by hand: all four assets/brand/bottle-*.png are byte-identical to the kit PNGs."
+    ],
+    "checker_facts": {
+      "video": {
+        "path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\noki-shorts\\8-flavor-face-off\\renders\\8-flavor-face-off.mp4",
+        "size_bytes": 8885403,
+        "width": 1080,
+        "height": 1920,
+        "fps": 60.0,
+        "duration": 9.0,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio_streams": 1,
+        "audio_codec": "aac",
+        "audio_max_volume_db": -1.9
+      },
+      "hyperframes_errors": 0,
+      "checker_version": "1.0.0"
+    }
+  },
+  "revisions": [],
+  "doc": {
+    "plot": [
+      "Noki, Grandma and Grandpa are the group chat trying to pick one flavor. Each slams a different Nokkomo bottle on the table (Strawberry, Lemon, Watermelon) and the shouting starts in chat-style speech bubbles that pile up faster and bigger until the screen is a wall of STRAWBERRY!!, LEMON!!! and NO!!.",
+      "They argue themselves dry: the bubbles literally dry out, crack and crumble into sand on the table, and the camera pushes in on each parched face in turn. Then a fourth bottle, Passion Fruit, drops into the line-up, a white mint flips into every beak, and all four bottles fizz at once into a rainbow fountain of bubbles. Everyone laughs; the answer was all four."
+    ],
+    "rows": [
+      [
+        "0-0.3s",
+        "Hook: Noki slams a Strawberry bottle on the table (camera zoomed in, shake)",
+        "the group chat picking a flavor: / bubble STRAWBERRY!",
+        "impact, pop, party music",
+        0.15
+      ],
+      [
+        "0.3-0.9s",
+        "Grandma slams Lemon, Grandpa slams Watermelon; camera pulls back to all three",
+        "LEMON! / WATERMELON!",
+        "two impacts, pops",
+        0.7
+      ],
+      [
+        "0.9-1.6s",
+        "The argument starts: Grandma turns skeptical, Grandpa shouts, chat bubbles pile up",
+        "lemon is a CLASSIC / STRAWBERRY!! / watermelon > all",
+        "blah chatter, message clicks",
+        1.5
+      ],
+      [
+        "1.6-2.35s",
+        "It escalates: bigger and bigger bubbles, NO. NO!!, typing dots, everyone leaning in and hopping",
+        "LEMON!!! / WATERMELON!!! / STRAWBERRYYY / NO.",
+        "chatter, clicks, rumble",
+        2.25
+      ],
+      [
+        "2.36-2.5s",
+        "Mouths go dry: every bubble turns to sand and cracks; dry-mouth faces",
+        "(cracked bubbles)",
+        "crunch",
+        2.45
+      ],
+      [
+        "2.5-2.85s",
+        "The bubbles crumble into sand that piles up on the table; dust puffs from the beaks",
+        "caption only",
+        "crunch, wind",
+        2.7
+      ],
+      [
+        "2.85-3.3s",
+        "Camera pushes in on Noki: droopy eyes, cracked dry tongue out",
+        "caption only",
+        "whoosh, wind, huffing",
+        3.1
+      ],
+      [
+        "3.3-3.8s",
+        "Whip-pan to Grandpa: same dry tongue, sweat drop",
+        "caption only",
+        "whoosh, wind",
+        3.55
+      ],
+      [
+        "3.8-4.35s",
+        "Whip-pan to Grandma gasping with a sweat drop, then pull back: Noki parched (> < eyes)",
+        "caption only",
+        "whoosh",
+        4.05
+      ],
+      [
+        "4.35-5.08s",
+        "The three bottles slide into a row, Passion Fruit drops in, a white mint flips into every beak",
+        "caption only",
+        "impact, pop, whoosh, pop",
+        4.85
+      ],
+      [
+        "5.1-7.3s",
+        "WOW: flash, rays, rainbow; all four bottles fizz into a rainbow fountain of bubbles; FIZZ!; everyone laughs and hops",
+        "mouths: watered 💧 / FIZZ!",
+        "fizz, whoosh, sparkle, clapping",
+        5.6
+      ],
+      [
+        "7.3-9.0s",
+        "Payoff hold: everyone laughing, all four bottles lined up bouncing in turn, logo and handle",
+        "why not all four? / @nokkomomints · nokkomomints.com",
+        "chime, music out",
+        8.3
+      ]
+    ],
+    "music": "Party music bed (music-party.wav), made for the Noki shorts and timed to the 9 s beat sheet.",
+    "sfx": "bass impacts for the bottle slams, pops and soft clicks for each chat message, blah-blah chatter, crunches as the bubbles crack and crumble, wind and huffing for the dry beat, whooshes for the camera push-in and pans, pop for the mint, fizz, sparkle, clapping, end chime",
+    "poses": "Noki: front, dry-mouth, parched, laugh. Grandma: neutral, skeptical, surprised (her dry beat; she has no dry-mouth face), laugh. Grandpa: front, surprised, dry-mouth, laugh.",
+    "format": "vertical 1080×1920 · 60 fps · 9.0 s · with music and sound effects"
+  },
+  "delivered": {
+    "folder_name": "10-25 flavor face-off video"
+  },
+  "post": null,
+  "log": [
+    {
+      "at": "2026-10-25T14:43:16",
+      "msg": "created (approval mode)"
+    },
+    {
+      "at": "2026-10-25T14:43:16",
+      "msg": "status -> approved: test run: idea given by caller"
+    },
+    {
+      "at": "2026-10-25T14:43:21",
+      "msg": "status -> building"
+    },
+    {
+      "at": "2026-10-25T14:45:03",
+      "msg": "composed index.html (first pass)"
+    },
+    {
+      "at": "2026-10-25T14:48:01",
+      "msg": "check 0 errors; snapshots reviewed (fixed bubble overlap, stage edge in close-ups, dust over Grandpa, Noki wink pose dropped); rendered 1080x1920 60fps 9.0s aac, 8.5 MB (no share copy needed)"
+    },
+    {
+      "at": "2026-10-25T14:48:01",
+      "msg": "status -> rendered"
+    },
+    {
+      "at": "2026-10-25T14:48:22",
+      "msg": "storyboard data (doc) and delivered.folder_name set"
+    },
+    {
+      "at": "2026-10-25T14:49:11",
+      "msg": "status -> checked: brand check passed (auto + visual)"
+    }
+  ],
+  "updated": "2026-10-25T14:49:11"
+}

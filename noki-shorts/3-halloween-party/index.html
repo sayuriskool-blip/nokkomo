@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Noki Halloween party</title>
+    <link rel="stylesheet" href="assets/lib/noki.css" />
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/lib/noki.js"></script>
+    <style>
+      html, body { background: #1d0a33; }
+      #bg { background: linear-gradient(180deg, #1f0938 0%, #3a1666 45%, #4d2185 78%, #2a0e48 100%); }
+      #bright { background: radial-gradient(ellipse at 50% 55%, rgba(255, 190, 255, 0.55) 0%, rgba(170, 120, 255, 0.25) 45%, rgba(120, 60, 200, 0) 75%); opacity: 0; }
+      #floor { left: 0; top: 1400px; width: 1080px; height: 520px; }
+      #spots { left: 540px; top: 130px; width: 0; height: 0; }
+      .spot { position: absolute; border-radius: 50%; }
+      .beam { position: absolute; width: 520px; height: 1900px; transform-origin: 50% 0%; mix-blend-mode: screen;
+        clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%); }
+      #disco { left: 450px; top: 0; width: 180px; height: 230px; }
+      #lights { left: 0; top: 480px; width: 1080px; height: 170px; }
+      .bat { position: absolute; width: 170px; height: 100px; }
+      .pump { position: absolute; width: 170px; height: 150px; }
+      .spk { position: absolute; width: 170px; height: 330px; }
+      .note { position: absolute; width: 90px; height: 120px; }
+      .sb { position: absolute; left: 540px; padding: 16px 36px; background: #fff; color: var(--navy); border-radius: 50px; border: 8px solid #0d0d0d;
+        font-family: var(--font-display); white-space: nowrap; text-align: center; }
+      .sb::after { content: ""; position: absolute; left: 50%; margin-left: -20px; bottom: -26px; width: 40px; height: 40px; background: #fff;
+        border-right: 8px solid #0d0d0d; border-bottom: 8px solid #0d0d0d; transform: rotate(45deg); }
+      .sb span { position: relative; z-index: 1; }
+      .sb.sm::after { width: 22px; height: 22px; margin-left: -11px; bottom: -15px; border-width: 6px; }
+      #rb { position: absolute; left: 540px; top: 560px; padding: 16px; border-radius: 80px; border: 8px solid #0d0d0d;
+        background: linear-gradient(90deg, #ff3b5c, #ff9a1f, #ffe23f, #5be36a, #36d6ff, #6a6bff, #d24dff, #ff3b5c, #ff9a1f, #ffe23f, #5be36a, #36d6ff);
+        background-size: 200% 100%; background-position: 0% 50%; white-space: nowrap; }
+      #rb .in { background: #fff; border-radius: 60px; border: 6px solid #0d0d0d; padding: 14px 40px 10px; font-family: "Luckiest Guy", var(--font-display);
+        font-size: 92px; color: #c2185b; letter-spacing: 0.02em; text-shadow: 0 6px 0 var(--navy); }
+      #rb svg { position: absolute; left: 50%; margin-left: -40px; bottom: -62px; width: 80px; height: 66px; }
+      .dust { position: absolute; border-radius: 50%; background: #cdbfa8; border: 6px solid #5c4a35; }
+      .speck { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #8a7457; }
+      #cap1 { font-size: 88px; }
+      #logo { border-radius: 50%; background: #fff; box-shadow: 0 0 0 10px #fff, 0 0 60px 18px rgba(255, 220, 255, 0.7); }
+      #handle { background: #fff; color: var(--navy); border: 6px solid var(--navy); box-shadow: 0 0 40px rgba(255, 220, 255, 0.55); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+      <div id="scene" class="clip layer" data-start="0" data-duration="9" data-track-index="0">
+        <div id="bg" class="layer"></div>
+        <div id="spots" class="abs" data-layout-allow-overflow></div>
+        <div id="room" class="layer">
+          <svg id="floor" class="abs" data-layout-allow-overflow viewBox="0 0 1080 520">
+            <rect x="0" y="0" width="1080" height="520" fill="#1a0830" />
+            <g fill="#2c1050">
+              <polygon points="0,0 135,0 60,520 -200,520" /><polygon points="270,0 405,0 380,520 160,520" />
+              <polygon points="540,0 675,0 760,520 540,520" /><polygon points="810,0 945,0 1100,520 920,520" />
+            </g>
+            <rect x="0" y="0" width="1080" height="12" fill="#0d0d0d" />
+            <ellipse id="pool1" cx="300" cy="90" rx="200" ry="40" fill="#ff3fd0" opacity="0.35" />
+            <ellipse id="pool2" cx="780" cy="110" rx="200" ry="40" fill="#36e6ff" opacity="0.3" />
+          </svg>
+          <svg id="disco" class="abs" viewBox="0 0 180 230" data-layout-allow-overflow>
+            <defs>
+              <radialGradient id="dg" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff" /><stop offset="0.5" stop-color="#c9cbe0" /><stop offset="1" stop-color="#7d7f9e" /></radialGradient>
+              <clipPath id="dc"><circle cx="90" cy="140" r="78" /></clipPath>
+            </defs>
+            <rect x="86" y="0" width="8" height="64" fill="#0d0d0d" />
+            <circle cx="90" cy="140" r="78" fill="url(#dg)" />
+            <g clip-path="url(#dc)" stroke="#5b5d7a" stroke-width="3" fill="none">
+              <path d="M12 102 H168 M12 121 H168 M12 140 H168 M12 159 H168 M12 178 H168" />
+              <g id="discoTiles"><path d="M20 60 V220 M40 60 V220 M60 60 V220 M80 60 V220 M100 60 V220 M120 60 V220 M140 60 V220 M160 60 V220 M180 60 V220 M200 60 V220" /></g>
+              <rect x="42" y="104" width="16" height="15" fill="#ff8fe0" stroke="none" opacity="0.8" /><rect x="102" y="142" width="16" height="15" fill="#8fe9ff" stroke="none" opacity="0.8" />
+              <rect x="62" y="161" width="16" height="15" fill="#fff58f" stroke="none" opacity="0.8" /><rect x="122" y="104" width="16" height="15" fill="#ffffff" stroke="none" opacity="0.9" />
+            </g>
+            <circle cx="90" cy="140" r="78" fill="none" stroke="#0d0d0d" stroke-width="7" />
+          </svg>
+          <svg id="lights" class="abs" viewBox="0 0 1080 170" data-layout-allow-overflow>
+            <path d="M-10 20 Q270 140 540 40 Q810 140 1090 20" fill="none" stroke="#0d0d0d" stroke-width="6" />
+            <g id="bulbs"></g>
+          </svg>
+          <div id="decor"></div>
+        </div>
+        <div id="beams" class="layer"></div>
+        <div id="bright" class="layer"></div>
+        <div id="stage" class="layer">
+          <div id="fx"></div>
+          <div id="cast"></div>
+          <div id="dustfx" data-layout-allow-overflow></div>
+          <div id="bubbles" data-layout-allow-overflow></div>
+          <div id="sparks"></div>
+          <div id="talk" data-layout-allow-overflow data-layout-allow-overlap>
+            <div id="sb0" class="sb" style="top:729px;font-size:58px"><span>OKAY SO LISTEN—</span></div>
+            <div id="sb1" class="sb" style="top:660px;font-size:64px"><span>WAIT SO THEN—</span></div>
+            <div id="sb2" class="sb" style="top:700px;font-size:48px"><span>and then...</span></div>
+            <div id="sb3" class="sb sm" style="top:732px;font-size:40px;padding:4px 26px 12px"><span>...</span></div>
+            <div id="sb4" class="sb sm" style="top:760px;font-size:28px;padding:2px 18px 8px;border-width:6px"><span>.</span></div>
+            <div id="rb"><div class="in">OKAY SO ANYWAY!!</div>
+              <svg viewBox="0 0 80 66"><polygon points="4,0 76,0 40,60" fill="#ffe23f" stroke="#0d0d0d" stroke-width="7" stroke-linejoin="round" /><rect x="8" y="-8" width="64" height="10" fill="#ffe23f" /></svg>
+            </div>
+          </div>
+        </div>
+        <div id="strobe" class="layer" style="background:#ff4fd8;opacity:0;mix-blend-mode:screen"></div>
+        <div id="flash" class="layer"></div>
+      </div>
+
+      <div id="cap1" class="clip cap dark" data-start="0" data-duration="5.1" data-track-index="1">me after talking over the<br><span class="pk">music</span> for 3 hours:</div>
+      <div id="cap2" class="clip cap dark" data-start="5.1" data-duration="2.2" data-track-index="1">mouth: <span class="tl">watered</span> 💧</div>
+      <div id="cap3" class="clip cap dark" data-start="7.3" data-duration="1.7" data-track-index="1">party voice: <span class="tl">restored.</span></div>
+      <div id="endtag" class="clip layer" data-start="7.3" data-duration="1.7" data-track-index="2">
+        <img id="logo" src="assets/brand/nokkomo-logo.png" alt="Nokkomo, Mouth Watering Mints" />
+        <div id="handle">@nokkomomints · nokkomomints.com</div>
+      </div>
+
+      <audio id="a-music" src="assets/audio/music-party.wav" data-start="0" data-duration="9" data-volume="0.55" data-fade-out="0.4" data-track-index="10"></audio>
+      <audio id="a-hit" src="assets/sfx/impact-bass-1.mp3" data-start="0" data-duration="1.4" data-volume="0.7" data-fade-out="0.4" data-track-index="11"></audio>
+      <audio id="a-punch" src="assets/sfx/whoosh.mp3" data-start="0" data-duration="0.57" data-volume="0.45" data-track-index="12"></audio>
+      <audio id="a-t1" src="assets/sfx/click-soft.mp3" data-start="0.95" data-duration="0.36" data-volume="0.6" data-track-index="13"></audio>
+      <audio id="a-t2" src="assets/sfx/click-soft.mp3" data-start="1.85" data-duration="0.36" data-volume="0.45" data-track-index="13"></audio>
+      <audio id="a-t3" src="assets/sfx/click-soft.mp3" data-start="2.65" data-duration="0.36" data-volume="0.3" data-track-index="13"></audio>
+      <audio id="a-t4" src="assets/sfx/click-soft.mp3" data-start="3.3" data-duration="0.36" data-volume="0.18" data-track-index="13"></audio>
+      <audio id="a-wind" src="assets/sfx/wind.mp3" data-start="3.75" data-duration="1.3" data-volume="0.45" data-fade-out="0.4" data-track-index="14"></audio>
+      <audio id="a-bottle" src="assets/sfx/pop.mp3" data-start="4.5" data-duration="0.72" data-volume="0.5" data-track-index="15"></audio>
+      <audio id="a-flip" src="assets/sfx/whoosh-short.mp3" data-start="4.6" data-duration="0.57" data-volume="0.4" data-track-index="16"></audio>
+      <audio id="a-mint" src="assets/sfx/pop.mp3" data-start="5.0" data-duration="0.72" data-volume="0.6" data-track-index="17"></audio>
+      <audio id="a-fizz" src="assets/sfx/fizz.mp3" data-start="5.1" data-duration="2.0" data-volume="0.75" data-fade-out="0.5" data-track-index="18"></audio>
+      <audio id="a-twinkle" src="assets/sfx/sparkle.mp3" data-start="5.25" data-duration="1.2" data-volume="0.4" data-fade-out="0.3" data-track-index="19"></audio>
+      <audio id="a-end" src="assets/sfx/chime.mp3" data-start="7.3" data-duration="1.7" data-volume="0.5" data-fade-out="0.5" data-track-index="20"></audio>
+    </div>
+
+    <script>
+      NK.seedRand(33);
+      const INK = "#0d0d0d";
+
+      // ---- scenery (drawn in the kit's flat style: thick black outline, flat colours) ----
+      // disco reflections scattered over the walls, rotating around the ball
+      const SPOTC = ["#ff8fe0", "#8fe9ff", "#fff58f", "#b8ff8f", "#ffffff"];
+      for (let i = 0; i < 46; i++) {
+        const a = NK.rand() * Math.PI * 2, d = 260 + NK.rand() * 1300, r = 7 + NK.rand() * 9;
+        NK.el("div", "spot", "spots", { left: `${Math.cos(a) * d - r}px`, top: `${Math.sin(a) * d * 1.1 - r}px`, width: `${r * 2}px`, height: `${r * 2}px`,
+          background: SPOTC[i % 5], opacity: (0.35 + NK.rand() * 0.35).toFixed(2) });
+      }
+
+      // string lights along the sagging wire
+      const BULBC = ["#ff4f9a", "#ffd23f", "#36e6ff", "#7dff6a", "#ff9a1f"];
+      const bulbs = [];
+      const sag = (x) => (x < 540 ? (() => { const t = x / 540; return (1 - t) * (1 - t) * 20 + 2 * (1 - t) * t * 140 + t * t * 40; })()
+                                  : (() => { const t = (x - 540) / 540; return (1 - t) * (1 - t) * 40 + 2 * (1 - t) * t * 140 + t * t * 20; })());
+      for (let i = 0; i < 15; i++) {
+        const x = 40 + i * 71.4, y = sag(x);
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.innerHTML = `<rect x="${x - 7}" y="${y - 2}" width="14" height="14" fill="${INK}"/><ellipse cx="${x}" cy="${y + 28}" rx="13" ry="19" fill="${BULBC[i % 5]}" stroke="${INK}" stroke-width="5"/>`;
+        document.getElementById("bulbs").appendChild(g);
+        bulbs.push(g);
+      }
+
+      // paper bats
+      const BAT = `<svg viewBox="0 0 170 100" style="width:100%;height:100%;overflow:visible"><g class="wings"><path d="M85 40 C70 10 40 0 6 14 C22 26 22 40 14 56 C30 48 44 54 50 66 C58 54 72 52 85 58 Z M85 40 C100 10 130 0 164 14 C148 26 148 40 156 56 C140 48 126 54 120 66 C112 54 98 52 85 58 Z" fill="#160a1f" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/></g>
+        <ellipse cx="85" cy="52" rx="20" ry="24" fill="#160a1f" stroke="${INK}" stroke-width="6"/><path d="M70 34 L72 20 L80 30 M100 34 L98 20 L90 30" fill="#160a1f" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="78" cy="48" r="6" fill="#fff"/><circle cx="92" cy="48" r="6" fill="#fff"/><circle cx="79" cy="49" r="3" fill="${INK}"/><circle cx="91" cy="49" r="3" fill="${INK}"/></svg>`;
+      const bats = [[60, 600, 1], [870, 640, 0.9], [890, 900, 0.75], [80, 830, 0.7]].map(([x, y, s]) => {
+        const b = NK.el("div", "bat", "decor", { left: `${x}px`, top: `${y}px` }, BAT);
+        gsap.set(b, { scale: s });
+        return b;
+      });
+
+      // speakers with a pumpkin on top of each
+      const SPK = `<svg viewBox="0 0 170 330" style="width:100%;height:100%"><rect x="4" y="4" width="162" height="322" rx="16" fill="#2a1a3a" stroke="${INK}" stroke-width="8"/>
+        <circle cx="85" cy="90" r="40" fill="#4a3560" stroke="${INK}" stroke-width="7"/><circle cx="85" cy="90" r="14" fill="${INK}"/>
+        <g class="cone"><circle cx="85" cy="220" r="62" fill="#4a3560" stroke="${INK}" stroke-width="7"/><circle cx="85" cy="220" r="24" fill="${INK}"/></g></svg>`;
+      const PUMP = `<svg viewBox="0 0 170 150" style="width:100%;height:100%;overflow:visible"><path d="M80 26 Q78 8 92 2" fill="none" stroke="#2f6b2a" stroke-width="12" stroke-linecap="round"/>
+        <ellipse cx="50" cy="86" rx="44" ry="56" fill="#ff8a1f" stroke="${INK}" stroke-width="7"/><ellipse cx="120" cy="86" rx="44" ry="56" fill="#ff8a1f" stroke="${INK}" stroke-width="7"/>
+        <ellipse cx="85" cy="86" rx="46" ry="60" fill="#ff9a2e" stroke="${INK}" stroke-width="7"/>
+        <g class="face" fill="#ffe23f" stroke="${INK}" stroke-width="5" stroke-linejoin="round"><path d="M50 70 L64 52 L76 72 Z"/><path d="M94 72 L106 52 L120 70 Z"/><path d="M48 96 Q85 136 122 96 Q104 106 85 104 Q66 106 48 96 Z"/></g></svg>`;
+      const speakers = [[30, 1125], [880, 1125]].map(([x, y]) => NK.el("div", "spk", "decor", { left: `${x}px`, top: `${y}px` }, SPK));
+      const pumps = [[30, 985], [880, 985]].map(([x, y]) => NK.el("div", "pump", "decor", { left: `${x}px`, top: `${y}px` }, PUMP));
+      const cones = speakers.map((s) => s.querySelector(".cone"));
+      gsap.set(cones, { transformOrigin: "85px 220px" });
+
+      // music notes blasting out of the speakers (they get bigger as Noki's bubbles shrink)
+      const NOTE = (c) => `<svg viewBox="0 0 90 120" style="width:100%;height:100%;overflow:visible"><path d="M36 92 V14 L80 4 V78" fill="none" stroke="${INK}" stroke-width="14" stroke-linejoin="round"/><path d="M36 92 V14 L80 4 V78" fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round"/>
+        <ellipse cx="22" cy="94" rx="20" ry="15" fill="${c}" stroke="${INK}" stroke-width="6"/><ellipse cx="66" cy="80" rx="20" ry="15" fill="${c}" stroke="${INK}" stroke-width="6"/></svg>`;
+      const notes = [];
+      const NOTEC = ["#ff4f9a", "#36e6ff", "#ffd23f", "#7dff6a"];
+      for (let i = 0; i < 8; i++) {
+        const left = i % 2 === 0;
+        const n = NK.el("div", "note", "fx", { left: `${left ? 120 : 870}px`, top: `${1150}px` }, NOTE(NOTEC[i % 4]));
+        gsap.set(n, { opacity: 0, transformOrigin: "50% 50%" });
+        notes.push({ n, left, t: 0.5 + i * 0.47, s: 0.6 + i * 0.16 });
+      }
+
+      // party light beams
+      const BEAMC = [["#ff3fd0", 160, -40], ["#36e6ff", 920, -40], ["#a6ff3a", 400, -60], ["#ff9a1f", 680, -60]];
+      const beams = BEAMC.map(([c, x, y], i) => {
+        const b = NK.el("div", "beam", "beams", { left: `${x - 260}px`, top: `${y}px`, background: `linear-gradient(180deg, ${c}10 0%, ${c}66 40%, ${c}00 100%)` });
+        gsap.set(b, { rotation: i % 2 ? 26 : -26, opacity: 0.55 });
+        return b;
+      });
+
+      // ---- characters + props ----
+      const noki = NK.place("cast", "noki", ["front", "tired", "dry-mouth", "parched", "laugh", "wave"], { prefix: "n", scale: 0.8, x: 540, foot: 1450 });
+      const beak = noki.geo("front").beak;
+      const bottle = NK.bottle("fx", "watermelon", 185, 760, 140);
+      const mint = NK.mint("stage");
+      const sparks = NK.sparkles("sparks", [[150, 730], [320, 760], [140, 960], [330, 940]]);
+      const rbSparks = NK.sparkles("sparks", [[110, 540], [960, 560], [80, 720], [990, 730], [300, 500], [760, 505]]);
+      const fizzBubbles = NK.bubbles("bubbles", 540, 1160, 44, { spread: 520, rmin: 22, rmax: 66 });
+      const rays = NK.rays("fx", 540, 1100, "#ffe6ff", 0.22);
+
+      // dust puff out of the beak
+      const dust = Array.from({ length: 9 }, (_, i) => {
+        const r = 34 + NK.rand() * 34, a = 0.05 + (i / 8 - 0.5) * 1.1;
+        const d = NK.el("div", "dust", "dustfx", { left: `${beak[0] - r}px`, top: `${beak[1] - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        gsap.set(d, { opacity: 0, scale: 0.2 });
+        return { d, dx: Math.cos(a) * (120 + NK.rand() * 60) + 100, dy: Math.sin(a) * (100 + NK.rand() * 50) + 10 };
+      });
+      const specks = Array.from({ length: 10 }, (_, i) => {
+        const s = NK.el("div", "speck", "dustfx", { left: `${beak[0] - 7}px`, top: `${beak[1] - 7}px` });
+        gsap.set(s, { opacity: 0 });
+        const a = -0.3 + (i / 9 - 0.5) * 1.6;
+        return { s, dx: Math.cos(a) * (200 + NK.rand() * 80), dy: Math.sin(a) * (160 + NK.rand() * 60) };
+      });
+
+      // ---- initial states ----
+      gsap.set(".sb", { xPercent: -50, opacity: 0, transformOrigin: "50% 100%" });
+      gsap.set("#rb", { xPercent: -50, opacity: 0, transformOrigin: "50% 100%" });
+      gsap.set(bottle, { y: -700, opacity: 0, rotation: -20 });
+      gsap.set("#stage", { scale: 1.4, transformOrigin: "540px 1250px" });
+      gsap.set("#room", { scale: 1.1, transformOrigin: "540px 1250px" });
+      gsap.set("#sb0", { opacity: 1 });
+
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
+
+      // continuous party: beams sweep, disco reflections turn, bats flap, bulbs twinkle, floor pools slide
+      beams.forEach((b, i) => tl.to(b, { rotation: i % 2 ? -26 : 26, duration: 1.15 + i * 0.12, ease: "sine.inOut", yoyo: true, repeat: 7 }, 0));
+      tl.to("#spots", { rotation: 40, duration: 9, ease: "none" }, 0);
+      tl.to("#discoTiles", { x: -20, duration: 0.45, ease: "none", repeat: 19 }, 0);
+      bats.forEach((b, i) => {
+        tl.to(b.querySelector(".wings"), { scaleY: 0.55, transformOrigin: "85px 50px", duration: 0.22, yoyo: true, repeat: 39, ease: "sine.inOut" }, i * 0.07);
+        tl.to(b, { y: -26, duration: 0.9 + i * 0.15, yoyo: true, repeat: 9, ease: "sine.inOut" }, i * 0.2);
+      });
+      bulbs.forEach((g, i) => tl.to(g, { opacity: 0.35, duration: 0.23, yoyo: true, repeat: 18, ease: "steps(1)" }, (i % 2) * 0.23));
+      tl.to("#pool1", { attr: { cx: 760 }, duration: 1.5, yoyo: true, repeat: 5, ease: "sine.inOut" }, 0);
+      tl.to("#pool2", { attr: { cx: 320 }, duration: 1.3, yoyo: true, repeat: 6, ease: "sine.inOut" }, 0);
+      // speakers thump on the kicks
+      const kicks = [];
+      for (let i = 0; i < 10; i++) kicks.push(i * 0.46);
+      for (let t = 5.1; t < 8.8; t += 0.8) kicks.push(t);
+      kicks.forEach((k) => {
+        tl.fromTo(cones, { scale: 1.16 }, { scale: 1, duration: 0.25, ease: "power2.out", immediateRender: false }, k);
+        tl.fromTo(pumps, { y: -12 }, { y: 0, duration: 0.25, ease: "bounce.out", immediateRender: false }, k);
+      });
+
+      // 0 – 0.9  HOOK: bass-drop flash, strobing lights, camera punched in on Noki mid-sentence
+      NK.flash(tl, "#flash", 0, 0.45);
+      tl.fromTo("#stage", { scale: 1.22 }, { scale: 1.4, duration: 0.14, ease: "back.out(2.5)", immediateRender: false }, 0);
+      tl.fromTo("#room", { scale: 1.04 }, { scale: 1.1, duration: 0.14, ease: "power2.out", immediateRender: false }, 0);
+      tl.fromTo("#sb0", { scale: 0.85 }, { scale: 1, duration: 0.2, ease: "back.out(3)", immediateRender: false }, 0);
+      for (let i = 0; i < 9; i++) {
+        const t = 0.04 + i * 0.08;
+        tl.set(beams, { opacity: i % 2 ? 0.15 : 0.95 }, t);
+        tl.set("#strobe", { opacity: i % 2 ? 0 : 0.12, backgroundColor: ["#ff4fd8", "#36e6ff"][(i / 2 | 0) % 2] }, t);
+      }
+      tl.set(beams, { opacity: 0.55 }, 0.76);
+      tl.set("#strobe", { opacity: 0 }, 0.76);
+      NK.shake(tl, "#stage", 0.14, 6, 14, 0.05);
+      tl.to("#sb0", { opacity: 0, scale: 0.8, duration: 0.12 }, 0.82);
+      tl.to("#stage", { scale: 1, duration: 0.5, ease: "power3.inOut" }, 0.62);
+      tl.to("#room", { scale: 1, duration: 0.5, ease: "power3.inOut" }, 0.62);
+
+      // 0.95 – 3.7  he keeps talking, the bubbles keep shrinking, the music keeps winning
+      const talk = [["#sb1", 0.95, 1.7], ["#sb2", 1.85, 2.5], ["#sb3", 2.65, 3.2], ["#sb4", 3.3, 3.68]];
+      talk.forEach(([id, a, b]) => {
+        tl.fromTo(id, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2.6)", immediateRender: false }, a);
+        tl.to(id, { opacity: 0, scale: 0.7, duration: 0.12 }, b);
+      });
+      tl.to(noki.box, { keyframes: [{ y: -14, duration: 0.12 }, { y: 0, duration: 0.12 }] }, 0.95);
+      tl.to(noki.box, { keyframes: [{ y: -8, duration: 0.1 }, { y: 0, duration: 0.1 }] }, 1.85);
+      NK.pose(tl, noki, "tired", 1.85);
+      NK.pose(tl, noki, "dry-mouth", 2.65);
+      tl.to(noki.box, { scaleY: 0.96, duration: 1.2, ease: "sine.inOut" }, 2.4);
+      notes.forEach(({ n, left, t, s }) => {
+        tl.fromTo(n, { opacity: 0, scale: 0.3 * s, x: 0, y: 0, rotation: 0 },
+          { opacity: 1, scale: s, x: left ? 120 : -120, y: -320, rotation: left ? 16 : -16, duration: 0.7, ease: "power2.out", immediateRender: false }, t);
+        tl.to(n, { opacity: 0, y: -420, duration: 0.3 }, t + 0.75);
+      });
+
+      // 3.75 – 4.5  his voice comes out as a puff of dust
+      NK.pose(tl, noki, "parched", 3.78);
+      // camera pushes in on his face so the dry tongue reads, then pulls back before the bottle
+      tl.to("#stage", { scale: 1.6, duration: 0.25, ease: "power3.out" }, 3.7);
+      tl.to("#room", { scale: 1.12, duration: 0.25, ease: "power3.out" }, 3.7);
+      tl.to("#stage", { scale: 1, duration: 0.2, ease: "power2.inOut" }, 4.25);
+      tl.to("#room", { scale: 1, duration: 0.2, ease: "power2.inOut" }, 4.25);
+      tl.to(noki.box, { scaleY: 1, duration: 0.15, ease: "back.out(3)" }, 3.78);
+      dust.forEach(({ d, dx, dy }, i) => {
+        const t = 3.8 + i * 0.03;
+        tl.fromTo(d, { opacity: 0, scale: 0.2, x: 0, y: 0 }, { opacity: 1, scale: 1, x: dx, y: dy, duration: 0.35, ease: "power3.out", immediateRender: false }, t);
+        tl.to(d, { y: dy - 40, x: dx * 1.25, scale: 1.3, opacity: 0, duration: 0.5, ease: "power1.in" }, t + 0.38);
+      });
+      specks.forEach(({ s, dx, dy }, i) => {
+        tl.fromTo(s, { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: dx, y: dy, duration: 0.5, ease: "power2.out", immediateRender: false }, 3.82 + (i % 4) * 0.03);
+        tl.to(s, { opacity: 0, y: dy + 60, duration: 0.3 }, 4.35);
+      });
+      NK.shake(tl, noki.box, 3.82, 4, 6, 0.05);
+
+      // 4.5 – 5.05  watermelon bottle drops in, mint flips into his beak
+      tl.to(bottle, { y: 0, opacity: 1, rotation: 0, duration: 0.3, ease: "back.out(1.5)" }, 4.45);
+      NK.sparkleIn(tl, sparks, 4.6, 0.5);
+      NK.mintArc(tl, mint, [255, 790], beak, 4.62, 700, 0.4);
+
+      // 5.1  WOW: fizz burst, the lights blaze, and his voice is back HUGE
+      NK.flash(tl, "#flash", 5.1, 0.8);
+      NK.raysOn(tl, rays, 5.1, 2.0);
+      NK.pose(tl, noki, "laugh", 5.1);
+      NK.burst(tl, fizzBubbles, 5.12, 1.6);
+      tl.to("#bright", { opacity: 1, duration: 0.25 }, 5.1);
+      tl.to(beams, { opacity: 0.9, scaleX: 1.35, duration: 0.25 }, 5.1);
+      tl.to("#bg", { filter: "brightness(1.35) saturate(1.2)", duration: 0.3 }, 5.1);
+      tl.fromTo("#rb", { opacity: 0, scale: 0.2, rotation: -10 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.35, ease: "back.out(2.4)", immediateRender: false }, 5.12);
+      tl.to("#rb", { backgroundPosition: "100% 50%", duration: 2.0, ease: "none" }, 5.12);
+      tl.to("#rb", { scale: 1.05, duration: 0.3, yoyo: true, repeat: 4, ease: "sine.inOut" }, 5.5);
+      NK.sparkleIn(tl, rbSparks, 5.2, 0.7);
+      NK.sparkleIn(tl, rbSparks, 6.1, 0.7);
+      tl.to(bottle, { y: -40, rotation: 10, duration: 0.6, yoyo: true, repeat: 1, ease: "sine.inOut" }, 5.2);
+      NK.hop(tl, noki, 5.35, 60, 2);
+      tl.to("#rb", { opacity: 0, scale: 0.85, duration: 0.2 }, 7.1);
+
+      // 7.3 – 9  payoff hold
+      NK.pose(tl, noki, "wave", 7.3);
+      tl.to(bottle, { opacity: 0, x: -200, duration: 0.3, ease: "power2.in" }, 7.1);
+      tl.to("#bright", { opacity: 0.6, duration: 0.4 }, 7.3);
+      NK.endTag(tl, 7.35);
+      NK.wiggle(tl, noki.box, 7.5, 6, 4, 0.2);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

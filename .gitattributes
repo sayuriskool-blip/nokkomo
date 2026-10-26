@@ -1,0 +1,5 @@
+# Keep scripts runnable in Git Bash on any checkout
+*.sh text eol=lf
+*.py text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf

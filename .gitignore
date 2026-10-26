@@ -1,0 +1,26 @@
+# Videos are not committed: finished ones go to a GitHub Release per batch
+# (see workflow/README.md), drafts stay only on OneDrive.
+*.mp4
+*.mov
+*.MOV
+*.webm
+uploaded vids/
+
+# Build/snapshot output
+frames/
+node_modules/
+__pycache__/
+*.pyc
+
+# Credentials never go in the repo (they live in %USERPROFILE%\.nokkomo\)
+*.env
+.env*
+
+# Office / OS junk
+~$*
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# HyperFrames cache
+.hyperframes/

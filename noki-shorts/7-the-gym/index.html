@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Noki the gym</title>
+    <link rel="stylesheet" href="assets/lib/noki.css" />
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/lib/noki.js"></script>
+    <style>
+      #bg { background: linear-gradient(180deg, #d8eef9 0%, #b9dcef 55%, #a3cfe7 100%); }
+      #floor { left: 0; top: 1540px; width: 1080px; height: 380px; background: repeating-linear-gradient(90deg, #4a88b6 0 178px, #3f7aa6 178px 180px); border-top: 8px solid #0d2b4f; }
+      #mirror { left: 790px; top: 560px; width: 240px; height: 500px; }
+      #poster { left: 70px; top: 560px; width: 180px; height: 190px; }
+      #machine, #landingSvg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+      #stripWrap { left: 300px; top: 0; width: 605px; height: 1720px; overflow: hidden; }
+      #strip { position: absolute; left: -300px; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+      #landing { left: 0; top: 0; width: 1080px; height: 1920px; }
+      #front { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+      #console { left: 40px; top: 790px; width: 260px; height: 220px; border-radius: 28px; background: #24476b; border: 7px solid #0d0d0d; }
+      #screen { position: absolute; left: 14px; top: 14px; width: 218px; height: 132px; border-radius: 16px; background: #0d2b4f; border: 5px solid #0d0d0d; overflow: hidden; }
+      .fl { position: absolute; left: 0; top: 14px; width: 100%; text-align: center; font-family: var(--font-display); font-size: 42px; color: #5ef2d1; letter-spacing: 0.02em; }
+      #timer { position: absolute; left: 0; top: 64px; width: 100%; text-align: center; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 46px; color: #ffd23f; }
+      #btns { position: absolute; left: 30px; top: 162px; width: 190px; height: 30px; }
+      #btns i { position: absolute; top: 0; width: 30px; height: 30px; border-radius: 50%; border: 4px solid #0d0d0d; }
+      .drop, .puff, .streak, .tbub { position: absolute; left: 0; top: 0; }
+      .drop { width: 34px; height: 46px; }
+      .puff { width: 120px; height: 86px; }
+      .streak { width: 170px; height: 9px; border-radius: 6px; background: rgba(255, 255, 255, 0.9); }
+      #cactus { position: absolute; left: 526px; top: 1166px; width: 60px; height: 82px; }
+      #weed { left: 0; top: 0; width: 110px; height: 110px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+      <div id="scene" class="clip layer" data-start="0" data-duration="9" data-track-index="0">
+        <!-- gym wall: stays put while the camera pushes in on the machine -->
+        <div id="bg" class="layer">
+          <div id="dots"></div>
+          <svg id="mirror" class="abs" viewBox="0 0 240 500">
+            <rect x="5" y="5" width="230" height="490" rx="26" fill="#e9f6fc" stroke="#0d0d0d" stroke-width="8"/>
+            <rect x="22" y="22" width="196" height="456" rx="16" fill="#c4e6f6" stroke="#5a9cc4" stroke-width="4"/>
+            <path d="M40 150 L150 40 M40 215 L190 65 M120 470 L200 390" stroke="#ffffff" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+          </svg>
+          <svg id="poster" class="abs" viewBox="0 0 180 190">
+            <rect x="5" y="5" width="170" height="180" rx="18" fill="#ffffff" stroke="#0d0d0d" stroke-width="7"/>
+            <g transform="translate(90 95) rotate(-20)" stroke="#0d0d0d" stroke-width="6">
+              <rect x="-50" y="-7" width="100" height="14" rx="7" fill="#9aa9b6"/>
+              <rect x="-70" y="-34" width="24" height="68" rx="9" fill="#ff4f9a"/>
+              <rect x="46" y="-34" width="24" height="68" rx="9" fill="#ff4f9a"/>
+            </g>
+          </svg>
+          <div id="floor" class="abs"></div>
+        </div>
+
+        <div id="stage" class="layer">
+          <div id="raysL"></div>
+          <!-- machine body behind the moving staircase -->
+          <svg id="machine" viewBox="0 0 1080 1920">
+            <polygon points="330,1720 330,1560 905,1225 905,1720" fill="#2f6b98" stroke="#0d0d0d" stroke-width="7" stroke-linejoin="round"/>
+            <rect x="898" y="1030" width="54" height="690" rx="14" fill="#24476b" stroke="#0d0d0d" stroke-width="7"/>
+          </svg>
+          <!-- the endless staircase: one periodic strip, shifted by one step at a time -->
+          <div id="stripWrap" class="abs">
+            <svg id="strip" viewBox="0 0 1080 1920"></svg>
+          </div>
+          <div id="streaks"></div>
+          <!-- the top floor: arrives along the staircase after the rocket ride -->
+          <div id="landing" class="abs">
+            <svg id="landingSvg" viewBox="0 0 1080 1920">
+              <rect x="380" y="1450" width="800" height="330" fill="#24476b" stroke="#0d0d0d" stroke-width="8"/>
+              <g id="checks"></g>
+              <rect x="380" y="1450" width="800" height="44" fill="none" stroke="#0d0d0d" stroke-width="8"/>
+              <line x1="860" y1="1450" x2="860" y2="1120" stroke="#0d0d0d" stroke-width="12" stroke-linecap="round"/>
+              <path d="M866 1126 L996 1126 Q982 1166 996 1206 L866 1206 Z" fill="#0b7d8c" stroke="#0d0d0d" stroke-width="7" stroke-linejoin="round"/>
+              <text x="928" y="1184" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="48" fill="#ffffff">100</text>
+            </svg>
+          </div>
+          <!-- base housing, handrail, towel, console post, cup holder -->
+          <svg id="front" viewBox="0 0 1080 1920">
+            <rect x="70" y="1470" width="290" height="250" rx="26" fill="#24476b" stroke="#0d0d0d" stroke-width="8"/>
+            <rect x="95" y="1500" width="240" height="22" rx="11" fill="#5a9cc4"/>
+            <rect x="150" y="990" width="50" height="490" rx="12" fill="#24476b" stroke="#0d0d0d" stroke-width="7"/>
+            <line x1="175" y1="1460" x2="925" y2="1030" stroke="#0d0d0d" stroke-width="30" stroke-linecap="round"/>
+            <line x1="175" y1="1460" x2="925" y2="1030" stroke="#9fb6c8" stroke-width="16" stroke-linecap="round"/>
+            <circle cx="925" cy="1030" r="26" fill="#24476b" stroke="#0d0d0d" stroke-width="7"/>
+            <path d="M772 1110 Q800 1088 830 1094 L842 1236 Q812 1250 784 1238 Z" fill="#ff7aa8" stroke="#0d0d0d" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M790 1206 L836 1202" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+          <div id="console" class="abs">
+            <div id="screen">
+              <div id="f2" class="fl">FLOOR 2</div>
+              <div id="f37" class="fl">FLOOR 37</div>
+              <div id="f71" class="fl">FLOOR 71</div>
+              <div id="f100" class="fl">FLOOR 100</div>
+              <div id="timer">0:02</div>
+            </div>
+            <div id="btns"><i style="left:0;background:#ff4f9a"></i><i style="left:80px;background:#ffd23f"></i><i style="left:160px;background:#5ef2d1"></i></div>
+          </div>
+          <div id="bottleL"></div>
+          <svg id="holder" class="abs" viewBox="0 0 160 70" style="left:96px;top:1300px;width:160px;height:70px">
+            <path d="M8 10 L152 10 L140 60 L20 60 Z" fill="#9fb6c8" stroke="#0d0d0d" stroke-width="7" stroke-linejoin="round"/>
+            <rect x="8" y="6" width="144" height="16" rx="8" fill="#24476b" stroke="#0d0d0d" stroke-width="6"/>
+          </svg>
+          <div id="trail" data-layout-allow-overflow></div>
+          <svg id="weed" class="abs" viewBox="0 0 110 110" data-layout-allow-overflow>
+            <g fill="none" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round">
+              <circle cx="55" cy="55" r="46"/><path d="M18 36 Q55 76 92 36"/><path d="M14 70 Q55 30 98 74"/><path d="M38 12 Q76 56 34 100"/><path d="M74 12 Q38 56 78 100"/>
+            </g>
+          </svg>
+          <div id="cast"></div>
+          <div id="sweat" data-layout-allow-overflow></div>
+          <div id="dust" data-layout-allow-overflow></div>
+          <div id="bubbles" data-layout-allow-overflow></div>
+          <div id="sparks"></div>
+          <div id="fizz" class="word" style="left:300px;top:620px">FIZZ!</div>
+        </div>
+        <div id="flash" class="layer"></div>
+      </div>
+
+      <div id="cap1" class="clip cap" data-start="0" data-duration="5.1" data-track-index="1">me 2 minutes into<br>the <span class="pk">stairmaster:</span></div>
+      <div id="cap2" class="clip cap" data-start="5.1" data-duration="2.2" data-track-index="1">mouth: <span class="tl">watered</span> 💧</div>
+      <div id="cap3" class="clip cap" data-start="7.3" data-duration="1.7" data-track-index="1">leg day? <span class="tl">done.</span></div>
+      <div id="endtag" class="clip layer" data-start="7.3" data-duration="1.7" data-track-index="2">
+        <img id="logo" src="assets/brand/nokkomo-logo.png" alt="Nokkomo, Mouth Watering Mints" />
+        <div id="handle">@nokkomomints · nokkomomints.com</div>
+      </div>
+
+      <audio id="a-music" src="assets/audio/music-gym.wav" data-start="0" data-duration="9" data-volume="0.5" data-fade-out="0.4" data-track-index="10"></audio>
+      <audio id="a-hit" src="assets/sfx/impact-bass-1.mp3" data-start="0" data-duration="1.0" data-volume="0.5" data-fade-out="0.3" data-track-index="11"></audio>
+      <audio id="a-huff1" src="assets/audio/huff.wav" data-start="0.05" data-duration="1.6" data-volume="0.55" data-track-index="12"></audio>
+      <audio id="a-huff2" src="assets/audio/huff.wav" data-start="1.65" data-duration="1.6" data-volume="0.6" data-track-index="13"></audio>
+      <audio id="a-huff3" src="assets/audio/huff.wav" data-start="3.25" data-duration="1.35" data-volume="0.7" data-fade-out="0.3" data-track-index="14"></audio>
+      <audio id="a-zoom" src="assets/sfx/whoosh-short.mp3" data-start="2.28" data-duration="0.57" data-volume="0.4" data-track-index="15"></audio>
+      <audio id="a-wind" src="assets/sfx/wind.mp3" data-start="2.4" data-duration="2.2" data-volume="0.45" data-fade-out="0.4" data-track-index="16"></audio>
+      <audio id="a-cactus" src="assets/sfx/pop.mp3" data-start="2.65" data-duration="0.72" data-volume="0.3" data-track-index="17"></audio>
+      <audio id="a-bottle" src="assets/sfx/pop.mp3" data-start="4.5" data-duration="0.72" data-volume="0.5" data-track-index="18"></audio>
+      <audio id="a-flip" src="assets/sfx/whoosh-short.mp3" data-start="4.62" data-duration="0.57" data-volume="0.4" data-track-index="19"></audio>
+      <audio id="a-mint" src="assets/sfx/pop.mp3" data-start="5.0" data-duration="0.72" data-volume="0.6" data-track-index="20"></audio>
+      <audio id="a-fizz" src="assets/sfx/fizz.mp3" data-start="5.1" data-duration="2.0" data-volume="0.75" data-fade-out="0.5" data-track-index="21"></audio>
+      <audio id="a-rocket" src="assets/sfx/whoosh.mp3" data-start="5.12" data-duration="0.57" data-volume="0.9" data-track-index="22"></audio>
+      <audio id="a-rocket2" src="assets/sfx/whoosh.mp3" data-start="5.3" data-duration="0.57" data-volume="0.6" data-track-index="23"></audio>
+      <audio id="a-land" src="assets/sfx/impact-bass-1.mp3" data-start="5.84" data-duration="1.0" data-volume="0.45" data-fade-out="0.4" data-track-index="24"></audio>
+      <audio id="a-twinkle" src="assets/sfx/sparkle.mp3" data-start="5.9" data-duration="1.0" data-volume="0.35" data-fade-out="0.3" data-track-index="25"></audio>
+      <audio id="a-end" src="assets/sfx/chime.mp3" data-start="7.3" data-duration="1.7" data-volume="0.5" data-fade-out="0.5" data-track-index="26"></audio>
+    </div>
+
+    <script>
+      NK.seedRand(77);
+      NK.dots("dots", 16);
+      const SVGNS = "http://www.w3.org/2000/svg";
+      const svgEl = (parent, tag, attrs) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+
+      // ---- staircase geometry: tread k has its left edge at (500 + k*W, 1450 - k*H)
+      const W = 120, H = 70, B = 180, FX = 500, FOOT = 1450;
+      const strip = document.getElementById("strip");
+      for (let k = -6; k <= 7; k++) {
+        const x = FX + k * W, y = FOOT - k * H;
+        svgEl(strip, "rect", { x, y, width: W, height: B, fill: "#cdd9e3", stroke: "#0d0d0d", "stroke-width": 7 });
+        svgEl(strip, "rect", { x: x + 4, y: y + B - 40, width: W - 8, height: 34, fill: "#8fa4b6" });
+        svgEl(strip, "rect", { x: x + 3, y: y + 3, width: W - 6, height: 14, fill: "#ffd23f" });
+        svgEl(strip, "circle", { cx: x + W / 2, cy: y + 80, r: 9, fill: "#8fa4b6", stroke: "#0d0d0d", "stroke-width": 4 });
+      }
+      // finish-line checks on the top-floor landing
+      const checks = document.getElementById("checks");
+      for (let i = 0; i < 40; i++) for (let j = 0; j < 2; j++)
+        svgEl(checks, "rect", { x: 380 + i * 22, y: 1450 + j * 22, width: 22, height: 22, fill: (i + j) % 2 ? "#0d0d0d" : "#ffffff" });
+
+      // ---- cast
+      const noki = NK.place("cast", "noki", ["tired", "dry-mouth", "parched", "laugh", "wave"], { prefix: "n", scale: 0.8, x: FX, foot: FOOT });
+      const BEAK = [500, 1152];
+
+      // tiny cactus that sprouts right beside his dry tongue (rides along with him)
+      const cactus = NK.el("div", "", noki.box, {}, `<svg viewBox="0 0 60 82" width="60" height="82">
+        <g stroke="#0d0d0d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M22 78 L22 18 Q30 4 38 18 L38 78 Z" fill="#4caf50"/>
+          <path d="M22 50 L10 50 Q4 50 4 42 L4 30 Q9 24 14 30 L14 40 L22 40" fill="#4caf50"/>
+          <path d="M38 44 L50 44 Q56 44 56 36 L56 24 Q51 18 46 24 L46 34 L38 34" fill="#4caf50"/>
+        </g>
+        <circle cx="30" cy="10" r="6" fill="#ff4f9a" stroke="#0d0d0d" stroke-width="3"/>
+        <path d="M30 30 L30 36 M30 52 L30 58" stroke="#2e7d32" stroke-width="3"/>
+      </svg>`);
+      cactus.id = "cactus";
+      gsap.set(cactus, { scale: 0, transformOrigin: "50% 100%" });
+
+      const bottle = NK.bottle("bottleL", "watermelon", 116, 1132, 120);
+      const mint = NK.mint("stage");
+      const sparks = NK.sparkles("sparks", [[270, 980], [700, 950], [240, 1250], [740, 1260], [930, 1060]]);
+      const exhaust = NK.bubbles("bubbles", 500, 1440, 30, { spread: 430, rmin: 20, rmax: 60 });
+      const landBubbles = NK.bubbles("bubbles", 500, 1420, 16, { spread: 380, rmin: 18, rmax: 52 });
+      const rays = NK.rays("raysL", 500, 1150);
+
+      const DROP = `<svg viewBox="0 0 34 46" width="34" height="46"><path d="M17 3 C22 14 31 22 31 30 A14 14 0 0 1 3 30 C3 22 12 14 17 3Z" fill="#5bc0f0" stroke="#0d2b4f" stroke-width="4" stroke-linejoin="round"/><ellipse cx="11" cy="30" rx="3.5" ry="6" fill="#fff"/></svg>`;
+      const PUFF = `<svg viewBox="0 0 120 86" width="120" height="86"><g fill="#e6cb98" stroke="#8a6a3a" stroke-width="5"><circle cx="36" cy="50" r="28"/><circle cx="84" cy="50" r="28"/><circle cx="60" cy="34" r="30"/></g><circle cx="60" cy="52" r="20" fill="#e6cb98"/></svg>`;
+
+      // initial states
+      gsap.set("#stage", { scale: 1.12, transformOrigin: `${BEAK[0]}px ${BEAK[1]}px` });
+      gsap.set("#strip", { filter: "blur(0px)" });
+      gsap.set("#landing", { x: 780, y: -455 });
+      gsap.set(bottle, { x: -420, opacity: 0 });
+      gsap.set(["#f37", "#f71", "#f100", "#fizz"], { opacity: 0 });
+      gsap.set("#weed", { x: 1150, y: 1340, opacity: 0 });
+
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
+
+      // ---- staircase speed (steps per second) and Noki riding each step down, then hopping up
+      const speed = (t) => t < 0.9 ? 4 : t < 2.3 ? 4 + (t - 0.9) / 1.4 * 6 : t < 3.3 ? 10 + (t - 2.3) * 6
+        : t < 4.5 ? 16 + (t - 3.3) / 1.2 * 8 : t < 5.1 ? 24 - (t - 4.5) / 0.6 * 12 : 12 + (t - 5.1) / 0.2 * 14;
+      const DT = 1 / 600, T_LAND = 5.3, D_LAND = 6.5, T_STOP = 5.8;
+      let S = 0;
+      const samples = [[0, 0]];
+      for (let t = DT; t <= T_LAND + 1e-9; t += DT) { S += speed(t - DT / 2) * DT; samples.push([t, S]); }
+      const S_L = S;
+      for (let t = T_LAND + DT; t <= T_STOP + 1e-9; t += DT) { const u = Math.min(1, (t - T_LAND) / (T_STOP - T_LAND)); samples.push([t, S_L + D_LAND * (1 - (1 - u) * (1 - u))]); }
+      // break the motion into whole-step segments
+      const segs = [];
+      let a = samples[0];
+      for (let i = 1; i < samples.length; i++) {
+        const p = samples[i - 1], q = samples[i];
+        if (Math.floor(q[1]) > Math.floor(p[1])) {
+          const n = Math.floor(q[1]);
+          const tc = p[0] + (n - p[1]) / (q[1] - p[1]) * (q[0] - p[0]);
+          segs.push({ ta: a[0], tb: tc, fa: a[1] - Math.floor(a[1]), fb: 1, full: a[1] === Math.floor(a[1]) || segs.length === 0 });
+          a = [tc, n];
+        }
+      }
+      const last = samples[samples.length - 1];
+      segs.push({ ta: a[0], tb: last[0], fa: 0, fb: last[1] - Math.floor(last[1]), full: false });
+      segs.forEach(({ ta, tb, fa, fb }) => {
+        tl.fromTo("#strip", { x: -fa * W, y: fa * H }, { x: -fb * W, y: fb * H, duration: tb - ta, ease: "none", immediateRender: false }, ta);
+      });
+      segs.filter((s) => s.tb <= 5.08 && s.fb === 1).forEach(({ ta, tb, fa }) => {
+        const v = speed((ta + tb) / 2);
+        const amp = H * Math.pow(Math.min(1, 4 / v), 1.2) * (1 - fa);
+        const d = tb - ta;
+        tl.fromTo(noki.box, { y: 0 }, { y: amp, duration: d * 0.72, ease: "none", immediateRender: false }, ta);
+        tl.to(noki.box, { y: 0, duration: d * 0.28, ease: "power2.out" }, ta + d * 0.72);
+      });
+      // blur + speed streaks as the staircase goes absurd
+      tl.to("#strip", { filter: "blur(2px)", duration: 0.6, ease: "none" }, 1.8);
+      tl.to("#strip", { filter: "blur(6px)", duration: 0.8, ease: "none" }, 3.0);
+      tl.to("#strip", { filter: "blur(3px)", duration: 0.4, ease: "none" }, 4.6);
+      tl.to("#strip", { filter: "blur(7px)", duration: 0.2, ease: "none" }, 5.1);
+      tl.to("#strip", { filter: "blur(0px)", duration: 0.3, ease: "none" }, 5.5);
+      const diag = (x) => FOOT - (x - FX) * H / W;
+      for (let i = 0; i < 30; i++) {
+        const t = 3.0 + i * 0.085;
+        if (t > 5.4 || (t > 4.55 && t < 5.1)) continue;
+        const x = 420 + NK.rand() * 430, y = diag(x) + 30 + NK.rand() * 110;
+        const s = NK.el("div", "streak", "streaks", { left: `${x - 85}px`, top: `${y - 4}px`, transform: "rotate(-30.3deg)" });
+        gsap.set(s, { opacity: 0 });
+        tl.fromTo(s, { x: 130, y: -76, opacity: 0.95 }, { x: -130, y: 76, duration: 0.2, ease: "none", immediateRender: false }, t);
+        tl.to(s, { opacity: 0, duration: 0.05 }, t + 0.18);
+      }
+
+      // ---- sweat drops flying off his head
+      let dropCount = 0;
+      function fling(t, startOut = 0) {
+        const side = dropCount++ % 2 ? 1 : -1;
+        const th = (20 + NK.rand() * 60) * Math.PI / 180;
+        const x0 = BEAK[0] + side * 205 * Math.cos(th) + side * startOut, y0 = 1065 - 165 * Math.sin(th) - startOut * 0.4;
+        const dx = side * (150 + NK.rand() * 170), up = 45 + NK.rand() * 45, fall = 330 + NK.rand() * 180, d = 0.55 + NK.rand() * 0.25;
+        const e = NK.el("div", "drop", "sweat", { left: `${x0 - 17}px`, top: `${y0 - 23}px` }, DROP);
+        gsap.set(e, { opacity: 0 });
+        tl.set(e, { opacity: 1 }, t);
+        tl.fromTo(e, { x: 0, rotation: side * 10 }, { x: dx, rotation: side * 70, duration: d, ease: "none", immediateRender: false }, t);
+        tl.fromTo(e, { y: 0 }, { y: -up, duration: d * 0.35, ease: "power1.out", immediateRender: false }, t);
+        tl.to(e, { y: fall, duration: d * 0.65, ease: "power1.in" }, t + d * 0.35);
+        tl.to(e, { opacity: 0, duration: 0.1 }, t + d - 0.1);
+      }
+      [0, 0, 0.02, 0.04].forEach((t, i) => fling(t, 50 + i * 30));
+      [0.12, 0.2, 0.3, 0.42, 0.55, 0.7].forEach((t) => fling(t));
+      for (let t = 0.95; t < 2.3; t += 0.2) fling(t);
+      for (let t = 2.3; t < 3.35; t += 0.11) fling(t);
+      for (let t = 3.35; t < 4.6; t += 0.055) fling(t);
+      [4.7, 4.85].forEach((t) => fling(t));
+      // drips running down him (drenched)
+      [[318, 1010], [690, 1020], [292, 1190], [712, 1200], [350, 1300], [655, 1310]].forEach(([x, y], i) => {
+        const e = NK.el("div", "drop", noki.box, { left: `${x - 17}px`, top: `${y - 23}px` }, DROP);
+        gsap.set(e, { opacity: 0 });
+        for (let t = 3.35 + i * 0.09; t < 4.95; t += 0.55) {
+          tl.fromTo(e, { y: 0, opacity: 1, scale: 0.6 }, { y: 95, scale: 1, duration: 0.42, ease: "power1.in", immediateRender: false }, t);
+          tl.to(e, { opacity: 0, duration: 0.08 }, t + 0.42);
+        }
+      });
+
+      // ---- camera
+      tl.to("#stage", { scale: 1.42, duration: 0.12, ease: "power4.out" }, 0);
+      NK.shake(tl, "#stage", 0.1, 6, 14);
+      tl.to("#stage", { scale: 1, duration: 0.35, ease: "power3.inOut" }, 0.72);
+      // dry beat: push in hard on the face so the cracked tongue reads
+      NK.pose(tl, noki, "dry-mouth", 2.3);
+      tl.to("#stage", { scale: 1.7, duration: 0.18, ease: "power3.out" }, 2.3);
+      NK.shake(tl, "#stage", 2.46, 4, 8);
+      NK.pose(tl, noki, "parched", 3.35);
+      tl.to("#stage", { scale: 1.36, duration: 0.25, ease: "power2.inOut" }, 3.35);
+      NK.shake(tl, "#stage", 3.6, 10, 7, 0.05);
+      tl.to("#stage", { scale: 1, duration: 0.3, ease: "power2.inOut" }, 4.12);
+
+      // ---- the Sahara: dust from the beak, cactus, tumbleweed
+      [2.42, 2.8, 3.18, 3.56, 3.94].forEach((t, i) => {
+        [-1, 1].forEach((side) => {
+          const e = NK.el("div", "puff", "dust", { left: `${BEAK[0] + side * 18 - 60}px`, top: `${BEAK[1] + 38 - 43}px` }, PUFF);
+          gsap.set(e, { opacity: 0 });
+          const dx = side * (230 + NK.rand() * 50), dy = 10 + NK.rand() * 40;
+          tl.fromTo(e, { x: 0, y: 0, scale: 0.25, opacity: 1 }, { x: dx, y: dy, scale: 1.45, duration: 0.7, ease: "power2.out", immediateRender: false }, t + (side > 0 ? 0.05 : 0));
+          tl.to(e, { opacity: 0, duration: 0.25 }, t + 0.55);
+        });
+      });
+      tl.to(cactus, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 2.65);
+      NK.wiggle(tl, cactus, 2.95, 4, 8, 0.08);
+      tl.to(cactus, { scale: 0, duration: 0.12, ease: "power2.in" }, 5.02);
+      tl.to("#weed", { opacity: 1, duration: 0.05 }, 3.45);
+      tl.to("#weed", { x: -180, rotation: -720, duration: 0.95, ease: "none" }, 3.45);
+      tl.to("#weed", { y: 1270, duration: 0.12, yoyo: true, repeat: 7, ease: "sine.out" }, 3.45);
+
+      // ---- 4.5 – 5.05  bottle slides into the cup holder, the mint flips into his beak
+      tl.to(bottle, { x: 0, opacity: 1, duration: 0.25, ease: "back.out(1.6)" }, 4.5);
+      NK.sparkleIn(tl, sparks.slice(0, 1).concat(sparks.slice(2, 3)), 4.58, 0.4);
+      NK.mintArc(tl, mint, [176, 1140], [BEAK[0], BEAK[1] + 6], 4.62, 900);
+
+      // ---- 5.1  WOW: the fizz rockets him up 98 floors
+      NK.flash(tl, "#flash", 5.1);
+      NK.raysOn(tl, rays, 5.1, 2.0);
+      NK.pose(tl, noki, "laugh", 5.1);
+      tl.to(noki.box, { scaleY: 0.84, scaleX: 1.12, y: 0, duration: 0.06, ease: "power2.out" }, 5.1);
+      tl.to(noki.box, { scaleY: 1.14, scaleX: 0.9, duration: 0.08 }, 5.16);
+      tl.fromTo(noki.box, { y: 0 }, { y: -1800, duration: 0.34, ease: "power2.in", immediateRender: false }, 5.16);
+      NK.burst(tl, exhaust, 5.12, 1.5);
+      NK.shake(tl, "#stage", 5.12, 6, 12);
+      // bubble trail left behind on the way up
+      for (let i = 0; i < 14; i++) {
+        const L = 1480 - i * 66, r = 18 + NK.rand() * 26;
+        const u = Math.sqrt(Math.max(0, (FOOT - L + 40) / 1800));
+        const t = 5.16 + u * 0.34;
+        const b = NK.el("div", i % 3 === 1 ? "bubble pk" : "bubble", "trail", { left: `${FX - r + (NK.rand() - 0.5) * 90}px`, top: `${L - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        gsap.set(b, { opacity: 0 });
+        tl.fromTo(b, { opacity: 1, scale: 0.3, y: 0 }, { scale: 1, y: 60, duration: 0.5, ease: "power2.out", immediateRender: false }, t);
+        tl.to(b, { opacity: 0, scale: 1.2, duration: 0.4 }, t + 1.0 + i * 0.03);
+      }
+      NK.word(tl, "#fizz", 5.15, 1.2);
+      // console races up to floor 100
+      tl.set("#f2", { opacity: 0 }, 5.22); tl.set("#f37", { opacity: 1 }, 5.22);
+      tl.set("#f37", { opacity: 0 }, 5.34); tl.set("#f71", { opacity: 1 }, 5.34);
+      tl.set("#f71", { opacity: 0 }, 5.46); tl.set("#f100", { opacity: 1 }, 5.46);
+      tl.fromTo("#screen", { backgroundColor: "#5ef2d1" }, { backgroundColor: "#0d2b4f", duration: 0.3, immediateRender: false }, 5.46);
+      tl.fromTo("#console", { scale: 1.15 }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, 5.46);
+      // the top floor arrives along the staircase, the stairs end there
+      tl.fromTo("#landing", { x: 780, y: -455 }, { x: 0, y: 0, duration: T_STOP - T_LAND, ease: "power2.out", immediateRender: false }, T_LAND);
+      const u0 = 1 - Math.sqrt(1 - (1160 - 905) / 780);
+      tl.fromTo("#stripWrap", { width: 605 }, { width: 80, duration: (T_STOP - T_LAND) * (1 - u0), ease: "power2.out", immediateRender: false }, T_LAND + (T_STOP - T_LAND) * u0);
+      // he drops back in and lands on top
+      tl.fromTo(noki.box, { y: -1500, scaleX: 0.92, scaleY: 1.1 }, { y: 0, duration: 0.24, ease: "power2.in", immediateRender: false }, 5.62);
+      tl.to(noki.box, { scaleY: 0.86, scaleX: 1.12, duration: 0.07 }, 5.86);
+      tl.to(noki.box, { scaleY: 1, scaleX: 1, duration: 0.3, ease: "back.out(3)" }, 5.93);
+      NK.shake(tl, "#stage", 5.86, 5, 10);
+      NK.burst(tl, landBubbles, 5.87, 1.4);
+      NK.sparkleIn(tl, sparks, 5.95, 0.7);
+      NK.hop(tl, noki, 6.45, 60, 2);
+
+      // ---- 7.3 – 9  payoff hold
+      NK.pose(tl, noki, "wave", 7.3);
+      NK.endTag(tl, 7.35);
+      NK.wiggle(tl, noki.box, 7.5, 6, 4, 0.2);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

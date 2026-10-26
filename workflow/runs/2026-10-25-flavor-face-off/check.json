@@ -1,0 +1,129 @@
+{
+  "pass": true,
+  "errors": [],
+  "warnings": [],
+  "facts": {
+    "checker_version": "1.0.0",
+    "checked_at": "2026-10-25T14:48:30-07:00",
+    "project": "C:\\Users\\PC\\OneDrive\\Nokkomo\\noki-shorts\\8-flavor-face-off",
+    "video_path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\noki-shorts\\8-flavor-face-off\\renders\\8-flavor-face-off.mp4",
+    "video": {
+      "path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\noki-shorts\\8-flavor-face-off\\renders\\8-flavor-face-off.mp4",
+      "size_bytes": 8885403,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60.0,
+      "duration": 9.0,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "audio_streams": 1,
+      "audio_codec": "aac",
+      "audio_max_volume_db": -1.9
+    },
+    "composition_facts": {
+      "files": [
+        "index.html"
+      ],
+      "composition": {
+        "id": "main",
+        "width": 1080.0,
+        "height": 1920.0,
+        "duration": 9.0
+      },
+      "captions": [
+        {
+          "id": "cap1",
+          "start": 0.0,
+          "duration": 5.1,
+          "top": 240.0,
+          "text": "the group chat picking a flavor:",
+          "file": "index.html"
+        },
+        {
+          "id": "cap2",
+          "start": 5.1,
+          "duration": 2.2,
+          "top": 240.0,
+          "text": "mouths: watered 💧",
+          "file": "index.html"
+        },
+        {
+          "id": "cap3",
+          "start": 7.3,
+          "duration": 1.7,
+          "top": 240.0,
+          "text": "why not all four?",
+          "file": "index.html"
+        }
+      ],
+      "poses": [
+        "grandma-laugh",
+        "grandma-neutral",
+        "grandma-skeptical",
+        "grandma-surprised",
+        "grandpa-dry-mouth",
+        "grandpa-front",
+        "grandpa-laugh",
+        "grandpa-surprised",
+        "noki-dry-mouth",
+        "noki-front",
+        "noki-laugh",
+        "noki-parched"
+      ],
+      "characters": [
+        "grandma",
+        "grandpa",
+        "noki"
+      ],
+      "bottle_flavors": [
+        "(dynamic)"
+      ],
+      "text_items": 44,
+      "visible_text": [
+        "@nokkomomints · nokkomomints.com",
+        "FIZZ!",
+        "mouths: watered 💧",
+        "the group chat picking a flavor:",
+        "why not all four?"
+      ],
+      "sleep_wording": false,
+      "handle_on_screen": true
+    },
+    "hyperframes": {
+      "ran": true,
+      "exit_code": 0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 16,
+      "sections": {
+        "lint": {
+          "errors": 0,
+          "warnings": 3
+        },
+        "runtime": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "layout": {
+          "errors": 0,
+          "warnings": 1
+        },
+        "motion": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "contrast": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "craft": {
+          "errors": 0,
+          "warnings": 12
+        }
+      },
+      "version": "0.8.185",
+      "report": "C:\\Users\\PC\\OneDrive\\Nokkomo\\noki-shorts\\8-flavor-face-off\\.hyperframes\\artifacts\\checks\\ac79b381-3ab1-4dc8-9c07-68c8ae6f6dac.json",
+      "error_findings": []
+    }
+  }
+}

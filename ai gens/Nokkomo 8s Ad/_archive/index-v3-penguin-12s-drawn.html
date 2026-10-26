@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/lib/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Lilita"; src: url("assets/fonts/lilita-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Bricolage"; src: url("assets/fonts/bricolage-grotesque-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+      @font-face { font-family: "Bricolage"; src: url("assets/fonts/bricolage-grotesque-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+
+      :root {
+        --sand: #d9934f;
+        --sand-dark: #a9632c;
+        --crack: #5a2e12;
+        --ink: #2a0e2e;
+        --rust: #7a2e0b;
+        --navy: #0b3a5e;
+        --sky-light: #cdeafa;
+        --yellow: #ffd84d;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0a0a0a; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Bricolage", system-ui, sans-serif; }
+      .clip { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .layer { position: absolute; inset: 0; overflow: hidden; }
+
+      /* ---------- Scene 1: dry desert, the relatable situations ---------- */
+      #s1 { z-index: 1; background: linear-gradient(180deg, #ffe3a8 0%, #f7b26b 52%, #f29b55 61.5%); }
+      #sun { position: absolute; top: 200px; right: 100px; width: 270px; height: 270px; border-radius: 50%;
+        background: radial-gradient(circle, #fff6d8 0%, #ffe39a 60%, #ffd06b 100%); box-shadow: 0 0 140px 60px rgba(255, 226, 150, 0.6); }
+      #ground { position: absolute; left: 0; top: 1180px; width: 1080px; height: 740px;
+        background: linear-gradient(180deg, #e2a05c 0%, var(--sand) 35%, var(--sand-dark) 100%); }
+      #cracks { position: absolute; left: 0; top: 1180px; width: 1080px; height: 740px; }
+      #cracks path { fill: none; stroke: var(--crack); stroke-linecap: round; stroke-linejoin: round; }
+      .cactus { position: absolute; bottom: 720px; }
+      #hook { position: absolute; left: 80px; right: 80px; top: 230px; color: var(--ink); }
+      #pov { font-family: "Lilita", sans-serif; font-size: 80px; line-height: 1; color: var(--rust); }
+      #mouthline { font-family: "Lilita", sans-serif; font-size: 176px; line-height: 0.98; text-transform: uppercase; margin-top: 10px; }
+      #swap { position: relative; height: 150px; margin-top: 14px; overflow: hidden; }
+      .swapline { position: absolute; left: 0; top: 0; font-family: "Lilita", sans-serif; font-size: 94px; line-height: 1.4;
+        color: var(--ink); text-transform: uppercase; white-space: nowrap; }
+      .swapline .arrow { color: var(--rust); margin-right: 14px; }
+      #weed { position: absolute; left: 0; top: 1220px; width: 190px; height: 190px; }
+      .puff { position: absolute; width: 120px; height: 56px; border-radius: 50%; background: rgba(255, 228, 182, 0.85); opacity: 0; }
+      #plane { position: absolute; left: 0; top: 880px; width: 240px; height: 100px; }
+
+      /* ---------- Scene 2: the fizz flood (brand blue) ---------- */
+      #s2 { z-index: 2; background: transparent; pointer-events: none; }
+      #fizz { position: absolute; left: 440px; top: 1305px; width: 200px; height: 200px; border-radius: 50%;
+        background: radial-gradient(circle, #4fb3e6 0%, #2b93d6 45%, #2384c6 100%); }
+
+      /* ---------- Scene 3: message ---------- */
+      #s3 { z-index: 3; background: radial-gradient(circle at 50% 34%, #2b93d6 0%, #2384c6 55%, #17669e 100%); }
+      .dot { position: absolute; border-radius: 50%; }
+      .bubble { position: absolute; border-radius: 50%; border: 5px solid rgba(255, 255, 255, 0.7); background: rgba(255, 255, 255, 0.12); }
+      #msg { position: absolute; left: 60px; right: 60px; top: 180px; text-align: center; color: #fff; font-family: "Lilita", sans-serif; }
+      #msg .l1 { font-size: 126px; line-height: 1.05; text-shadow: 0 9px 0 var(--navy); }
+      #msg .l2 { font-size: 74px; line-height: 1.15; margin-top: 8px; text-shadow: 0 6px 0 var(--navy); }
+      #label { position: relative; display: inline-block; margin-top: 28px; padding: 0 46px; background: var(--yellow); border-radius: 34px;
+        transform: rotate(-3deg); box-shadow: 0 14px 0 #c99a12; border: 6px solid var(--navy); }
+      #label .word { font-size: 178px; line-height: 1.3; color: var(--navy); }
+      #drips { position: absolute; left: 0; top: 100%; width: 100%; height: 140px; overflow: visible; }
+      .drip { transform-origin: 50% 0%; }
+      #chips { position: absolute; left: 90px; right: 90px; top: 840px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 26px; }
+      .chip { display: flex; align-items: center; gap: 20px; padding: 20px 28px; background: #fff; border-radius: 999px; color: var(--navy);
+        font-weight: 800; font-size: 46px; box-shadow: 0 9px 0 rgba(11, 58, 94, 0.45); white-space: nowrap; }
+      .chip i { width: 42px; height: 42px; border-radius: 50%; flex: none; border: 4px solid rgba(11, 58, 94, 0.25); }
+      #wipe { position: absolute; left: 440px; top: 1305px; width: 200px; height: 200px; border-radius: 50%; background: var(--sky-light); }
+
+      /* ---------- Scene 4: end card ---------- */
+      #s4 { z-index: 4; background: linear-gradient(180deg, var(--sky-light) 0%, #a9d8f3 100%); }
+      #logo { position: absolute; left: 260px; top: 110px; width: 560px; height: 560px; }
+      #endtext { position: absolute; left: 60px; right: 60px; top: 705px; text-align: center; color: var(--navy); }
+      #line { font-family: "Lilita", sans-serif; font-size: 94px; line-height: 1.1; }
+      #details { font-weight: 800; font-size: 44px; margin-top: 16px; }
+      #handle { display: inline-block; margin-top: 22px; padding: 14px 34px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 800; font-size: 42px; }
+
+      /* ---------- Penguin layer: on screen for every frame ---------- */
+      #pengLayer { z-index: 10; background: transparent; pointer-events: none; }
+      #peng { position: absolute; left: 128px; top: 1067px; width: 832px; height: 832px; }
+      #pShadow { position: absolute; left: 202px; top: 773px; width: 420px; height: 46px; border-radius: 50%; background: rgba(60, 25, 5, 0.28); }
+      #pMove, #pSquash, #pBreath, #pShake { position: absolute; left: 0; top: 0; width: 832px; height: 832px; }
+      #pSquash, #pBreath { transform-origin: 50% 95%; }
+      #pSvg { position: absolute; left: 0; top: 0; width: 832px; height: 832px; overflow: visible; }
+      .poof { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+      .poof i { position: absolute; border-radius: 50%; background: #fff; border: 6px solid #e3e3e3; }
+      #fallMint { left: 400px; top: 1305px; }
+      .mint { position: absolute; width: 280px; height: 200px; filter: drop-shadow(0 12px 14px rgba(40, 20, 20, 0.22)); }
+      .mint::before { content: ""; position: absolute; left: 0; top: 30px; width: 280px; height: 170px; border-radius: 50%;
+        background: linear-gradient(180deg, #f2f2f2 0%, #dcdcdc 70%, #cfcfcf 100%); }
+      .mint .face { position: absolute; left: 0; top: 0; width: 280px; height: 170px; border-radius: 50%;
+        background: radial-gradient(ellipse at 42% 38%, #ffffff 0%, #ffffff 42%, #f6f6f6 72%, #e9e9e9 100%);
+        box-shadow: inset 0 -6px 10px rgba(0, 0, 0, 0.06), inset 0 4px 8px rgba(255, 255, 255, 0.9); }
+      #waves { position: absolute; left: 0; top: 1770px; width: 2160px; height: 260px; }
+      .splash { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: #e8f7ff; border: 4px solid #2a8fd0; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920">
+
+      <!-- Scene 1: the dry desert while the hook lists relatable situations -->
+      <section id="s1" class="clip" data-start="0" data-duration="5.75" data-track-index="0">
+        <div id="sun"></div>
+        <svg class="cactus" style="left: 70px" width="120" height="220" viewBox="0 0 120 220">
+          <path d="M50 220 V40 a10 10 0 0 1 20 0 V220 Z M20 120 V80 a9 9 0 0 1 18 0 V110 h12 v16 H30 a10 10 0 0 1 -10 -6 Z M100 100 V70 a9 9 0 0 0 -18 0 V96 H70 v16 h20 a10 10 0 0 0 10 -12 Z" fill="#8a7a3a" />
+        </svg>
+        <svg class="cactus" style="left: 930px; bottom: 740px" width="80" height="140" viewBox="0 0 120 220">
+          <path d="M50 220 V40 a10 10 0 0 1 20 0 V220 Z M20 120 V80 a9 9 0 0 1 18 0 V110 h12 v16 H30 a10 10 0 0 1 -10 -6 Z" fill="#9b8a45" />
+        </svg>
+        <div id="ground"></div>
+        <svg id="cracks" viewBox="0 0 1080 740">
+          <g id="crack1" stroke-width="9">
+            <path d="M60 120 L150 190 L130 280 L220 340 L200 430" />
+            <path d="M150 190 L250 170 L300 220" />
+          </g>
+          <g id="crack2" stroke-width="10">
+            <path d="M900 100 L840 200 L920 280 L880 390 L980 460 L960 580" />
+            <path d="M920 280 L1030 260" />
+          </g>
+          <g id="crack3" stroke-width="12">
+            <path d="M20 620 L160 660 L260 620 L380 700 L520 670 L640 730" />
+            <path d="M260 620 L230 540 L110 520" />
+          </g>
+          <g id="crack4" stroke-width="12">
+            <path d="M640 730 L800 680 L940 740 L1080 700" />
+            <path d="M800 680 L840 590 L960 560 L1040 600" />
+          </g>
+        </svg>
+        <svg id="plane" data-layout-allow-overflow viewBox="0 0 240 100">
+          <g stroke="#2a3a63" stroke-width="5" stroke-linejoin="round">
+            <path d="M20 52 C 20 40 40 36 70 36 L190 36 C 214 36 232 44 232 52 C 232 60 214 66 190 66 L70 66 C 40 66 20 62 20 52 Z" fill="#ffffff" />
+            <path d="M120 40 L90 6 L112 6 L160 40 Z" fill="#e8f0fa" />
+            <path d="M120 62 L96 96 L118 96 L160 62 Z" fill="#e8f0fa" />
+            <path d="M200 38 L222 12 L236 12 L226 44 Z" fill="#3aa6e0" />
+          </g>
+          <g fill="#3aa6e0"><circle cx="60" cy="50" r="5" /><circle cx="80" cy="50" r="5" /><circle cx="100" cy="50" r="5" /><circle cx="170" cy="50" r="5" /><circle cx="190" cy="50" r="5" /></g>
+        </svg>
+        <div id="hook">
+          <div id="pov">POV:</div>
+          <div id="mouthline">your mouth</div>
+          <div id="swap" data-layout-allow-overlap>
+            <div class="swapline" id="sw0">…</div>
+            <div class="swapline" id="sw1"><span class="arrow">→</span>on a first date:</div>
+            <div class="swapline" id="sw2"><span class="arrow">→</span>during finals:</div>
+            <div class="swapline" id="sw3"><span class="arrow">→</span>giving a speech:</div>
+            <div class="swapline" id="sw4"><span class="arrow">→</span>on a long flight:</div>
+          </div>
+        </div>
+        <svg id="weed" data-layout-allow-overflow viewBox="0 0 230 230">
+          <g fill="none" stroke="#7b4a1e" stroke-width="7" stroke-linecap="round">
+            <circle cx="115" cy="115" r="98" stroke="#8d5a26" />
+            <path d="M30 90 C80 20, 170 40, 200 120 S120 220, 60 170 S50 60, 140 50" />
+            <path d="M40 150 C70 80, 160 70, 190 150" />
+            <path d="M70 40 C120 110, 110 170, 160 205" />
+            <path d="M25 120 C90 140, 150 100, 210 100" />
+          </g>
+        </svg>
+        <div class="puff" id="puff1" data-layout-allow-overflow></div>
+        <div class="puff" id="puff2" data-layout-allow-overflow></div>
+        <div class="puff" id="puff3" data-layout-allow-overflow></div>
+      </section>
+
+      <!-- Scene 2: blue fizz floods out of the penguin's beak -->
+      <section id="s2" class="clip" data-start="4.7" data-duration="1.05" data-track-index="1">
+        <div id="fizz"></div>
+        <div id="fizzBubbles" class="layer" data-layout-allow-overflow></div>
+      </section>
+
+      <!-- Scene 3: the message + flavors -->
+      <section id="s3" class="clip" data-start="5.55" data-duration="3.9" data-track-index="2">
+        <div id="dots3" class="layer" data-layout-allow-overflow></div>
+        <div id="bubbles3" class="layer" data-layout-allow-overflow></div>
+        <div id="msg">
+          <div class="l1">fizzy mints</div>
+          <div class="l2">that make your mouth</div>
+          <div id="label">
+            <div class="word">WATER.</div>
+            <svg id="drips" viewBox="0 0 600 140" preserveAspectRatio="none">
+              <path class="drip" d="M90 0 h44 v60 a22 22 0 0 1 -44 0 Z" fill="#ffd84d" stroke="#0b3a5e" stroke-width="5" />
+              <path class="drip" d="M300 0 h36 v92 a18 18 0 0 1 -36 0 Z" fill="#ffd84d" stroke="#0b3a5e" stroke-width="5" />
+              <path class="drip" d="M470 0 h40 v42 a20 20 0 0 1 -40 0 Z" fill="#ffd84d" stroke="#0b3a5e" stroke-width="5" />
+            </svg>
+          </div>
+        </div>
+        <div id="chips">
+          <div class="chip"><i style="background: #e5273d"></i>Strawberry</div>
+          <div class="chip"><i style="background: #f7cf1d"></i>Lemon</div>
+          <div class="chip"><i style="background: #36b24a"></i>Watermelon</div>
+          <div class="chip"><i style="background: #7b3fbf"></i>Passion Fruit</div>
+        </div>
+        <div id="wipe"></div>
+      </section>
+
+      <!-- Scene 4: end card with the real logo -->
+      <section id="s4" class="clip" data-start="9.3" data-duration="2.7" data-track-index="3">
+        <div id="dots4" class="layer" data-layout-allow-overflow></div>
+        <img id="logo" src="assets/brand/nokkomo-logo.png" alt="Nokkomo Mouth Watering Mints logo" />
+        <div id="endtext">
+          <div id="line">Dry mouth? Not today.</div>
+          <div id="details">fizzy · sugar-free · 4 flavors</div>
+          <div id="handle">@nokkomomints · nokkomomints.com</div>
+        </div>
+      </section>
+
+      <!-- The Nokkomo penguin: one rig on top of every scene.
+           Drawn in the coordinate space of the Halloween ad frame (720x1280) so proportions match the brand character. -->
+      <section id="pengLayer" class="clip" data-start="0" data-duration="12" data-track-index="4">
+        <div id="peng" data-layout-allow-overflow>
+          <div id="pShadow"></div>
+          <div id="pMove"><div id="pSquash"><div id="pBreath"><div id="pShake">
+            <svg id="pSvg" viewBox="40 540 640 640" width="832" height="832">
+              <g id="tilt">
+                <!-- feet with toes -->
+                <g fill="#f7941d" stroke="#8a3a06" stroke-width="5" stroke-linejoin="round">
+                  <path d="M196 1112 C 180 1124 182 1148 202 1150 C 210 1160 230 1160 238 1152 C 248 1160 268 1158 274 1148 C 292 1150 306 1138 300 1120 C 282 1098 222 1096 196 1112 Z" />
+                  <path d="M518 1112 C 534 1124 532 1148 512 1150 C 504 1160 484 1160 476 1152 C 466 1160 446 1158 440 1148 C 422 1150 408 1138 414 1120 C 432 1098 492 1096 518 1112 Z" />
+                </g>
+                <!-- pool float, back half -->
+                <g id="o-poolback" opacity="0" fill="none">
+                  <path d="M57 1010 A300 72 0 0 1 657 1010" stroke="#0a0708" stroke-width="78" />
+                  <path id="floatBackC" d="M57 1010 A300 72 0 0 1 657 1010" stroke="#e8423f" stroke-width="64" />
+                  <path d="M57 1010 A300 72 0 0 1 657 1010" stroke="#ffffff" stroke-width="64" stroke-dasharray="64 64" />
+                </g>
+                <!-- flippers: short wide paddles that come out from behind the body -->
+                <g id="flipL">
+                  <path d="M168 858 C 124 872 84 924 62 994 C 56 1014 74 1020 88 1010 C 114 990 142 976 172 970 Z" fill="#141113" stroke="#050405" stroke-width="6" stroke-linejoin="round" />
+                  <g id="rose" opacity="0">
+                    <path d="M72 1004 C 66 970 58 944 62 912" fill="none" stroke="#2f8a3a" stroke-width="7" stroke-linecap="round" />
+                    <path d="M62 962 C 46 954 34 962 30 974 C 44 978 58 972 62 962 Z" fill="#3fa34d" stroke="#1d5a26" stroke-width="3" />
+                    <circle cx="62" cy="896" r="24" fill="#e0263f" stroke="#5a0a14" stroke-width="5" />
+                    <path d="M52 894 C 56 882 72 884 72 896 C 72 906 56 908 56 898" fill="none" stroke="#8f0f24" stroke-width="4" stroke-linecap="round" />
+                  </g>
+                </g>
+                <g id="flipR">
+                  <path d="M546 858 C 590 872 630 924 652 994 C 658 1014 640 1020 626 1010 C 600 990 572 976 542 970 Z" fill="#141113" stroke="#050405" stroke-width="6" stroke-linejoin="round" />
+                  <g id="pencil" opacity="0" stroke="#3a2a10" stroke-width="4" stroke-linejoin="round">
+                    <rect x="642" y="912" width="20" height="86" rx="3" fill="#f6c431" />
+                    <rect x="642" y="898" width="20" height="16" rx="3" fill="#f49ac1" />
+                    <path d="M642 998 L662 998 L652 1022 Z" fill="#f1d3a1" />
+                  </g>
+                  <g id="mintHold" opacity="0">
+                    <ellipse cx="664" cy="992" rx="40" ry="27" fill="#d8d8d8" stroke="#9a9a9a" stroke-width="3" />
+                    <ellipse cx="664" cy="983" rx="40" ry="25" fill="#ffffff" stroke="#bdbdbd" stroke-width="3" />
+                  </g>
+                </g>
+                <!-- tuft (two curls) + slicked hair for the date -->
+                <g id="tuft" fill="none" stroke="#141113" stroke-width="8" stroke-linecap="round">
+                  <path d="M352 602 C 346 586 336 576 340 566 C 344 558 354 562 352 570" />
+                  <path d="M362 602 C 366 584 378 574 392 578" />
+                </g>
+                <g id="tuft-slick" opacity="0">
+                  <path d="M282 652 C 286 578 428 560 470 628 C 440 608 396 604 357 616 C 328 626 302 638 282 652 Z" fill="#141113" stroke="#050405" stroke-width="5" stroke-linejoin="round" />
+                  <path d="M306 612 Q350 584 410 590 M318 630 Q356 610 404 612" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.85" />
+                </g>
+                <!-- body -->
+                <path d="M357 596 C 500 596 558 650 558 790 C 566 900 560 1010 520 1068 C 482 1112 420 1116 357 1116 C 294 1116 232 1112 194 1068 C 154 1010 148 900 156 790 C 156 650 214 596 357 596 Z" fill="#141113" stroke="#050405" stroke-width="6" />
+                <!-- gloss: rim light on the upper left, two dots top right -->
+                <path d="M172 800 C 172 752 178 716 194 690" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.9" />
+                <path d="M318 606 C 370 598 424 604 470 624" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.9" />
+                <circle cx="410" cy="623" r="6.5" fill="#ffffff" />
+                <circle cx="443" cy="637" r="6.5" fill="#ffffff" />
+                <!-- face mask: two tall lobes with a deep black V between the eyes, pale blue lower belly -->
+                <path d="M357 742 C 368 696 390 654 432 648 C 490 645 524 700 530 770 C 534 850 530 950 505 1010 C 478 1068 420 1088 357 1088 C 294 1088 236 1068 209 1010 C 184 950 180 850 186 770 C 190 700 224 645 282 648 C 324 654 346 696 357 742 Z" fill="#c6dbf3" />
+                <path d="M357 742 C 368 696 390 654 432 648 C 490 645 524 700 530 770 C 532 840 522 905 492 950 C 455 1000 405 1016 357 1016 C 300 1016 250 996 222 956 C 196 916 182 850 186 770 C 190 700 224 645 282 648 C 324 654 346 696 357 742 Z" fill="#ffffff" />
+                <g id="cheeks" fill="#f3c2ea">
+                  <ellipse cx="262" cy="816" rx="25" ry="17" />
+                  <ellipse cx="452" cy="816" rx="25" ry="17" />
+                </g>
+
+                <!-- eyes + brows (scaled about the face centre to match the reference spacing) -->
+                <g id="eyes" transform="translate(357 738) scale(1.1 1.08) translate(-357 -738)">
+                <g id="ev-normal">
+                  <ellipse cx="272" cy="738" rx="31" ry="37" fill="#111" />
+                  <circle cx="282" cy="724" r="10" fill="#fff" /><circle cx="262" cy="753" r="4.5" fill="#fff" />
+                  <ellipse cx="442" cy="738" rx="31" ry="37" fill="#111" />
+                  <circle cx="452" cy="724" r="10" fill="#fff" /><circle cx="432" cy="753" r="4.5" fill="#fff" />
+                </g>
+                <g id="ev-wide" opacity="0">
+                  <ellipse cx="272" cy="734" rx="40" ry="47" fill="#fff" stroke="#111" stroke-width="6" />
+                  <circle cx="272" cy="738" r="13" fill="#111" /><circle cx="276" cy="734" r="4" fill="#fff" />
+                  <ellipse cx="442" cy="734" rx="40" ry="47" fill="#fff" stroke="#111" stroke-width="6" />
+                  <circle cx="442" cy="738" r="13" fill="#111" /><circle cx="446" cy="734" r="4" fill="#fff" />
+                </g>
+                <g id="ev-happy" opacity="0" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round">
+                  <path d="M242 750 Q272 716 302 750" />
+                  <path d="M412 750 Q442 716 472 750" />
+                </g>
+                <g id="ev-spiral" opacity="0">
+                  <circle cx="272" cy="738" r="38" fill="#fff" stroke="#111" stroke-width="5" />
+                  <circle cx="442" cy="738" r="38" fill="#fff" stroke="#111" stroke-width="5" />
+                  <path id="spL" d="M272 738 m-3 0 a3 3 0 1 1 6 0 a7 7 0 1 1 -14 0 a12 12 0 1 1 24 0 a17 17 0 1 1 -34 0 a22 22 0 1 1 44 0" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" />
+                  <path id="spR" d="M442 738 m-3 0 a3 3 0 1 1 6 0 a7 7 0 1 1 -14 0 a12 12 0 1 1 24 0 a17 17 0 1 1 -34 0 a22 22 0 1 1 44 0" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" />
+                </g>
+                <g id="ev-sparkle" opacity="0">
+                  <ellipse cx="272" cy="738" rx="34" ry="40" fill="#111" />
+                  <path d="M284 708 Q284 724 300 724 Q284 724 284 740 Q284 724 268 724 Q284 724 284 708 Z" fill="#fff" />
+                  <circle cx="260" cy="756" r="5" fill="#fff" />
+                  <ellipse cx="442" cy="738" rx="34" ry="40" fill="#111" />
+                  <path d="M454 708 Q454 724 470 724 Q454 724 454 740 Q454 724 438 724 Q454 724 454 708 Z" fill="#fff" />
+                  <circle cx="430" cy="756" r="5" fill="#fff" />
+                </g>
+                <g id="ev-wink" opacity="0">
+                  <ellipse cx="272" cy="738" rx="31" ry="37" fill="#111" />
+                  <circle cx="282" cy="724" r="10" fill="#fff" /><circle cx="262" cy="753" r="4.5" fill="#fff" />
+                  <path d="M412 750 Q442 716 472 750" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" />
+                </g>
+                <g id="ev-tired" opacity="0">
+                  <path d="M241 736 A31 34 0 0 0 303 736 Z" fill="#111" />
+                  <path d="M411 736 A31 34 0 0 0 473 736 Z" fill="#111" />
+                  <path d="M236 736 L308 736 M406 736 L478 736" stroke="#111" stroke-width="8" stroke-linecap="round" />
+                  <circle cx="286" cy="748" r="5" fill="#fff" /><circle cx="456" cy="748" r="5" fill="#fff" />
+                  <path d="M246 786 Q272 798 298 786 M416 786 Q442 798 468 786" fill="none" stroke="#b99ad8" stroke-width="5" stroke-linecap="round" />
+                </g>
+
+                <!-- brows -->
+                <g id="br-worry" opacity="0" fill="none" stroke="#111" stroke-width="8" stroke-linecap="round">
+                  <path d="M236 690 Q264 688 302 668" />
+                  <path d="M478 690 Q450 688 412 668" />
+                </g>
+                <g id="br-raise" opacity="0" fill="none" stroke="#111" stroke-width="8" stroke-linecap="round">
+                  <path d="M232 676 Q270 648 310 666" />
+                  <path d="M482 676 Q444 648 404 666" />
+                </g>
+
+                </g>
+
+                <!-- beaks: wide rounded shield, orange with a darker lower lip -->
+                <g id="bk-smile" opacity="0">
+                  <path d="M293 758 C 313 744 401 744 421 758 C 439 772 421 802 399 822 C 383 836 369 848 357 850 C 345 848 331 836 315 822 C 293 802 275 772 293 758 Z" fill="#f7941d" stroke="#2a1006" stroke-width="6" stroke-linejoin="round" />
+                  <path d="M311 800 Q357 828 403 800 C 394 818 372 846 357 848 C 342 846 320 818 311 800 Z" fill="#e8541c" />
+                  <path d="M309 799 Q357 828 405 799" fill="none" stroke="#2a1006" stroke-width="5" stroke-linecap="round" />
+                  <ellipse cx="333" cy="764" rx="18" ry="6" fill="#ffb45a" />
+                </g>
+                <g id="bk-pant">
+                  <path d="M305 792 L409 792 C 409 826 388 846 357 848 C 326 846 305 826 305 792 Z" fill="#5a1a12" stroke="#2a1006" stroke-width="5" />
+                  <g id="tongueP">
+                    <path d="M335 808 L379 808 L379 858 C 379 886 335 886 335 858 Z" fill="#ff7aa5" stroke="#2a1006" stroke-width="5" stroke-linejoin="round" />
+                    <path d="M357 818 L357 860" stroke="#d9557f" stroke-width="4" stroke-linecap="round" />
+                  </g>
+                  <path d="M293 758 C 313 744 401 744 421 758 C 434 770 422 790 404 796 C 384 802 330 802 310 796 C 292 790 280 770 293 758 Z" fill="#f7941d" stroke="#2a1006" stroke-width="6" stroke-linejoin="round" />
+                  <ellipse cx="333" cy="764" rx="18" ry="6" fill="#ffb45a" />
+                </g>
+                <g id="bk-worry" opacity="0">
+                  <path d="M293 758 C 313 744 401 744 421 758 C 439 772 421 802 399 822 C 383 836 369 848 357 850 C 345 848 331 836 315 822 C 293 802 275 772 293 758 Z" fill="#f7941d" stroke="#2a1006" stroke-width="6" stroke-linejoin="round" />
+                  <path d="M309 796 Q333 780 357 792 Q381 780 405 796 C 402 818 384 834 357 836 C 330 834 312 818 309 796 Z" fill="#5a1a12" stroke="#2a1006" stroke-width="5" stroke-linejoin="round" />
+                  <ellipse cx="333" cy="764" rx="18" ry="6" fill="#ffb45a" />
+                </g>
+                <g id="bk-grin" opacity="0">
+                  <path d="M298 786 L416 786 C 412 820 390 842 357 844 C 324 842 302 820 298 786 Z" fill="#ffffff" stroke="#2a1006" stroke-width="5" stroke-linejoin="round" />
+                  <path d="M302 810 L412 810 M331 790 L331 836 M357 790 L357 844 M383 790 L383 836" stroke="#2a1006" stroke-width="4" fill="none" />
+                  <path d="M293 758 C 313 744 401 744 421 758 C 434 770 422 790 404 794 C 384 798 330 798 310 794 C 292 790 280 770 293 758 Z" fill="#f7941d" stroke="#2a1006" stroke-width="6" stroke-linejoin="round" />
+                  <ellipse cx="333" cy="764" rx="18" ry="6" fill="#ffb45a" />
+                </g>
+                <g id="bk-o" opacity="0">
+                  <ellipse cx="357" cy="818" rx="24" ry="30" fill="#5a1a12" stroke="#2a1006" stroke-width="5" />
+                  <path d="M299 760 C 317 746 397 746 415 760 C 428 772 416 790 398 794 C 380 798 334 798 316 794 C 298 790 286 772 299 760 Z" fill="#f7941d" stroke="#2a1006" stroke-width="6" stroke-linejoin="round" />
+                  <ellipse cx="336" cy="766" rx="16" ry="5" fill="#ffb45a" />
+                </g>
+                <g id="bk-laugh" opacity="0">
+                  <path d="M301 784 L413 784 C 413 842 390 874 357 874 C 324 874 301 842 301 784 Z" fill="#5a1a12" stroke="#2a1006" stroke-width="5" />
+                  <ellipse cx="357" cy="854" rx="32" ry="14" fill="#ff7aa5" />
+                  <path d="M314 848 C 328 870 386 870 400 848 C 394 878 320 878 314 848 Z" fill="#f7941d" stroke="#2a1006" stroke-width="4" stroke-linejoin="round" />
+                  <path d="M293 758 C 313 744 401 744 421 758 C 434 770 422 790 404 794 C 384 798 330 798 310 794 C 292 790 280 770 293 758 Z" fill="#f7941d" stroke="#2a1006" stroke-width="6" stroke-linejoin="round" />
+                  <ellipse cx="333" cy="764" rx="18" ry="6" fill="#ffb45a" />
+                </g>
+
+                <!-- outfit: first date -->
+                <g id="o-date" opacity="0" stroke-linejoin="round">
+                  <path d="M357 884 L309 858 C 300 874 300 896 309 912 Z" fill="#d6233c" stroke="#3a0a12" stroke-width="5" />
+                  <path d="M357 884 L405 858 C 414 874 414 896 405 912 Z" fill="#d6233c" stroke="#3a0a12" stroke-width="5" />
+                  <rect x="344" y="871" width="26" height="26" rx="8" fill="#b01a30" stroke="#3a0a12" stroke-width="5" />
+                </g>
+                <!-- outfit: finals -->
+                <g id="o-finals" opacity="0">
+                  <circle cx="264" cy="738" r="52" fill="rgba(210, 235, 255, 0.22)" stroke="#2a2a2a" stroke-width="8" />
+                  <circle cx="450" cy="738" r="52" fill="rgba(210, 235, 255, 0.22)" stroke="#2a2a2a" stroke-width="8" />
+                  <path d="M316 734 Q357 718 398 734 M212 730 L172 716 M502 730 L542 716" fill="none" stroke="#2a2a2a" stroke-width="7" stroke-linecap="round" />
+                  <path d="M262 630 C 262 602 452 602 452 630 L452 654 C 400 668 314 668 262 654 Z" fill="#1f2b46" stroke="#0a0f1c" stroke-width="6" stroke-linejoin="round" />
+                  <path d="M357 548 L522 600 L357 652 L192 600 Z" fill="#2a3a63" stroke="#0a0f1c" stroke-width="6" stroke-linejoin="round" />
+                  <circle cx="357" cy="600" r="8" fill="#f2c230" stroke="#8a6a10" stroke-width="3" />
+                  <path id="tassel" d="M357 600 Q450 610 490 620 L490 690" fill="none" stroke="#f2c230" stroke-width="6" stroke-linecap="round" />
+                  <rect x="481" y="686" width="18" height="36" rx="5" fill="#f2c230" stroke="#8a6a10" stroke-width="3" />
+                </g>
+                <!-- outfit: speech -->
+                <g id="o-speech" opacity="0" stroke-linejoin="round">
+                  <path d="M345 860 L369 860 L374 880 L340 880 Z" fill="#1f56b8" stroke="#0b1f44" stroke-width="5" />
+                  <path d="M342 880 L372 880 L386 950 L357 976 L328 950 Z" fill="#2f6fd6" stroke="#0b1f44" stroke-width="5" />
+                  <path d="M198 980 L516 980 L498 1180 L216 1180 Z" fill="#8b5a2b" stroke="#3a2410" stroke-width="7" />
+                  <path d="M232 1040 L482 1040 M238 1100 L476 1100" stroke="#6e4520" stroke-width="5" fill="none" stroke-linecap="round" />
+                  <circle cx="357" cy="1070" r="26" fill="#f2c230" stroke="#3a2410" stroke-width="5" />
+                  <rect x="176" y="952" width="362" height="40" rx="10" fill="#a9713a" stroke="#3a2410" stroke-width="7" />
+                  <path d="M392 954 C 400 920 392 892 376 874" fill="none" stroke="#2b2b2b" stroke-width="8" stroke-linecap="round" />
+                  <ellipse cx="370" cy="862" rx="14" ry="20" fill="#3a3a3a" stroke="#111" stroke-width="4" transform="rotate(24 370 862)" />
+                </g>
+                <!-- outfit: long flight (sleep mask up + neck pillow) -->
+                <g id="o-flight" opacity="0" stroke-linejoin="round">
+                  <path d="M236 872 C 236 990 478 990 478 872" fill="none" stroke="#1d4f70" stroke-width="68" stroke-linecap="round" />
+                  <path d="M236 872 C 236 990 478 990 478 872" fill="none" stroke="#8fc7e8" stroke-width="56" stroke-linecap="round" />
+                  <path d="M236 872 C 236 990 478 990 478 872" fill="none" stroke="#1d4f70" stroke-width="3" stroke-dasharray="10 9" opacity="0.6" />
+                  <path d="M252 912 Q272 936 300 944 M414 944 Q442 936 462 912" fill="none" stroke="#c9e6f7" stroke-width="6" stroke-linecap="round" />
+                  <path d="M196 700 C 236 640 478 640 518 700" fill="none" stroke="#7a4fb0" stroke-width="9" stroke-linecap="round" />
+                  <path d="M282 612 C 300 590 414 590 432 612 C 440 640 404 652 357 642 C 310 652 274 640 282 612 Z" fill="#c79cf0" stroke="#3e2260" stroke-width="5" />
+                  <path d="M312 622 Q330 632 346 622 M368 622 Q384 632 402 622" fill="none" stroke="#3e2260" stroke-width="4" stroke-linecap="round" />
+                </g>
+                <!-- outfit: pool day (sunglasses up on the head + float front half) -->
+                <g id="o-pool" opacity="0">
+                  <g transform="rotate(-6 357 640)">
+                    <path d="M266 626 Q302 616 342 626 Q344 662 306 666 Q266 662 266 626 Z" fill="#1e1e2a" stroke="#ffd84d" stroke-width="8" stroke-linejoin="round" />
+                    <path d="M372 626 Q412 616 448 626 Q448 662 410 666 Q370 662 372 626 Z" fill="#1e1e2a" stroke="#ffd84d" stroke-width="8" stroke-linejoin="round" />
+                    <path d="M342 632 Q357 622 372 632" fill="none" stroke="#ffd84d" stroke-width="7" />
+                    <path d="M280 636 L298 630 M386 636 L404 630" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.8" />
+                  </g>
+                  <path d="M57 1010 A300 72 0 0 0 657 1010" fill="none" stroke="#0a0708" stroke-width="78" />
+                  <path id="floatFrontC" d="M57 1010 A300 72 0 0 0 657 1010" fill="none" stroke="#e8423f" stroke-width="64" />
+                  <path d="M57 1010 A300 72 0 0 0 657 1010" fill="none" stroke="#ffffff" stroke-width="64" stroke-dasharray="64 64" />
+                </g>
+
+                <!-- effects that ride with the penguin -->
+                <g id="sweat" fill="#a8dcfa" stroke="#2a6fa0" stroke-width="3">
+                  <g transform="translate(512 700)"><path class="drop" d="M0 -17 C 8 -4 11 3 11 9 A11 11 0 0 1 -11 9 C -11 3 -8 -4 0 -17 Z" /></g>
+                  <g transform="translate(196 720)"><path class="drop" d="M0 -17 C 8 -4 11 3 11 9 A11 11 0 0 1 -11 9 C -11 3 -8 -4 0 -17 Z" /></g>
+                  <g transform="translate(530 790)"><path class="drop" d="M0 -17 C 8 -4 11 3 11 9 A11 11 0 0 1 -11 9 C -11 3 -8 -4 0 -17 Z" /></g>
+                </g>
+                <g id="hearts" opacity="0" fill="#ff5c8a" stroke="#6a0a2a" stroke-width="3.5">
+                  <g transform="translate(140 650)"><path class="heart" d="M0 8 C -13 -8 -26 5 -13 18 L0 31 L13 18 C 26 5 13 -8 0 8 Z" /></g>
+                  <g transform="translate(588 622)"><path class="heart" d="M0 8 C -13 -8 -26 5 -13 18 L0 31 L13 18 C 26 5 13 -8 0 8 Z" /></g>
+                  <g transform="translate(530 566)"><path class="heart" d="M0 8 C -13 -8 -26 5 -13 18 L0 31 L13 18 C 26 5 13 -8 0 8 Z" /></g>
+                </g>
+                <g id="qmarks" opacity="0" font-family="Lilita, sans-serif" font-size="80" fill="#141012" stroke="#ffffff" stroke-width="7" paint-order="stroke">
+                  <text class="q" x="110" y="690">?</text>
+                  <text class="q" x="590" y="680">?</text>
+                  <text class="q" x="160" y="600">?</text>
+                </g>
+                <g id="bang" opacity="0" fill="#ff3b3b" stroke="#141012" stroke-width="6" stroke-linejoin="round">
+                  <path d="M552 586 L576 586 L571 652 L557 652 Z" /><circle cx="564" cy="672" r="11" />
+                  <path d="M592 586 L616 586 L611 652 L597 652 Z" /><circle cx="604" cy="672" r="11" />
+                </g>
+                <g id="sparkles" opacity="0" fill="#ffe066" stroke="#8a6a10" stroke-width="3">
+                  <path class="spk" d="M130 620 Q130 646 156 646 Q130 646 130 672 Q130 646 104 646 Q130 646 130 620 Z" />
+                  <path class="spk" d="M594 610 Q594 638 622 638 Q594 638 594 666 Q594 638 566 638 Q594 638 594 610 Z" />
+                  <path class="spk" d="M210 548 Q210 568 230 568 Q210 568 210 588 Q210 568 190 568 Q210 568 210 548 Z" />
+                  <path class="spk" d="M516 544 Q516 566 538 566 Q516 566 516 588 Q516 566 494 566 Q516 566 516 544 Z" />
+                </g>
+              </g>
+            </svg>
+          </div></div></div></div>
+        </div>
+        <div class="mint" id="fallMint" data-layout-allow-overflow><div class="face"></div></div>
+        <svg id="waves" data-layout-allow-overflow viewBox="0 0 2160 260" width="2160" height="260">
+          <path id="waveBack" fill="#2a8fd0" />
+          <path id="waveFront" fill="#7fd0f5" stroke="#ffffff" stroke-width="10" opacity="0.94" />
+        </svg>
+        <div id="poofs" class="layer" data-layout-allow-overflow></div>
+        <div id="splashes" class="layer" data-layout-allow-overflow></div>
+      </section>
+
+      <!-- Sound -->
+      <audio id="a-wind1" src="assets/sfx/wind.mp3" data-start="0" data-duration="3.2" data-volume="0.55" data-track-index="10"></audio>
+      <audio id="a-wind2" src="assets/sfx/wind.mp3" data-start="3.0" data-duration="2.0" data-volume="0.45" data-fade-out="0.5" data-track-index="11"></audio>
+      <audio id="a-pop1" src="assets/sfx/pop.mp3" data-start="0.8" data-duration="0.72" data-volume="0.55" data-track-index="12"></audio>
+      <audio id="a-pop2" src="assets/sfx/pop.mp3" data-start="1.8" data-duration="0.72" data-volume="0.55" data-track-index="13"></audio>
+      <audio id="a-pop3" src="assets/sfx/pop.mp3" data-start="2.8" data-duration="0.72" data-volume="0.55" data-track-index="14"></audio>
+      <audio id="a-shock" src="assets/sfx/impact-bass-1.mp3" data-start="2.8" data-duration="0.7" data-volume="0.35" data-fade-out="0.3" data-track-index="15"></audio>
+      <audio id="a-pop4" src="assets/sfx/pop.mp3" data-start="3.8" data-duration="0.72" data-volume="0.55" data-track-index="16"></audio>
+      <audio id="a-plane" src="assets/sfx/whoosh.mp3" data-start="3.9" data-duration="0.57" data-volume="0.45" data-track-index="17"></audio>
+      <audio id="a-fall" src="assets/sfx/whoosh.mp3" data-start="4.8" data-duration="0.57" data-volume="0.6" data-track-index="18"></audio>
+      <audio id="a-chomp" src="assets/sfx/pop.mp3" data-start="5.05" data-duration="0.72" data-volume="1" data-track-index="19"></audio>
+      <audio id="a-fizz" src="assets/sfx/fizz.mp3" data-start="5.1" data-duration="2.4" data-volume="0.5" data-track-index="20"></audio>
+      <audio id="a-jump" src="assets/sfx/whoosh-short.mp3" data-start="5.25" data-duration="0.57" data-volume="0.5" data-track-index="21"></audio>
+      <audio id="a-splash" src="assets/sfx/click-soft.mp3" data-start="5.6" data-duration="0.4" data-volume="0.8" data-track-index="22"></audio>
+      <audio id="a-sparkle" src="assets/sfx/sparkle.mp3" data-start="6.1" data-duration="1.8" data-volume="0.55" data-track-index="23"></audio>
+      <audio id="a-f1" src="assets/sfx/click-soft.mp3" data-start="6.9" data-duration="0.4" data-volume="0.7" data-track-index="24"></audio>
+      <audio id="a-f2" src="assets/sfx/click-soft.mp3" data-start="7.35" data-duration="0.4" data-volume="0.7" data-track-index="25"></audio>
+      <audio id="a-f3" src="assets/sfx/click-soft.mp3" data-start="7.8" data-duration="0.4" data-volume="0.7" data-track-index="26"></audio>
+      <audio id="a-f4" src="assets/sfx/click-soft.mp3" data-start="8.25" data-duration="0.4" data-volume="0.7" data-track-index="27"></audio>
+      <audio id="a-leap" src="assets/sfx/whoosh.mp3" data-start="9.0" data-duration="0.57" data-volume="0.65" data-track-index="28"></audio>
+      <audio id="a-chime" src="assets/sfx/chime.mp3" data-start="9.4" data-duration="2.5" data-volume="0.7" data-fade-out="0.6" data-track-index="29"></audio>
+      <audio id="a-hop" src="assets/sfx/pop.mp3" data-start="10.4" data-duration="0.72" data-volume="0.4" data-track-index="30"></audio>
+    </div>
+
+    <script>
+      // ---------- deterministic decoration ----------
+      function rng(seed) {
+        let s = seed >>> 0;
+        return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+      }
+      function makeBubbles(container, n, seed, opts) {
+        const r = rng(seed);
+        const out = [];
+        for (let i = 0; i < n; i++) {
+          const b = document.createElement("div");
+          b.className = opts.cls || "bubble";
+          const size = opts.min + r() * (opts.max - opts.min);
+          let x = r() * 1080;
+          if (opts.edges) x = r() < 0.5 ? r() * 180 - 30 : 930 + r() * 180 - 30;
+          b.style.width = b.style.height = size + "px";
+          b.style.left = x - size / 2 + "px";
+          b.style.top = opts.top + r() * opts.spread + "px";
+          if (opts.color) b.style.background = opts.color;
+          container.appendChild(b);
+          out.push({ el: b, rise: opts.rise * (0.6 + r() * 0.8), delay: r() * opts.jitter });
+        }
+        return out;
+      }
+      const fizzBubbles = makeBubbles(document.getElementById("fizzBubbles"), 26, 11, { min: 18, max: 70, top: 1150, spread: 500, rise: 900, jitter: 0.25 });
+      makeBubbles(document.getElementById("dots3"), 34, 5, { cls: "dot", min: 30, max: 120, top: -40, spread: 1960, rise: 0, jitter: 0, color: "rgba(10, 70, 140, 0.16)" });
+      const bubbles3 = makeBubbles(document.getElementById("bubbles3"), 18, 29, { min: 20, max: 80, top: 600, spread: 1200, rise: 900, jitter: 0.3 });
+      makeBubbles(document.getElementById("dots4"), 24, 41, { cls: "dot", min: 30, max: 110, top: -40, spread: 1960, rise: 0, jitter: 0, edges: true, color: "rgba(255, 255, 255, 0.45)" });
+
+      // Waves (period 270px, so a 1080px scroll loops seamlessly).
+      function wavePath(y0, amp) {
+        let d = `M0 ${y0} Q67.5 ${y0 - amp} 135 ${y0}`;
+        for (let x = 270; x <= 2160; x += 135) d += ` T${x} ${y0}`;
+        return d + " L2160 260 L0 260 Z";
+      }
+      document.getElementById("waveBack").setAttribute("d", wavePath(30, 34));
+      document.getElementById("waveFront").setAttribute("d", wavePath(58, 30));
+
+      // Penguin centre on the page (body middle) for effects.
+      const PX = 540, PY = 1509;
+      // Poof clouds: a ring of puffs around the penguin's silhouette.
+      function makePoof(seed) {
+        const r = rng(seed);
+        const p = document.createElement("div");
+        p.className = "poof";
+        for (let i = 0; i < 13; i++) {
+          const a = (i / 13) * Math.PI * 2 + r() * 0.3;
+          const size = 90 + r() * 70;
+          const i2 = document.createElement("i");
+          i2.style.width = i2.style.height = size + "px";
+          i2.style.left = PX + Math.cos(a) * 360 - size / 2 + "px";
+          i2.style.top = PY + Math.sin(a) * 430 - size / 2 + "px";
+          p.appendChild(i2);
+        }
+        document.getElementById("poofs").appendChild(p);
+        return p;
+      }
+      function makeSplash(seed, cx, cy, n, spread) {
+        const r = rng(seed);
+        const out = [];
+        for (let i = 0; i < n; i++) {
+          const d = document.createElement("div");
+          d.className = "splash";
+          d.style.left = cx - 17 + "px";
+          d.style.top = cy - 17 + "px";
+          document.getElementById("splashes").appendChild(d);
+          const a = Math.PI + (i / (n - 1)) * Math.PI;
+          out.push({ el: d, dx: Math.cos(a) * spread * (0.6 + r() * 0.6), dy: Math.sin(a) * spread * (0.7 + r() * 0.6) });
+        }
+        return out;
+      }
+
+      const tl = gsap.timeline({ paused: true });
+
+      // ---------- penguin expression + outfit switching ----------
+      const GROUPS = ["#ev-normal", "#ev-wide", "#ev-happy", "#ev-spiral", "#ev-sparkle", "#ev-wink", "#ev-tired",
+        "#br-worry", "#br-raise", "#bk-smile", "#bk-pant", "#bk-worry", "#bk-grin", "#bk-o", "#bk-laugh",
+        "#tuft", "#tuft-slick", "#o-date", "#o-finals", "#o-speech", "#o-flight", "#o-pool", "#o-poolback",
+        "#rose", "#pencil", "#mintHold", "#sweat", "#hearts", "#qmarks", "#bang", "#sparkles"];
+      function look(t, on) {
+        GROUPS.forEach((g) => tl.set(g, { opacity: on.includes(g) ? 1 : 0 }, t));
+      }
+      function hop(t, h) {
+        tl.to("#pMove", { y: -h, duration: 0.12, ease: "power2.out" }, t);
+        tl.to("#pMove", { y: 0, duration: 0.12, ease: "power2.in" }, t + 0.12);
+        tl.to("#pShadow", { scale: 0.7, opacity: 0.6, duration: 0.12, ease: "power2.out" }, t);
+        tl.to("#pShadow", { scale: 1, opacity: 1, duration: 0.12, ease: "power2.in" }, t + 0.12);
+        tl.to("#pSquash", { scaleY: 0.86, scaleX: 1.1, duration: 0.05, ease: "power2.out" }, t + 0.24);
+        tl.to("#pSquash", { scaleY: 1, scaleX: 1, duration: 0.14, ease: "back.out(3)" }, t + 0.29);
+      }
+      function poof(t, seed) {
+        tl.fromTo(makePoof(seed), { scale: 0.85, opacity: 1, transformOrigin: `${PX}px ${PY}px` },
+          { scale: 1.35, opacity: 0, duration: 0.32, ease: "power2.out", immediateRender: false }, t);
+      }
+      function pop(sel, t, origin) {
+        tl.fromTo(sel, { scale: 0.4, svgOrigin: origin }, { scale: 1, duration: 0.26, ease: "back.out(3)", svgOrigin: origin }, t);
+      }
+      function squash(t) {
+        tl.to("#pSquash", { scaleY: 0.88, scaleX: 1.08, duration: 0.05, ease: "power2.out" }, t);
+        tl.to("#pSquash", { scaleY: 1, scaleX: 1, duration: 0.14, ease: "back.out(3)" }, t + 0.05);
+      }
+      const FL = "165 915", FR = "549 915", TILT = "357 1150";
+
+      // Continuous life: breathing for the whole film.
+      tl.to("#pBreath", { scaleY: 1.025, scaleX: 0.99, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 47 }, 0);
+      // Sweat drops loop while things are going badly (0 – 4.8s).
+      document.querySelectorAll("#sweat .drop").forEach((d, i) => {
+        tl.fromTo(d, { y: 0, opacity: 1 }, { y: 40, opacity: 0, duration: 0.4, ease: "power1.in", repeat: 11 }, i * 0.13);
+      });
+
+      // ===== 0.0 – 0.8  "POV: your mouth…" (dry, panting) =====
+      look(0, ["#ev-normal", "#br-worry", "#bk-pant", "#tuft", "#sweat"]);
+      tl.fromTo("#pSquash", { scaleY: 0.82, scaleX: 1.14 }, { scaleY: 1, scaleX: 1, duration: 0.3, ease: "back.out(3)" }, 0);
+      tl.fromTo("#tongueP", { scaleY: 0.8, svgOrigin: "357 808" }, { scaleY: 1.18, duration: 0.1, ease: "sine.inOut", yoyo: true, repeat: 7, svgOrigin: "357 808" }, 0);
+      tl.to("#flipL", { rotation: 14, svgOrigin: FL, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0);
+      tl.to("#flipR", { rotation: -14, svgOrigin: FR, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0);
+      tl.fromTo("#tilt", { rotation: -4, svgOrigin: TILT }, { rotation: 4, duration: 0.38, ease: "sine.inOut", yoyo: true, repeat: 1, svgOrigin: TILT }, 0);
+      tl.to("#ev-normal", { scaleY: 0.1, duration: 0.05, yoyo: true, repeat: 1, svgOrigin: "357 738" }, 0.42);
+
+      // ===== 0.8 – 1.8  "on a first date:" =====
+      poof(0.8, 101);
+      hop(0.8, 70);
+      look(0.8, ["#ev-normal", "#br-worry", "#bk-grin", "#tuft-slick", "#o-date", "#rose", "#hearts", "#sweat"]);
+      pop("#o-date", 0.8, "357 884");
+      pop("#tuft-slick", 0.8, "376 610");
+      pop("#rose", 0.82, "62 950");
+      tl.to("#cheeks", { scale: 1.5, svgOrigin: "357 816", duration: 0.15, ease: "back.out(3)" }, 0.82);
+      tl.to("#flipL", { rotation: 40, svgOrigin: FL, duration: 0.14, ease: "back.out(2)" }, 0.8);
+      tl.to("#flipL", { rotation: 30, svgOrigin: FL, duration: 0.14, ease: "sine.inOut", yoyo: true, repeat: 4 }, 0.96);
+      tl.to("#flipL", { rotation: 0, svgOrigin: FL, duration: 0.08 }, 1.7);
+      tl.to("#flipR", { rotation: -20, svgOrigin: FR, duration: 0.09, ease: "sine.inOut", yoyo: true, repeat: 9 }, 0.82);
+      tl.to("#ev-normal", { x: 10, duration: 0.06, ease: "power2.out" }, 0.94);
+      tl.to("#ev-normal", { x: -10, duration: 0.08, ease: "power2.inOut" }, 1.22);
+      tl.to("#ev-normal", { x: 0, duration: 0.06, ease: "power2.in" }, 1.55);
+      tl.to("#tilt", { rotation: 6, svgOrigin: TILT, duration: 0.12, ease: "power2.out" }, 0.82);
+      tl.to("#tilt", { rotation: -3, svgOrigin: TILT, duration: 0.16, ease: "sine.inOut" }, 1.22);
+      tl.to("#tilt", { rotation: 0, svgOrigin: TILT, duration: 0.08 }, 1.7);
+      document.querySelectorAll("#hearts .heart").forEach((h, i) => {
+        tl.fromTo(h, { y: 20, scale: 0.4, opacity: 0 }, { y: -50, scale: 1.15, opacity: 1, duration: 0.35, ease: "power2.out" }, 0.86 + i * 0.12);
+        tl.to(h, { y: -100, opacity: 0, duration: 0.3, ease: "power1.in" }, 1.3 + i * 0.1);
+      });
+
+      // ===== 1.8 – 2.8  "during finals:" =====
+      poof(1.8, 202);
+      hop(1.8, 70);
+      look(1.8, ["#ev-spiral", "#bk-pant", "#o-finals", "#pencil", "#qmarks", "#sweat"]);
+      tl.to("#cheeks", { scale: 1, svgOrigin: "357 816", duration: 0.08 }, 1.8);
+      pop("#o-finals", 1.8, "357 640");
+      pop("#pencil", 1.82, "652 960");
+      tl.to("#spL", { rotation: 720, transformOrigin: "50% 50%", duration: 1.0, ease: "none" }, 1.8);
+      tl.to("#spR", { rotation: -720, transformOrigin: "50% 50%", duration: 1.0, ease: "none" }, 1.8);
+      tl.to("#tongueP", { scaleY: 1.2, duration: 0.1, ease: "sine.inOut", yoyo: true, repeat: 7, svgOrigin: "357 808" }, 1.85);
+      tl.to("#flipR", { rotation: -26, svgOrigin: FR, duration: 0.07, ease: "sine.inOut", yoyo: true, repeat: 13 }, 1.83);
+      tl.to("#tassel", { rotation: 14, svgOrigin: "490 620", duration: 0.12, ease: "sine.inOut", yoyo: true, repeat: 7 }, 1.83);
+      tl.to("#tilt", { rotation: -7, svgOrigin: TILT, duration: 0.12, ease: "sine.out" }, 1.8);
+      tl.to("#tilt", { rotation: 7, svgOrigin: TILT, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.92);
+      tl.to("#tilt", { rotation: 0, svgOrigin: TILT, duration: 0.06 }, 2.72);
+      document.querySelectorAll("#qmarks .q").forEach((q, i) => {
+        tl.fromTo(q, { scale: 0, rotation: -30, transformOrigin: "50% 50%" }, { scale: 1, rotation: 0, duration: 0.22, ease: "back.out(3)", transformOrigin: "50% 50%" }, 1.85 + i * 0.08);
+        tl.to(q, { rotation: 18, y: -12, duration: 0.15, ease: "sine.inOut", yoyo: true, repeat: 3, transformOrigin: "50% 50%" }, 2.1 + i * 0.08);
+      });
+
+      // ===== 2.8 – 3.8  "giving a speech:" =====
+      poof(2.8, 303);
+      hop(2.8, 50);
+      look(2.8, ["#ev-wide", "#br-raise", "#bk-o", "#tuft", "#o-speech", "#bang", "#sweat"]);
+      pop("#o-speech", 2.8, "357 1000");
+      tl.fromTo("#pShake", { x: -6 }, { x: 6, duration: 0.035, ease: "none", yoyo: true, repeat: 25 }, 2.85);
+      tl.set("#pShake", { x: 0 }, 3.77);
+      tl.fromTo("#bang", { scale: 0, svgOrigin: "584 640" }, { scale: 1, duration: 0.2, ease: "back.out(3)", svgOrigin: "584 640" }, 2.82);
+      tl.to("#bang", { scale: 1.18, duration: 0.09, ease: "sine.inOut", yoyo: true, repeat: 7, svgOrigin: "584 640" }, 3.04);
+      tl.to("#flipL", { rotation: -34, svgOrigin: FL, duration: 0.1, ease: "power2.out" }, 2.82);
+      tl.to("#flipR", { rotation: 34, svgOrigin: FR, duration: 0.1, ease: "power2.out" }, 2.82);
+      tl.fromTo("#tuft", { scaleY: 1, svgOrigin: "357 602" }, { scaleY: 1.45, duration: 0.08, ease: "power2.out", yoyo: true, repeat: 3, svgOrigin: "357 602" }, 2.82);
+
+      // ===== 3.8 – 4.8  "on a long flight:" =====
+      poof(3.8, 404);
+      hop(3.8, 60);
+      look(3.8, ["#ev-tired", "#bk-o", "#o-flight", "#sweat"]);
+      pop("#o-flight", 3.8, "357 760");
+      tl.to("#flipL", { rotation: -10, svgOrigin: FL, duration: 0.12 }, 3.8);
+      tl.to("#flipR", { rotation: 10, svgOrigin: FR, duration: 0.12 }, 3.8);
+      tl.fromTo("#bk-o", { scaleY: 0.8, svgOrigin: "357 790" }, { scaleY: 1.25, duration: 0.16, ease: "sine.inOut", yoyo: true, repeat: 5, svgOrigin: "357 790" }, 3.85);
+      tl.to("#tilt", { rotation: 9, svgOrigin: TILT, duration: 0.35, ease: "sine.inOut" }, 3.9);
+      tl.to("#tilt", { rotation: -2, svgOrigin: TILT, duration: 0.12, ease: "back.out(3)" }, 4.38);
+      tl.to("#tilt", { rotation: 8, svgOrigin: TILT, duration: 0.25, ease: "sine.inOut" }, 4.5);
+      tl.fromTo("#plane", { x: 1180, y: 0, rotation: -4 }, { x: -320, y: -40, rotation: -4, duration: 1.0, ease: "none" }, 3.8);
+
+      // ===== 4.8 – 5.55  the mint drops in, chomp, fizz =====
+      poof(4.8, 505);
+      look(4.8, ["#ev-sparkle", "#bk-laugh", "#tuft", "#sparkles"]);
+      tl.to("#flipL", { rotation: 70, svgOrigin: FL, duration: 0.12, ease: "back.out(2)" }, 4.81);
+      tl.to("#flipR", { rotation: -70, svgOrigin: FR, duration: 0.12, ease: "back.out(2)" }, 4.81);
+      tl.to("#tilt", { rotation: -5, svgOrigin: TILT, duration: 0.12, ease: "power2.out" }, 4.81);
+      tl.to("#pMove", { y: -24, duration: 0.18, ease: "power2.out" }, 4.81);
+      tl.fromTo("#sparkles .spk", { scale: 0, rotation: -90, transformOrigin: "50% 50%" }, { scale: 1.2, rotation: 0, duration: 0.2, ease: "back.out(3)", transformOrigin: "50% 50%", stagger: 0.04 }, 4.83);
+      tl.set("#fallMint", { scale: 0.42 }, 0);
+      tl.fromTo("#fallMint", { y: -1600, rotation: -220 }, { y: 0, rotation: 0, duration: 0.24, ease: "power2.in" }, 4.8);
+      tl.to("#fallMint", { scale: 0, duration: 0.05, ease: "power2.in" }, 5.04);
+      look(5.04, ["#ev-happy", "#bk-smile", "#tuft"]);
+      tl.to("#cheeks", { scale: 1.6, svgOrigin: "357 816", duration: 0.06, ease: "power2.out" }, 5.04);
+      tl.to("#cheeks", { scale: 1, svgOrigin: "357 816", duration: 0.16, ease: "back.out(3)" }, 5.16);
+      tl.to("#pMove", { y: 0, duration: 0.08, ease: "power2.in" }, 5.0);
+      squash(5.04);
+      tl.fromTo("#fizz", { scale: 0 }, { scale: 16, duration: 0.42, ease: "power2.in" }, 5.1);
+      fizzBubbles.forEach((b) => {
+        tl.fromTo(b.el, { y: 0, opacity: 0, scale: 0.3 }, { y: -b.rise, opacity: 1, scale: 1, duration: 0.45, ease: "power1.out" }, 5.1 + b.delay);
+      });
+      look(5.2, ["#ev-sparkle", "#bk-laugh", "#tuft"]);
+      tl.to("#pMove", { y: -170, duration: 0.2, ease: "power2.out" }, 5.22);
+      tl.to("#pShadow", { opacity: 0, duration: 0.15 }, 5.22);
+      tl.to("#flipL", { rotation: 40, svgOrigin: FL, duration: 0.06, ease: "sine.inOut", yoyo: true, repeat: 5 }, 5.22);
+      tl.to("#flipR", { rotation: -40, svgOrigin: FR, duration: 0.06, ease: "sine.inOut", yoyo: true, repeat: 5 }, 5.22);
+      tl.to("#tilt", { rotation: 360, svgOrigin: "357 860", duration: 0.36, ease: "power1.inOut" }, 5.22);
+      tl.set("#tilt", { rotation: 0, svgOrigin: TILT }, 5.6);
+
+      // ===== 5.55 – 9.3  splash into the water: message + flavors =====
+      look(5.45, ["#ev-happy", "#bk-laugh", "#tuft", "#o-pool", "#o-poolback"]);
+      pop("#o-pool", 5.45, "357 900");
+      pop("#o-poolback", 5.45, "357 960");
+      tl.to("#pMove", { y: 80, duration: 0.16, ease: "power2.in" }, 5.42);
+      tl.fromTo("#waves", { y: 320 }, { y: 0, duration: 0.18, ease: "power2.out" }, 5.42);
+      tl.fromTo("#waves", { x: 0 }, { x: -1080, duration: 3.9, ease: "none", immediateRender: false }, 5.45);
+      squash(5.58);
+      makeSplash(7, 540, 1800, 12, 300).forEach((s) => {
+        tl.fromTo(s.el, { x: 0, y: 0, opacity: 1, scale: 1 }, { x: s.dx, y: s.dy, opacity: 0, scale: 0.5, duration: 0.5, ease: "power2.out", immediateRender: false }, 5.58);
+      });
+      tl.to("#pMove", { y: 100, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 7 }, 5.75);
+      tl.to("#flipR", { rotation: -120, svgOrigin: FR, duration: 0.15, ease: "back.out(2)" }, 5.8);
+      tl.to("#flipR", { rotation: -150, svgOrigin: FR, duration: 0.15, ease: "sine.inOut", yoyo: true, repeat: 19 }, 5.95);
+      tl.to("#flipL", { rotation: 22, svgOrigin: FL, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 15 }, 5.8);
+      tl.to("#tilt", { rotation: 5, svgOrigin: TILT, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 7 }, 5.75);
+      // "WATER." lands: sparkle eyes and the mouth literally waters.
+      look(6.1, ["#ev-sparkle", "#bk-laugh", "#tuft", "#o-pool", "#o-poolback"]);
+      makeSplash(13, 540, 1485, 9, 240).forEach((s) => {
+        tl.fromTo(s.el, { x: 0, y: 0, opacity: 1, scale: 0.7 }, { x: s.dx, y: s.dy, opacity: 0, scale: 0.4, duration: 0.55, ease: "power2.out", immediateRender: false }, 6.15);
+      });
+      // Flavors: each chip pops and the float changes to that flavor's color.
+      const FLAVORS = [["#e5273d", ["#ev-sparkle", "#bk-laugh"]], ["#f7cf1d", ["#ev-wink", "#bk-laugh"]],
+        ["#36b24a", ["#ev-sparkle", "#bk-smile"]], ["#7b3fbf", ["#ev-happy", "#bk-laugh"]]];
+      FLAVORS.forEach(([color, face], i) => {
+        const t = 6.9 + i * 0.45;
+        look(t, [...face, "#tuft", "#o-pool", "#o-poolback"]);
+        tl.to(["#floatBackC", "#floatFrontC"], { attr: { stroke: color }, duration: 0.1 }, t);
+        squash(t);
+      });
+      look(8.55, ["#ev-happy", "#bk-laugh", "#tuft", "#o-pool", "#o-poolback"]);
+
+      bubbles3.forEach((b) => {
+        tl.fromTo(b.el, { y: 120 }, { y: -b.rise, duration: 3.8, ease: "none" }, 5.55 + b.delay * 0.3);
+      });
+      tl.fromTo("#msg .l1", { y: 80, opacity: 0, scale: 0.85 }, { y: 0, opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2)" }, 5.65);
+      tl.fromTo("#msg .l2", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, 5.85);
+      tl.fromTo("#label", { scale: 0, rotation: -16 }, { scale: 1, rotation: -3, duration: 0.42, ease: "back.out(2.4)" }, 6.05);
+      tl.fromTo(".drip", { scaleY: 0 }, { scaleY: 1, duration: 0.6, ease: "power2.out", stagger: 0.1 }, 6.35);
+      tl.fromTo(".chip", { y: 80, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)", stagger: 0.45 }, 6.9);
+      tl.to(["#msg", "#chips"], { opacity: 0, y: -60, duration: 0.2, ease: "power2.in" }, 8.85);
+
+      // ===== 9.0 – 9.4  leap out of the water into the end card =====
+      poof(9.15, 606);
+      tl.to("#pMove", { y: -150, duration: 0.2, ease: "power2.out" }, 9.0);
+      tl.to("#pMove", { y: 0, duration: 0.2, ease: "power2.in" }, 9.2);
+      tl.to("#waves", { y: 420, duration: 0.25, ease: "power2.in" }, 9.0);
+      tl.to("#flipR", { rotation: 0, svgOrigin: FR, duration: 0.12 }, 9.0);
+      tl.to("#flipL", { rotation: 0, svgOrigin: FL, duration: 0.12 }, 9.0);
+      tl.fromTo("#wipe", { scale: 0 }, { scale: 18, duration: 0.3, ease: "power2.in" }, 9.03);
+      look(9.15, ["#ev-wink", "#bk-smile", "#tuft", "#mintHold"]);
+      pop("#mintHold", 9.15, "664 986");
+      tl.to("#pShadow", { opacity: 1, duration: 0.1 }, 9.3);
+      squash(9.4);
+
+      // ===== 9.3 – 12.0  end card =====
+      tl.fromTo("#logo", { scale: 0, rotation: -14 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, 9.35);
+      tl.to("#logo", { y: -12, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 3 }, 9.85);
+      tl.fromTo("#line", { y: 40, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.8)" }, 9.65);
+      tl.fromTo("#details", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, 9.85);
+      tl.fromTo("#handle", { y: 30, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 10.05);
+      tl.to("#flipR", { rotation: -118, svgOrigin: FR, duration: 0.16, ease: "back.out(2)" }, 9.4);
+      tl.to("#flipR", { rotation: -146, svgOrigin: FR, duration: 0.14, ease: "sine.inOut", yoyo: true, repeat: 13 }, 9.56);
+      tl.to("#tilt", { rotation: -5, svgOrigin: TILT, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 5 }, 9.45);
+      look(10.4, ["#ev-normal", "#bk-laugh", "#tuft", "#mintHold"]);
+      hop(10.4, 40);
+      tl.to("#ev-normal", { scaleY: 0.1, duration: 0.05, yoyo: true, repeat: 1, svgOrigin: "357 738" }, 11.2);
+      look(11.5, ["#ev-wink", "#bk-smile", "#tuft", "#mintHold"]);
+      tl.to("#cheeks", { scale: 1.3, svgOrigin: "357 816", duration: 0.15, ease: "back.out(3)" }, 11.5);
+
+      // ===== hook text + desert (behind the penguin) =====
+      tl.fromTo("#pov", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.0);
+      tl.fromTo("#mouthline", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.08);
+      tl.set(["#sw1", "#sw2", "#sw3", "#sw4"], { y: 170 }, 0);
+      tl.fromTo("#sw0", { y: 170 }, { y: 0, duration: 0.25, ease: "power3.out" }, 0.2);
+      [["#sw0", "#sw1", 0.8], ["#sw1", "#sw2", 1.8], ["#sw2", "#sw3", 2.8], ["#sw3", "#sw4", 3.8]].forEach(([out, inn, t]) => {
+        tl.to(out, { y: -170, duration: 0.2, ease: "power2.in" }, t - 0.08);
+        tl.to(inn, { y: 0, duration: 0.26, ease: "back.out(1.7)" }, t + 0.04);
+      });
+      tl.to("#hook", { y: -30, opacity: 0, duration: 0.3, ease: "power2.in" }, 5.15);
+      tl.fromTo("#sun", { scale: 0.92 }, { scale: 1.08, duration: 5.0, ease: "sine.inOut" }, 0);
+      tl.fromTo("#crack1", { opacity: 0, scale: 0.6, transformOrigin: "50% 0%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, 0.82);
+      tl.fromTo("#crack2", { opacity: 0, scale: 0.6, transformOrigin: "50% 0%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, 1.82);
+      tl.fromTo("#crack3", { opacity: 0, scaleX: 0.3, transformOrigin: "0% 50%" }, { opacity: 1, scaleX: 1, duration: 0.35, ease: "power2.out" }, 2.82);
+      tl.fromTo("#crack4", { opacity: 0, scaleX: 0.3, transformOrigin: "0% 50%" }, { opacity: 1, scaleX: 1, duration: 0.35, ease: "power2.out" }, 3.82);
+      tl.fromTo("#weed", { x: -240, rotation: 0 }, { x: 1140, rotation: 1080, duration: 3.4, ease: "none" }, 0.3);
+      [0.3, 1.4, 2.5].forEach((t, i) => {
+        tl.to("#weed", { y: -110 + i * 15, duration: 0.55, ease: "power2.out" }, t);
+        tl.to("#weed", { y: 0, duration: 0.55, ease: "power2.in" }, t + 0.55);
+        const landX = -240 + ((t + 1.1 - 0.3) / 3.4) * 1380;
+        const puff = "#puff" + (i + 1);
+        tl.set(puff, { left: landX + 35, top: 1380 }, 0);
+        tl.fromTo(puff, { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.8, duration: 0.45, ease: "power2.out", immediateRender: false }, t + 1.1);
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

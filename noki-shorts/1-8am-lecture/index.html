@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Noki 8am lecture</title>
+    <link rel="stylesheet" href="assets/lib/noki.css" />
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/lib/noki.js"></script>
+    <style>
+      #bg { background: linear-gradient(180deg, #c9e3f1 0%, #a9d0e6 60%, #92c6e2 100%); }
+      #board { left: 90px; top: 560px; width: 900px; height: 330px; border-radius: 18px; background: #2f5d4a; border: 16px solid #8a5a2b; }
+      #board .chalk { position: absolute; font-family: var(--font-display); color: rgba(255,255,255,0.75); }
+      #desk { left: 120px; top: 1250px; width: 840px; height: 200px; }
+      #sand { background: linear-gradient(180deg, rgba(232,196,128,0) 0%, rgba(232,196,128,0.85) 30%, #d9a95e 100%); }
+      #cracks { left: 160px; top: 1265px; width: 760px; height: 160px; opacity: 0; }
+      #weed { left: 0; top: 1040px; width: 230px; height: 230px; }
+      .blah { position: absolute; padding: 16px 30px; background: #fff; color: var(--navy); border-radius: 40px; border: 6px solid var(--navy);
+        font-family: var(--font-display); font-size: 54px; white-space: nowrap; }
+      #bigblah { left: -80px; top: 830px; font-size: 150px; padding: 26px 50px; border-width: 10px; border-radius: 70px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+      <div id="scene" class="clip layer" data-start="0" data-duration="9" data-track-index="0">
+        <div id="bg" class="layer"><div id="dots"></div></div>
+        <div id="stage" class="layer">
+          <div id="board" class="abs" data-layout-ignore>
+            <div class="chalk" style="left:40px;top:30px;font-size:54px">blah = blah²</div>
+            <div class="chalk" style="left:470px;top:90px;font-size:46px">∴ blah (blah)</div>
+            <div class="chalk" style="left:60px;top:170px;font-size:50px">blah + blah → ?</div>
+            <div class="chalk" style="left:560px;top:210px;font-size:40px">quiz friday</div>
+          </div>
+          <div id="sand" class="layer"></div>
+          <div id="fx"></div>
+          <div id="cast"></div>
+          <svg id="desk" class="abs" viewBox="0 0 840 200">
+            <rect x="0" y="0" width="840" height="40" rx="10" fill="#c98a4b" stroke="#0d0d0d" stroke-width="7"/>
+            <rect x="30" y="36" width="780" height="164" fill="#a86b33" stroke="#0d0d0d" stroke-width="7"/>
+            <rect x="380" y="70" width="80" height="18" rx="9" fill="#7a4a1e"/>
+          </svg>
+          <svg id="cracks" class="abs" viewBox="0 0 760 160" fill="none" stroke="#7a4a1e" stroke-width="7" stroke-linecap="round">
+            <path d="M60 20 L110 70 L90 120 M110 70 L170 90"/><path d="M380 10 L360 60 L420 110 L400 150 M360 60 L300 80"/><path d="M640 30 L600 80 L660 130"/>
+          </svg>
+          <svg id="weed" class="abs" viewBox="0 0 230 230" data-layout-allow-overflow>
+            <g fill="none" stroke="#8a5a2b" stroke-width="9" stroke-linecap="round">
+              <circle cx="115" cy="115" r="92"/><path d="M40 70 Q115 150 190 70"/><path d="M30 140 Q115 60 200 150"/><path d="M80 25 Q150 115 70 205"/><path d="M150 25 Q80 115 160 205"/>
+            </g>
+          </svg>
+          <div id="bubbles" data-layout-allow-overflow></div>
+          <div id="sparks"></div>
+          <div id="blahs" data-layout-allow-overflow></div>
+          <div id="bigblah" class="blah abs" data-layout-allow-overflow data-layout-allow-overlap>BLAH BLAH BLAH</div>
+          <div id="fizz" class="word" style="left:560px;top:820px">FIZZ!</div>
+        </div>
+        <div id="flash" class="layer"></div>
+      </div>
+
+      <div id="cap1" class="clip cap" data-start="0" data-duration="5.1" data-track-index="1">me 45 minutes into<br>an <span class="pk">8am lecture:</span></div>
+      <div id="cap2" class="clip cap" data-start="5.1" data-duration="2.2" data-track-index="1">mouth:<br><span class="tl">watered</span> 💧</div>
+      <div id="cap3" class="clip cap" data-start="7.3" data-duration="1.7" data-track-index="1">8am lecture?<br><span class="tl">survived.</span></div>
+      <div id="endtag" class="clip layer" data-start="7.3" data-duration="1.7" data-track-index="2">
+        <img id="logo" src="assets/brand/nokkomo-logo.png" alt="Nokkomo, Mouth Watering Mints" />
+        <div id="handle">@nokkomomints · nokkomomints.com</div>
+      </div>
+
+      <audio id="a-music" src="assets/audio/music-lecture.wav" data-start="0" data-duration="9" data-volume="0.5" data-fade-out="0.4" data-track-index="10"></audio>
+      <audio id="a-hit" src="assets/sfx/impact-bass-1.mp3" data-start="0" data-duration="1.0" data-volume="0.5" data-fade-out="0.3" data-track-index="11"></audio>
+      <audio id="a-blah1" src="assets/audio/blah.wav" data-start="0.05" data-duration="2.2" data-volume="0.7" data-track-index="12"></audio>
+      <audio id="a-blah2" src="assets/audio/blah.wav" data-start="2.25" data-duration="2.2" data-volume="0.45" data-fade-out="0.4" data-track-index="13"></audio>
+      <audio id="a-wind" src="assets/sfx/wind.mp3" data-start="2.6" data-duration="2.0" data-volume="0.4" data-fade-out="0.4" data-track-index="14"></audio>
+      <audio id="a-weed" src="assets/sfx/whoosh.mp3" data-start="2.95" data-duration="0.57" data-volume="0.4" data-track-index="15"></audio>
+      <audio id="a-bottle" src="assets/sfx/pop.mp3" data-start="4.35" data-duration="0.72" data-volume="0.5" data-track-index="16"></audio>
+      <audio id="a-flip" src="assets/sfx/whoosh-short.mp3" data-start="4.6" data-duration="0.57" data-volume="0.4" data-track-index="15"></audio>
+      <audio id="a-mint" src="assets/sfx/pop.mp3" data-start="5.0" data-duration="0.72" data-volume="0.6" data-track-index="17"></audio>
+      <audio id="a-fizz" src="assets/sfx/fizz.mp3" data-start="5.1" data-duration="2.0" data-volume="0.75" data-fade-out="0.5" data-track-index="18"></audio>
+      <audio id="a-twinkle" src="assets/sfx/sparkle.mp3" data-start="5.3" data-duration="1.0" data-volume="0.35" data-fade-out="0.3" data-track-index="19"></audio>
+      <audio id="a-end" src="assets/sfx/chime.mp3" data-start="7.3" data-duration="1.7" data-volume="0.5" data-fade-out="0.5" data-track-index="20"></audio>
+    </div>
+
+    <script>
+      NK.seedRand(21);
+      NK.dots("dots", 18);
+      const noki = NK.place("cast", "noki", ["front", "tired", "dry-mouth", "parched", "laugh", "wave"], { prefix: "n", scale: 0.8, x: 540, foot: 1450 });
+      const beak = noki.geo("front").beak;
+      const bottle = NK.bottle("fx", "strawberry", 170, 1030, 130);
+      const mint = NK.mint("stage");
+      const sparks = NK.sparkles("sparks", [[130, 990], [300, 980], [120, 1180], [300, 1170], [215, 940]]);
+      const fizzBubbles = NK.bubbles("bubbles", 540, 1150, 46, { spread: 520, rmin: 22, rmax: 70 });
+      const rays = NK.rays("fx", 540, 1150);
+      // dust puffing off his dry tongue
+      const puffs = Array.from({ length: 6 }, (_, i) => {
+        const r = 26 + (i % 3) * 8;
+        const p = NK.el("div", "puff", "stage", { position: "absolute", left: `${540 - r}px`, top: `${1215 - r}px`, width: `${r * 2}px`, height: `${r * 2}px`, borderRadius: "50%", background: "#d8c3a0", zIndex: 15 });
+        gsap.set(p, { opacity: 0 });
+        return p;
+      });
+
+      // small "blah" bubbles drifting across from the (off-screen) professor
+      const blahs = [[1300, "blah"], [1370, "blah blah"], [1290, "blah"], [1380, "blah?"], [1310, "blah blah"], [1360, "blah"]].map(([y, txt]) => {
+        const b = NK.el("div", "blah", "blahs", { left: "0px", top: `${y}px` }, txt);
+        gsap.set(b, { x: -420, opacity: 0 });
+        return { b, y };
+      });
+
+      gsap.set(bottle, { x: -500, opacity: 0 });
+      gsap.set("#sand", { yPercent: 100 });
+      gsap.set("#weed", { x: -300, opacity: 0 });
+      gsap.set("#stage", { scale: 1.7, transformOrigin: "540px 1150px" });
+      gsap.set("#fizz", { opacity: 0 });
+      gsap.set("#board", { opacity: 0 });
+
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
+
+      // 0 – 0.9  HOOK: a giant BLAH bubble slams in, camera shakes, then pulls back
+      tl.fromTo("#bigblah", { x: -900, rotation: -12 }, { x: 0, rotation: -4, duration: 0.25, ease: "back.out(1.6)" }, 0);
+      NK.shake(tl, "#stage", 0.22, 6, 18);
+      tl.to("#bigblah", { x: 1400, rotation: 8, duration: 0.35, ease: "power2.in" }, 0.75);
+      tl.to("#stage", { scale: 1, duration: 0.5, ease: "power3.inOut" }, 0.7);
+      tl.to("#board", { opacity: 1, duration: 0.3 }, 0.95);
+
+      // 0.9 – 4.4  blah bubbles keep drifting past, Noki slowly droops
+      blahs.forEach(({ b }, i) => {
+        const t = 0.9 + i * 0.55;
+        tl.fromTo(b, { x: -420, opacity: 1 }, { x: 1150, duration: 2.0, ease: "none", immediateRender: false }, t);
+      });
+      NK.pose(tl, noki, "tired", 1.0);
+      tl.to(noki.box, { rotation: -5, y: 30, duration: 1.6, ease: "sine.inOut" }, 1.0);
+
+      // 2.6 – 4.4  the mouth dries out: the room turns into a desert
+      NK.pose(tl, noki, "dry-mouth", 2.6);
+      tl.to("#stage", { scale: 1.75, transformOrigin: "540px 1180px", duration: 0.35, ease: "power3.out" }, 2.6);
+      tl.to("#board", { opacity: 0, duration: 0.2 }, 2.6);
+      tl.to("#stage", { scale: 1, duration: 0.3, ease: "power3.inOut" }, 4.3);
+      tl.to("#board", { opacity: 1, duration: 0.25 }, 4.35);
+      NK.pose(tl, noki, "parched", 3.7);
+      puffs.forEach((p, i) => {
+        const t = 2.75 + i * 0.32;
+        tl.fromTo(p, { opacity: 0.9, scale: 0.3, x: 0, y: 0 }, { opacity: 0, scale: 1.6, x: (i % 2 ? 50 : -50), y: -70, duration: 0.6, ease: "power1.out", immediateRender: false }, t);
+      });
+      tl.to(noki.box, { rotation: 0, y: 0, duration: 0.15, ease: "back.out(3)" }, 2.6);
+      tl.to("#sand", { yPercent: 35, duration: 1.4, ease: "power1.out" }, 2.6);
+      tl.to("#cracks", { opacity: 1, duration: 0.5 }, 2.9);
+      tl.to("#weed", { opacity: 1, duration: 0.05 }, 2.95);
+      tl.to("#weed", { x: 1250, rotation: 540, duration: 1.4, ease: "none" }, 2.95);
+      tl.to("#weed", { y: -60, duration: 0.18, yoyo: true, repeat: 7, ease: "sine.out" }, 2.95);
+      tl.to("#board", { filter: "sepia(0.8)", duration: 1.2 }, 2.7);
+
+      // 4.35 – 5.05  bottle slides onto the desk, mint flips into his beak
+      tl.to(bottle, { x: 0, opacity: 1, duration: 0.25, ease: "back.out(1.6)" }, 4.35);
+      NK.sparkleIn(tl, sparks, 4.45, 0.5);
+      NK.mintArc(tl, mint, [235, 1040], beak, 4.6, 840);
+
+      // 5.1  WOW: the whole lecture hall floods with fizz, the desk floats away
+      NK.flash(tl, "#flash", 5.1);
+      NK.raysOn(tl, rays, 5.1, 1.9);
+      NK.pose(tl, noki, "laugh", 5.1);
+      tl.to("#sand", { yPercent: 100, duration: 0.5, ease: "power2.in" }, 5.1);
+      tl.to("#cracks", { opacity: 0, duration: 0.2 }, 5.1);
+      tl.to("#board", { filter: "sepia(0)", duration: 0.3 }, 5.1);
+      NK.burst(tl, fizzBubbles, 5.12, 1.7);
+      tl.to(["#desk", "#cracks"], { y: 420, rotation: 10, duration: 1.2, ease: "power2.in" }, 5.2);
+      tl.to(bottle, { y: -300, rotation: 14, duration: 1.4, ease: "sine.inOut" }, 5.2);
+      tl.to("#board", { y: -60, rotation: 3, duration: 1.4, ease: "sine.inOut" }, 5.2);
+      NK.word(tl, "#fizz", 5.15, 1.3);
+      NK.hop(tl, noki, 5.35, 70, 2);
+
+      // 7.3 – 9  payoff hold
+      NK.pose(tl, noki, "wave", 7.3);
+      tl.to(["#desk", "#cracks"], { y: 0, rotation: 0, duration: 0.4, ease: "back.out(1.4)" }, 7.1);
+      tl.to(bottle, { y: 0, rotation: 0, duration: 0.4, ease: "back.out(1.4)" }, 7.1);
+      tl.to("#board", { opacity: 0, duration: 0.3 }, 7.1);
+      NK.endTag(tl, 7.35);
+      NK.wiggle(tl, noki.box, 7.5, 6, 4, 0.2);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

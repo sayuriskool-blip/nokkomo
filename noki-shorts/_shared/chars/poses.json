@@ -1,0 +1,154 @@
+{
+ "noki-front": {
+  "w": 580,
+  "h": 752,
+  "fx": 289.5,
+  "b": 731,
+  "t": 20
+ },
+ "noki-wave": {
+  "w": 566,
+  "h": 732,
+  "fx": 292.0,
+  "b": 711,
+  "t": 19
+ },
+ "noki-laugh": {
+  "w": 520,
+  "h": 734,
+  "fx": 247.0,
+  "b": 713,
+  "t": 21
+ },
+ "noki-surprised": {
+  "w": 496,
+  "h": 728,
+  "fx": 255.0,
+  "b": 707,
+  "t": 19
+ },
+ "noki-side": {
+  "w": 522,
+  "h": 752,
+  "fx": 298.0,
+  "b": 730,
+  "t": 19
+ },
+ "noki-three-quarter": {
+  "w": 498,
+  "h": 762,
+  "fx": 231.5,
+  "b": 741,
+  "t": 19
+ },
+ "grandma-neutral": {
+  "w": 556,
+  "h": 728,
+  "fx": 277.0,
+  "b": 707,
+  "t": 19
+ },
+ "grandma-front": {
+  "w": 586,
+  "h": 776,
+  "fx": 293.5,
+  "b": 755,
+  "t": 11
+ },
+ "grandma-laugh": {
+  "w": 550,
+  "h": 728,
+  "fx": 274.0,
+  "b": 706,
+  "t": 20
+ },
+ "grandma-surprised": {
+  "w": 556,
+  "h": 740,
+  "fx": 276.5,
+  "b": 719,
+  "t": 21
+ },
+ "grandma-skeptical": {
+  "w": 542,
+  "h": 722,
+  "fx": 262.0,
+  "b": 700,
+  "t": 21
+ },
+ "grandpa-neutral": {
+  "w": 554,
+  "h": 738,
+  "fx": 277.0,
+  "b": 717,
+  "t": 19
+ },
+ "grandpa-front": {
+  "w": 582,
+  "h": 778,
+  "fx": 291.0,
+  "b": 756,
+  "t": 9
+ },
+ "grandpa-laugh": {
+  "w": 522,
+  "h": 726,
+  "fx": 246.0,
+  "b": 706,
+  "t": 21
+ },
+ "grandpa-surprised": {
+  "w": 552,
+  "h": 740,
+  "fx": 275.5,
+  "b": 719,
+  "t": 21
+ },
+ "grandpa-asleep": {
+  "w": 620,
+  "h": 726,
+  "fx": 345.0,
+  "b": 705,
+  "t": 20
+ },
+ "noki-dry-mouth": {
+  "w": 580,
+  "h": 752,
+  "fx": 289.5,
+  "b": 731,
+  "t": 20,
+  "note": "face-only edit of noki-front (make-expressions.py)"
+ },
+ "noki-parched": {
+  "w": 580,
+  "h": 752,
+  "fx": 289.5,
+  "b": 731,
+  "t": 20,
+  "note": "face-only edit of noki-front (make-expressions.py)"
+ },
+ "noki-tired": {
+  "w": 580,
+  "h": 752,
+  "fx": 289.5,
+  "b": 731,
+  "t": 20,
+  "note": "face-only edit of noki-front (make-expressions.py)"
+ },
+ "grandpa-dry-mouth": {
+  "w": 552,
+  "h": 740,
+  "fx": 275.5,
+  "b": 719,
+  "t": 21,
+  "note": "face-only edit of grandpa-surprised (make-expressions.py)"
+ },
+ "grandma-dry-mouth": {
+  "w": 556,
+  "h": 740,
+  "fx": 276.5,
+  "b": 719,
+  "t": 21,
+  "note": "face-only edit of grandma-surprised (make-expressions.py)"
+ }
+}

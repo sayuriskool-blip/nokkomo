@@ -1,0 +1,49 @@
+{
+  "_about": "Settings for the Noki video workflow. Decisions made with Sayuri on 2026-10-24; change them here, not in old conversations.",
+
+  "instagram": {
+    "account": "smokingpenguin23",
+    "_account_note": "Nokkomo marketing Instagram account that Sayuri owns.",
+    "collaborators": ["nokkomomints"],
+    "_collaborators_note": "nokkomomints is ALWAYS tagged as collaborator on every post.",
+    "caption": "",
+    "_caption_note": "No caption by default (Sayuri's instruction). Put text here to use a default caption.",
+    "share_to_feed": null,
+    "_share_to_feed_note": "null = Instagram's default. Meta's docs don't list share_to_feed for local-file (resumable) uploads, so ig_publish.py doesn't send it unless asked (--share-to-feed). Revisit after the first live post if Reels don't show in the profile grid.",
+    "login": "facebook",
+    "_login_note": "Facebook Login for Business (graph.facebook.com): the variant Meta documents for collaborators + local-file upload. Setup: workflow/SETUP-instagram.md.",
+    "credentials_file": "%USERPROFILE%\\.nokkomo\\instagram.env"
+  },
+
+  "modes": {
+    "auto": "idea -> video -> brand check -> post. Anything that fails the check is HELD (not posted) and reported.",
+    "approval": "ideas -> Sayuri picks -> video -> Sayuri reviews / asks for changes -> revise -> post ONLY after she says to post."
+  },
+  "cadence": "on demand only (no scheduled runs)",
+
+  "ideas_per_round": 5,
+  "default_length_seconds": 9,
+
+  "engine": {
+    "default": "hyperframes",
+    "_default_note": "Hybrid: HyperFrames + Noki kit images by default (noki-shorts). AI clips are optional extras for a scene; the real bottle PNG, captions and end tag are always laid on top in HyperFrames.",
+    "ai_clips": "kling",
+    "_ai_clips_options": "off | kling | wan  (wan = local WanGP on the RTX 4090 desktop; not automated yet)",
+    "kling_max_credits_per_video": 30,
+    "ai_clips_in_auto_mode": false,
+    "_ai_clips_in_auto_note": "Off because the automatic brand check can't verify that an AI clip keeps Noki on-model (two hair strands, kit outline). Approval mode may use AI clips after Sayuri sees them.",
+    "render_fps": 60
+  },
+
+  "delivery": {
+    "onedrive_folder": "Noki kit for Sayuri (Nokkomo University)/Sayuri_s work (drop your ideas and videos here)",
+    "drive_parent_folder_id": "1malvDBtRTnEV-YabzYoitN7Fb5LUzRhI",
+    "_drive_note": "Google Drive 'Sayuri's work (drop your ideas and videos here)' in the shared Noki kit. Folder naming: 'MM-DD <title> video', containing the video and '<folder> - storyboard and plot.docx'.",
+    "storyboard_doc": true,
+    "videos_folder": "Noki videos",
+    "_videos_folder_note": "Every finished video is also copied to '<videos_folder>/Not posted yet/'; mark_posted.sh moves it to '<videos_folder>/Posted/' once Sayuri has posted it from her phone."
+  },
+
+  "posting": "manual",
+  "_posting_note": "Sayuri couldn't complete Meta developer registration (2026-10-25), so she posts from her phone. After every batch, send all its videos with SendUserFile so she can download them from the conversation. Switch to 'api' if SETUP-instagram.md is ever completed."
+}

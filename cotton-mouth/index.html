@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Noki cotton mouth</title>
+    <script src="assets/lib/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Lilita One"; src: url("assets/fonts/lilita-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Luckiest Guy"; src: url("assets/fonts/luckiest-guy-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Fredoka"; src: url("assets/fonts/fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+
+      :root {
+        --sky: #92c6e2;
+        --navy: #0d2b4f;
+        --pink: #ff4f9a;
+        --aqua: #2fd6b6;
+        --yellow: #ffd23f;
+        --font-display: "Lilita One", "Fredoka", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--sky); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .layer { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      .abs { position: absolute; }
+
+      #bg { background: radial-gradient(circle at 50% 55%, #c4e3f3 0%, var(--sky) 50%, #6fb0d6 100%); }
+      .dot { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.3); }
+      .dot.dk { background: rgba(40, 110, 170, 0.16); }
+      #rays { left: -360px; top: 360px; width: 1800px; height: 1600px; transform-origin: 900px 800px; }
+      #flash { background: #fff; }
+
+      #stage { transform-origin: 540px 1160px; }
+      #shadow { left: 330px; top: 1425px; width: 420px; height: 60px; border-radius: 50%; background: rgba(13, 43, 79, 0.18); }
+      #peng { left: 0; top: 0; width: 1080px; height: 1920px; }
+      #peng-inner { position: absolute; inset: 0; transform-origin: 540px 1450px; }
+      .pose { position: absolute; display: block; }
+
+      .cotton { position: absolute; width: 150px; height: 118px; }
+      .cotton svg { width: 100%; height: 100%; overflow: visible; }
+      .bubble { position: absolute; border-radius: 50%; border: 6px solid rgba(255, 255, 255, 0.95);
+        background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.9) 0 12%, rgba(255,255,255,0.15) 13% 100%); }
+      #bottle { left: 150px; top: 1050px; width: 150px; height: 263px; }
+      #bottle img { width: 100%; height: 100%; display: block; }
+      #mint { left: 0; top: 0; width: 46px; height: 34px; border-radius: 50%;
+        background: radial-gradient(ellipse at 40% 35%, #fff 0%, #fff 55%, #ececec 100%); box-shadow: 0 5px 0 #d2d2d2, 0 6px 0 #9a9a9a; }
+      .spark { position: absolute; width: 46px; height: 46px; }
+
+      .cap { position: absolute; left: 50px; width: 980px; top: 240px; text-align: center; font-family: var(--font-display);
+        font-size: 104px; line-height: 1.0; color: var(--navy); letter-spacing: 0.01em;
+        text-shadow: 6px 0 0 #fff, -6px 0 0 #fff, 0 6px 0 #fff, 0 -6px 0 #fff, 4px 4px 0 #fff, -4px 4px 0 #fff, 4px -4px 0 #fff, -4px -4px 0 #fff, 0 14px 0 rgba(13,43,79,0.25); }
+      .cap .pk { color: #b0124f; }
+      .cap .aq { color: #0b7d8c; }
+      #say { left: 540px; top: 720px; padding: 20px 34px; background: #fff; color: var(--navy); border-radius: 44px; border: 7px solid var(--navy);
+        font-family: var(--font-display); font-size: 64px; white-space: nowrap; }
+      #say::after { content: ""; position: absolute; left: 50px; bottom: -24px; width: 36px; height: 36px; background: #fff;
+        border-right: 7px solid var(--navy); border-bottom: 7px solid var(--navy); transform: rotate(45deg); }
+      #fizz-word { left: 610px; top: 690px; font-family: "Luckiest Guy", var(--font-display); font-size: 160px; color: #c2185b; letter-spacing: 0.04em;
+        text-shadow: 0 8px 0 #fff, 7px 0 0 #fff, -7px 0 0 #fff, 0 -7px 0 #fff, 0 18px 0 var(--navy); }
+      #logo { left: 420px; top: 480px; width: 240px; height: 240px; }
+      #handle { left: 215px; top: 1466px; width: 650px; padding: 10px 0; border-radius: 60px; background: var(--navy); color: #fff; text-align: center;
+        font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 36px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+
+      <div id="scene" class="clip layer" data-start="0" data-duration="9" data-track-index="0">
+        <div id="bg" class="layer"><div id="dots"></div></div>
+        <svg id="rays" class="abs" viewBox="0 0 1800 1600" data-layout-allow-overflow><g id="rayg"></g></svg>
+
+        <div id="stage" class="layer">
+          <div id="shadow" class="abs"></div>
+          <div id="bottle" class="abs"><img src="assets/brand/bottle-strawberry.png" alt="Nokkomo strawberry bottle" /></div>
+          <div id="peng"><div id="peng-inner"></div></div>
+          <div id="heap" data-layout-allow-overflow></div>
+          <div id="mouth" data-layout-allow-overflow></div>
+          <div id="fly" data-layout-allow-overflow></div>
+          <div id="bubbles" data-layout-allow-overflow></div>
+          <div id="sparks"></div>
+          <div id="mint" class="abs"></div>
+          <div id="say" class="abs">mmf! mmmf!!</div>
+          <div id="fizz-word" class="abs">FIZZ!</div>
+        </div>
+
+        <div id="flash" class="layer"></div>
+      </div>
+
+      <!-- captions: centered near the top, on screen from the first frame -->
+      <div id="cap1" class="clip cap" data-start="0" data-duration="4.95" data-track-index="1">me when the<br><span class="pk">cotton mouth</span> hits:</div>
+      <div id="cap2" class="clip cap" data-start="4.95" data-duration="2.3" data-track-index="1">mouth:<br><span class="aq">watered</span> 💧</div>
+      <div id="cap3" class="clip cap" data-start="7.25" data-duration="1.75" data-track-index="1">cotton mouth?<br>not today.</div>
+      <div id="endtag" class="clip layer" data-start="7.25" data-duration="1.75" data-track-index="2">
+        <img id="logo" class="abs" src="assets/brand/nokkomo-logo.png" alt="Nokkomo, Mouth Watering Mints" />
+        <div id="handle" class="abs">@nokkomomints · nokkomomints.com</div>
+      </div>
+
+      <!-- sound -->
+      <audio id="a-music" src="assets/audio/music.wav" data-start="0" data-duration="9" data-volume="0.5" data-fade-out="0.4" data-track-index="10"></audio>
+      <audio id="a-hit" src="assets/sfx/impact-bass-1.mp3" data-start="0" data-duration="1.2" data-volume="0.6" data-fade-out="0.4" data-track-index="11"></audio>
+      <audio id="a-burst" src="assets/sfx/whoosh.mp3" data-start="0.05" data-duration="0.57" data-volume="0.5" data-track-index="12"></audio>
+      <audio id="a-poof1" src="assets/sfx/pop.mp3" data-start="0.12" data-duration="0.72" data-volume="0.4" data-track-index="13"></audio>
+      <audio id="a-poof2" src="assets/sfx/pop.mp3" data-start="0.55" data-duration="0.72" data-volume="0.4" data-track-index="14"></audio>
+      <audio id="a-pull" src="assets/sfx/whoosh-short.mp3" data-start="1.0" data-duration="0.57" data-volume="0.4" data-track-index="12"></audio>
+      <audio id="a-plop1" src="assets/sfx/click-soft.mp3" data-start="1.45" data-duration="0.36" data-volume="0.4" data-track-index="15"></audio>
+      <audio id="a-plop2" src="assets/sfx/click-soft.mp3" data-start="1.95" data-duration="0.36" data-volume="0.4" data-track-index="16"></audio>
+      <audio id="a-plop3" src="assets/sfx/click-soft.mp3" data-start="2.6" data-duration="0.36" data-volume="0.4" data-track-index="15"></audio>
+      <audio id="a-plop4" src="assets/sfx/click-soft.mp3" data-start="3.1" data-duration="0.36" data-volume="0.4" data-track-index="16"></audio>
+      <audio id="a-mmf" src="assets/audio/mmf.wav" data-start="2.2" data-duration="1.3" data-volume="0.85" data-track-index="17"></audio>
+      <audio id="a-land" src="assets/sfx/pop.mp3" data-start="3.55" data-duration="0.72" data-volume="0.5" data-track-index="13"></audio>
+      <audio id="a-shine" src="assets/sfx/sparkle.mp3" data-start="3.7" data-duration="0.9" data-volume="0.4" data-fade-out="0.3" data-track-index="18"></audio>
+      <audio id="a-flip" src="assets/sfx/whoosh-short.mp3" data-start="4.05" data-duration="0.57" data-volume="0.4" data-track-index="12"></audio>
+      <audio id="a-mint" src="assets/sfx/pop.mp3" data-start="4.45" data-duration="0.72" data-volume="0.6" data-track-index="14"></audio>
+      <audio id="a-fizz" src="assets/sfx/fizz.mp3" data-start="4.95" data-duration="2.0" data-volume="0.75" data-fade-out="0.5" data-track-index="19"></audio>
+      <audio id="a-twinkle" src="assets/sfx/sparkle.mp3" data-start="5.2" data-duration="1.0" data-volume="0.35" data-fade-out="0.3" data-track-index="18"></audio>
+      <audio id="a-end" src="assets/sfx/chime.mp3" data-start="7.25" data-duration="1.75" data-volume="0.5" data-fade-out="0.5" data-track-index="20"></audio>
+    </div>
+
+    <script>
+      let seed = 11;
+      const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+      const $ = (id) => document.getElementById(id);
+
+      // ---------- Noki: the kit's pose images (2x upscaled), lined up at the feet ----------
+      const S = 0.85, AX = 540, FOOT = 1450;
+      const POSES = {
+        surprised: { src: "noki-surprised.png",      w: 496, h: 728, fx: 255.0, b: 707 },
+        laugh:     { src: "noki-laugh.png",          w: 520, h: 734, fx: 247.0, b: 713 },
+        wave:      { src: "noki-wave.png",           w: 566, h: 732, fx: 292.0, b: 711 },
+      };
+      Object.entries(POSES).forEach(([n, P]) => {
+        const img = document.createElement("img");
+        img.id = `p-${n}`; img.className = "pose"; img.src = `assets/noki/${P.src}`; img.alt = "";
+        Object.assign(img.style, { width: `${P.w * S}px`, height: `${P.h * S}px`, left: `${AX - P.fx * S}px`, top: `${FOOT - P.b * S}px` });
+        $("peng-inner").appendChild(img);
+      });
+      const BEAK = [540, 1170];
+
+      // ---------- cotton balls ----------
+      const cottonSVG = `<svg viewBox="0 0 150 118">
+        <g fill="#fff" stroke="#9fb3c6" stroke-width="7">
+          <circle cx="46" cy="56" r="30"/><circle cx="78" cy="40" r="34"/><circle cx="108" cy="58" r="28"/>
+          <circle cx="72" cy="78" r="32"/><circle cx="38" cy="82" r="22"/><circle cx="110" cy="84" r="22"/>
+        </g>
+        <g fill="#fff">
+          <circle cx="46" cy="56" r="30"/><circle cx="78" cy="40" r="34"/><circle cx="108" cy="58" r="28"/>
+          <circle cx="72" cy="78" r="32"/><circle cx="38" cy="82" r="22"/><circle cx="110" cy="84" r="22"/>
+        </g>
+        <g fill="none" stroke="#dbe5ee" stroke-width="6" stroke-linecap="round">
+          <path d="M60 86 Q72 96 88 88"/><path d="M92 52 Q104 58 106 70"/><path d="M34 64 Q38 74 48 76"/>
+        </g>
+      </svg>`;
+      function makeCotton(parent, x, y, size) {
+        const d = document.createElement("div");
+        d.className = "cotton";
+        d.innerHTML = cottonSVG;
+        Object.assign(d.style, { left: `${x - size / 2}px`, top: `${y - size * 0.39}px`, width: `${size}px`, height: `${size * 0.79}px` });
+        $(parent).appendChild(d);
+        return d;
+      }
+
+      // hook: cotton bursts out of the beak toward the camera
+      const flyEls = [];
+      for (let i = 0; i < 16; i++) {
+        const a = -Math.PI / 2 + (i - 7.5) * 0.4 + (rand() - 0.5) * 0.2;
+        const dist = 260 + rand() * 220;
+        flyEls.push({ el: makeCotton("fly", BEAK[0], BEAK[1], 100 + rand() * 50), dx: Math.cos(a) * dist * 1.4, dy: Math.sin(a) * dist + 120, rot: (rand() - 0.5) * 220, t: (i % 8) * 0.045 + (i >= 8 ? 0.42 : 0) });
+      }
+      // one big ball that flies straight into the camera
+      const smash = makeCotton("fly", BEAK[0], BEAK[1], 160);
+      {
+      }
+
+      // cotton that stays stuck in his beak
+      const mouthEls = [[-34, 4, 70], [30, 8, 64], [0, 22, 80]].map(([dx, dy, s]) => makeCotton("mouth", BEAK[0] + dx, BEAK[1] + dy, s));
+
+      // the heap that piles up around him (bottom rows first)
+      const heapSpots = [];
+      [[1440, 9, 600], [1370, 8, 560], [1300, 7, 500], [1235, 5, 400]].forEach(([y, n, span], row) => {
+        for (let i = 0; i < n; i++) {
+          const x = AX - span / 2 + (span / (n - 1)) * i + (rand() - 0.5) * 24;
+          heapSpots.push([x, y + (rand() - 0.5) * 18, 150 - row * 8 + rand() * 20]);
+        }
+      });
+      const heapEls = heapSpots.map(([x, y, s]) => makeCotton("heap", x, y, s));
+
+      // bubbles that replace every cotton ball in the fizz
+      const bubbleEls = [...heapSpots, ...[[-34, 4], [30, 8], [0, 22]].map(([dx, dy]) => [BEAK[0] + dx, BEAK[1] + dy, 70])].map(([x, y, s]) => {
+        const r = 30 + rand() * 40;
+        const b = document.createElement("div");
+        b.className = "bubble";
+        Object.assign(b.style, { left: `${x - r}px`, top: `${y - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        $("bubbles").appendChild(b);
+        return { el: b, rise: 900 + rand() * 600, drift: (rand() - 0.5) * 160 };
+      });
+
+      // sparkles around the bottle
+      const sparkSVG = `<svg viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16Z" fill="#ffd23f" stroke="#8a6a10" stroke-width="2"/></svg>`;
+      const sparkEls = [[120, 1010], [300, 1000], [110, 1200], [310, 1190], [210, 960]].map(([x, y]) => {
+        const s = document.createElement("div");
+        s.className = "spark"; s.innerHTML = sparkSVG;
+        Object.assign(s.style, { left: `${x}px`, top: `${y}px` });
+        $("sparks").appendChild(s);
+        return s;
+      });
+
+      // background polka bubbles and burst rays
+      for (let i = 0; i < 24; i++) {
+        const d = document.createElement("div");
+        d.className = i % 3 === 0 ? "dot dk" : "dot";
+        const r = 14 + rand() * 50;
+        Object.assign(d.style, { left: `${rand() * 1080 - r}px`, top: `${rand() * 1920 - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        $("dots").appendChild(d);
+      }
+      $("rayg").innerHTML = Array.from({ length: 18 }, (_, i) => {
+        const a0 = (i / 18) * Math.PI * 2, a1 = a0 + Math.PI / 18;
+        const R = 1400, cx = 900, cy = 800;
+        return `<polygon points="${cx},${cy} ${cx + R * Math.cos(a0)},${cy + R * Math.sin(a0)} ${cx + R * Math.cos(a1)},${cy + R * Math.sin(a1)}" fill="#ffffff" opacity="0.35"/>`;
+      }).join("");
+
+      // ---------- initial states ----------
+      gsap.set(["#p-laugh", "#p-wave", "#say", "#fizz-word", "#mint", ".bubble", ".spark"], { opacity: 0 });
+      gsap.set("#flash", { opacity: 0.9 });
+      gsap.set("#stage", { scale: 2.3 });
+      gsap.set("#bottle", { y: -1300, rotation: -25 });
+      heapEls.forEach((el) => gsap.set(el, { opacity: 0 }));
+      flyEls.forEach(({ el }) => gsap.set(el, { opacity: 0 }));
+
+      // ---------- timeline ----------
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
+      const pose = (name, t) => Object.keys(POSES).forEach((n) => tl.set(`#p-${n}`, { opacity: n === name ? 1 : 0 }, t));
+
+      // 0 – 1.45  HOOK: smash close-up, cotton bursts at the camera, flash, shake, rays
+      tl.to("#flash", { opacity: 0, duration: 0.25, ease: "power1.out" }, 0);
+      tl.fromTo("#rays", { rotation: 0, opacity: 1 }, { rotation: 40, duration: 2.0, ease: "none" }, 0);
+      tl.to("#rays", { opacity: 0, duration: 0.5 }, 1.4);
+      for (let i = 0; i < 8; i++) tl.to("#stage", { x: i % 2 ? -18 : 18, y: i % 2 ? 10 : -10, duration: 0.05, ease: "none" }, i * 0.05);
+      tl.to("#stage", { x: 0, y: 0, duration: 0.05 }, 0.4);
+      for (let i = 0; i < 4; i++) tl.to("#stage", { x: i % 2 ? -10 : 10, duration: 0.05, ease: "none" }, 0.5 + i * 0.05);
+      tl.to("#stage", { x: 0, duration: 0.05 }, 0.7);
+      flyEls.forEach(({ el, dx, dy, rot, t }) => {
+        tl.fromTo(el, { opacity: 1, scale: 0.25, x: 0, y: 0, rotation: 0 }, { scale: 2.3, x: dx, y: dy, rotation: rot, duration: 0.55, ease: "power3.out", immediateRender: false }, t);
+        tl.to(el, { opacity: 0, scale: 2.2, duration: 0.25 }, t + 0.6);
+      });
+      gsap.set(smash, { opacity: 0 });
+      tl.fromTo(smash, { opacity: 1, scale: 0.3, y: 0, rotation: 0 }, { scale: 7, y: -60, rotation: 30, duration: 0.45, ease: "power2.in", immediateRender: false }, 0.5);
+      tl.to(smash, { opacity: 0, duration: 0.12 }, 0.9);
+      tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.7, duration: 0.06, yoyo: true, repeat: 1, immediateRender: false }, 0.9);
+      tl.fromTo("#mouth .cotton", { scale: 0.4 }, { scale: 1, duration: 0.25, ease: "back.out(3)", stagger: 0.04, immediateRender: false }, 0);
+      tl.to("#stage", { scale: 1, duration: 0.45, ease: "power3.inOut" }, 1.0);
+
+      // 1.3 – 3.4  cotton keeps spilling out and piles up around him
+      heapEls.forEach((el, i) => {
+        const t = 1.3 + i * 0.075;
+        const [x, y] = heapSpots[i];
+        tl.fromTo(el, { opacity: 1, x: BEAK[0] - x, y: BEAK[1] - y, scale: 0.35, rotation: -40 }, { x: 0, y: 0, scale: 1, rotation: (i % 5 - 2) * 8, duration: 0.42, ease: "power2.in", immediateRender: false }, t);
+        tl.to(el, { scaleY: 0.86, duration: 0.06, yoyo: true, repeat: 1 }, t + 0.42);
+      });
+      tl.to("#mouth .cotton", { scale: 1.12, duration: 0.12, yoyo: true, repeat: 9, ease: "sine.inOut" }, 1.3);
+
+      // 2.2 – 3.3  he tries to talk
+      tl.fromTo("#say", { opacity: 0, scale: 0.4, transformOrigin: "15% 100%" }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.6)", immediateRender: false }, 2.2);
+      for (let i = 0; i < 6; i++) tl.to("#peng-inner", { rotation: i % 2 ? -3 : 3, duration: 0.09, ease: "sine.inOut" }, 2.25 + i * 0.09);
+      tl.to("#peng-inner", { rotation: 0, duration: 0.1 }, 2.8);
+      tl.to("#say", { opacity: 0, duration: 0.15 }, 3.3);
+
+      // 3.4 – 4.0  a Nokkomo bottle drops in
+      tl.to("#bottle", { y: 0, rotation: -6, duration: 0.2, ease: "power2.in" }, 3.35);
+      tl.to("#bottle", { y: -60, duration: 0.12, ease: "power2.out" }, 3.55);
+      tl.to("#bottle", { y: 0, duration: 0.12, ease: "power2.in" }, 3.67);
+      sparkEls.forEach((s, i) => {
+        tl.fromTo(s, { opacity: 0, scale: 0, rotation: 0 }, { opacity: 1, scale: 1.3, rotation: 90, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 3.7 + i * 0.04);
+        tl.to(s, { opacity: 0, scale: 0.4, duration: 0.2 }, 4.3 + i * 0.03);
+      });
+
+      // 4.05 – 4.5  a white mint flips into his beak
+      tl.set("#mint", { x: 202, y: 1040 }, 4.05);
+      tl.to("#mint", { opacity: 1, duration: 0.04 }, 4.05);
+      tl.to("#mint", { x: BEAK[0] - 23, rotation: 540, duration: 0.4, ease: "none" }, 4.05);
+      tl.to("#mint", { y: 880, duration: 0.2, ease: "power2.out" }, 4.05);
+      tl.to("#mint", { y: BEAK[1] - 17, duration: 0.2, ease: "power2.in" }, 4.25);
+      tl.to("#mint", { opacity: 0, duration: 0.04 }, 4.45);
+      tl.to("#peng-inner", { scaleY: 0.92, scaleX: 1.05, duration: 0.1, yoyo: true, repeat: 1 }, 4.45);
+
+      // 4.95  WOW: every cotton ball pops into a fizz bubble
+      tl.fromTo("#flash", { opacity: 0.85 }, { opacity: 0, duration: 0.3, immediateRender: false }, 4.95);
+      tl.fromTo("#rays", { opacity: 1, rotation: 40 }, { rotation: 90, duration: 2.2, ease: "none", immediateRender: false }, 4.95);
+      tl.to("#rays", { opacity: 0, duration: 0.6 }, 6.6);
+      pose("laugh", 4.95);
+      [...heapEls, ...mouthEls].forEach((el, i) => tl.to(el, { scale: 0, opacity: 0, duration: 0.2, ease: "back.in(2)" }, 4.95 + (i % 7) * 0.02));
+      bubbleEls.forEach(({ el, rise, drift }, i) => {
+        const t = 4.97 + (i % 7) * 0.02;
+        tl.fromTo(el, { opacity: 0, scale: 0.2, x: 0, y: 0 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)", immediateRender: false }, t);
+        tl.to(el, { y: -rise, x: drift, duration: 1.6, ease: "power1.in" }, t + 0.25);
+        tl.to(el, { opacity: 0, duration: 0.3 }, t + 1.55);
+      });
+      tl.fromTo("#fizz-word", { opacity: 0, scale: 0.3, rotation: -14, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, rotation: -6, duration: 0.25, ease: "back.out(3)", immediateRender: false }, 5.0);
+      tl.to("#fizz-word", { opacity: 0, scale: 1.2, duration: 0.2 }, 6.4);
+      tl.to("#bottle", { y: 137, rotation: 0, duration: 0.3, ease: "power2.in" }, 5.0);
+      tl.to("#peng-inner", { y: -70, duration: 0.15, yoyo: true, repeat: 3, ease: "sine.out" }, 5.2);
+
+      // 7.25 – 9  payoff hold: wave, logo, handle
+      pose("wave", 7.25);
+      tl.from("#logo", { scale: 0.3, rotation: -25, opacity: 0, duration: 0.4, ease: "back.out(1.8)" }, 7.3);
+      tl.from("#handle", { opacity: 0, y: 20, duration: 0.25 }, 7.45);
+      tl.to("#peng-inner", { rotation: 4, duration: 0.2, yoyo: true, repeat: 5, ease: "sine.inOut" }, 7.5);
+      tl.to("#logo", { rotation: 5, duration: 0.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 8.0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

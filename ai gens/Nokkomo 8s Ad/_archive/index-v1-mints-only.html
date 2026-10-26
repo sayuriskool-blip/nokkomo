@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/lib/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Bricolage"; src: url("assets/fonts/bricolage-grotesque-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+      @font-face { font-family: "Bricolage"; src: url("assets/fonts/bricolage-grotesque-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+      @font-face { font-family: "Bricolage"; src: url("assets/fonts/bricolage-grotesque-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+
+      :root {
+        --sand: #d9934f;
+        --sand-dark: #a9632c;
+        --crack: #5a2e12;
+        --ink: #2a0e2e;
+        --rust: #7a2e0b;
+        --pink: #e2307a;
+        --pink-soft: #ff7fb3;
+        --yellow: #ffd84d;
+        --cream: #fff7ef;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0a0a0a; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Bricolage", system-ui, sans-serif; }
+      .layer { position: absolute; inset: 0; overflow: hidden; }
+      .clip { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
+
+      /* ---------- Scene 1: desert ---------- */
+      #s1 { z-index: 1; background: linear-gradient(180deg, #ffe3a8 0%, #f7b26b 52%, #f29b55 61.5%); }
+      #sun { position: absolute; top: 210px; right: 110px; width: 280px; height: 280px; border-radius: 50%;
+        background: radial-gradient(circle, #fff6d8 0%, #ffe39a 60%, #ffd06b 100%); box-shadow: 0 0 140px 60px rgba(255, 226, 150, 0.6); }
+      #heat { position: absolute; left: 0; top: 1060px; width: 1080px; height: 140px;
+        background: linear-gradient(180deg, rgba(255, 240, 200, 0) 0%, rgba(255, 240, 200, 0.45) 100%); }
+      #ground { position: absolute; left: 0; top: 1180px; width: 1080px; height: 740px;
+        background: linear-gradient(180deg, #e2a05c 0%, var(--sand) 35%, var(--sand-dark) 100%); }
+      #cracks { position: absolute; left: 0; top: 1180px; width: 1080px; height: 740px; }
+      #cracks path { fill: none; stroke: var(--crack); stroke-linecap: round; stroke-linejoin: round; }
+      .cactus { position: absolute; bottom: 720px; }
+      #hook { position: absolute; left: 80px; right: 80px; top: 330px; color: var(--ink); }
+      #pov { font-weight: 800; font-size: 72px; letter-spacing: -0.01em; color: var(--rust); }
+      #mouthline { font-family: "Anton", sans-serif; font-size: 196px; line-height: 0.98; text-transform: uppercase; letter-spacing: 0.005em; }
+      #swap { position: relative; height: 170px; margin-top: 18px; overflow: hidden; }
+      .swapline { position: absolute; left: 0; top: 0; font-family: "Anton", sans-serif; font-size: 118px; line-height: 1.2;
+        color: var(--ink); text-transform: uppercase; white-space: nowrap; }
+      .swapline .arrow { color: var(--rust); margin-right: 18px; }
+      #weed { position: absolute; left: 0; top: 1130px; width: 230px; height: 230px; }
+      .puff { position: absolute; width: 120px; height: 56px; border-radius: 50%; background: rgba(255, 228, 182, 0.85); opacity: 0; }
+
+      /* ---------- Scene 2: the drop ---------- */
+      #s2 { z-index: 2; background: transparent; pointer-events: none; }
+      /* Mint: plain white oval tablet. A flat side edge under a softly domed oval face, seen slightly from above.
+         Neutral greys only for shading, no colour or specks. */
+      .mint { position: absolute; width: 280px; height: 200px; filter: drop-shadow(0 12px 14px rgba(40, 20, 20, 0.22)); }
+      .mint::before { content: ""; position: absolute; left: 0; top: 30px; width: 280px; height: 170px; border-radius: 50%;
+        background: linear-gradient(180deg, #f2f2f2 0%, #dcdcdc 70%, #cfcfcf 100%); }
+      .mint .face { position: absolute; left: 0; top: 0; width: 280px; height: 170px; border-radius: 50%;
+        background: radial-gradient(ellipse at 42% 38%, #ffffff 0%, #ffffff 42%, #f6f6f6 72%, #e9e9e9 100%);
+        box-shadow: inset 0 -6px 10px rgba(0, 0, 0, 0.06), inset 0 4px 8px rgba(255, 255, 255, 0.9); }
+      #mint { left: 400px; top: 1130px; }
+      #mintShadow { position: absolute; left: 410px; top: 1318px; width: 260px; height: 40px; border-radius: 50%; background: rgba(70, 30, 10, 0.35); opacity: 0; }
+      #fizz { position: absolute; left: 440px; top: 1140px; width: 200px; height: 200px; border-radius: 50%;
+        background: radial-gradient(circle, var(--pink-soft) 0%, var(--pink) 60%); }
+      #ring { position: absolute; left: 340px; top: 1040px; width: 400px; height: 400px; border-radius: 50%; border: 14px solid #fff; opacity: 0; }
+
+      /* ---------- Scene 3: message ---------- */
+      #s3 { z-index: 3; background: radial-gradient(circle at 50% 42%, #ec4b8e 0%, var(--pink) 55%, #c81f66 100%); }
+      .bubble { position: absolute; border-radius: 50%; border: 5px solid rgba(255, 255, 255, 0.75); background: rgba(255, 255, 255, 0.12); }
+      #msg { position: absolute; left: 70px; right: 70px; top: 330px; text-align: center; color: #fff; }
+      #msg .l1 { font-weight: 800; font-size: 132px; line-height: 1; letter-spacing: -0.02em; }
+      #msg .l2 { font-weight: 700; font-size: 82px; line-height: 1.1; margin-top: 22px; }
+      #label { position: relative; display: inline-block; margin-top: 46px; padding: 0 54px; background: var(--yellow); border-radius: 36px;
+        transform: rotate(-3deg); box-shadow: 0 14px 0 #c99a12; }
+      #label .word { font-family: "Anton", sans-serif; font-size: 230px; line-height: 1.45; color: var(--ink); letter-spacing: 0.01em; }
+      #drips { position: absolute; left: 0; top: 100%; width: 100%; height: 160px; overflow: visible; }
+      .drip { transform-origin: 50% 0%; }
+      #chips { position: absolute; left: 90px; right: 90px; top: 1250px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 28px; }
+      .chip { display: flex; align-items: center; gap: 22px; padding: 24px 30px; background: #fff; border-radius: 999px; color: var(--ink);
+        font-weight: 800; font-size: 50px; box-shadow: 0 10px 0 rgba(90, 10, 45, 0.25); white-space: nowrap; }
+      .chip i { width: 46px; height: 46px; border-radius: 50%; flex: none; }
+      #mint3 { left: 400px; top: 1640px; }
+
+      /* ---------- Scene 4: end card ---------- */
+      #s4 { z-index: 4; background: var(--cream); }
+      #s4 .bubble { border-color: rgba(226, 48, 122, 0.55); background: rgba(226, 48, 122, 0.06); }
+      #endcard { position: absolute; left: 60px; right: 60px; top: 560px; text-align: center; color: var(--ink); }
+      #endmint { position: relative; left: auto; top: auto; margin: 0 auto 70px; }
+      #word { font-family: "Anton", sans-serif; font-size: 236px; line-height: 1; color: var(--pink); letter-spacing: 0.01em; }
+      #word span { display: inline-block; }
+      #tag { font-weight: 800; font-size: 50px; letter-spacing: 0.2em; margin-top: 26px; text-transform: uppercase; }
+      #line { font-weight: 800; font-size: 84px; margin-top: 110px; letter-spacing: -0.015em; }
+      #details { font-weight: 700; font-size: 44px; margin-top: 30px; color: #6e2c55; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="1080" data-height="1920">
+
+      <!-- Scene 1: relatable hook in a cracked desert -->
+      <section id="s1" class="clip" data-start="0" data-duration="3.6" data-track-index="0">
+        <div id="sun"></div>
+        <div id="heat"></div>
+        <svg class="cactus" style="left: 70px" width="120" height="220" viewBox="0 0 120 220">
+          <path d="M50 220 V40 a10 10 0 0 1 20 0 V220 Z M20 120 V80 a9 9 0 0 1 18 0 V110 h12 v16 H30 a10 10 0 0 1 -10 -6 Z M100 100 V70 a9 9 0 0 0 -18 0 V96 H70 v16 h20 a10 10 0 0 0 10 -12 Z" fill="#8a7a3a" />
+        </svg>
+        <svg class="cactus" style="left: 930px; bottom: 740px" width="80" height="140" viewBox="0 0 120 220">
+          <path d="M50 220 V40 a10 10 0 0 1 20 0 V220 Z M20 120 V80 a9 9 0 0 1 18 0 V110 h12 v16 H30 a10 10 0 0 1 -10 -6 Z" fill="#9b8a45" />
+        </svg>
+        <div id="ground"></div>
+        <svg id="cracks" viewBox="0 0 1080 740">
+          <g id="crack1" stroke-width="9">
+            <path d="M120 140 L210 210 L190 300 L280 360 L260 450" />
+            <path d="M210 210 L320 190 L380 240" />
+            <path d="M190 300 L110 360" />
+          </g>
+          <g id="crack2" stroke-width="10">
+            <path d="M620 120 L560 220 L640 300 L600 410 L700 480 L680 600" />
+            <path d="M640 300 L760 280 L820 340 L930 330" />
+            <path d="M600 410 L480 450 L430 540" />
+          </g>
+          <g id="crack3" stroke-width="12">
+            <path d="M20 560 L160 600 L260 560 L380 640 L520 610 L640 680 L800 620 L940 690 L1080 650" />
+            <path d="M380 640 L360 740" />
+            <path d="M800 620 L860 520 L980 480" />
+          </g>
+        </svg>
+        <div id="hook">
+          <div id="pov">POV:</div>
+          <div id="mouthline">your mouth</div>
+          <div id="swap" data-layout-allow-overlap>
+            <div class="swapline" id="sw0">…</div>
+            <div class="swapline" id="sw1"><span class="arrow">→</span>on a first date:</div>
+            <div class="swapline" id="sw2"><span class="arrow">→</span>every morning:</div>
+          </div>
+        </div>
+        <svg id="weed" data-layout-allow-overflow viewBox="0 0 230 230">
+          <g fill="none" stroke="#7b4a1e" stroke-width="7" stroke-linecap="round">
+            <circle cx="115" cy="115" r="98" stroke="#8d5a26" />
+            <path d="M30 90 C80 20, 170 40, 200 120 S120 220, 60 170 S50 60, 140 50" />
+            <path d="M40 150 C70 80, 160 70, 190 150" />
+            <path d="M70 40 C120 110, 110 170, 160 205" />
+            <path d="M25 120 C90 140, 150 100, 210 100" />
+            <path d="M100 20 C60 90, 90 160, 50 200" />
+          </g>
+        </svg>
+        <div class="puff" id="puff1" data-layout-allow-overflow></div>
+        <div class="puff" id="puff2" data-layout-allow-overflow></div>
+        <div class="puff" id="puff3" data-layout-allow-overflow></div>
+      </section>
+
+      <!-- Scene 2: the mint drops and fizz floods the frame -->
+      <section id="s2" class="clip" data-start="2.6" data-duration="1.0" data-track-index="1">
+        <div id="mintShadow"></div>
+        <div id="ring"></div>
+        <div id="fizz"></div>
+        <div id="fizzBubbles" class="layer" data-layout-allow-overflow></div>
+        <div class="mint" id="mint"><div class="face"></div></div>
+      </section>
+
+      <!-- Scene 3: the message and flavors -->
+      <section id="s3" class="clip" data-start="3.45" data-duration="3.0" data-track-index="2">
+        <div id="bubbles3" class="layer" data-layout-allow-overflow></div>
+        <div id="msg">
+          <div class="l1">fizzy mints</div>
+          <div class="l2">that make your mouth</div>
+          <div id="label">
+            <div class="word">WATER.</div>
+            <svg id="drips" viewBox="0 0 600 160" preserveAspectRatio="none">
+              <path class="drip" id="drip1" d="M90 0 h44 v70 a22 22 0 0 1 -44 0 Z" fill="#ffd84d" />
+              <path class="drip" id="drip2" d="M300 0 h36 v110 a18 18 0 0 1 -36 0 Z" fill="#ffd84d" />
+              <path class="drip" id="drip3" d="M470 0 h40 v50 a20 20 0 0 1 -40 0 Z" fill="#ffd84d" />
+            </svg>
+          </div>
+        </div>
+        <div id="chips">
+          <div class="chip"><i style="background: #e5273d"></i>Strawberry</div>
+          <div class="chip"><i style="background: #f7cf1d"></i>Lemon</div>
+          <div class="chip"><i style="background: #36b24a"></i>Watermelon</div>
+          <div class="chip"><i style="background: #7b3fbf"></i>Passion Fruit</div>
+        </div>
+        <div class="mint" id="mint3" data-layout-allow-overflow><div class="face"></div></div>
+      </section>
+
+      <!-- Scene 4: end card -->
+      <section id="s4" class="clip" data-start="6.2" data-duration="1.8" data-track-index="3">
+        <div id="bubbles4" class="layer" data-layout-allow-overflow></div>
+        <div id="endcard">
+          <div class="mint" id="endmint"><div class="face"></div></div>
+          <div id="word"><span>N</span><span>O</span><span>K</span><span>K</span><span>O</span><span>M</span><span>O</span></div>
+          <div id="tag">Watering Mouth Mints</div>
+          <div id="line">Dry mouth? Not today.</div>
+          <div id="details">fizzy · sugar-free · 4 flavors</div>
+        </div>
+      </section>
+
+      <!-- Sound -->
+      <audio id="a-wind" src="assets/sfx/wind.mp3" data-start="0" data-duration="3.2" data-volume="0.7" data-track-index="10"></audio>
+      <audio id="a-whoosh1" src="assets/sfx/whoosh.mp3" data-start="0.3" data-duration="0.57" data-volume="0.6" data-track-index="11"></audio>
+      <audio id="a-swap1" src="assets/sfx/whoosh-short.mp3" data-start="0.95" data-duration="0.57" data-volume="0.55" data-track-index="12"></audio>
+      <audio id="a-swap2" src="assets/sfx/whoosh-short.mp3" data-start="1.75" data-duration="0.57" data-volume="0.55" data-track-index="13"></audio>
+      <audio id="a-pop" src="assets/sfx/pop.mp3" data-start="2.93" data-duration="0.72" data-volume="1" data-track-index="14"></audio>
+      <audio id="a-fizz" src="assets/sfx/fizz.mp3" data-start="3.0" data-duration="2.4" data-volume="0.55" data-track-index="15"></audio>
+      <audio id="a-sparkle" src="assets/sfx/sparkle.mp3" data-start="3.95" data-duration="1.8" data-volume="0.6" data-track-index="16"></audio>
+      <audio id="a-whoosh2" src="assets/sfx/whoosh.mp3" data-start="5.85" data-duration="0.57" data-volume="0.7" data-track-index="17"></audio>
+      <audio id="a-chime" src="assets/sfx/chime.mp3" data-start="6.4" data-duration="1.6" data-volume="0.7" data-fade-out="0.4" data-track-index="18"></audio>
+    </div>
+
+    <script>
+      // Deterministic pseudo-random (seeded LCG) for bubble layout.
+      function rng(seed) {
+        let s = seed >>> 0;
+        return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+      }
+      function makeBubbles(container, n, seed, opts) {
+        const r = rng(seed);
+        const out = [];
+        for (let i = 0; i < n; i++) {
+          const b = document.createElement("div");
+          b.className = "bubble";
+          const size = opts.min + r() * (opts.max - opts.min);
+          let x = r() * 1080;
+          if (opts.edges) x = r() < 0.5 ? r() * 200 - 40 : 920 + r() * 200 - 40;
+          b.style.width = b.style.height = size + "px";
+          b.style.left = x - size / 2 + "px";
+          b.style.top = opts.top + r() * opts.spread + "px";
+          container.appendChild(b);
+          out.push({ el: b, rise: opts.rise * (0.6 + r() * 0.8), delay: r() * opts.jitter });
+        }
+        return out;
+      }
+
+      const fizzBubbles = makeBubbles(document.getElementById("fizzBubbles"), 26, 11, { min: 18, max: 70, top: 1100, spread: 500, rise: 900, jitter: 0.25 });
+      const bubbles3 = makeBubbles(document.getElementById("bubbles3"), 22, 29, { min: 20, max: 90, top: 700, spread: 1300, rise: 700, jitter: 0.3 });
+      const bubbles4 = makeBubbles(document.getElementById("bubbles4"), 14, 53, { min: 26, max: 100, top: 300, spread: 1500, rise: 360, jitter: 0.2, edges: true });
+
+      const tl = gsap.timeline({ paused: true });
+
+      // ---------- Scene 1: hook (0 – 2.7s) ----------
+      tl.fromTo("#sun", { scale: 0.9 }, { scale: 1.05, duration: 2.7, ease: "sine.inOut" }, 0);
+      tl.fromTo("#pov", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.05);
+      tl.fromTo("#mouthline", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.15);
+      tl.set(["#sw1", "#sw2"], { y: 190 }, 0);
+      tl.fromTo("#sw0", { y: 190 }, { y: 0, duration: 0.3, ease: "power3.out" }, 0.35);
+      tl.to("#sw0", { y: -190, duration: 0.28, ease: "power2.in" }, 0.95);
+      tl.to("#sw1", { y: 0, duration: 0.32, ease: "back.out(1.6)" }, 1.05);
+      tl.to("#sw1", { y: -190, duration: 0.28, ease: "power2.in" }, 1.75);
+      tl.to("#sw2", { y: 0, duration: 0.32, ease: "back.out(1.6)" }, 1.85);
+
+      // Cracks spread a little more with each line.
+      tl.fromTo("#crack1", { opacity: 0, scale: 0.6, transformOrigin: "50% 0%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "power2.out" }, 0.4);
+      tl.fromTo("#crack2", { opacity: 0, scale: 0.6, transformOrigin: "50% 0%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "power2.out" }, 1.1);
+      tl.fromTo("#crack3", { opacity: 0, scaleX: 0.3, transformOrigin: "0% 50%" }, { opacity: 1, scaleX: 1, duration: 0.4, ease: "power2.out" }, 1.9);
+
+      // Tumbleweed rolls across with three bounces.
+      tl.fromTo("#weed", { x: -260, rotation: 0 }, { x: 1160, rotation: 900, duration: 2.3, ease: "none" }, 0.3);
+      const bounces = [0.3, 1.05, 1.8];
+      bounces.forEach((t, i) => {
+        tl.to("#weed", { y: -140 + i * 25, duration: 0.36, ease: "power2.out" }, t);
+        tl.to("#weed", { y: 0, duration: 0.36, ease: "power2.in" }, t + 0.36);
+        const landX = -260 + ((t + 0.72 - 0.3) / 2.3) * 1420;
+        const puff = "#puff" + (i + 1);
+        tl.set(puff, { left: landX + 55, top: 1320 }, 0);
+        tl.fromTo(puff, { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.8, duration: 0.45, ease: "power2.out", immediateRender: false }, t + 0.72);
+      });
+      tl.to("#hook", { y: -40, duration: 0.5, ease: "power2.inOut" }, 2.45);
+
+      // ---------- Scene 2: drop + fizz (2.7 – 3.45s) ----------
+      tl.fromTo("#mint", { y: -1500, rotation: -25 }, { y: 0, rotation: 0, duration: 0.25, ease: "power2.in" }, 2.68);
+      tl.fromTo("#mintShadow", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.in" }, 2.68);
+      tl.to("#mint", { scaleY: 0.78, scaleX: 1.16, duration: 0.06, ease: "power2.out", transformOrigin: "50% 100%" }, 2.93);
+      tl.to("#mint", { scaleY: 1, scaleX: 1, duration: 0.18, ease: "back.out(3)" }, 2.99);
+      tl.fromTo("#ring", { opacity: 1, scale: 0.4 }, { opacity: 0, scale: 1.6, duration: 0.35, ease: "power2.out" }, 2.95);
+      tl.fromTo("#fizz", { scale: 0 }, { scale: 15, duration: 0.42, ease: "power2.in" }, 2.98);
+      fizzBubbles.forEach((b) => {
+        tl.fromTo(b.el, { y: 0, opacity: 0, scale: 0.3 }, { y: -b.rise, opacity: 1, scale: 1, duration: 0.5, ease: "power1.out" }, 3.0 + b.delay);
+      });
+
+      // ---------- Scene 3: message (3.45 – 6.2s) ----------
+      bubbles3.forEach((b) => {
+        tl.fromTo(b.el, { y: 120 }, { y: -b.rise, duration: 2.8, ease: "none" }, 3.45 + b.delay * 0.3);
+      });
+      tl.fromTo("#msg .l1", { y: 80, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 3.5);
+      tl.fromTo("#msg .l2", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 3.7);
+      tl.fromTo("#label", { scale: 0, rotation: -14 }, { scale: 1, rotation: -3, duration: 0.45, ease: "back.out(2.2)" }, 3.95);
+      tl.fromTo(".drip", { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: "power2.out", stagger: 0.12 }, 4.25);
+      tl.fromTo(".chip", { y: 90, opacity: 0, scale: 0.85 }, { y: 0, opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2)", stagger: 0.12 }, 4.55);
+      tl.fromTo("#mint3", { y: 260 }, { y: 0, duration: 0.45, ease: "power3.out" }, 4.9);
+      tl.to("#mint3", { y: -16, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 1 }, 5.35);
+      // Push into the mint: everything else drops away, the mint fills the frame.
+      tl.to(["#msg", "#chips"], { opacity: 0, y: -60, duration: 0.3, ease: "power2.in" }, 5.85);
+      tl.to("#mint3", { y: -720, scale: 16, duration: 0.45, ease: "power3.in" }, 5.9);
+
+      // ---------- Scene 4: end card (6.2 – 8s) ----------
+      tl.fromTo("#endmint", { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "power3.out" }, 6.2);
+      tl.fromTo("#word span", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(2)", stagger: 0.04 }, 6.3);
+      tl.fromTo("#tag", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 6.7);
+      tl.fromTo("#line", { y: 40, opacity: 0, scale: 0.92 }, { y: 0, opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 6.95);
+      tl.fromTo("#details", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 7.2);
+      tl.to("#endmint", { rotation: 6, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 6.65);
+      bubbles4.forEach((b) => {
+        tl.fromTo(b.el, { y: 80, opacity: 0 }, { y: -b.rise, opacity: 1, duration: 1.8, ease: "power1.out" }, 6.2 + b.delay);
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

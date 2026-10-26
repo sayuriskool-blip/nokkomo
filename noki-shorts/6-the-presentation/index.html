@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Noki the presentation</title>
+    <link rel="stylesheet" href="assets/lib/noki.css" />
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/lib/noki.js"></script>
+    <style>
+      @font-face { font-family: "Fredoka"; src: url("assets/fonts/fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+      html, body { background: #060a16; }
+      #wall { background: linear-gradient(180deg, #a9d3ea 0%, #92c6e2 65%); }
+      #dark { background: #050913; opacity: 0.93; }
+      #roller { left: 130px; top: 478px; width: 820px; height: 26px; border-radius: 13px; background: #3a3f4a; border: 6px solid #0d0d0d; }
+      #screen { left: 150px; top: 498px; width: 780px; height: 330px; background: #151b2b; border: 7px solid #0d0d0d; border-top: none;
+        box-shadow: 0 0 70px rgba(190, 215, 255, 0.35); overflow: hidden; }
+      #screenlit { position: absolute; inset: 0; background: #eef3f8; }
+      #slide { position: absolute; inset: 0; }
+      #slide .title { position: absolute; left: 0; width: 100%; top: 14px; text-align: center; font-family: var(--font-display); font-size: 54px; color: var(--navy); }
+      #slide .num { position: absolute; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 28px; color: #5a6b80; }
+      .bar { position: absolute; bottom: 30px; width: 44px; border: 5px solid #0d0d0d; border-bottom: none; border-radius: 8px 8px 0 0; }
+      #cone { pointer-events: none; }
+      #podium { left: 270px; top: 1072px; width: 520px; height: 230px; }
+      .puff { position: absolute; width: 120px; height: 80px; }
+      #dotsay { left: 770px; top: 600px; font-size: 64px; padding: 0 30px 16px; line-height: 1; }
+      #focus { background: #03060f; opacity: 0; visibility: hidden; }
+      .mem { position: absolute; }
+      .mem .body { position: absolute; border: 6px solid #0d0d0d; border-radius: 50% 50% 0 0 / 60% 60% 0 0; }
+      .mem .head { position: absolute; border: 6px solid #0d0d0d; border-radius: 50% 50% 46% 46%; }
+      .eye { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 14px 4px rgba(255, 255, 255, 0.55), 0 0 30px 8px rgba(200, 225, 255, 0.25); }
+      .pupil { position: absolute; left: 30%; top: 14%; width: 40%; height: 40%; border-radius: 50%; background: #0d0d0d; }
+      .happy, .claps { position: absolute; overflow: visible; }
+      #vig { background: radial-gradient(ellipse at 50% 52%, rgba(0,0,0,0) 45%, rgba(150, 0, 40, 0.55) 100%); opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+      <div id="scene" class="clip layer" data-start="0" data-duration="9" data-track-index="0">
+        <div id="pulse" class="layer">
+        <div id="stage" class="layer">
+          <!-- lit auditorium (hidden under #dark until the house lights come up) -->
+          <div id="wall" class="layer"><div id="roomdots"></div></div>
+          <svg id="roomart" class="layer" viewBox="0 0 1080 1920">
+            <rect x="-10" y="1335" width="1100" height="600" fill="#35527f" />
+            <rect x="-10" y="1250" width="1100" height="62" fill="#c98a4b" stroke="#0d0d0d" stroke-width="7" />
+            <rect x="-10" y="1310" width="1100" height="26" fill="#8a5a2b" stroke="#0d0d0d" stroke-width="7" />
+            <g id="curtL">
+              <path d="M-10 0 H132 C112 300 152 700 122 1000 C112 1100 142 1200 152 1252 H-10 Z" fill="#a3123f" stroke="#0d0d0d" stroke-width="8" />
+              <path d="M40 130 C30 500 62 900 46 1240 M86 150 C76 500 106 900 96 1240" fill="none" stroke="#6e0b2a" stroke-width="7" stroke-linecap="round" />
+            </g>
+            <use href="#curtL" transform="translate(1080,0) scale(-1,1)" />
+            <path id="valance" fill="#a3123f" stroke="#0d0d0d" stroke-width="8" />
+          </svg>
+          <div id="crowd" class="layer"></div>
+          <div id="dark" class="layer"></div>
+
+          <div id="roller" class="abs"></div>
+          <div id="screen" class="abs">
+            <div id="screenlit"><div id="slide">
+              <div class="title">my presentation</div>
+              <svg class="abs" style="left:34px;top:96px;width:250px;height:210px" viewBox="0 0 250 210">
+                <path d="M40 8 V182 H246" fill="none" stroke="#0d0d0d" stroke-width="5" stroke-linecap="round" />
+                <path d="M34 50 H46 M34 116 H46" stroke="#0d0d0d" stroke-width="4" />
+              </svg>
+              <div class="num" style="left:30px;top:130px">10</div>
+              <div class="num" style="left:46px;top:196px">5</div>
+              <div class="num" style="left:46px;top:262px">0</div>
+              <div class="bar" id="bar1" style="left:94px;height:56px;background:#ff4f9a"></div>
+              <div class="bar" id="bar2" style="left:152px;height:96px;background:#5ef2d1"></div>
+              <div class="bar" id="bar3" style="left:210px;height:72px;background:#ffd23f"></div>
+              <svg id="pie" class="abs" style="left:592px;top:112px;width:150px;height:150px" viewBox="0 0 150 150">
+                <circle cx="75" cy="75" r="68" fill="#92c6e2" stroke="#0d0d0d" stroke-width="6" />
+                <path d="M75 75 L75 7 A68 68 0 0 1 139.7 54 Z" fill="#ff4f9a" stroke="#0d0d0d" stroke-width="6" stroke-linejoin="round" />
+              </svg>
+            </div></div>
+          </div>
+
+          <div id="fx"></div>
+          <svg id="cone" class="layer" viewBox="0 0 1080 1920">
+            <defs>
+              <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff6d6" stop-opacity="0.42" />
+                <stop offset="1" stop-color="#fff6d6" stop-opacity="0.16" />
+              </linearGradient>
+              <radialGradient id="pg" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#fff1c4" stop-opacity="0.75" />
+                <stop offset="1" stop-color="#fff1c4" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <polygon points="440,0 570,0 805,1262 185,1262" fill="url(#cg)" />
+            <ellipse cx="495" cy="1272" rx="330" ry="52" fill="url(#pg)" />
+          </svg>
+          <div id="focus" class="layer"></div>
+          <div id="cast"></div>
+          <div id="bottlebox"></div>
+          <svg id="podium" class="abs" viewBox="0 0 520 230">
+            <polygon points="28,30 492,30 466,226 54,226" fill="#a86b33" stroke="#0d0d0d" stroke-width="8" stroke-linejoin="round" />
+            <rect x="120" y="72" width="280" height="110" rx="14" fill="#94592a" stroke="#0d0d0d" stroke-width="6" />
+            <rect x="4" y="6" width="512" height="34" rx="10" fill="#c98a4b" stroke="#0d0d0d" stroke-width="8" />
+          </svg>
+
+          <div id="puffs"></div>
+
+          <div id="eyes" class="layer"></div>
+          <div id="happy" class="layer"></div>
+          <div id="bubbles" data-layout-allow-overflow></div>
+          <div id="sparks"></div>
+        </div>
+        </div>
+        <div id="dotsay" class="say abs">...</div>
+        <div id="vig" class="layer"></div>
+        <div id="flash" class="layer"></div>
+      </div>
+
+      <div id="cap1" class="clip cap dark" data-start="0" data-duration="5.1" data-track-index="1">when it's your turn<br>to <span class="pk">present:</span></div>
+      <div id="cap2" class="clip cap" data-start="5.1" data-duration="2.2" data-track-index="1">mouth: <span class="tl">watered</span> 💧</div>
+      <div id="cap3" class="clip cap" data-start="7.3" data-duration="1.7" data-track-index="1">nailed it.</div>
+      <div id="endtag" class="clip layer" data-start="7.3" data-duration="1.7" data-track-index="2">
+        <img id="logo" src="assets/brand/nokkomo-logo.png" alt="Nokkomo, Mouth Watering Mints" />
+        <div id="handle">@nokkomomints · nokkomomints.com</div>
+      </div>
+
+      <audio id="a-music" src="assets/audio/music-present.wav" data-start="0" data-duration="9" data-volume="0.5" data-fade-out="0.4" data-track-index="10"></audio>
+      <audio id="a-hit" src="assets/sfx/impact-bass-1.mp3" data-start="0" data-duration="1.2" data-volume="0.6" data-fade-out="0.4" data-track-index="11"></audio>
+      <audio id="a-pull" src="assets/sfx/whoosh-short.mp3" data-start="0.45" data-duration="0.57" data-volume="0.3" data-track-index="12"></audio>
+      <audio id="a-proj" src="assets/sfx/click-soft.mp3" data-start="0.9" data-duration="0.36" data-volume="0.5" data-track-index="13"></audio>
+      <audio id="a-heart1" src="assets/audio/heartbeat.wav" data-start="0.9" data-duration="1.6" data-volume="0.85" data-track-index="14"></audio>
+      <audio id="a-heart2" src="assets/audio/heartbeat.wav" data-start="2.5" data-duration="1.6" data-volume="0.9" data-track-index="15"></audio>
+      <audio id="a-heart3" src="assets/audio/heartbeat.wav" data-start="4.1" data-duration="0.5" data-volume="0.95" data-fade-out="0.1" data-track-index="16"></audio>
+      <audio id="a-wind" src="assets/sfx/wind.mp3" data-start="1.6" data-duration="1.4" data-volume="0.3" data-fade-out="0.5" data-track-index="17"></audio>
+      <audio id="a-push" src="assets/sfx/whoosh-short.mp3" data-start="1.3" data-duration="0.57" data-volume="0.35" data-track-index="26"></audio>
+      <audio id="a-back" src="assets/sfx/whoosh-short.mp3" data-start="3.0" data-duration="0.57" data-volume="0.25" data-track-index="27"></audio>
+      <audio id="a-bottle" src="assets/sfx/pop.mp3" data-start="4.62" data-duration="0.72" data-volume="0.5" data-track-index="18"></audio>
+      <audio id="a-flip" src="assets/sfx/whoosh-short.mp3" data-start="4.72" data-duration="0.57" data-volume="0.4" data-track-index="19"></audio>
+      <audio id="a-mint" src="assets/sfx/pop.mp3" data-start="5.0" data-duration="0.72" data-volume="0.6" data-track-index="20"></audio>
+      <audio id="a-fizz" src="assets/sfx/fizz.mp3" data-start="5.1" data-duration="2.0" data-volume="0.75" data-fade-out="0.5" data-track-index="21"></audio>
+      <audio id="a-clap1" src="assets/audio/clap.wav" data-start="5.15" data-duration="1.8" data-volume="0.7" data-track-index="22"></audio>
+      <audio id="a-clap2" src="assets/audio/clap.wav" data-start="6.9" data-duration="1.8" data-volume="0.4" data-fade-out="0.6" data-track-index="23"></audio>
+      <audio id="a-twinkle" src="assets/sfx/sparkle.mp3" data-start="5.3" data-duration="1.0" data-volume="0.35" data-fade-out="0.3" data-track-index="24"></audio>
+      <audio id="a-end" src="assets/sfx/chime.mp3" data-start="7.3" data-duration="1.7" data-volume="0.5" data-fade-out="0.5" data-track-index="25"></audio>
+    </div>
+
+    <script>
+      NK.seedRand(66);
+      NK.dots("roomdots", 20);
+
+      // scalloped valance across the top of the stage
+      let vp = "M-10 -10 H1090 V100";
+      for (let x = 1080; x > -10; x -= 90) vp += ` Q${x - 45} 160 ${x - 90} 100`;
+      NK.$("valance").setAttribute("d", vp + " Z");
+
+      // Noki behind the podium (feet hidden by it), standing in the spotlight
+      const noki = NK.place("cast", "noki", ["surprised", "dry-mouth", "parched", "laugh", "wave"], { prefix: "n", scale: 0.75, x: 495, foot: 1250 });
+      const beak = noki.geo("parched").beak;
+      const bottle = NK.bottle("bottlebox", "strawberry", 660, 903, 100);
+      const sparks = NK.sparkles("sparks", [[618, 880], [782, 892], [612, 1000], [790, 1006], [700, 836]]);
+      const fizzBubbles = NK.bubbles("bubbles", 495, 1000, 46, { spread: 520, rmin: 22, rmax: 66 });
+      const rays = NK.rays("fx", 495, 990);
+
+      // audience: three rows of simple shapes. Heads sit under the dark; only their eyes glow.
+      const HEAD = ["#f4a259", "#8fc1a9", "#c9a7eb", "#f7d08a", "#7fb7e8", "#f29bb8", "#b8d86b"];
+      const BODY = ["#3f5d8a", "#6b4f8a", "#2f7a6e", "#8a4f5e", "#4f6b8a", "#7a5a2e"];
+      const rows = [
+        { y: 1338, w: 74, xs: [160, 290, 420, 550, 680, 810, 940] },
+        { y: 1412, w: 92, xs: [225, 355, 485, 615, 745, 875] },
+        { y: 1512, w: 112, xs: [120, 330, 540, 750, 960] },
+      ];
+      let k = 0;
+      rows.forEach((row) => row.xs.forEach((cx0) => {
+        const w = row.w, h = w * 1.08, cx = cx0 + (NK.rand() - 0.5) * 18, y = row.y + (NK.rand() - 0.5) * 12;
+        const grp = k % 2 ? "B" : "A";
+        const m = NK.el("div", `mem mem${grp}`, "crowd", { left: `${cx - w * 0.8}px`, top: `${y}px`, width: `${w * 1.6}px`, height: `${h * 2}px` });
+        NK.el("div", "body", m, { left: "0px", top: `${h * 0.78}px`, width: `${w * 1.6}px`, height: `${h * 1.2}px`, background: BODY[k % BODY.length] });
+        NK.el("div", "head", m, { left: `${w * 0.3}px`, top: "0px", width: `${w}px`, height: `${h}px`, background: HEAD[(k * 3) % HEAD.length] });
+        // glowing eyes (above the dark)
+        const ew = w * 0.2, eh = w * 0.26, ey = y + h * 0.3;
+        [-1, 1].forEach((s) => {
+          const e = NK.el("div", `eye eye${grp}`, "eyes", { left: `${cx + s * w * 0.19 - ew / 2}px`, top: `${ey}px`, width: `${ew}px`, height: `${eh}px` });
+          NK.el("div", "pupil", e);
+        });
+        // happy closed eyes + smile, and clap motion lines (shown at the payoff)
+        const hs = NK.el("div", `happy happy${grp}`, "happy", { left: `${cx - w / 2}px`, top: `${y}px`, width: `${w}px`, height: `${h}px` },
+          `<svg viewBox="0 0 100 100" width="100%" height="100%"><g fill="none" stroke="#0d2b4f" stroke-width="8" stroke-linecap="round">
+            <path d="M22 44 Q31 30 40 44"/><path d="M60 44 Q69 30 78 44"/><path d="M36 62 Q50 78 64 62"/></g>
+            <circle cx="22" cy="58" r="7" fill="#ff8fbf" opacity="0.8"/><circle cx="78" cy="58" r="7" fill="#ff8fbf" opacity="0.8"/></svg>`);
+        const cw = w * 2.0;
+        const cl = NK.el("div", `claps clap${grp}`, "happy", { left: `${cx - cw / 2}px`, top: `${y - w * 0.45}px`, width: `${cw}px`, height: `${w * 0.6}px` },
+          `<svg viewBox="0 0 200 60" width="100%" height="100%"><g fill="none" stroke-linecap="round">
+            <g stroke="#0d2b4f" stroke-width="13"><path d="M30 50 L10 36 M46 40 L36 14 M66 36 L66 8"/><path d="M170 50 L190 36 M154 40 L164 14 M134 36 L134 8"/></g>
+            <g stroke="#ffd23f" stroke-width="6"><path d="M30 50 L10 36 M46 40 L36 14 M66 36 L66 8"/><path d="M170 50 L190 36 M154 40 L164 14 M134 36 L134 8"/></g></g></svg>`);
+        gsap.set([hs, cl], { opacity: 0, transformOrigin: "50% 100%" });
+        k++;
+      }));
+
+      // dry-mouth dust puffs from the beak
+      const PUFF = `<svg viewBox="0 0 96 64" width="100%" height="100%"><path d="M20 52 A16 16 0 0 1 18 22 A18 18 0 0 1 48 12 A18 18 0 0 1 80 24 A15 15 0 0 1 78 52 Z" fill="#b3a690" stroke="#4a4238" stroke-width="5" stroke-linejoin="round"/></svg>`;
+      const puff1 = NK.el("div", "puff", "puffs", { left: `${beak[0] - 40}px`, top: `${beak[1] - 30}px` }, PUFF);
+      const puff2 = NK.el("div", "puff", "puffs", { left: `${beak[0] - 40}px`, top: `${beak[1] - 30}px` }, PUFF);
+      const mint = NK.mint("stage");
+
+      gsap.set([puff1, puff2, "#dotsay", "#screenlit"], { opacity: 0 });
+      gsap.set("#pulse", { transformOrigin: "495px 1000px" });
+      gsap.set(".eye", { opacity: 0, scaleY: 0.08 });
+      gsap.set(".pupil", { transformOrigin: "50% 50%" });
+      gsap.set(".bar", { transformOrigin: "50% 100%" });
+      gsap.set(bottle, { y: 200, opacity: 0 });
+      gsap.set("#stage", { scale: 1.32, transformOrigin: "495px 1000px" });
+
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
+
+      // 0 – 0.9  HOOK: spotlight slams on, the camera punches in on Noki, then the dark fills with eyes
+      NK.flash(tl, "#flash", 0, 0.42);
+      tl.to("#stage", { scale: 1.55, duration: 0.14, ease: "power4.out" }, 0);
+      tl.fromTo("#cone", { opacity: 1 }, { opacity: 0.45, duration: 0.04, immediateRender: false }, 0.08);
+      tl.to("#cone", { opacity: 1, duration: 0.05 }, 0.13);
+      NK.shake(tl, "#cast", 0.06, 6, 12, 0.045);
+      tl.to("#stage", { scale: 1, duration: 0.42, ease: "power3.inOut" }, 0.45);
+      tl.to(".eye", { opacity: 1, scaleY: 1, duration: 0.1, ease: "back.out(2)", stagger: { each: 0.006, from: "center" } }, 0.68);
+      tl.fromTo(noki.box, { y: 0 }, { y: -26, duration: 0.08, yoyo: true, repeat: 1, ease: "sine.out", immediateRender: false }, 0.82);
+      // projector flickers on
+      tl.set("#screenlit", { opacity: 0.7 }, 0.9);
+      tl.set("#screenlit", { opacity: 0.15 }, 0.95);
+      tl.to("#screenlit", { opacity: 1, duration: 0.08 }, 1.0);
+
+      // 0.9 – 4.4  heartbeat: the room pulses on every thump
+      [0.9, 1.12, 1.7, 1.92, 2.5, 2.72, 3.3, 3.52, 4.1, 4.32].forEach((t, i) => {
+        const a = 0.016 + i * 0.0035;
+        tl.to("#pulse", { scale: 1 + a, duration: 0.06, ease: "power2.out" }, t);
+        tl.to("#pulse", { scale: 1, duration: 0.15, ease: "power2.in" }, t + 0.06);
+        tl.fromTo("#vig", { opacity: 0.35 + i * 0.05 }, { opacity: 0, duration: 0.2, immediateRender: false }, t);
+      });
+
+      // the crowd stares: every eye goes wide
+      tl.to(".eye", { scale: 1.35, duration: 0.18, ease: "back.out(3)" }, 1.05);
+      tl.to(".pupil", { scale: 0.55, duration: 0.18 }, 1.05);
+
+      // 1.3 – 3.0  the camera pushes in on his face, the room darkens around him.
+      // He opens his beak: dry tongue, a tiny dust puff and a tiny "..." Then the parched peak.
+      tl.to("#stage", { scale: 1.7, duration: 0.35, ease: "power3.out" }, 1.3);
+      tl.to("#focus", { autoAlpha: 0.72, duration: 0.35 }, 1.3);
+      tl.to("#slide", { autoAlpha: 0, duration: 0.2 }, 1.3);
+      NK.pose(tl, noki, "dry-mouth", 1.4);
+      tl.fromTo(puff1, { opacity: 1, scale: 0.25, x: 0, y: 0 }, { opacity: 1, scale: 1.15, x: 250, y: 40, duration: 0.7, ease: "power2.out", immediateRender: false }, 1.6);
+      tl.to(puff1, { opacity: 0, duration: 0.25 }, 2.25);
+      NK.say(tl, "#dotsay", 1.9, 1.05, "15% 100%");
+      NK.pose(tl, noki, "parched", 2.45);
+      NK.shake(tl, "#cast", 2.45, 6, 6, 0.045);
+      tl.fromTo(puff2, { opacity: 1, scale: 0.15, x: 0, y: 0 }, { opacity: 1, scale: 0.7, x: 230, y: 40, duration: 0.5, ease: "power2.out", immediateRender: false }, 2.55);
+      tl.to(puff2, { opacity: 0, duration: 0.2 }, 2.9);
+      tl.to("#stage", { scale: 1, duration: 0.35, ease: "power3.inOut" }, 3.0);
+      tl.to("#focus", { autoAlpha: 0, duration: 0.35 }, 3.0);
+      tl.to("#slide", { autoAlpha: 1, duration: 0.2 }, 3.32);
+
+      // pulled back: the eyes blink in unison, then squint harder as the crowd leans in
+      tl.to(".eye", { scaleY: 0.1, duration: 0.06, ease: "none" }, 3.35);
+      tl.to(".eye", { scaleY: 1.35, duration: 0.08, ease: "none" }, 3.41);
+      tl.to(".eye", { scaleX: 1.5, scaleY: 0.42, duration: 0.16, ease: "power3.out" }, 3.65);
+      tl.to(["#crowd", "#eyes"], { y: -14, duration: 0.5, ease: "sine.inOut" }, 3.65);
+
+      // 4.5 – 5.05  he ducks, sneaks a bottle up from behind the podium, a mint flips into his beak
+      tl.to(noki.box, { y: 34, duration: 0.1, ease: "power2.out" }, 4.5);
+      tl.set(bottle, { opacity: 1 }, 4.6);
+      tl.to(bottle, { y: 0, duration: 0.18, ease: "back.out(1.7)" }, 4.6);
+      tl.to(noki.box, { y: 0, duration: 0.14, ease: "back.out(2)" }, 4.72);
+      NK.sparkleIn(tl, sparks, 4.66, 0.45);
+      NK.mintArc(tl, mint, [710, 915], beak, 4.72, 820, 0.33);
+
+      // 5.1  WOW: fizz burst like a mic drop, house lights up, the eyes turn into a clapping crowd
+      NK.flash(tl, "#flash", 5.1);
+      NK.raysOn(tl, rays, 5.1, 1.9);
+      NK.burst(tl, fizzBubbles, 5.12, 1.7);
+      NK.pose(tl, noki, "laugh", 5.1);
+      tl.to("#dark", { opacity: 0, duration: 0.35, ease: "power1.out" }, 5.1);
+      tl.to("#cone", { opacity: 0, duration: 0.3 }, 5.1);
+      tl.to("#vig", { opacity: 0, duration: 0.1 }, 5.1);
+      tl.to(".eye", { opacity: 0, duration: 0.08 }, 5.1);
+      tl.to(["#crowd", "#eyes"], { y: 0, duration: 0.25, ease: "back.out(2)" }, 5.1);
+      tl.fromTo(".happy", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.5)", stagger: 0.01, immediateRender: false }, 5.14);
+      tl.to("#bar1", { scaleY: 2.9, duration: 0.35, ease: "back.out(2)" }, 5.25);
+      tl.to("#bar2", { scaleY: 1.95, duration: 0.35, ease: "back.out(2)" }, 5.3);
+      tl.to("#bar3", { scaleY: 2.5, duration: 0.35, ease: "back.out(2)" }, 5.35);
+      tl.to("#pie", { rotation: 360, duration: 0.6, ease: "power2.out" }, 5.25);
+      NK.hop(tl, noki, 5.35, 60, 2);
+      // clapping: two groups alternate, heads bob with every clap
+      for (let i = 0; i < 22; i++) {
+        const t = 5.2 + i * 0.16, g = i % 2 ? "B" : "A";
+        tl.fromTo(`.clap${g}`, { opacity: 1, scale: 0.65 }, { opacity: 0, scale: 1.15, duration: 0.15, ease: "power1.out", immediateRender: false }, t);
+        tl.fromTo([`.mem${g}`, `.happy${g}`], { y: -8 }, { y: 0, duration: 0.15, ease: "power1.in", immediateRender: false }, t);
+      }
+
+      // 7.3 – 9  payoff hold: the logo lands on the slide
+      tl.to("#slide", { autoAlpha: 0, duration: 0.2 }, 7.15);
+      NK.pose(tl, noki, "wave", 7.3);
+      NK.endTag(tl, 7.35);
+      NK.wiggle(tl, noki.box, 7.5, 6, 4, 0.2);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

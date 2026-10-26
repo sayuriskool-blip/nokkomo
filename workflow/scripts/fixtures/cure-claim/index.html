@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- NEGATIVE FIXTURE for brand_check.py (not a real video).
+     Expected errors: banned_word "cures" (caption), banned_word "smoke" (speech bubble made in script),
+     caption_not_at_start (first caption starts at 0.6 s). Everything else follows the rules. -->
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>fixture: cure claim</title>
+    <link rel="stylesheet" href="../../../../noki-shorts/_shared/lib/noki.css" />
+    <script src="../../../../noki-shorts/_shared/lib/gsap.min.js"></script>
+    <script src="../../../../noki-shorts/_shared/lib/noki.js"></script>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+      <div id="scene" class="clip layer" data-start="0" data-duration="9" data-track-index="0">
+        <div id="stage" class="layer">
+          <img id="n-dry" class="pose" src="../../../../Noki kit for Sayuri (Nokkomo University)/poses/noki-dry-mouth.png" alt="" style="left:250px;top:700px;width:580px" />
+          <img id="n-laugh" class="pose" src="../../../../Noki kit for Sayuri (Nokkomo University)/poses/noki-laugh.png" alt="" style="left:250px;top:700px;width:520px" />
+          <div class="bottle" style="left:120px;top:1050px;width:130px;height:228px"><img src="../../../../noki-shorts/_shared/brand/bottle-lemon.png" alt="Nokkomo lemon bottle" /></div>
+          <div id="bubble"></div>
+        </div>
+      </div>
+
+      <!-- the hook caption starts late (0.6 s) and makes a health claim -->
+      <div id="cap1" class="clip cap" data-start="0.6" data-duration="4.5" data-track-index="1">this mint<br>cures dry mouth</div>
+      <div id="cap2" class="clip cap" data-start="5.1" data-duration="2.2" data-track-index="1">mouth: watered</div>
+      <div id="cap3" class="clip cap" data-start="7.3" data-duration="1.7" data-track-index="1">dry mouth? not today.</div>
+      <div id="endtag" class="clip layer" data-start="7.3" data-duration="1.7" data-track-index="2">
+        <img id="logo" src="../../../../noki-shorts/_shared/brand/nokkomo-logo.png" alt="Nokkomo, Mouth Watering Mints" />
+        <div id="handle">@nokkomomints · nokkomomints.com</div>
+      </div>
+      <audio id="a-music" src="../../../../noki-shorts/_shared/audio/music-gym.wav" data-start="0" data-duration="9" data-track-index="10"></audio>
+    </div>
+
+    <script>
+      // a speech bubble created in code: its text must be checked too
+      const say = NK.el("div", "say", "bubble", { left: "560px", top: "720px" }, "smoke break?");
+      gsap.set("#n-laugh", { opacity: 0 });
+      const tl = gsap.timeline({ paused: true });
+      NK.say(tl, say, 1.0, 1.2);
+      tl.set("#n-dry", { opacity: 0 }, 5.1);
+      tl.set("#n-laugh", { opacity: 1 }, 5.1);
+      NK.endTag(tl, 7.35);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
