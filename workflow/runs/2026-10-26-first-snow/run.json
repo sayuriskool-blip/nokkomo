@@ -1,0 +1,286 @@
+{
+  "id": "2026-10-26-first-snow",
+  "created": "2026-10-26T03:35:11",
+  "mode": "auto",
+  "status": "checked",
+  "title": "First snow",
+  "idea": {
+    "title": "First snow",
+    "slug": "first-snow",
+    "style": "asmr",
+    "end_tag": false,
+    "caption": "walking through the first snow of the year:",
+    "beats": [
+      "0.0 Hook: close on Noki's feet stepping into fresh, untouched snow; a crisp crunch and a perfect footprint with every step from the first frame",
+      "0.3-4.6 The crunches settle into a rhythm, alternating left and right in stereo; Grandpa follows, stepping exactly into Noki's prints so the crunches double in sync. The cold air dries their mouths (Noki tired then dry-mouth with a push-in on his tongue, Grandpa dry-mouth); little breath puffs",
+      "4.6-5.05 Noki holds up the Passion Fruit bottle; a mint flips into each beak",
+      "5.1 Wow: fizz bubbles burst out and freeze into sparkling snowflakes that drift down, each landing with a tiny crisp tick; both laugh",
+      "7.3-9 Hold: two perfectly matched footprint trails across the untouched snow"
+    ],
+    "who": "the friend who drags you outside for the first snow",
+    "flavor": "passionfruit",
+    "characters": [
+      "noki",
+      "grandpa"
+    ],
+    "wow_caption": "mouths: watered 💧",
+    "payoff_caption": "snow day: unlocked ❄️",
+    "music_mood": "asmr"
+  },
+  "project": "videos/noki-shorts/10-first-snow",
+  "video": "videos/noki-shorts/10-first-snow/renders/10-first-snow.mp4",
+  "check": {
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "visual": "caption always clear; footprints/crunch walk reads; dry-mouth close-ups read; bubbles-to-snowflakes wow; NOKKOMO label readable in the final wide hold",
+    "facts": {
+      "checker_version": "1.0.0",
+      "checked_at": "2026-10-26T04:02:56-07:00",
+      "project": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\10-first-snow",
+      "video_path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\10-first-snow\\renders\\10-first-snow.mp4",
+      "video": {
+        "path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\10-first-snow\\renders\\10-first-snow.mp4",
+        "size_bytes": 8252441,
+        "width": 1080,
+        "height": 1920,
+        "fps": 60.0,
+        "duration": 9.0,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio_streams": 1,
+        "audio_codec": "aac",
+        "audio_max_volume_db": -1.9
+      },
+      "composition_facts": {
+        "files": [
+          "index.html"
+        ],
+        "composition": {
+          "id": "main",
+          "width": 1080.0,
+          "height": 1920.0,
+          "duration": 9.0
+        },
+        "captions": [
+          {
+            "id": "cap1",
+            "start": 0.0,
+            "duration": 5.1,
+            "top": 236.0,
+            "text": "walking through the first snow of the year:",
+            "file": "index.html"
+          },
+          {
+            "id": "cap2",
+            "start": 5.1,
+            "duration": 2.2,
+            "top": 240.0,
+            "text": "mouths: watered 💧",
+            "file": "index.html"
+          },
+          {
+            "id": "cap3",
+            "start": 7.3,
+            "duration": 1.7,
+            "top": 240.0,
+            "text": "snow day: unlocked ❄️",
+            "file": "index.html"
+          }
+        ],
+        "poses": [
+          "grandpa-dry-mouth",
+          "grandpa-front",
+          "grandpa-laugh",
+          "grandpa-side",
+          "noki-dry-mouth",
+          "noki-laugh",
+          "noki-side",
+          "noki-tired",
+          "noki-wave"
+        ],
+        "characters": [
+          "grandpa",
+          "noki"
+        ],
+        "bottle_flavors": [
+          "passionfruit"
+        ],
+        "end_tag": false,
+        "text_items": 5,
+        "visible_text": [
+          "mouths: watered 💧",
+          "snow day: unlocked ❄️",
+          "walking through the first snow of the year:"
+        ],
+        "sleep_wording": false,
+        "handle_on_screen": false
+      },
+      "hyperframes": {
+        "ran": true,
+        "exit_code": 0,
+        "ok": true,
+        "errors": 0,
+        "warnings": 3,
+        "sections": {
+          "lint": {
+            "errors": 0,
+            "warnings": 2
+          },
+          "runtime": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "layout": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "motion": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "contrast": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "craft": {
+            "errors": 0,
+            "warnings": 1
+          }
+        },
+        "version": "0.8.185",
+        "report": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\10-first-snow\\.hyperframes\\artifacts\\checks\\8b033c88-c284-4c5f-89eb-2011e274c18f.json",
+        "error_findings": []
+      }
+    }
+  },
+  "revisions": [],
+  "doc": {
+    "plot": [
+      "ASMR style, no music: the whole short is built on the sound of fresh snow. It opens close on Noki's feet as he steps into untouched snow, and every footfall lands a crisp crunch and a perfect three-toed footprint, left foot and right foot panning left and right. The camera pulls back to show Grandpa following three prints behind, stepping exactly into Noki's footprints a beat later, so the crunches double into a speeding-up crunch-crunch rhythm and each print becomes a print inside a print. Little cold breath puffs drift from their beaks.",
+      "The cold air dries them out. They stop and turn to camera; the camera pushes in on Noki's tired face as his cracked dry tongue pops out, then on Grandpa's. Noki holds up the Passion Fruit bottle, gives it a rattle, and a white mint flips into each beak. Wow: fizz bubbles burst from both beaks into two mirror-image clusters, pop one by one with rising plips, freeze into sparkling snowflakes and drift down, each landing on the snow with a tiny tick, while both laugh and the bottle plants itself in the snow. The short ends wide on their perfectly matched footprint trail as one last glint runs along it."
+    ],
+    "rows": [
+      [
+        "0-0.45s",
+        "Hook: close on Noki's feet. He lands in untouched snow: first crunch, a footprint stamps in under him, snow grains spray",
+        "walking through the first snow of the year:",
+        "crisp snow crunch (left)",
+        0.05
+      ],
+      [
+        "0.45-0.9s",
+        "Close-up follows him print to print; a cold breath puff drifts from his beak",
+        "walking through the first snow of the year:",
+        "crunch (right), crunch (left), soft breath",
+        0.6
+      ],
+      [
+        "0.9-1.5s",
+        "Camera pulls back: Grandpa is right behind, stepping exactly into Noki's prints",
+        "walking through the first snow of the year:",
+        "crunch, then Grandpa's deeper crunch joins at 1.41 s",
+        1.45
+      ],
+      [
+        "1.5-2.95s",
+        "Both waddle in sync: every Noki step is followed a beat later by Grandpa landing exactly in one of Noki's earlier prints, which stamps a bigger print neatly around it",
+        "walking through the first snow of the year:",
+        "crunch-crunch pairs ping-ponging left/right, speeding up and rising in pitch; breath puffs",
+        2.2
+      ],
+      [
+        "2.95-3.15s",
+        "They stop and turn to camera: Noki looks tired, Grandpa turns front",
+        "walking through the first snow of the year:",
+        "two small shuffle crunches",
+        3.12
+      ],
+      [
+        "3.15-3.9s",
+        "Push-in on Noki: his dry, cracked tongue pops out (sweat drop)",
+        "walking through the first snow of the year:",
+        "tiny dry crackle",
+        3.6
+      ],
+      [
+        "3.9-4.28s",
+        "Quick pan to Grandpa: dry-mouth face, tongue out",
+        "walking through the first snow of the year:",
+        "tiny dry crackle",
+        4.2
+      ],
+      [
+        "4.28-4.6s",
+        "Pull back to both; Noki holds up the Passion Fruit bottle and gives it a shake",
+        "walking through the first snow of the year:",
+        "mints rattling in the bottle",
+        4.56
+      ],
+      [
+        "4.6-5.05s",
+        "A white mint flips into Noki's beak, then one into Grandpa's",
+        "walking through the first snow of the year:",
+        "mint tick out of the bottle, tick as each lands in a beak (right, then left)",
+        4.9
+      ],
+      [
+        "5.1-5.4s",
+        "Wow: soft flash and rays, both laugh, fizz bubbles burst from both beaks into two mirror-image clusters; the bottle plants itself in the snow",
+        "mouths: watered 💧",
+        "fizz crackle swell, soft crunch as the bottle lands",
+        5.3
+      ],
+      [
+        "5.4-7.3s",
+        "The bubbles pop one by one (bottom row to top, left/right) and freeze into six-point snowflakes that drift down and land on the snow with a glint",
+        "mouths: watered 💧",
+        "rising-pitch bubble plips with a glassy freeze shimmer, then tiny high ticks as each flake lands",
+        6.5
+      ],
+      [
+        "7.3-9.0s",
+        "Hold, wide: both still laughing next to the planted bottle, their perfectly matched footprint trail across the untouched snow; one last glint runs along the prints",
+        "snow day: unlocked ❄️",
+        "quiet fizz tail, soft breeze, faint glint ticks along the trail",
+        8.5
+      ]
+    ],
+    "music": "No music (ASMR style): only a very quiet airy pad under the sound effects, about a tenth of their level.",
+    "sfx": "All synthesized in code (tools/make-audio.mjs with the shared ASMR kit) and placed at the exact animation times: fresh-snow crunches for every footstep (Noki lighter and crisper, Grandpa deeper, panned by left/right foot and rising slightly in pitch as the walk speeds up), soft breath puffs, shuffle crunches for the turn, tiny dry crackles for the dry tongues, mints rattling in the bottle, ceramic ticks for the mints leaving the bottle and landing in each beak, a fizz crackle swell, rising-pitch bubble plips with a glassy freeze shimmer, tiny high ticks as each snowflake lands, a soft crunch for the bottle planting in the snow, a quiet breeze and faint glint ticks in the hold.",
+    "poses": "Noki: side (walking, mirrored to walk left to right), tired, dry-mouth, wave (holding the bottle), laugh. Grandpa: side (walking, mirrored), front, dry-mouth, laugh."
+  },
+  "delivered": {
+    "folder_name": "10-26 first snow video",
+    "onedrive": "C:/Users/PC/OneDrive/Nokkomo/brand/noki-kit/Sayuri_s work (drop your ideas and videos here)/10-26 first snow video",
+    "drive_folder_id": "1UiB-fNUHdZBU_udvnNGP8YjKi-ZhhmxC"
+  },
+  "post": null,
+  "log": [
+    {
+      "at": "2026-10-26T03:35:11",
+      "msg": "created (auto mode)"
+    },
+    {
+      "at": "2026-10-26T03:35:11",
+      "msg": "status -> approved: auto mode: picked for the ASMR batch"
+    },
+    {
+      "at": "2026-10-26T03:36:01",
+      "msg": "status -> building"
+    },
+    {
+      "at": "2026-10-26T04:03:33",
+      "msg": "status -> checked: brand check PASS (--no-end-tag) + visual review OK"
+    },
+    {
+      "at": "2026-10-26T04:18:31",
+      "msg": "Drive folder created; upload pending: Chrome not signed in to sschey@usc.edu"
+    },
+    {
+      "at": "2026-10-26T04:18:31",
+      "msg": "not posted: ready to post from phone (posting is manual)"
+    }
+  ],
+  "updated": "2026-10-26T04:18:31"
+}

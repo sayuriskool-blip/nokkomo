@@ -1,0 +1,283 @@
+{
+  "id": "2026-10-26-grandma-s-mint-jar",
+  "created": "2026-10-26T03:35:11",
+  "mode": "auto",
+  "status": "checked",
+  "title": "Grandma's mint jar",
+  "idea": {
+    "title": "Grandma's mint jar",
+    "slug": "grandmas-mint-jar",
+    "style": "asmr",
+    "end_tag": false,
+    "caption": "the sound of grandma refilling the mint jar:",
+    "beats": [
+      "0.0 Hook: close-up, white mints already pouring from the Watermelon bottle into an empty glass jar, glassy tinks and ticks from the first frame",
+      "0.3-4.6 The jar fills layer by layer while the pour's pitch rises; mints settle in neat rows; the last mint lands exactly level with the brim (tiny chime) and Grandma twists the lid shut (click-click-click-thunk). Grandpa, dozing in his armchair, wakes at the sound with a dry mouth (push-in on his face)",
+      "4.6-5.05 Grandma flicks one mint across the room into Grandpa's beak",
+      "5.1 Wow: fizz crackle; bubbles rise from Grandpa and pop one by one in a rising scale; Grandpa laughs",
+      "7.3-9 Hold on the jar, perfectly full to the brim, Grandma proud"
+    ],
+    "who": "your grandma, or the friend who always has snacks",
+    "flavor": "watermelon",
+    "characters": [
+      "grandma",
+      "grandpa"
+    ],
+    "wow_caption": "mouth: watered 💧",
+    "payoff_caption": "grandma always has one",
+    "music_mood": "asmr"
+  },
+  "project": "videos/noki-shorts/11-grandmas-mint-jar",
+  "video": "videos/noki-shorts/11-grandmas-mint-jar/renders/11-grandmas-mint-jar.mp4",
+  "check": {
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "visual": "caption always clear; jar fills in neat rows; NOKKOMO label readable; Grandpa dry-mouth close-up reads; nothing in bottom fifth",
+    "facts": {
+      "checker_version": "1.0.0",
+      "checked_at": "2026-10-26T04:02:46-07:00",
+      "project": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\11-grandmas-mint-jar",
+      "video_path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\11-grandmas-mint-jar\\renders\\11-grandmas-mint-jar.mp4",
+      "video": {
+        "path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\11-grandmas-mint-jar\\renders\\11-grandmas-mint-jar.mp4",
+        "size_bytes": 9047554,
+        "width": 1080,
+        "height": 1920,
+        "fps": 60.0,
+        "duration": 9.0,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio_streams": 1,
+        "audio_codec": "aac",
+        "audio_max_volume_db": -2.1
+      },
+      "composition_facts": {
+        "files": [
+          "index.html"
+        ],
+        "composition": {
+          "id": "main",
+          "width": 1080.0,
+          "height": 1920.0,
+          "duration": 9.0
+        },
+        "captions": [
+          {
+            "id": "cap1",
+            "start": 0.0,
+            "duration": 5.1,
+            "top": 240.0,
+            "text": "the sound of grandma refilling the mint jar:",
+            "file": "index.html"
+          },
+          {
+            "id": "cap2",
+            "start": 5.1,
+            "duration": 2.2,
+            "top": 240.0,
+            "text": "mouth: watered 💧",
+            "file": "index.html"
+          },
+          {
+            "id": "cap3",
+            "start": 7.3,
+            "duration": 1.7,
+            "top": 240.0,
+            "text": "grandma always has one",
+            "file": "index.html"
+          }
+        ],
+        "poses": [
+          "grandma-front",
+          "grandma-laugh",
+          "grandpa-asleep",
+          "grandpa-dry-mouth",
+          "grandpa-laugh"
+        ],
+        "characters": [
+          "grandma",
+          "grandpa"
+        ],
+        "bottle_flavors": [
+          "watermelon"
+        ],
+        "end_tag": false,
+        "text_items": 7,
+        "visible_text": [
+          "grandma always has one",
+          "mouth: watered 💧",
+          "the sound of grandma refilling the mint jar:"
+        ],
+        "sleep_wording": false,
+        "handle_on_screen": false
+      },
+      "hyperframes": {
+        "ran": true,
+        "exit_code": 0,
+        "ok": true,
+        "errors": 0,
+        "warnings": 3,
+        "sections": {
+          "lint": {
+            "errors": 0,
+            "warnings": 2
+          },
+          "runtime": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "layout": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "motion": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "contrast": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "craft": {
+            "errors": 0,
+            "warnings": 1
+          }
+        },
+        "version": "0.8.185",
+        "report": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\11-grandmas-mint-jar\\.hyperframes\\artifacts\\checks\\afe6b235-b52a-43b2-9c96-eb97088bf8d6.json",
+        "error_findings": []
+      }
+    }
+  },
+  "revisions": [],
+  "doc": {
+    "plot": [
+      "An extreme close-up in Grandma's cozy living room: white mints are already pouring from her ceramic scoop into an empty glass jar. Every mint lands with its own crisp tick, row after neat row, while the jar's 'filling up' tone rises in pitch. The Watermelon bottle stands beside the jar. One last tap of the scoop, and the final mint drops alone and lands dead centre, exactly level with the brim (tiny chime). The lid comes down and twists shut: click-click-click... thunk.",
+      "The camera pulls back. Grandpa, dozing in his armchair, jolts awake at the thunk with a cracked dry tongue, and the camera pushes in on his face. Grandma leans over and flicks one mint across the room straight into his beak. Fizz: he laughs, and bubbles float up beside him and pop one by one, each a step higher, like a little scale. The video ends on the jar, full to the brim, with Grandma beaming proudly. There is no end tag; the bottle is the only branding."
+    ],
+    "rows": [
+      [
+        "0-0.6s",
+        "Hook: extreme close-up. White mints already pouring from Grandma's ceramic scoop into an empty glass jar; the first row lands on the glass floor",
+        "the sound of grandma refilling the mint jar:",
+        "glassy tinks + ceramic ticks, one per landing; soft rattle in the scoop",
+        0.3
+      ],
+      [
+        "0.6-1.5s",
+        "The jar fills row by row in neat, offset layers; the landing point sweeps left and right; the Watermelon bottle stands beside the jar",
+        "caption only",
+        "a tick for every mint, panning left/right with it; rising 'filling up' resonance",
+        1.2
+      ],
+      [
+        "1.5-2.4s",
+        "The pour speeds up, the pile climbs toward the brim, the scoop empties",
+        "caption only",
+        "ticks get faster and higher; resonance keeps rising",
+        2.0
+      ],
+      [
+        "2.4-2.62s",
+        "The scoop gives one tap; the last mint drops alone and lands dead centre, level with the brim; three little sparkles",
+        "caption only",
+        "scoop tap, crisp tick, tiny chime",
+        2.7
+      ],
+      [
+        "2.64-2.9s",
+        "The scoop slides away and the pink lid drops onto the jar",
+        "caption only",
+        "soft swish, glass tink as the lid touches the rim",
+        2.84
+      ],
+      [
+        "2.95-3.37s",
+        "The lid twists shut: its ridges slide one notch per click, then it seats and the jar gives a tiny squash",
+        "caption only",
+        "6 ratchet clicks, then the thunk",
+        3.2
+      ],
+      [
+        "3.39-3.8s",
+        "The camera pulls back to the room: Grandma by the side table with its lace doily, Grandpa dozing in his pink armchair (Z bubble)",
+        "caption only",
+        "near-silence, very quiet room pad",
+        3.7
+      ],
+      [
+        "3.8-4.38s",
+        "The thunk wakes Grandpa with a dry mouth; the camera pushes in on his cracked dry tongue and sweat drop; two dusty puffs",
+        "caption only",
+        "cushion rustle, two dry crackles",
+        4.2
+      ],
+      [
+        "4.38-5.03s",
+        "Pull back: Grandma leans, sets a mint on the doily and flicks it across the room into Grandpa's open beak",
+        "caption only",
+        "tick on the doily, flick tick, soft swish, 'tk' as it lands",
+        4.8
+      ],
+      [
+        "5.1-5.6s",
+        "WOW: Grandpa laughs; soft rays; a fizz of tiny bubbles out of his beak; the camera eases in",
+        "mouth: watered 💧",
+        "fizz crackle swell",
+        5.3
+      ],
+      [
+        "5.28-6.4s",
+        "Bubbles float up beside him one by one and pop, each a step higher: a rising scale",
+        "mouth: watered 💧",
+        "9 bubble plips climbing a pentatonic scale over the fizz",
+        5.9
+      ],
+      [
+        "6.9-9s",
+        "The camera glides to Grandma and the jar: full to the brim, lid on, a glint sweeps the glass; Grandma laughs proudly; last little bubbles drift by",
+        "grandma always has one",
+        "quiet fizz tail, soft glass tink and bell on the glint",
+        8.0
+      ]
+    ],
+    "music": "No music track. The whole soundtrack is an ASMR mix built in code (tools/make-audio.mjs with the shared asmr.mjs sound kit), timed to the exact frames of the picture, with only a very quiet soft pad under the room shots (about a tenth of the ASMR level).",
+    "sfx": "82 mint landings (glassy tinks on the jar floor, then ceramic ticks rising in pitch and panning with each mint), a rising 'jar filling up' resonance, soft scoop rattles, scoop tap, tiny chime on the last mint, glass tink as the lid meets the rim, 6 lid ratchet clicks and a thunk, cushion rustle, dry crackles, flick tick and soft swish, the 'tk' of the mint landing in Grandpa's beak, a fizz crackle swell, 9 bubble plips in a rising scale, a quiet fizz tail, a glint tink with a soft bell",
+    "poses": "Grandma: front, laugh. Grandpa: asleep (only while he is dozing), dry-mouth, laugh. No Noki in this one.",
+    "format": "vertical 1080×1920 · 60 fps · 9.0 s · ASMR sound mix, no music, no end tag"
+  },
+  "delivered": {
+    "folder_name": "10-26 grandmas mint jar video",
+    "onedrive": "C:/Users/PC/OneDrive/Nokkomo/brand/noki-kit/Sayuri_s work (drop your ideas and videos here)/10-26 grandmas mint jar video",
+    "drive_folder_id": "12KBxysoK8uJKJ4jX0FAotmxVXKulx1Gq"
+  },
+  "post": null,
+  "log": [
+    {
+      "at": "2026-10-26T03:35:11",
+      "msg": "created (auto mode)"
+    },
+    {
+      "at": "2026-10-26T03:35:11",
+      "msg": "status -> approved: auto mode: picked for the ASMR batch"
+    },
+    {
+      "at": "2026-10-26T03:36:01",
+      "msg": "status -> building"
+    },
+    {
+      "at": "2026-10-26T04:03:33",
+      "msg": "status -> checked: brand check PASS (--no-end-tag) + visual review OK"
+    },
+    {
+      "at": "2026-10-26T04:18:31",
+      "msg": "Drive folder created; upload pending: Chrome not signed in to sschey@usc.edu"
+    },
+    {
+      "at": "2026-10-26T04:18:31",
+      "msg": "not posted: ready to post from phone (posting is manual)"
+    }
+  ],
+  "updated": "2026-10-26T04:18:31"
+}

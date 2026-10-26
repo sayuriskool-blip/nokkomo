@@ -1002,7 +1002,7 @@ def _colors(value: str) -> list[tuple[int, int, int]]:
 
 
 # =================================================================== composition checks
-def check_composition(project: Path, report: Report, dump_text: bool = False) -> dict:
+def check_composition(project: Path, report: Report, dump_text: bool = False, end_tag: bool = True) -> dict:
     facts: dict = {}
     index = project / "index.html"
     if not index.is_file():
@@ -1175,8 +1175,12 @@ def check_composition(project: Path, report: Report, dump_text: bool = False) ->
             if n.tag == "svg" and re.search(r"bottle", n.id + " " + " ".join(n.classes), re.I) and not any(c.tag in ("image", "img") for c in n.walk()):
                 report.warn("bottle_drawn", f"{n.label()} looks like a drawn bottle; use the kit's bottle PNG")
 
-    # ---- logo + handle
-    if "nokkomo-logo.png" not in corpus_text:
+    # ---- logo + handle (skipped for ideas with "end_tag": false, the low-key "less obviously an ad" style)
+    facts["end_tag"] = end_tag
+    if not end_tag:
+        if "nokkomo-logo.png" in corpus_text or HANDLE in all_text.lower():
+            report.warn("end_tag_present", "the idea asks for no logo / handle, but the composition still shows one")
+    elif "nokkomo-logo.png" not in corpus_text:
         report.error("no_logo", "no end tag logo (assets/brand/nokkomo-logo.png) is used")
     else:
         f = _find_asset(project, docs, "nokkomo-logo.png", corpus_text)
@@ -1184,9 +1188,9 @@ def check_composition(project: Path, report: Report, dump_text: bool = False) ->
             report.error("logo_missing", "nokkomo-logo.png is referenced but the file is not in the project")
         elif BRAND_KIT_LOGO.is_file() and _md5(f) != _md5(BRAND_KIT_LOGO):
             report.warn("logo_differs", f"{os.path.relpath(f, project)} differs from the brand kit's 'nokkomo logo.png'")
-    if HANDLE not in all_text.lower():
+    if end_tag and HANDLE not in all_text.lower():
         report.error("no_handle", f"no '{HANDLE}' handle text on screen")
-    if SITE not in all_text.lower():
+    if end_tag and SITE not in all_text.lower():
         report.warn("no_site", f"'{SITE}' is not on screen")
     for m in re.finditer(r"@[A-Za-z0-9_.]{2,}", all_text):
         if m.group(0).lower().rstrip(".") != HANDLE:
@@ -1525,7 +1529,7 @@ def run(args, report: Report) -> tuple[Path, Path]:
         report.error("project_missing", f"project folder not found: {project}")
     report.facts["video"] = check_video(video, report)
     if project.is_dir():
-        comp = check_composition(project, report, dump_text=args.dump_text)
+        comp = check_composition(project, report, dump_text=args.dump_text, end_tag=not args.no_end_tag)
         report.facts["composition_facts"] = comp
         vd, cd = report.facts["video"].get("duration"), (comp.get("composition") or {}).get("duration")
         if vd and cd and abs(vd - cd) > 0.1:
@@ -1550,6 +1554,7 @@ def main(argv=None) -> int:
     ap.add_argument("project", help="HyperFrames project folder (contains index.html)")
     ap.add_argument("--video", required=True, help="rendered MP4 to check")
     ap.add_argument("--json", dest="json_out", help="write the JSON report here ('-' = stdout)")
+    ap.add_argument("--no-end-tag", action="store_true", help="the idea has \"end_tag\": false: don't require the logo / @handle end tag")
     ap.add_argument("--skip-hyperframes", action="store_true", help="do not run `hyperframes check`")
     ap.add_argument("--hyperframes-timeout", type=int, default=600, help="seconds to allow `hyperframes check` (default 600)")
     ap.add_argument("--dump-text", action="store_true", help="print every extracted text item to stderr (for tuning)")

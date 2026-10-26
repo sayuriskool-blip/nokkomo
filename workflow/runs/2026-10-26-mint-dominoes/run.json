@@ -1,0 +1,280 @@
+{
+  "id": "2026-10-26-mint-dominoes",
+  "created": "2026-10-26T03:35:11",
+  "mode": "auto",
+  "status": "checked",
+  "title": "Mint dominoes",
+  "idea": {
+    "title": "Mint dominoes",
+    "slug": "mint-dominoes",
+    "style": "asmr",
+    "end_tag": false,
+    "caption": "me lining up 200 mints instead of studying:",
+    "beats": [
+      "0.0 Hook: close-up of a long curving line of white oval mints standing on edge, already toppling like dominoes, with a crisp tk-tk-tk from the first frame",
+      "0.3-4.6 The chain accelerates; the ticks speed up, rise in pitch and pan left to right. The camera pulls back: the line snakes around open textbooks to Noki, up all night (tired, then dry-mouth with a push-in on his dry tongue)",
+      "4.6-5.05 The last mint taps the Lemon bottle, which tips; one mint flips out in an arc into Noki's beak",
+      "5.1 Wow: fizz crackle, bubbles popping one by one in a rising scale; Noki laughs",
+      "7.3-9 Hold on the finished pattern: every mint lying flat in one neat spiral, quiet fizz tail"
+    ],
+    "who": "your study buddy who procrastinates with you",
+    "flavor": "lemon",
+    "characters": [
+      "noki"
+    ],
+    "wow_caption": "mouth: watered 💧",
+    "payoff_caption": "10/10 would procrastinate again",
+    "music_mood": "asmr"
+  },
+  "project": "videos/noki-shorts/9-mint-dominoes",
+  "video": "videos/noki-shorts/9-mint-dominoes/renders/9-mint-dominoes-share.mp4",
+  "check": {
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "visual": "chain reads as white ovals; caption clear (briefly over a mint row ~1.5 s, still legible); dry-mouth push-in reads; NOKKOMO label readable; spiral hold",
+    "facts": {
+      "checker_version": "1.0.0",
+      "checked_at": "2026-10-26T04:16:53-07:00",
+      "project": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\9-mint-dominoes",
+      "video_path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\9-mint-dominoes\\renders\\9-mint-dominoes.mp4",
+      "video": {
+        "path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\9-mint-dominoes\\renders\\9-mint-dominoes.mp4",
+        "size_bytes": 10851419,
+        "width": 1080,
+        "height": 1920,
+        "fps": 60.0,
+        "duration": 9.0,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio_streams": 1,
+        "audio_codec": "aac",
+        "audio_max_volume_db": -1.1
+      },
+      "composition_facts": {
+        "files": [
+          "index.html"
+        ],
+        "composition": {
+          "id": "main",
+          "width": 1080.0,
+          "height": 1920.0,
+          "duration": 9.0
+        },
+        "captions": [
+          {
+            "id": "cap1",
+            "start": 0.0,
+            "duration": 5.1,
+            "top": 240.0,
+            "text": "me lining up 200 mints instead of studying:",
+            "file": "index.html"
+          },
+          {
+            "id": "cap2",
+            "start": 5.1,
+            "duration": 2.2,
+            "top": 240.0,
+            "text": "mouth: watered 💧",
+            "file": "index.html"
+          },
+          {
+            "id": "cap3",
+            "start": 7.3,
+            "duration": 1.7,
+            "top": 240.0,
+            "text": "10/10 would procrastinate again",
+            "file": "index.html"
+          }
+        ],
+        "poses": [
+          "noki-dry-mouth",
+          "noki-laugh",
+          "noki-parched",
+          "noki-tired"
+        ],
+        "characters": [
+          "noki"
+        ],
+        "bottle_flavors": [
+          "lemon"
+        ],
+        "end_tag": false,
+        "text_items": 4,
+        "visible_text": [
+          "10/10 would procrastinate again",
+          "me lining up 200 mints instead of studying:",
+          "mouth: watered 💧"
+        ],
+        "sleep_wording": false,
+        "handle_on_screen": false
+      },
+      "hyperframes": {
+        "ran": true,
+        "exit_code": 0,
+        "ok": true,
+        "errors": 0,
+        "warnings": 2,
+        "sections": {
+          "lint": {
+            "errors": 0,
+            "warnings": 1
+          },
+          "runtime": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "layout": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "motion": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "contrast": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "craft": {
+            "errors": 0,
+            "warnings": 1
+          }
+        },
+        "version": "0.8.185",
+        "report": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\9-mint-dominoes\\.hyperframes\\artifacts\\checks\\641e9d83-3ff5-41c4-b596-5aeb1cfd46d1.json",
+        "error_findings": []
+      }
+    }
+  },
+  "revisions": [],
+  "doc": {
+    "plot": [
+      "It's the middle of the night and Noki is supposed to be studying. Instead he has stood 54 white mints on their edges in one long line: a spiral that unwinds across the desk, snakes around his open textbooks and ends at a bottle of Lemon Nokkomo. The video opens close on the spiral with the chain already toppling, tk-tk-tk, and every mint that falls makes its own crisp tick.",
+      "The chain speeds up as the camera pulls back. Noki pops up from behind the desk looking wrecked, and his mouth dries out as the last mints race toward him. The final mint taps the Lemon bottle with a lower tock, the bottle rocks, and one white mint flips out of the cap into his beak. Fizz crackles, bubbles pop one by one in a rising scale and Noki laughs. It ends on the finished pattern, every mint lying flat in one neat spiral: 10/10 would procrastinate again."
+    ],
+    "rows": [
+      [
+        "0-1.05s",
+        "Hook: tight close-up (2.4x) on the spiral of white mints standing on edge; six are already down and the wave topples along the top of the loop",
+        "me lining up 200 mints instead of studying:",
+        "crisp ceramic ticks from 0.03 s, one per mint, about 6 a second, panned left",
+        0.2
+      ],
+      [
+        "1.05-2.3s",
+        "The camera pulls back as the wave unwinds out of the spiral and runs right along the front of the desk past a pencil",
+        "me lining up 200 mints instead of studying:",
+        "ticks speeding up and rising in pitch, moving from left to centre, soft settle clicks as mints lie flat",
+        1.5
+      ],
+      [
+        "2.3-2.85s",
+        "Wide reveal: night room (moon in the window, clock at 3 a.m., desk lamp). Noki slowly rises from behind the desk, tired, while the chain climbs the right side around the blue textbook",
+        "me lining up 200 mints instead of studying:",
+        "ticks panned right, about 10 a second",
+        2.7
+      ],
+      [
+        "2.85-3.55s",
+        "Noki sags; the wave turns the corner and runs left along the row of mints just in front of him",
+        "me lining up 200 mints instead of studying:",
+        "faster, higher ticks sweeping back toward centre",
+        3.2
+      ],
+      [
+        "3.6-4.0s",
+        "Dry-mouth beat: Noki's dry-mouth face (cracked dry tongue out, sweat drop) as the camera pushes in on his face; the chain keeps falling just below him",
+        "me lining up 200 mints instead of studying:",
+        "ticks at about 15 a second",
+        3.9
+      ],
+      [
+        "4.0-4.45s",
+        "The wave runs round the hairpin toward the bottle; peak: parched face (> < eyes, tongue out, sweating) with a little shake",
+        "me lining up 200 mints instead of studying:",
+        "rapid tick trill, every 0.05 s",
+        4.3
+      ],
+      [
+        "4.45-4.6s",
+        "The camera eases back; the last mint falls flat against the Lemon Nokkomo bottle, which tips and rocks",
+        "me lining up 200 mints instead of studying:",
+        "lower tock on the bottle at 4.6 s, mints rattling inside it",
+        4.6
+      ],
+      [
+        "4.66-5.05s",
+        "One plain white mint pops out of the cap and spins over Noki's forehead into his beak; the bottle settles back down",
+        "me lining up 200 mints instead of studying:",
+        "cap click, soft swish, bottle tapping back down, tiny tap in the beak",
+        4.9
+      ],
+      [
+        "5.1-5.35s",
+        "WOW: fizz. Noki laughs and hops, little fizz bubbles spray out sideways from his beak and ten bigger bubbles float out around his head",
+        "mouth: watered 💧",
+        "stereo soda-fizz crackle swell",
+        5.4
+      ],
+      [
+        "5.35-6.3s",
+        "The ten bubbles pop one by one, low to high, alternating left and right of his head",
+        "mouth: watered 💧",
+        "ten bubble plips in a rising A-minor pentatonic run, panned left/right with each bubble",
+        6.0
+      ],
+      [
+        "6.55-7.3s",
+        "The camera pulls back to the wide shot: every mint is lying flat",
+        "mouth: watered 💧",
+        "fizz fading",
+        7.0
+      ],
+      [
+        "7.3-9.0s",
+        "Payoff hold on the finished pattern: one neat spiral that snakes around the books to the bottle; Noki still laughing, tiny bubbles drifting out of his beak. No end tag",
+        "10/10 would procrastinate again",
+        "quiet fizz tail fading out",
+        8.3
+      ]
+    ],
+    "music": "No music (ASMR style). Only a very quiet A-minor pad, about a tenth of the ASMR level, under the sounds.",
+    "sfx": "All synthesized in code with the shared ASMR kit, placed at the exact frames of the picture: 47 ceramic mint ticks (accelerating from 0.16 s to 0.05 s apart, pitch rising from about 2.8 to 4.2 kHz, panned with each mint's position) plus a soft settle click as each mint lies flat; a lower tock on the Lemon bottle with mints rattling inside, the cap click, a soft swish of the flipping mint, a tiny tap in the beak; a stereo soda-fizz crackle swell; ten bubble plips in a rising pentatonic run; a quiet fizz tail.",
+    "poses": "Noki: tired (rises from behind the desk), dry-mouth (push-in), parched (peak), laugh (wow and hold). No end tag, logo or handle (ASMR style): the Lemon bottle's NOKKOMO label is the only branding.",
+    "format": "vertical 1080×1920 · 60 fps · 9.0 s · ASMR sound, no music"
+  },
+  "delivered": {
+    "folder_name": "10-26 mint dominoes video",
+    "onedrive": "C:/Users/PC/OneDrive/Nokkomo/brand/noki-kit/Sayuri_s work (drop your ideas and videos here)/10-26 mint dominoes video",
+    "drive_folder_id": "1j8lC8KjFxtYXjFgUbMIVLnH-EFsc0Nf2"
+  },
+  "post": null,
+  "log": [
+    {
+      "at": "2026-10-26T03:35:11",
+      "msg": "created (auto mode)"
+    },
+    {
+      "at": "2026-10-26T03:35:11",
+      "msg": "status -> approved: auto mode: picked for the ASMR batch"
+    },
+    {
+      "at": "2026-10-26T03:36:01",
+      "msg": "status -> building"
+    },
+    {
+      "at": "2026-10-26T04:17:17",
+      "msg": "status -> checked: brand check PASS (--no-end-tag) + visual review OK"
+    },
+    {
+      "at": "2026-10-26T04:18:31",
+      "msg": "Drive folder created; upload pending: Chrome not signed in to sschey@usc.edu"
+    },
+    {
+      "at": "2026-10-26T04:18:31",
+      "msg": "not posted: ready to post from phone (posting is manual)"
+    }
+  ],
+  "updated": "2026-10-26T04:18:31"
+}

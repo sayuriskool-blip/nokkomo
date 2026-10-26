@@ -10,10 +10,10 @@ Ignore the `CLAUDE.md` / `AGENTS.md` that `hyperframes init` puts in your folder
 - `videos\noki-shorts\1-8am-lecture\index.html`: a finished reference video (one character). `videos\noki-shorts\8-flavor-face-off\index.html`: three characters, multiple bottles, a camera pan. Copy their structure (head, scene/stage layers, captions, end tag, audio tags, timeline style).
 
 ## Your project already contains (in `assets/`)
-- `chars/` (kit pose images, 2x upscaled, transparent; sizes in `chars/poses.json`). Place them ONLY with `NK.place(...)`, switch with `NK.pose(tl, who, name, t)`. Never redraw a character.
+- `chars/` (kit pose images, 2x upscaled, transparent; sizes in `chars/poses.json`; side/walking poses: `noki-side`, `grandpa-side`, `grandma-side`). Place them ONLY with `NK.place(...)`, switch with `NK.pose(tl, who, name, t)`. Never redraw a character.
   - **Noki:** `front` (neutral), `wave` (one flipper raised; also "holding the bottle up"), `laugh` (eyes shut happy, beak open; the payoff), `surprised` (one eye winking, flippers on cheeks: "oh no"), `side`, `three-quarter`, plus the dry-mouth set: `tired` (droopy eyes), `dry-mouth` (droopy eyes, beak open, cracked dry tongue, sweat drop), `parched` (> < eyes, tongue out, sweating; the peak).
   - **Grandma** (gold glasses, pearls, lilac cardigan): `neutral`, `front`, `laugh`, `surprised` (beak open "O"), `skeptical` (droopy unimpressed eyes), `dry-mouth`.
-  - **Grandpa** (brown glasses, gray brows, brown vest): `neutral`, `front`, `laugh`, `surprised` (beak open "O", flippers on cheeks), `asleep` (ONLY when he is actually asleep), `dry-mouth`.
+  - **Grandpa** (brown glasses, gray brows, brown vest): `neutral`, `front`, `laugh`, `surprised` (beak open "O", flippers on cheeks), `asleep` (ONLY when he is actually asleep), `dry-mouth`, `side`. Grandma also has `side`.
   - The dry-mouth faces are edits of kit poses (`noki-front`, `grandma-surprised`, `grandpa-surprised`); new faces are made with `_shared/tools/make-expressions.py`, never drawn in the composition.
 - `brand/`: `bottle-strawberry|lemon|watermelon|passionfruit.png` (use `NK.bottle`, never redraw; pass the flavor as a literal string so the brand check can verify it), `nokkomo-logo.png`.
 - `sfx/`: chime, click-soft, fizz, impact-bass-1, pop, sparkle, whoosh, whoosh-short, wind (mp3).
@@ -27,6 +27,17 @@ Ignore the `CLAUDE.md` / `AGENTS.md` that `hyperframes init` puts in your folder
 - 5.1: WOW, the one absurd payoff image: `NK.flash`, `NK.raysOn`, `NK.burst` fizz bubbles, "FIZZ!" if it fits, laugh poses. Caption 2 = `idea.wow_caption`, default `mouth: <span class="tl">watered</span> 💧` (`mouths:` for a group).
 - 7.3–9.0: short hold on the payoff with caption 3 (`idea.payoff_caption`) and the end tag (`NK.endTag`: logo + `@nokkomomints · nokkomomints.com`).
 - Several flavors (`idea.flavor` as a list or "all four") are fine: one `NK.bottle` per flavor.
+
+## ASMR style (when the idea has `"style": "asmr"`)
+The goal is an "oddly satisfying" loop of sound and picture that starts at frame 0 and keeps building, so nobody scrolls away. It should feel less like an ad.
+- **Sound is the star.** Write `tools/make-audio.mjs` in your project. It imports `../../_shared/tools/asmr.mjs` (`A.tick` ceramic mint tap, `tink` glass, `crunch` snow step, `fizz` soda crackle, `plip` bubble pop, `rattle`, `pour` into a jar, `lid` twist, `swish` paper, `pad` soft bed, `chime`), computes every event time, mixes them into `assets/audio/asmr.wav` (stereo) and writes the same times to `assets/timing.js` with `A.writeTiming`. `index.html` loads `assets/timing.js` before the timeline code and animates every visible hit at exactly those times. Run it with `node tools/make-audio.mjs` from your project folder and re-run it after every timing change.
+- **From frame 0:** the first sound lands within 0.1 s, matched by a visible action. No silent intro, no establishing shot.
+- **Progression:** the same element repeats and intensifies. It accelerates, layers, rises in pitch and moves through the stereo field (`pan`), building to the mint at 4.6–5.05 s. Vary every hit slightly (`A.rr` on freq/vol) so it never sounds looped.
+- **Visual satisfaction:** precise, rhythmic, perfectly aligned motion: things landing exactly in place, chain reactions, filling to the brim, clean lines, symmetry, smooth easing, a close camera. Every sound has a visible cause on screen in the same frame.
+- **Music:** none, or only `A.pad` very quietly (about 0.1 of the ASMR level). No house whooshes, risers or impacts: ASMR sounds only.
+- **5.1 s wow:** the fizz is the ASMR climax. `A.fizz` crackle plus `A.plip` bubble pops in a rising-pitch pattern, matched to visible bubbles popping one by one.
+- **Ending:** with `"end_tag": false`, there's no `NK.endTag`, no logo, no @handle and no website. Hold on the finished satisfying image with caption 3 and a quiet fizz tail. The bottle on screen (with its NOKKOMO label) is the only branding.
+- Captions and every other house rule still apply. Brand check: `brand_check.py <project> --video <mp4> --no-end-tag`.
 
 ## Layout and camera
 - One character: scale 0.75–0.85, centered, feet at y≈1450. Two or three: keep feet on one line and match the kit's family lineup, where Noki is about 80% of the grandparents' height (e.g. grandparents 0.6–0.65, Noki 0.5–0.55); spread them so no one covers another's face.

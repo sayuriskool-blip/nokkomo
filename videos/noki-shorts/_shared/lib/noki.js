@@ -16,6 +16,8 @@ window.NK = (() => {
     "grandpa-asleep": { w: 620, h: 726, fx: 345.0, b: 705, t: 20 },
     "grandpa-dry-mouth": { w: 552, h: 740, fx: 275.5, b: 719, t: 21 }, // edit of grandpa-surprised
     "grandma-dry-mouth": { w: 556, h: 740, fx: 276.5, b: 719, t: 21 }, // edit of grandma-surprised
+    // side (walking) poses, 2x LANCZOS like the rest; fx = body centre, matching noki-side
+    "grandpa-side": { w: 530, h: 764, fx: 305.0, b: 743, t: 16 }, "grandma-side": { w: 556, h: 762, fx: 321.0, b: 741, t: 20 },
   };
 
   let seed = 7;

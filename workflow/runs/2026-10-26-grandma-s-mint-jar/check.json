@@ -1,0 +1,120 @@
+{
+  "pass": true,
+  "errors": [],
+  "warnings": [],
+  "facts": {
+    "checker_version": "1.0.0",
+    "checked_at": "2026-10-26T04:02:46-07:00",
+    "project": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\11-grandmas-mint-jar",
+    "video_path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\11-grandmas-mint-jar\\renders\\11-grandmas-mint-jar.mp4",
+    "video": {
+      "path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\11-grandmas-mint-jar\\renders\\11-grandmas-mint-jar.mp4",
+      "size_bytes": 9047554,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60.0,
+      "duration": 9.0,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "audio_streams": 1,
+      "audio_codec": "aac",
+      "audio_max_volume_db": -2.1
+    },
+    "composition_facts": {
+      "files": [
+        "index.html"
+      ],
+      "composition": {
+        "id": "main",
+        "width": 1080.0,
+        "height": 1920.0,
+        "duration": 9.0
+      },
+      "captions": [
+        {
+          "id": "cap1",
+          "start": 0.0,
+          "duration": 5.1,
+          "top": 240.0,
+          "text": "the sound of grandma refilling the mint jar:",
+          "file": "index.html"
+        },
+        {
+          "id": "cap2",
+          "start": 5.1,
+          "duration": 2.2,
+          "top": 240.0,
+          "text": "mouth: watered 💧",
+          "file": "index.html"
+        },
+        {
+          "id": "cap3",
+          "start": 7.3,
+          "duration": 1.7,
+          "top": 240.0,
+          "text": "grandma always has one",
+          "file": "index.html"
+        }
+      ],
+      "poses": [
+        "grandma-front",
+        "grandma-laugh",
+        "grandpa-asleep",
+        "grandpa-dry-mouth",
+        "grandpa-laugh"
+      ],
+      "characters": [
+        "grandma",
+        "grandpa"
+      ],
+      "bottle_flavors": [
+        "watermelon"
+      ],
+      "end_tag": false,
+      "text_items": 7,
+      "visible_text": [
+        "grandma always has one",
+        "mouth: watered 💧",
+        "the sound of grandma refilling the mint jar:"
+      ],
+      "sleep_wording": false,
+      "handle_on_screen": false
+    },
+    "hyperframes": {
+      "ran": true,
+      "exit_code": 0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 3,
+      "sections": {
+        "lint": {
+          "errors": 0,
+          "warnings": 2
+        },
+        "runtime": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "layout": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "motion": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "contrast": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "craft": {
+          "errors": 0,
+          "warnings": 1
+        }
+      },
+      "version": "0.8.185",
+      "report": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\11-grandmas-mint-jar\\.hyperframes\\artifacts\\checks\\afe6b235-b52a-43b2-9c96-eb97088bf8d6.json",
+      "error_findings": []
+    }
+  }
+}

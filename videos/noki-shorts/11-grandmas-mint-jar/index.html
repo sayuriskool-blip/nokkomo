@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Noki grandma's mint jar</title>
+    <link rel="stylesheet" href="assets/lib/noki.css" />
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/lib/noki.js"></script>
+    <script src="assets/timing.js"></script>
+    <style>
+      #bg { background: #fde8d2; }
+      #room { left: -700px; top: -400px; width: 2480px; height: 2700px; }
+      #pic { left: 810px; top: 550px; width: 200px; height: 200px; }
+      #chairBack, #chairFront { left: 700px; top: 900px; width: 400px; height: 560px; }
+      #table { left: 310px; top: 1240px; width: 450px; height: 220px; }
+      #jarBack, #jarFront { left: 370px; top: 960px; width: 240px; height: 320px; }
+      #lid { left: 340px; top: 950px; width: 300px; height: 90px; }
+      #scoop { left: 108px; top: 832px; width: 400px; height: 200px; }
+      #room svg, #lid svg, #scoop svg { width: 100%; height: 100%; display: block; overflow: visible; }
+      .cap.c1 { font-size: 84px; line-height: 1.02; }
+      /* jar mints: plain white oval tablets, domed face + flat side edge (same look as the NK mint, smaller) */
+      .jm { position: absolute; left: 0; top: 0; width: 30px; height: 19px; border-radius: 50%;
+        background: radial-gradient(ellipse at 38% 30%, #ffffff 0 42%, #f4f4f4 68%, #e6e6e6 100%);
+        border: 1.6px solid #59616b; box-shadow: 0 3px 0 #dcdcdc, 0 4.6px 0 #59616b; }
+      #sparks .spark { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+      /* fizz bubbles (navy outline so they read on the warm wallpaper) */
+      .pb { position: absolute; left: 0; top: 0; border-radius: 50%; border: 5px solid #0d2b4f;
+        background: radial-gradient(circle at 32% 30%, #fff 0 17%, rgba(146, 198, 226, 0.55) 18% 100%); }
+      .ring { position: absolute; left: 0; top: 0; border-radius: 50%; border: 5px solid #0d2b4f; }
+      .drop { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; border: 3px solid #0d2b4f; background: #cfe8f5; }
+      .puff { position: absolute; left: 0; top: 0; width: 64px; height: 48px; }
+      .puff svg { width: 100%; height: 100%; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+      <div id="scene" class="clip layer" data-start="0" data-duration="9" data-track-index="0">
+        <div id="bg" class="layer"></div>
+        <!-- #shaker takes the little camera bumps, #stage takes the zooms/pans -->
+        <div id="shaker" class="layer">
+          <div id="stage" class="layer" data-layout-allow-overflow>
+            <div id="room" class="abs" data-layout-allow-overflow>
+              <svg viewBox="-700 -400 2480 2700">
+                <defs>
+                  <pattern id="wp" x="0" y="0" width="80" height="96" patternUnits="userSpaceOnUse">
+                    <rect width="80" height="96" fill="#fde8d2"/>
+                    <rect x="0" width="28" height="96" fill="#fbdcc2"/>
+                    <g fill="#f5c0b0"><circle cx="50" cy="19" r="4.5"/><circle cx="60" cy="19" r="4.5"/><circle cx="55" cy="14" r="4.5"/><circle cx="55" cy="24" r="4.5"/></g>
+                    <circle cx="55" cy="19" r="3" fill="#f6d27f"/>
+                    <g fill="#bfd8b5"><circle cx="14" cy="67" r="4"/><circle cx="22" cy="67" r="4"/><circle cx="18" cy="63" r="4"/><circle cx="18" cy="71" r="4"/></g>
+                    <circle cx="18" cy="67" r="2.6" fill="#fde8d2"/>
+                  </pattern>
+                </defs>
+                <rect x="-700" y="-400" width="2480" height="1520" fill="url(#wp)"/>
+                <!-- wainscot, chair rail, baseboard -->
+                <rect x="-700" y="1128" width="2480" height="260" fill="#b9d4ae"/>
+                <g fill="none" stroke="#a0c196" stroke-width="6">
+                  <rect x="-660" y="1158" width="120" height="196" rx="8"/><rect x="-500" y="1158" width="120" height="196" rx="8"/>
+                  <rect x="-340" y="1158" width="120" height="196" rx="8"/><rect x="-180" y="1158" width="120" height="196" rx="8"/>
+                  <rect x="-20" y="1158" width="120" height="196" rx="8"/><rect x="140" y="1158" width="120" height="196" rx="8"/>
+                  <rect x="300" y="1158" width="120" height="196" rx="8"/><rect x="460" y="1158" width="120" height="196" rx="8"/>
+                  <rect x="620" y="1158" width="120" height="196" rx="8"/><rect x="780" y="1158" width="120" height="196" rx="8"/>
+                  <rect x="940" y="1158" width="120" height="196" rx="8"/><rect x="1100" y="1158" width="120" height="196" rx="8"/>
+                  <rect x="1260" y="1158" width="120" height="196" rx="8"/><rect x="1420" y="1158" width="120" height="196" rx="8"/>
+                  <rect x="1580" y="1158" width="120" height="196" rx="8"/>
+                </g>
+                <rect x="-700" y="1110" width="2480" height="20" fill="#fff" stroke="#0d0d0d" stroke-width="6"/>
+                <rect x="-700" y="1385" width="2480" height="26" fill="#fff" stroke="#0d0d0d" stroke-width="6"/>
+                <!-- wooden floor -->
+                <rect x="-700" y="1411" width="2480" height="900" fill="#e3b47c"/>
+                <g stroke="#cf9a5e" stroke-width="5" fill="none">
+                  <path d="M-700 1480 H1780 M-700 1560 H1780 M-700 1650 H1780 M-700 1750 H1780 M-700 1860 H1780 M-700 1980 H1780"/>
+                  <path d="M-420 1411 V1480 M140 1411 V1480 M760 1411 V1480 M1320 1411 V1480 M-160 1480 V1560 M420 1480 V1560 M1040 1480 V1560 M-380 1560 V1650 M240 1560 V1650 M880 1560 V1650 M1500 1560 V1650"/>
+                </g>
+                <!-- kit-blue rug with a polka-dot border -->
+                <ellipse cx="540" cy="1575" rx="610" ry="120" fill="#92c6e2" stroke="#0d0d0d" stroke-width="7"/>
+                <ellipse cx="540" cy="1575" rx="548" ry="96" fill="none" stroke="#fff" stroke-width="12" stroke-dasharray="0.1 30" stroke-linecap="round"/>
+                <!-- embroidery hoop with a heart above Grandma -->
+                <rect x="166" y="790" width="18" height="16" rx="4" fill="#c98a4b" stroke="#0d0d0d" stroke-width="4"/>
+                <circle cx="175" cy="866" r="64" fill="#c98a4b" stroke="#0d0d0d" stroke-width="5"/>
+                <circle cx="175" cy="866" r="52" fill="#fff8ef" stroke="#0d0d0d" stroke-width="4"/>
+                <path d="M175 898 C140 872 140 840 160 836 C170 834 175 842 175 848 C175 842 180 834 190 836 C210 840 210 872 175 898 Z" fill="#f7a8c4" stroke="#0d0d0d" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M138 866 h8 M204 866 h8 M175 826 v-6" stroke="#9cc4a0" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <!-- framed sky-blue polka-dot picture above the armchair (own layer so it can fade during camera moves) -->
+            <svg id="pic" class="abs" viewBox="810 550 200 200">
+                  <path d="M850 600 L910 560 L970 600" fill="none" stroke="#0d0d0d" stroke-width="4" stroke-linejoin="round"/>
+                  <circle cx="910" cy="560" r="6" fill="#d9a441" stroke="#0d0d0d" stroke-width="3"/>
+                  <rect x="820" y="598" width="180" height="140" rx="10" fill="#e3b04a" stroke="#0d0d0d" stroke-width="6"/>
+                  <rect x="838" y="616" width="144" height="104" rx="4" fill="#92c6e2" stroke="#0d0d0d" stroke-width="4"/>
+                  <g fill="#fff" opacity="0.85"><circle cx="868" cy="648" r="14"/><circle cx="930" cy="690" r="18"/><circle cx="958" cy="640" r="8"/><circle cx="890" cy="700" r="6"/></g>
+            </svg>
+            <div id="fx" data-layout-allow-overflow></div>
+            <!-- Grandpa's armchair: back behind him, arms + seat front in front of him so he sits in it -->
+            <svg id="chairBack" class="abs" viewBox="700 900 400 560">
+              <path d="M745 1336 V1004 Q745 934 818 930 H992 Q1065 934 1065 1004 V1336 Z" fill="#e8949c" stroke="#0d0d0d" stroke-width="7" stroke-linejoin="round"/>
+              <path d="M776 1326 V1014 Q776 968 824 965 H986 Q1034 968 1034 1014 V1326 Z" fill="#f2adb3" stroke="#0d0d0d" stroke-width="5" stroke-linejoin="round"/>
+              <g fill="#cf7680" stroke="#0d0d0d" stroke-width="3"><circle cx="830" cy="1010" r="6"/><circle cx="980" cy="1010" r="6"/><circle cx="805" cy="1090" r="6"/><circle cx="1005" cy="1090" r="6"/><circle cx="805" cy="1170" r="6"/><circle cx="1005" cy="1170" r="6"/></g>
+              <rect x="770" y="1300" width="270" height="40" rx="12" fill="#f2adb3" stroke="#0d0d0d" stroke-width="5"/>
+            </svg>
+            <div id="cast"></div>
+            <svg id="chairFront" class="abs" viewBox="700 900 400 560">
+              <rect x="738" y="1428" width="24" height="24" rx="4" fill="#9c6634" stroke="#0d0d0d" stroke-width="5"/>
+              <rect x="1046" y="1428" width="24" height="24" rx="4" fill="#9c6634" stroke="#0d0d0d" stroke-width="5"/>
+              <rect x="716" y="1386" width="372" height="46" rx="10" fill="#d97f88" stroke="#0d0d0d" stroke-width="7"/>
+              <rect x="794" y="1316" width="222" height="76" rx="20" fill="#f2adb3" stroke="#0d0d0d" stroke-width="7"/>
+              <path d="M720 1430 V1262 Q720 1220 761 1220 Q802 1220 802 1262 V1430 Z" fill="#e8949c" stroke="#0d0d0d" stroke-width="7" stroke-linejoin="round"/>
+              <ellipse cx="761" cy="1252" rx="32" ry="21" fill="#f2adb3" stroke="#0d0d0d" stroke-width="5"/>
+              <path d="M1008 1430 V1262 Q1008 1220 1049 1220 Q1090 1220 1090 1262 V1430 Z" fill="#e8949c" stroke="#0d0d0d" stroke-width="7" stroke-linejoin="round"/>
+              <ellipse cx="1049" cy="1252" rx="32" ry="21" fill="#f2adb3" stroke="#0d0d0d" stroke-width="5"/>
+            </svg>
+            <!-- side table with a lace doily -->
+            <svg id="table" class="abs" viewBox="310 1240 450 220">
+              <path d="M452 1452 Q470 1418 517 1412 H553 Q600 1418 618 1452 Z" fill="#b77a3e" stroke="#0d0d0d" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M518 1300 H552 Q548 1340 560 1370 Q566 1395 552 1414 H518 Q504 1395 510 1370 Q522 1340 518 1300 Z" fill="#c98a4b" stroke="#0d0d0d" stroke-width="6" stroke-linejoin="round"/>
+              <rect x="345" y="1280" width="380" height="24" rx="6" fill="#b77a3e" stroke="#0d0d0d" stroke-width="6"/>
+              <rect x="322" y="1262" width="426" height="22" rx="10" fill="#d99a5b" stroke="#0d0d0d" stroke-width="6"/>
+              <path id="doily" d="" fill="#fff" stroke="#0d0d0d" stroke-width="4" stroke-linejoin="round"/>
+              <g id="lace" fill="#f1d9c6"></g>
+            </svg>
+            <div id="bottles"></div>
+            <!-- the jar: glass back, the mints, glass front, lid (one group so the thunk squashes them together) -->
+            <div id="jarGroup" class="layer">
+              <svg id="jarBack" class="abs" viewBox="370 960 240 320">
+                <path d="M385 1012 V1234 Q385 1262 413 1262 H557 Q585 1262 585 1234 V1012 Z" fill="#dff2fb" opacity="0.6"/>
+                <ellipse cx="485" cy="1012" rx="100" ry="8" fill="#cfe9f6" opacity="0.7"/>
+                <path d="M385 1012 A100 8 0 0 1 585 1012" fill="none" stroke="#0d0d0d" stroke-width="4"/>
+              </svg>
+              <div id="pile"></div>
+              <svg id="jarFront" class="abs" viewBox="370 960 240 320">
+                <defs><clipPath id="jarClip"><path d="M385 1012 V1234 Q385 1262 413 1262 H557 Q585 1262 585 1234 V1012 Z"/></clipPath></defs>
+                <path d="M392 1251 H578" stroke="#a9d3e6" stroke-width="4"/>
+                <rect x="396" y="1034" width="11" height="196" rx="5.5" fill="#fff" opacity="0.8"/>
+                <rect x="414" y="1046" width="5" height="118" rx="2.5" fill="#fff" opacity="0.6"/>
+                <rect x="565" y="1052" width="8" height="160" rx="4" fill="#fff" opacity="0.45"/>
+                <g clip-path="url(#jarClip)"><polygon id="glintBar" points="300,1000 336,1000 296,1270 260,1270" fill="#fff" opacity="0.75"/></g>
+                <path d="M385 1012 V1234 Q385 1262 413 1262 H557 Q585 1262 585 1234 V1012" fill="none" stroke="#0d0d0d" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M385 1012 A100 8 0 0 0 585 1012" fill="none" stroke="#0d0d0d" stroke-width="5"/>
+              </svg>
+              <div id="lid" class="abs">
+                <svg viewBox="340 950 300 90">
+                  <defs><clipPath id="lidClip"><rect x="380" y="986" width="210" height="30" rx="8"/></clipPath></defs>
+                  <rect x="380" y="986" width="210" height="30" rx="8" fill="#f7a8c4"/>
+                  <g clip-path="url(#lidClip)"><g id="ridges" fill="#e283a8"></g></g>
+                  <rect x="380" y="986" width="210" height="30" rx="8" fill="none" stroke="#0d0d0d" stroke-width="5"/>
+                  <ellipse cx="485" cy="986" rx="104" ry="8" fill="#fcd2e2" stroke="#0d0d0d" stroke-width="5"/>
+                  <rect x="390" y="994" width="9" height="16" rx="4.5" fill="#fff" opacity="0.75"/>
+                  <path id="twL" d="M368 990 q-15 12 0 26" fill="none" stroke="#0d2b4f" stroke-width="5" stroke-linecap="round" opacity="0"/>
+                  <path id="twR" d="M602 990 q15 12 0 26" fill="none" stroke="#0d2b4f" stroke-width="5" stroke-linecap="round" opacity="0"/>
+                </svg>
+              </div>
+            </div>
+            <!-- Grandma's ceramic scoop (the refill), lip at its local origin -->
+            <div id="scoop" class="abs" data-layout-allow-overflow>
+              <svg viewBox="-360 -120 400 200">
+                <path d="M-116 8 L-340 -44" stroke="#0d0d0d" stroke-width="30" stroke-linecap="round"/>
+                <path d="M-116 8 L-340 -44" stroke="#fff7ea" stroke-width="18" stroke-linecap="round"/>
+                <ellipse cx="-62" cy="0" rx="66" ry="11" fill="#efdfc6" stroke="#0d0d0d" stroke-width="5"/>
+                <g id="heap"></g>
+                <path d="M-128 0 C-128 52 -100 68 -62 68 C-24 68 2 52 6 0 Q-62 12 -128 0 Z" fill="#fff7ea" stroke="#0d0d0d" stroke-width="6" stroke-linejoin="round"/>
+                <path d="M-124 26 C-96 34 -30 34 3 24" fill="none" stroke="#92c6e2" stroke-width="9"/>
+                <path d="M-116 12 C-110 30 -100 40 -88 46" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
+              </svg>
+            </div>
+            <div id="sparks"></div>
+            <div id="puffs" data-layout-allow-overflow></div>
+            <div id="bubbles" data-layout-allow-overflow></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="cap1" class="clip cap c1" data-start="0" data-duration="5.1" data-track-index="1">the sound of grandma<br>refilling the <span class="pk">mint jar:</span></div>
+      <div id="cap2" class="clip cap" data-start="5.1" data-duration="2.2" data-track-index="1">mouth: <span class="tl">watered</span> 💧</div>
+      <div id="cap3" class="clip cap" data-start="7.3" data-duration="1.7" data-track-index="1">grandma always<br><span class="tl">has one</span></div>
+
+      <audio id="a-asmr" src="assets/audio/asmr.wav" data-start="0" data-duration="9" data-volume="1" data-track-index="10"></audio>
+    </div>
+
+    <script>
+      NK.seedRand(1107);
+      const NS = "http://www.w3.org/2000/svg";
+      const svgEl = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+
+      // ---- doily: scalloped lace edge hanging over the table front
+      let d = "M352 1259 H718 V1284";
+      for (let i = 0; i < 14; i++) d += " a13 11 0 0 1 -26 0";
+      NK.$("doily").setAttribute("d", d + " L352 1284 Z");
+      for (let i = 0; i < 14; i++) svgEl("circle", { cx: 705 - i * 26, cy: 1286, r: 4 }, NK.$("lace"));
+      for (let i = 0; i < 27; i++) svgEl("circle", { cx: 360 + i * 13.6, cy: 1270, r: 2.6 }, NK.$("lace"));
+      // lid grip ridges (they slide along with every ratchet click)
+      for (let x = 340; x <= 640; x += 14) svgEl("rect", { x, y: 990, width: 5, height: 26 }, NK.$("ridges"));
+
+      // ---- cast (kit pose images): Grandma left of the table, Grandpa seated in his armchair
+      const gma = NK.place("cast", "grandma", ["front", "laugh"], { prefix: "g", scale: 0.6, x: 185, foot: 1450 });
+      const gpa = NK.place("cast", "grandpa", ["asleep", "dry-mouth", "laugh"], { prefix: "p", scale: 0.6, x: 905, foot: 1395 });
+      const pBeak = gpa.geo("dry-mouth").beak;
+
+      // ---- the Watermelon bottle stands beside the jar (pasted kit PNG, label to camera)
+      const bottle = NK.bottle("bottles", "watermelon", 597, 1262 - 100 * 1.752, 100);
+
+      // ---- jar geometry (stage px): 15 hex-packed rows, the top row level with the brim
+      const JX = 485, BRIM = 1012, INNER_BOTTOM = 1252, PX = 31, ROWS = 15;
+      const PY = (INNER_BOTTOM - 22 - BRIM) / (ROWS - 1);
+      const slot = (r, c) => { const n = r % 2 === 0 ? 5 : 6; return { cx: JX + (c - (n - 1) / 2) * PX, top: INNER_BOTTOM - 22 - r * PY }; };
+      const LIP = [468, 952]; // where mints leave the scoop
+      const fallDur = (h) => 0.1 + 0.22 * Math.sqrt(Math.max(0, h) / 290);
+
+      // ---- scoop heap (10 mints peeking over the rim), hidden one by one as the pour runs
+      const HEAP = [[-64, -25], [-97, -16], [-31, -15], [-75, -17], [-53, -18], [-108, -6], [-86, -8], [-42, -8], [-64, -9], [-20, -5]];
+      const heapEls = HEAP.map(([x, y]) => {
+        const g = svgEl("g", {}, NK.$("heap"));
+        svgEl("ellipse", { cx: x, cy: y + 2.6, rx: 12, ry: 7.5, fill: "#dcdcdc", stroke: "#59616b", "stroke-width": 1.6 }, g);
+        svgEl("ellipse", { cx: x, cy: y, rx: 12, ry: 7.5, fill: "#fff", stroke: "#59616b", "stroke-width": 1.6 }, g);
+        return g;
+      });
+
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
+
+      // ---- camera: #stage zooms/pans with origin 0 0; cam(cx,cy,s,sy) puts stage point (cx,cy) at screen (540, sy)
+      const cam = (cx, cy, s, sy) => ({ scale: s, x: 540 - s * cx, y: sy - s * cy });
+      const CLOSE_A = cam(545, 1137, 2.52, 1125), CLOSE_B = cam(545, 1137, 2.64, 1125);
+      const WIDE = cam(540, 960, 1, 960), GPA = cam(905, 1140, 2.3, 960), WOW = cam(760, 1060, 1.3, 1060), FINAL = cam(392, 1170, 1.45, 1010);
+      gsap.set("#stage", { transformOrigin: "0px 0px", ...CLOSE_A });
+      gsap.set([gma.box, gpa.box], { opacity: 0 }); // they'd only show as slivers at the close-up's edges
+      gsap.set("#jarGroup", { transformOrigin: "485px 1262px" });
+      gsap.set("#scoop", { transformOrigin: "360px 120px", rotation: 24 });
+      gsap.set("#lid", { opacity: 0, y: -45 });
+      gsap.set("#glintBar", { x: 0 });
+      gsap.set("#pic", { opacity: 0 }); // the wall picture only shows in the room shots (never slides under the caption)
+      tl.to("#stage", { ...CLOSE_B, duration: T.thunk, ease: "sine.inOut" }, 0);
+
+      // ================= 0 – 2.6  THE POUR: every mint lands in its slot on the frame its tick is heard
+      tl.to("#scoop", { rotation: 31, duration: T.scoopTap, ease: "none" }, 0);
+      const pileEls = T.land.map(([t, r, c], i) => {
+        const s = slot(r, c), m = NK.el("div", "jm", "pile", { left: `${s.cx - 15}px`, top: `${s.top}px` });
+        const last = i === T.land.length - 1;
+        const lx = LIP[0] + (last ? 0 : NK.rand() * 10 - 5), ly = LIP[1] + 4;
+        const ox = lx - s.cx, oy = ly - (s.top + 10);
+        const dur = last ? T.keystone - T.scoopTap : fallDur(-oy);
+        const rot0 = last ? 90 : NK.rand() * 360 - 180;
+        const start = t - dur;
+        if (start >= 0) {
+          gsap.set(m, { opacity: 0, x: ox, y: oy, rotation: rot0 });
+          tl.set(m, { opacity: 1 }, start);
+          tl.fromTo(m, { x: ox }, { x: 0, duration: dur, ease: "power1.out", immediateRender: false }, start);
+          tl.fromTo(m, { y: oy }, { y: 0, duration: dur, ease: "power2.in", immediateRender: false }, start);
+          tl.fromTo(m, { rotation: rot0 }, { rotation: 0, duration: dur, ease: "power1.out", immediateRender: false }, start);
+        } else {
+          // already falling at frame 0: start mid-air on the same path
+          const p0 = -start / dur, x0 = ox * (1 - p0) * (1 - p0), y0 = oy * (1 - p0 * p0), r0 = rot0 * (1 - p0), rest = dur - -start;
+          gsap.set(m, { opacity: 1, x: x0, y: y0, rotation: r0 });
+          tl.fromTo(m, { x: x0 }, { x: 0, duration: rest, ease: "none", immediateRender: false }, 0);
+          tl.fromTo(m, { y: y0 }, { y: 0, duration: rest, ease: "power1.in", immediateRender: false }, 0);
+          tl.fromTo(m, { rotation: r0 }, { rotation: 0, duration: rest, ease: "none", immediateRender: false }, 0);
+        }
+        // touch down: a tiny squash as it settles into the row
+        tl.fromTo(m, { scaleY: 0.72, scaleX: 1.12 }, { scaleY: 1, scaleX: 1, duration: 0.12, ease: "back.out(3)", immediateRender: false }, t);
+        return m;
+      });
+      // the heap in the scoop shrinks (soft rattle each time)
+      T.heap.forEach((t, k) => {
+        tl.set(heapEls[k], { opacity: 0 }, t);
+        tl.fromTo("#heap", { y: 0 }, { y: 1.5, duration: 0.05, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, t);
+      });
+      // one little tap of the scoop, the last mint drops alone and lands dead centre, level with the brim
+      tl.to("#scoop", { rotation: 35, duration: 0.05, ease: "power2.out" }, T.scoopTap - 0.03);
+      tl.to("#scoop", { rotation: 31, duration: 0.12, ease: "sine.inOut" }, T.scoopTap + 0.02);
+      const sparks = NK.sparkles("sparks", [[372, 1000], [598, 1000], [485, 968]]);
+      NK.sparkleIn(tl, sparks, T.chime, 0.45);
+
+      // ================= 2.64 – 3.37  scoop away, lid on, twist: click-click-click … thunk
+      tl.to("#scoop", { x: -380, y: -10, rotation: 6, duration: 0.24, ease: "power2.in" }, T.scoopOut);
+      tl.set("#scoop", { opacity: 0 }, T.scoopOut + 0.26);
+      tl.to("#lid", { opacity: 1, duration: 0.06, ease: "none" }, T.lidIn);
+      tl.to("#lid", { y: -4, duration: T.lidTouch - T.lidIn, ease: "power2.in" }, T.lidIn);
+      T.clicks.forEach((t, k) => {
+        tl.to("#ridges", { x: (k + 1) * 7, duration: 0.035, ease: "power3.out" }, t);
+        tl.to("#lid", { y: -4 + (k + 1) * 0.55, duration: 0.035, ease: "power3.out" }, t);
+        tl.fromTo(["#twL", "#twR"], { opacity: 1 }, { opacity: 0, duration: 0.065, ease: "none", immediateRender: false }, t);
+      });
+      tl.to("#lid", { y: 0, duration: 0.04, ease: "power3.in" }, T.thunk - 0.02);
+      tl.fromTo("#jarGroup", { scaleY: 0.975, scaleX: 1.012 }, { scaleY: 1, scaleX: 1, duration: 0.18, ease: "back.out(3)", immediateRender: false }, T.thunk);
+      tl.fromTo("#shaker", { y: 0 }, { y: 9, duration: 0.04, yoyo: true, repeat: 1, ease: "sine.out", immediateRender: false }, T.thunk);
+
+      // ================= 3.39 – 4.58  pull back: Grandpa dozing in the armchair, the thunk wakes him (dry mouth)
+      tl.to("#stage", { ...WIDE, duration: T.pull[1] - T.pull[0], ease: "power2.inOut" }, T.pull[0]);
+      tl.to([gma.box, gpa.box], { opacity: 1, duration: 0.08, ease: "none" }, T.pull[0]);
+      tl.to("#pic", { opacity: 1, duration: 0.1, ease: "none" }, T.pull[1] - 0.06);
+      tl.to("#pic", { opacity: 0, duration: 0.06, ease: "none" }, T.push[0] - 0.03);
+      tl.to("#pic", { opacity: 1, duration: 0.12, ease: "none" }, T.pullOut[1] - 0.04);
+      tl.to("#pic", { opacity: 0, duration: 0.1, ease: "none" }, T.camFinal[0]);
+      NK.pose(tl, gpa, "dry-mouth", T.wake);
+      tl.fromTo(gpa.box, { y: 0 }, { y: -24, duration: 0.07, ease: "power2.out", immediateRender: false }, T.wake);
+      tl.to(gpa.box, { y: 0, duration: 0.18, ease: "bounce.out" }, T.wake + 0.07);
+      tl.to("#stage", { ...GPA, duration: T.push[1] - T.push[0], ease: "power3.out" }, T.push[0]);
+      const PUFF = `<svg viewBox="0 0 130 98"><g fill="#f1e3c4" stroke="#8a6a40" stroke-width="5"><circle cx="40" cy="60" r="27"/><circle cx="92" cy="64" r="23"/><circle cx="68" cy="42" r="31"/></g></svg>`;
+      T.puffs.forEach((t, k) => {
+        const p = NK.el("div", "puff", "puffs", {}, PUFF), dir = k % 2 ? 1 : -1;
+        gsap.set(p, { opacity: 0 });
+        tl.fromTo(p, { x: pBeak[0] - 32 + dir * 34, y: pBeak[1] + 4, scale: 0.3, opacity: 1 },
+          { x: pBeak[0] - 32 + dir * 165, y: pBeak[1] - 6, scale: 1, duration: 0.42, ease: "power2.out", immediateRender: false }, t);
+        tl.to(p, { opacity: 0, duration: 0.14, ease: "none" }, t + 0.28);
+      });
+      tl.to("#stage", { ...WIDE, duration: T.pullOut[1] - T.pullOut[0], ease: "power2.inOut" }, T.pullOut[0]);
+
+      // ================= 4.44 – 5.03  Grandma flicks one mint across the room into Grandpa's beak
+      const fm = NK.mint("stage");
+      const FROM = [356, 1243];
+      gsap.set(fm, { scale: 1 });
+      tl.to(gma.box, { rotation: 5, duration: 0.12, ease: "power2.out" }, T.lean);
+      tl.set(fm, { x: FROM[0] - 23, y: FROM[1] - 17, rotation: 0 }, T.lean + 0.04);
+      tl.fromTo(fm, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.08, ease: "back.out(3)", immediateRender: false }, T.lean + 0.04);
+      tl.to(gma.box, { rotation: -2, duration: 0.08, ease: "sine.inOut" }, T.flick - 0.08);
+      tl.to(gma.box, { rotation: 7, duration: 0.05, ease: "power3.out" }, T.flick);
+      tl.to(gma.box, { rotation: 0, duration: 0.3, ease: "sine.inOut" }, T.flick + 0.08);
+      NK.mintArc(tl, fm, FROM, pBeak, T.flick, 880, T.catch - T.flick);
+      tl.fromTo(gpa.box, { scale: 1 }, { scale: 1.04, duration: 0.05, yoyo: true, repeat: 1, ease: "sine.out", immediateRender: false }, T.catch);
+
+      // ================= 5.1  WOW: fizz, bubbles pop one by one up a rising scale, Grandpa laughs
+      const rays = NK.rays("fx", pBeak[0], pBeak[1], "#fff7d6", 0.32);
+      NK.raysOn(tl, rays, T.wow, 1.7);
+      NK.pose(tl, gpa, "laugh", T.wow);
+      NK.hop(tl, gpa, T.wow + 0.04, 22, 2);
+      // camera eases in on Grandpa and the column of bubbles
+      tl.to("#stage", { ...WOW, duration: 0.4, ease: "power3.out" }, T.wow);
+      // crackle: tiny bubbles fizz out of the sides of his beak and fade
+      for (let i = 0; i < 16; i++) {
+        const r = 6 + NK.rand() * 7, side = i % 2 ? 1 : -1, a = side > 0 ? 0.25 - NK.rand() * 0.6 : Math.PI - 0.25 + NK.rand() * 0.6;
+        const dd = 80 + NK.rand() * 100, t0 = T.wow + (i % 8) * 0.05;
+        const b = NK.el("div", "pb", "bubbles", { width: `${r * 2}px`, height: `${r * 2}px`, borderWidth: "3px" });
+        gsap.set(b, { opacity: 0 });
+        tl.fromTo(b, { x: pBeak[0] - r + side * 60, y: pBeak[1] + 10 - r, scale: 0.3, opacity: 1 },
+          { x: pBeak[0] - r + side * 60 + Math.cos(a) * dd * 1.5, y: pBeak[1] + 10 - r + Math.sin(a) * dd * 0.6, scale: 1, duration: 0.55, ease: "power2.out", immediateRender: false }, t0);
+        tl.to(b, { opacity: 0, duration: 0.15, ease: "none" }, t0 + 0.45);
+      }
+      // the scale: bubbles leave his beak one by one, float up beside him, and each pops a step higher on its plip
+      const SPLASH = [-112, -58, -8, 168, 214]; // droplet angles (deg), deliberately uneven
+      T.plips.forEach((tp, i) => {
+        const r = 42 - 2 * i, px = 690 + (i % 2 ? 22 : -22), py = 1000 - i * 48;
+        const b = NK.el("div", "pb", "bubbles", { width: `${r * 2}px`, height: `${r * 2}px` });
+        const ring = NK.el("div", "ring", "bubbles", { width: `${r * 2}px`, height: `${r * 2}px` });
+        const drops = SPLASH.map(() => NK.el("div", "drop", "bubbles"));
+        gsap.set([b, ring, ...drops], { opacity: 0 });
+        // out of his beak, small, diagonally through the gap above the bottle cap (below his eye), then up the column
+        const e = Math.max(T.wow + 0.02, tp - 0.55), A = Math.min(0.18, (tp - e) * 0.45);
+        tl.fromTo(b, { x: pBeak[0] - 36 - r, y: pBeak[1] + 8 - r, scale: 0.2, opacity: 1 },
+          { x: 712 - r, y: 1040 - r, scale: 0.85, duration: A, ease: "power1.out", immediateRender: false }, e);
+        tl.to(b, { x: px - r, y: py - r, scale: 1, duration: tp - e - A, ease: "sine.inOut" }, e + A);
+        tl.to(b, { scale: 1.35, opacity: 0, duration: 0.05, ease: "power1.out" }, tp);
+        tl.fromTo(ring, { x: px - r, y: py - r, scale: 0.8, opacity: 1 }, { scale: 1.7, opacity: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, tp);
+        drops.forEach((dp, k) => {
+          const ang = ((SPLASH[k] + i * 23) * Math.PI) / 180, dist = r * (1.25 + 0.15 * (k % 2));
+          tl.fromTo(dp, { x: px - 7 + Math.cos(ang) * r * 0.7, y: py - 7 + Math.sin(ang) * r * 0.7, scale: 1, opacity: 1 },
+            { x: px - 7 + Math.cos(ang) * dist, y: py - 7 + Math.sin(ang) * dist, scale: 0.4, opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, tp);
+        });
+      });
+
+      // ================= 7.3 – 9  hold: the jar full to the brim, Grandma proud
+      tl.to("#stage", { ...FINAL, duration: T.camFinal[1] - T.camFinal[0], ease: "power2.inOut" }, T.camFinal[0]);
+      NK.pose(tl, gma, "laugh", T.camFinal[0] + 0.2);
+      NK.hop(tl, gma, T.camFinal[0] + 0.22, 22, 1);
+      tl.fromTo("#glintBar", { x: 0 }, { x: 380, duration: 0.5, ease: "power2.inOut", immediateRender: false }, T.glint);
+      NK.wiggle(tl, gma.box, T.glint + 0.1, 4, 2.5, 0.16);
+      // quiet fizz tail drifting in from Grandpa's side
+      for (let i = 0; i < 6; i++) {
+        const r = 8 + NK.rand() * 6, t0 = 7.05 + i * 0.28, x0 = 735 + NK.rand() * 40;
+        const b = NK.el("div", "pb", "bubbles", { width: `${r * 2}px`, height: `${r * 2}px`, borderWidth: "3px" });
+        gsap.set(b, { opacity: 0 });
+        tl.fromTo(b, { x: x0 - r, y: 1060 - r, opacity: 1, scale: 0.5 }, { x: x0 - 60 - r, y: 860 - r, scale: 1, duration: 1.1, ease: "sine.out", immediateRender: false }, t0);
+        tl.to(b, { opacity: 0, duration: 0.25, ease: "none" }, t0 + 0.85);
+      }
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

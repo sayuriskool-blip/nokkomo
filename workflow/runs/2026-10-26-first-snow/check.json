@@ -1,0 +1,124 @@
+{
+  "pass": true,
+  "errors": [],
+  "warnings": [],
+  "facts": {
+    "checker_version": "1.0.0",
+    "checked_at": "2026-10-26T04:02:56-07:00",
+    "project": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\10-first-snow",
+    "video_path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\10-first-snow\\renders\\10-first-snow.mp4",
+    "video": {
+      "path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\10-first-snow\\renders\\10-first-snow.mp4",
+      "size_bytes": 8252441,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60.0,
+      "duration": 9.0,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "audio_streams": 1,
+      "audio_codec": "aac",
+      "audio_max_volume_db": -1.9
+    },
+    "composition_facts": {
+      "files": [
+        "index.html"
+      ],
+      "composition": {
+        "id": "main",
+        "width": 1080.0,
+        "height": 1920.0,
+        "duration": 9.0
+      },
+      "captions": [
+        {
+          "id": "cap1",
+          "start": 0.0,
+          "duration": 5.1,
+          "top": 236.0,
+          "text": "walking through the first snow of the year:",
+          "file": "index.html"
+        },
+        {
+          "id": "cap2",
+          "start": 5.1,
+          "duration": 2.2,
+          "top": 240.0,
+          "text": "mouths: watered 💧",
+          "file": "index.html"
+        },
+        {
+          "id": "cap3",
+          "start": 7.3,
+          "duration": 1.7,
+          "top": 240.0,
+          "text": "snow day: unlocked ❄️",
+          "file": "index.html"
+        }
+      ],
+      "poses": [
+        "grandpa-dry-mouth",
+        "grandpa-front",
+        "grandpa-laugh",
+        "grandpa-side",
+        "noki-dry-mouth",
+        "noki-laugh",
+        "noki-side",
+        "noki-tired",
+        "noki-wave"
+      ],
+      "characters": [
+        "grandpa",
+        "noki"
+      ],
+      "bottle_flavors": [
+        "passionfruit"
+      ],
+      "end_tag": false,
+      "text_items": 5,
+      "visible_text": [
+        "mouths: watered 💧",
+        "snow day: unlocked ❄️",
+        "walking through the first snow of the year:"
+      ],
+      "sleep_wording": false,
+      "handle_on_screen": false
+    },
+    "hyperframes": {
+      "ran": true,
+      "exit_code": 0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 3,
+      "sections": {
+        "lint": {
+          "errors": 0,
+          "warnings": 2
+        },
+        "runtime": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "layout": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "motion": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "contrast": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "craft": {
+          "errors": 0,
+          "warnings": 1
+        }
+      },
+      "version": "0.8.185",
+      "report": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\10-first-snow\\.hyperframes\\artifacts\\checks\\8b033c88-c284-4c5f-89eb-2011e274c18f.json",
+      "error_findings": []
+    }
+  }
+}

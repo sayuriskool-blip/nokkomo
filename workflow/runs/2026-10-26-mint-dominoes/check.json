@@ -1,0 +1,118 @@
+{
+  "pass": true,
+  "errors": [],
+  "warnings": [],
+  "facts": {
+    "checker_version": "1.0.0",
+    "checked_at": "2026-10-26T04:16:53-07:00",
+    "project": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\9-mint-dominoes",
+    "video_path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\9-mint-dominoes\\renders\\9-mint-dominoes.mp4",
+    "video": {
+      "path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\9-mint-dominoes\\renders\\9-mint-dominoes.mp4",
+      "size_bytes": 10851419,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60.0,
+      "duration": 9.0,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "audio_streams": 1,
+      "audio_codec": "aac",
+      "audio_max_volume_db": -1.1
+    },
+    "composition_facts": {
+      "files": [
+        "index.html"
+      ],
+      "composition": {
+        "id": "main",
+        "width": 1080.0,
+        "height": 1920.0,
+        "duration": 9.0
+      },
+      "captions": [
+        {
+          "id": "cap1",
+          "start": 0.0,
+          "duration": 5.1,
+          "top": 240.0,
+          "text": "me lining up 200 mints instead of studying:",
+          "file": "index.html"
+        },
+        {
+          "id": "cap2",
+          "start": 5.1,
+          "duration": 2.2,
+          "top": 240.0,
+          "text": "mouth: watered 💧",
+          "file": "index.html"
+        },
+        {
+          "id": "cap3",
+          "start": 7.3,
+          "duration": 1.7,
+          "top": 240.0,
+          "text": "10/10 would procrastinate again",
+          "file": "index.html"
+        }
+      ],
+      "poses": [
+        "noki-dry-mouth",
+        "noki-laugh",
+        "noki-parched",
+        "noki-tired"
+      ],
+      "characters": [
+        "noki"
+      ],
+      "bottle_flavors": [
+        "lemon"
+      ],
+      "end_tag": false,
+      "text_items": 4,
+      "visible_text": [
+        "10/10 would procrastinate again",
+        "me lining up 200 mints instead of studying:",
+        "mouth: watered 💧"
+      ],
+      "sleep_wording": false,
+      "handle_on_screen": false
+    },
+    "hyperframes": {
+      "ran": true,
+      "exit_code": 0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 2,
+      "sections": {
+        "lint": {
+          "errors": 0,
+          "warnings": 1
+        },
+        "runtime": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "layout": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "motion": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "contrast": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "craft": {
+          "errors": 0,
+          "warnings": 1
+        }
+      },
+      "version": "0.8.185",
+      "report": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\9-mint-dominoes\\.hyperframes\\artifacts\\checks\\641e9d83-3ff5-41c4-b596-5aeb1cfd46d1.json",
+      "error_findings": []
+    }
+  }
+}

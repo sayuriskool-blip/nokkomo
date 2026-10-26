@@ -150,5 +150,19 @@
   "b": 719,
   "t": 21,
   "note": "face-only edit of grandma-surprised (make-expressions.py)"
+ },
+ "grandpa-side": {
+  "w": 530,
+  "h": 764,
+  "fx": 305.0,
+  "b": 743,
+  "t": 16
+ },
+ "grandma-side": {
+  "w": 556,
+  "h": 762,
+  "fx": 321.0,
+  "b": 741,
+  "t": 20
  }
 }
