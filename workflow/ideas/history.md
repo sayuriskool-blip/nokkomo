@@ -14,7 +14,7 @@ New ideas must be a different everyday moment from everything below. Append ever
 | 2026-10-22 | The presentation | when it's your turn to present: | stage fright, no words come out | Strawberry | Noki | videos/noki-shorts/6-the-presentation | made, in Sayuri's work |
 | 2026-10-22 | The gym | me 2 minutes into the stairmaster: | sweating buckets, mouth is the Sahara | Watermelon | Noki | videos/noki-shorts/7-the-gym | made, in Sayuri's work |
 | 2026-10-25 | Flavor face-off | the group chat picking a flavor: | everyone argues over flavors until their mouths dry out | all four | Noki, Grandma, Grandpa | videos/noki-shorts/8-flavor-face-off | made (workflow test run; not delivered) |
-| 2026-10-26 | Mint dominoes | me lining up 200 mints instead of studying: | ASMR: a spiral of mints toppling like dominoes, ticks speeding up | Lemon | Noki | videos/noki-shorts/9-mint-dominoes | made (ASMR, no end tag) |
+| 2026-10-26 | Mint dominoes | me lining up 200 mints instead of studying: | ASMR: a spiral of mints toppling like dominoes, ticks speeding up | Lemon | Noki | videos/noki-shorts/9-mint-dominoes | posted (ASMR, no end tag) |
 | 2026-10-26 | First snow | walking through the first snow of the year: | ASMR: crunchy footsteps in fresh snow, Grandpa steps in Noki's prints | Passion Fruit | Noki, Grandpa | videos/noki-shorts/10-first-snow | made (ASMR, no end tag) |
 | 2026-10-26 | Grandma's mint jar | the sound of grandma refilling the mint jar: | ASMR: mints pouring into a glass jar, filled to the brim, lid clicks shut | Watermelon | Grandma, Grandpa | videos/noki-shorts/11-grandmas-mint-jar | made (ASMR, no end tag) |
 

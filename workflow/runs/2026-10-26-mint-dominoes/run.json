@@ -2,7 +2,7 @@
   "id": "2026-10-26-mint-dominoes",
   "created": "2026-10-26T03:35:11",
   "mode": "auto",
-  "status": "checked",
+  "status": "posted",
   "title": "Mint dominoes",
   "idea": {
     "title": "Mint dominoes",
@@ -249,7 +249,10 @@
     "onedrive": "C:/Users/PC/OneDrive/Nokkomo/brand/noki-kit/Sayuri_s work (drop your ideas and videos here)/10-26 mint dominoes video",
     "drive_folder_id": "1j8lC8KjFxtYXjFgUbMIVLnH-EFsc0Nf2"
   },
-  "post": null,
+  "post": {
+    "manual": true,
+    "permalink": ""
+  },
   "log": [
     {
       "at": "2026-10-26T03:35:11",
@@ -274,7 +277,11 @@
     {
       "at": "2026-10-26T04:18:31",
       "msg": "not posted: ready to post from phone (posting is manual)"
+    },
+    {
+      "at": "2026-10-29T14:02:20",
+      "msg": "status -> posted: posted from phone"
     }
   ],
-  "updated": "2026-10-26T04:18:31"
+  "updated": "2026-10-29T14:02:20"
 }
