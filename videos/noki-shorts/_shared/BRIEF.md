@@ -29,6 +29,7 @@ Ignore the `CLAUDE.md` / `AGENTS.md` that `hyperframes init` puts in your folder
 - Several flavors (`idea.flavor` as a list or "all four") are fine: one `NK.bottle` per flavor.
 
 ## ASMR style (when the idea has `"style": "asmr"`)
+The full recipe (idea rules, sound kit table, design lessons, checks) is in `_shared/ASMR.md`; read it too.
 The goal is an "oddly satisfying" loop of sound and picture that starts at frame 0 and keeps building, so nobody scrolls away. It should feel less like an ad.
 - **Sound is the star.** Write `tools/make-audio.mjs` in your project. It imports `../../_shared/tools/asmr.mjs` (`A.tick` ceramic mint tap, `tink` glass, `crunch` snow step, `fizz` soda crackle, `plip` bubble pop, `rattle`, `pour` into a jar, `lid` twist, `swish` paper, `pad` soft bed, `chime`), computes every event time, mixes them into `assets/audio/asmr.wav` (stereo) and writes the same times to `assets/timing.js` with `A.writeTiming`. `index.html` loads `assets/timing.js` before the timeline code and animates every visible hit at exactly those times. Run it with `node tools/make-audio.mjs` from your project folder and re-run it after every timing change.
 - **From frame 0:** the first sound lands within 0.1 s, matched by a visible action. No silent intro, no establishing shot.
@@ -36,7 +37,7 @@ The goal is an "oddly satisfying" loop of sound and picture that starts at frame
 - **Visual satisfaction:** precise, rhythmic, perfectly aligned motion: things landing exactly in place, chain reactions, filling to the brim, clean lines, symmetry, smooth easing, a close camera. Every sound has a visible cause on screen in the same frame.
 - **Music:** none, or only `A.pad` very quietly (about 0.1 of the ASMR level). No house whooshes, risers or impacts: ASMR sounds only.
 - **5.1 s wow:** the fizz is the ASMR climax. `A.fizz` crackle plus `A.plip` bubble pops in a rising-pitch pattern, matched to visible bubbles popping one by one.
-- **Ending:** with `"end_tag": false`, there's no `NK.endTag`, no logo, no @handle and no website. Hold on the finished satisfying image with caption 3 and a quiet fizz tail. The bottle on screen (with its NOKKOMO label) is the only branding.
+- **Ending:** the end tag stays unless the idea has `"end_tag": false`. With `"end_tag": false`, there's no `NK.endTag`, no logo, no @handle and no website. Hold on the finished satisfying image with caption 3 and a quiet fizz tail. The bottle on screen (with its NOKKOMO label) is the only branding.
 - Captions and every other house rule still apply. Brand check: `brand_check.py <project> --video <mp4> --no-end-tag`.
 
 ## Layout and camera
