@@ -61,7 +61,7 @@ deliver or post.
 
 Read first and follow exactly: CLAUDE.md (mints white ovals, kit PNGs only, two hair strands/no hats, paddles not
 fingers, dry-mouth faces + push-in, nothing in the bottom fifth or under the caption band, brand-safe, no health claims);
-videos/noki-shorts/_shared/BRIEF.md (esp. "ASMR style"); videos/noki-shorts/_shared/ASMR.md (this recipe);
+videos/noki-shorts/_shared/BRIEF.md (esp. "ASMR style"); videos/noki-shorts/_shared/subtypes/asmr.md (this recipe);
 _shared/tools/asmr.mjs (whole file); reference compositions <closest existing ASMR short + one character reference>;
 assets/lib/noki.js. End tag: <ON (NK.endTag) | OFF: no endTag, logo, @handle or website>.
 
@@ -92,3 +92,7 @@ Report: render path, beat by beat, brand check result, how you verified sync, ju
 - **Not verifiable by Claude:** how it actually sounds. Levels are measured, not heard, so tell Sayuri to listen with headphones.
 
 Then the normal publish steps (`noki-publish`): storyboard doc, OneDrive, Not posted yet, Drive, GitHub commit and release, then send all videos in one SendUserFile call.
+
+## Change log
+- 2026-10-26: first ASMR batch (Mint dominoes, First snow, Grandma's mint jar): `asmr.mjs` sound kit, timing.js sync pattern, `--no-end-tag` checker option, side poses for Grandma and Grandpa.
+- 2026-10-29: Sayuri approved the batch ("the sounds are good", and the sound effects are well matched to the objects and actions), so it's saved as a subtype. The logo end tag stays ON unless she asks otherwise.

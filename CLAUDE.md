@@ -40,7 +40,7 @@ Nokkomo makes **Mouth Watering Mints**: fizzy, sugar-free mints for dry mouth.
 
 ## Video workflow (idea → video → Instagram)
 Sayuri's internship AI project: a reusable workflow that runs from this folder in any fresh session. Start from `workflow/README.md`.
-- **ASMR videos** are a saved subtype: when Sayuri asks for an "ASMR video", follow `videos/noki-shorts/_shared/ASMR.md` (the approved 10-26 recipe). Logo end tag stays on unless she says otherwise.
+- **Video subtypes** live in `videos/noki-shorts/_shared/subtypes/` (index: its `README.md`). When Sayuri asks for a subtype by name (e.g. "ASMR video" → `asmr.md`), set the idea's `"style"` and follow that recipe. Add new subtypes and update existing ones there as she gives feedback. Logo end tag stays on unless she says otherwise.
 - Two modes, each a project skill: **`noki-auto`** (one prompt → ideas → videos → brand check → post; anything failing the check is held) and **`noki-approve`** (ideas → she picks → video → review/revise → posts only after she says "post it"). Shared steps: `noki-ideas`, `noki-make`, `noki-check`, `noki-publish` (all in `.claude/skills/`).
 - Decisions (2026-10-24, from Sayuri):
   - Publish to **smokingpenguin23**, the Nokkomo marketing Instagram account Sayuri owns; **@nokkomomints is ALWAYS tagged as collaborator**. No caption by default. (The kit's "don't post Noki on your own accounts" means personal accounts; posting to smokingpenguin23 is Sayuri's decision and is allowed.)

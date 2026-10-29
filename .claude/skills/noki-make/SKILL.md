@@ -16,8 +16,8 @@ Everything about HOW a short is built is in `videos/noki-shorts/_shared/BRIEF.md
 6. **Render:** `hyperframes render . --fps 60 -o renders/<N>-<slug>.mp4`; verify with ffprobe (1080×1920, 60 fps, 7–10 s, audio). If the file is over 10 MB, also make `renders/<N>-<slug>-share.mp4` with `ffmpeg -i in.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -c:a copy -movflags +faststart out.mp4` (needed for Chrome uploads to Drive) and use that as the run's video. Set `run.py set RUN video "<path relative to the Nokkomo folder>"`, status `rendered`. Delete `frames/`.
 7. **Storyboard data** for the doc: set `run.py set RUN doc '<json>'` with `plot` (2 short paragraphs), `rows` (12 rows `[time range, what happens, on-screen text, sound, frame time in s]`), `music`, `sfx`, `poses`. Set `delivered.folder_name` to `"MM-DD <title lowercase> video"` using the run's `created` date (not "today", which can change mid-session). Then add a row for the idea to the table in `workflow/ideas/history.md` with status "made" (move it out of "pitched" if it was listed there).
 
-## ASMR videos
-If the idea has `"style": "asmr"` (Sayuri asked for an "ASMR video"), follow `videos/noki-shorts/_shared/ASMR.md` on top of the steps above: the timing.js sync pattern, its builder prompt template for subagents, and its full list of checks.
+## Subtypes (ASMR and future ones)
+If the idea has a `"style"`, follow `videos/noki-shorts/_shared/subtypes/<style>.md` on top of the steps above (index: `subtypes/README.md`). For `asmr`: the timing.js sync pattern, its builder prompt template for subagents, and its full list of checks.
 
 ## Several videos at once
 Make them in parallel with one subagent per video (each in its own project folder, never two writers on the same files). Give each the BRIEF.md path, its idea JSON, its run folder and the steps above; look at each finished render yourself before it moves on.

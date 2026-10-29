@@ -29,7 +29,7 @@ Ignore the `CLAUDE.md` / `AGENTS.md` that `hyperframes init` puts in your folder
 - Several flavors (`idea.flavor` as a list or "all four") are fine: one `NK.bottle` per flavor.
 
 ## ASMR style (when the idea has `"style": "asmr"`)
-The full recipe (idea rules, sound kit table, design lessons, checks) is in `_shared/ASMR.md`; read it too.
+The full recipe (idea rules, sound kit table, design lessons, checks) is in `_shared/subtypes/asmr.md`; read it too.
 The goal is an "oddly satisfying" loop of sound and picture that starts at frame 0 and keeps building, so nobody scrolls away. It should feel less like an ad.
 - **Sound is the star.** Write `tools/make-audio.mjs` in your project. It imports `../../_shared/tools/asmr.mjs` (`A.tick` ceramic mint tap, `tink` glass, `crunch` snow step, `fizz` soda crackle, `plip` bubble pop, `rattle`, `pour` into a jar, `lid` twist, `swish` paper, `pad` soft bed, `chime`), computes every event time, mixes them into `assets/audio/asmr.wav` (stereo) and writes the same times to `assets/timing.js` with `A.writeTiming`. `index.html` loads `assets/timing.js` before the timeline code and animates every visible hit at exactly those times. Run it with `node tools/make-audio.mjs` from your project folder and re-run it after every timing change.
 - **From frame 0:** the first sound lands within 0.1 s, matched by a visible action. No silent intro, no establishing shot.
