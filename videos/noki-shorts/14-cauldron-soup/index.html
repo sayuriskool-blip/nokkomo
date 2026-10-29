@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Noki cauldron soup</title>
+    <link rel="stylesheet" href="assets/lib/noki.css" />
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/lib/noki.js"></script>
+    <script src="assets/timing.js"></script>
+    <style>
+      #bg { background: #fde3bd; }
+      #room { left: -600px; top: -300px; width: 2280px; height: 2500px; }
+      #decor { left: -600px; top: -300px; width: 2280px; height: 2500px; }
+      #pot { left: 340px; top: 1020px; width: 400px; height: 300px; }
+      #salt { left: 628px; top: 1222px; width: 176px; height: 96px; }
+      #room svg, #decor svg, #pot svg, #salt svg, #spoons svg { width: 100%; height: 100%; display: block; overflow: visible; }
+      #spoons { left: 0; top: 0; width: 1080px; height: 1920px; }
+      .cap.c1 { font-size: 78px; line-height: 1.0; }
+      .cap .og { color: #d0670e; }
+      .cap .pu { color: #6b3fa0; }
+      /* soup bubbles: a dome on the surface (the lower half is under the soup, clipped by the wrapper) */
+      .bw { position: absolute; left: 0; top: 0; overflow: hidden; }
+      .bd { position: absolute; left: 0; border-radius: 50%; border: 3.5px solid #4a1f06;
+        background: radial-gradient(circle at 36% 30%, #fff1d6 0 13%, #ffb45e 15% 55%, #f28c28 80%); }
+      .ring { position: absolute; left: 0; top: 0; border-radius: 50%; border: 3px solid #a4500f; }
+      .drop { position: absolute; left: 0; top: 0; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #4a1f06; background: #ffa648; }
+      /* pumpkin chunks: rounded orange cubes with a darker side */
+      .chunk { position: absolute; left: 0; width: 44px; height: 40px; border-radius: 9px; border: 4px solid #3a1804;
+        background: linear-gradient(160deg, #ffb15a 0 45%, #f28c28 46% 100%); }
+      /* the wow: fizzy purple / orange bubbles */
+      .fb { position: absolute; left: 0; top: 0; border-radius: 50%; border: 5px solid #1b1530; }
+      .fb.pu { background: radial-gradient(circle at 32% 30%, #fff 0 16%, rgba(142, 92, 194, 0.75) 18% 100%); }
+      .fb.og { background: radial-gradient(circle at 32% 30%, #fff 0 16%, rgba(242, 140, 40, 0.75) 18% 100%); }
+      .fring { position: absolute; left: 0; top: 0; border-radius: 50%; border: 5px solid #1b1530; }
+      .fdrop { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; border: 3px solid #1b1530; background: #c9a6f0; }
+      .fdrop.og { background: #ffc27a; }
+      .puff { position: absolute; left: 0; top: 0; width: 64px; height: 48px; }
+      .puff svg { width: 100%; height: 100%; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+      <div id="scene" class="clip layer" data-start="0" data-duration="9" data-track-index="0">
+        <div id="bg" class="layer"></div>
+        <div id="shaker" class="layer">
+          <div id="stage" class="layer" data-layout-allow-overflow>
+            <!-- Grandma's kitchen: warm wall, bunting, purple cabinets, checker floor, cream stove -->
+            <div id="room" class="abs" data-layout-allow-overflow>
+              <svg viewBox="-600 -300 2280 2500">
+                <defs>
+                  <pattern id="wall" x="0" y="0" width="90" height="90" patternUnits="userSpaceOnUse">
+                    <rect width="90" height="90" fill="#fde3bd"/>
+                    <rect x="0" width="30" height="90" fill="#fbd9ab"/>
+                  </pattern>
+                  <pattern id="tiles" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+                    <rect width="60" height="60" fill="#fff6e6" stroke="#e8cfa8" stroke-width="3"/>
+                  </pattern>
+                  <pattern id="floor" x="0" y="1440" width="120" height="120" patternUnits="userSpaceOnUse">
+                    <rect width="120" height="120" fill="#fff2dc"/>
+                    <rect width="60" height="60" fill="#8e5cc2"/><rect x="60" y="60" width="60" height="60" fill="#8e5cc2"/>
+                  </pattern>
+                </defs>
+                <rect x="-600" y="-300" width="2280" height="1500" fill="url(#wall)"/>
+                <!-- tiled backsplash behind the stove -->
+                <rect x="230" y="960" width="620" height="300" fill="url(#tiles)" stroke="#0d0d0d" stroke-width="6"/>
+                <!-- bunting: orange / purple / lime flags on a string -->
+                <path id="buntStr" d="M-600 520 Q-300 600 0 540 Q270 600 540 545 Q810 600 1080 540 Q1380 600 1680 520" fill="none" stroke="#0d0d0d" stroke-width="5"/>
+                <g id="flags" stroke="#0d0d0d" stroke-width="5" stroke-linejoin="round"></g>
+                <!-- counters + cabinets either side of the stove -->
+                <rect x="-600" y="1240" width="2280" height="34" rx="6" fill="#fff2dc" stroke="#0d0d0d" stroke-width="7"/>
+                <rect x="-600" y="1274" width="2280" height="170" fill="#8e5cc2" stroke="#0d0d0d" stroke-width="7"/>
+                <g fill="#a57bd6" stroke="#0d0d0d" stroke-width="5">
+                  <rect x="-560" y="1296" width="230" height="126" rx="10"/><rect x="-300" y="1296" width="230" height="126" rx="10"/>
+                  <rect x="-40" y="1296" width="230" height="126" rx="10"/>
+                  <rect x="880" y="1296" width="230" height="126" rx="10"/><rect x="1140" y="1296" width="230" height="126" rx="10"/>
+                  <rect x="1400" y="1296" width="230" height="126" rx="10"/>
+                </g>
+                <g fill="#ffd23f" stroke="#0d0d0d" stroke-width="4">
+                  <circle cx="-345" cy="1330" r="9"/><circle cx="-85" cy="1330" r="9"/><circle cx="175" cy="1330" r="9"/>
+                  <circle cx="895" cy="1330" r="9"/><circle cx="1155" cy="1330" r="9"/><circle cx="1415" cy="1330" r="9"/>
+                </g>
+                <rect x="-600" y="1440" width="2280" height="900" fill="url(#floor)"/>
+                <rect x="-600" y="1436" width="2280" height="12" fill="#5a3a86" stroke="#0d0d0d" stroke-width="5"/>
+                <!-- the stove -->
+                <rect x="250" y="1288" width="580" height="30" rx="8" fill="#3a3344" stroke="#0d0d0d" stroke-width="7"/>
+                <rect x="262" y="1318" width="556" height="190" rx="10" fill="#fff4e0" stroke="#0d0d0d" stroke-width="7"/>
+                <rect x="310" y="1372" width="460" height="116" rx="14" fill="#2a2233" stroke="#0d0d0d" stroke-width="6"/>
+                <rect x="330" y="1390" width="420" height="80" rx="10" fill="#ff9d3b" opacity="0.55"/>
+                <rect x="440" y="1358" width="200" height="12" rx="6" fill="#c9c2d4" stroke="#0d0d0d" stroke-width="4"/>
+                <g fill="#8e5cc2" stroke="#0d0d0d" stroke-width="4"><circle cx="300" cy="1345" r="12"/><circle cx="780" cy="1345" r="12"/></g>
+              </svg>
+            </div>
+            <!-- wall decorations (own layer so they can fade during close-ups and never sit under the caption) -->
+            <div id="decor" class="abs" data-layout-allow-overflow>
+              <svg viewBox="-600 -300 2280 2500">
+                <!-- night window with a crescent moon and stars -->
+                <rect x="650" y="600" width="300" height="270" rx="12" fill="#1b1530" stroke="#0d0d0d" stroke-width="8"/>
+                <path d="M860 650 a46 46 0 1 0 30 80 a38 38 0 1 1 -30 -80 Z" fill="#ffe08a" stroke="#0d0d0d" stroke-width="4"/>
+                <g fill="#fff7d6"><circle cx="700" cy="660" r="5"/><circle cx="760" cy="720" r="4"/><circle cx="700" cy="800" r="4"/><circle cx="905" cy="820" r="5"/><circle cx="810" cy="660" r="3"/></g>
+                <path d="M800 600 V870 M650 735 H950" stroke="#fff2dc" stroke-width="12"/>
+                <rect x="650" y="600" width="300" height="270" rx="12" fill="none" stroke="#0d0d0d" stroke-width="8"/>
+                <path d="M630 590 Q660 740 632 880 L600 880 L600 590 Z" fill="#f28c28" stroke="#0d0d0d" stroke-width="6" stroke-linejoin="round"/>
+                <path d="M970 590 Q940 740 968 880 L1000 880 L1000 590 Z" fill="#f28c28" stroke="#0d0d0d" stroke-width="6" stroke-linejoin="round"/>
+                <rect x="590" y="574" width="420" height="22" rx="10" fill="#8e5cc2" stroke="#0d0d0d" stroke-width="6"/>
+                <!-- shelf with a friendly jack-o'-lantern, a purple pumpkin and a lime gourd -->
+                <rect x="-20" y="880" width="380" height="24" rx="6" fill="#c98a4b" stroke="#0d0d0d" stroke-width="6"/>
+                <g stroke="#0d0d0d" stroke-width="6" stroke-linejoin="round">
+                  <path d="M88 790 q-6 -26 14 -34" fill="none" stroke="#3f7a1f" stroke-width="9" stroke-linecap="round"/>
+                  <ellipse cx="60" cy="836" rx="40" ry="46" fill="#f28c28"/><ellipse cx="128" cy="836" rx="40" ry="46" fill="#f28c28"/>
+                  <ellipse cx="94" cy="834" rx="42" ry="48" fill="#ff9d3b"/>
+                </g>
+                <g fill="#3a1804"><circle cx="72" cy="826" r="9"/><circle cx="116" cy="826" r="9"/></g>
+                <g fill="#fff"><circle cx="75" cy="823" r="3"/><circle cx="119" cy="823" r="3"/></g>
+                <path d="M68 848 Q94 872 120 848" fill="none" stroke="#3a1804" stroke-width="7" stroke-linecap="round"/>
+                <g fill="#f7a8c4"><ellipse cx="56" cy="846" rx="9" ry="5"/><ellipse cx="132" cy="846" rx="9" ry="5"/></g>
+                <g stroke="#0d0d0d" stroke-width="5" stroke-linejoin="round">
+                  <ellipse cx="208" cy="852" rx="30" ry="28" fill="#6b3fa0"/><ellipse cx="236" cy="852" rx="30" ry="28" fill="#8e5cc2"/>
+                  <path d="M222 826 q2 -16 12 -18" fill="none" stroke="#3f7a1f" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M290 878 q-8 -30 12 -46 q22 -8 30 14 q6 24 -12 32 Z" fill="#8bd346"/>
+                </g>
+                <!-- paper bats on strings (friendly: round eyes, little smile) -->
+                <g id="bats"></g>
+              </svg>
+            </div>
+            <div id="fx" data-layout-allow-overflow></div>
+            <!-- the cauldron: a big round black soup pot of bright orange pumpkin soup -->
+            <div id="pot" class="abs" data-layout-allow-overflow>
+              <svg viewBox="340 1020 400 300">
+                <path d="M384 1180 q-26 0 -26 -26 q0 -26 26 -26" fill="none" stroke="#0d0d0d" stroke-width="18" stroke-linecap="round"/>
+                <path d="M384 1180 q-26 0 -26 -26 q0 -26 26 -26" fill="none" stroke="#3a3344" stroke-width="8" stroke-linecap="round"/>
+                <path d="M696 1180 q26 0 26 -26 q0 -26 -26 -26" fill="none" stroke="#0d0d0d" stroke-width="18" stroke-linecap="round"/>
+                <path d="M696 1180 q26 0 26 -26 q0 -26 -26 -26" fill="none" stroke="#3a3344" stroke-width="8" stroke-linecap="round"/>
+                <path d="M380 1112 C368 1236 430 1296 540 1296 C650 1296 712 1236 700 1112 Z" fill="#2a2233" stroke="#0d0d0d" stroke-width="9" stroke-linejoin="round"/>
+                <path d="M402 1160 C410 1220 440 1256 480 1270" fill="none" stroke="#54496a" stroke-width="12" stroke-linecap="round"/>
+                <ellipse cx="540" cy="1110" rx="164" ry="60" fill="#2a2233" stroke="#0d0d0d" stroke-width="9"/>
+                <ellipse cx="540" cy="1115" rx="146" ry="49" fill="#f28c28" stroke="#0d0d0d" stroke-width="5"/>
+                <path id="swirl" d="M450 1108 Q500 1088 560 1100 Q610 1112 632 1098 M470 1134 Q530 1146 590 1132" fill="none" stroke="#ffad5a" stroke-width="6" stroke-linecap="round"/>
+                
+              </svg>
+            </div>
+            <div id="surf" data-layout-allow-overflow></div>
+            <!-- an empty, tipped-over salt shaker: the joke -->
+            <div id="salt" class="abs">
+              <svg viewBox="380 1250 110 60">
+                <g fill="#fff" stroke="#0d0d0d" stroke-width="4"><circle cx="476" cy="1286" r="2.5"/><circle cx="484" cy="1280" r="2"/><circle cx="470" cy="1279" r="2"/><circle cx="488" cy="1287" r="2"/></g>
+                <rect x="392" y="1262" width="58" height="30" rx="8" fill="#e9f4fb" stroke="#0d0d0d" stroke-width="5"/>
+                <path d="M450 1263 h12 q6 0 6 6 v16 q0 6 -6 6 h-12 Z" fill="#c9c2d4" stroke="#0d0d0d" stroke-width="5" stroke-linejoin="round"/>
+                <text x="421" y="1284" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" fill="#0d2b4f">SALT</text>
+              </svg>
+            </div>
+            <div id="cast"></div>
+            <!-- the wooden stirring spoon (handle from the soup to Grandma's flipper) + Grandpa's tasting spoon -->
+            <div id="spoons" class="abs" data-layout-allow-overflow>
+              <svg viewBox="0 0 1080 1920">
+                <ellipse id="ripple" cx="540" cy="1114" rx="22" ry="7" fill="none" stroke="#a4500f" stroke-width="4"/>
+                <line id="sHandle" x1="540" y1="1114" x2="300" y2="1300" stroke="#0d0d0d" stroke-width="24" stroke-linecap="round"/>
+                <line id="sHandleIn" x1="540" y1="1114" x2="300" y2="1300" stroke="#d49a5a" stroke-width="13" stroke-linecap="round"/>
+                <g id="taste" opacity="0">
+                  <line id="tHandle" x1="668" y1="1110" x2="800" y2="1320" stroke="#0d0d0d" stroke-width="15" stroke-linecap="round"/>
+                  <line id="tHandleIn" x1="668" y1="1110" x2="800" y2="1320" stroke="#e8b47a" stroke-width="7" stroke-linecap="round"/>
+                  <ellipse id="tBowl" cx="668" cy="1110" rx="24" ry="15" fill="#e8b47a" stroke="#0d0d0d" stroke-width="5"/>
+                  <ellipse id="tSoup" cx="668" cy="1108" rx="15" ry="8" fill="#f28c28" opacity="0"/>
+                </g>
+              </svg>
+            </div>
+            <div id="bottles"></div>
+            <div id="puffs" data-layout-allow-overflow></div>
+            <div id="fizz" data-layout-allow-overflow></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="cap1" class="clip cap c1" data-start="0" data-duration="5.1" data-track-index="1">grandma's famous<br><span class="pu">halloween</span><br><span class="og">cauldron soup:</span></div>
+      <div id="cap2" class="clip cap" data-start="5.1" data-duration="2.2" data-track-index="1">mouth: <span class="tl">watered</span> 💧</div>
+      <div id="cap3" class="clip cap" data-start="7.3" data-duration="1.7" data-track-index="1">seconds, <span class="og">please</span></div>
+      <div id="endtag" class="clip layer" data-start="7.3" data-duration="1.7" data-track-index="2">
+        <img id="logo" src="assets/brand/nokkomo-logo.png" alt="Nokkomo, Mouth Watering Mints" />
+        <div id="handle">@nokkomomints · nokkomomints.com</div>
+      </div>
+
+      <audio id="a-asmr" src="assets/audio/asmr.wav" data-start="0" data-duration="9" data-volume="1" data-track-index="10"></audio>
+    </div>
+
+    <script>
+      NK.seedRand(1429);
+      const NS = "http://www.w3.org/2000/svg";
+      const svgEl = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+
+      // ---- bunting flags along the string
+      const FLAG = ["#f28c28", "#8e5cc2", "#8bd346"];
+      const sy = (x) => { // the string's y at x (three quadratic swags, approximated)
+        const seg = [[-600, 520, -300, 600, 0, 540], [0, 540, 270, 600, 540, 545], [540, 545, 810, 600, 1080, 540], [1080, 540, 1380, 600, 1680, 520]];
+        for (const [x0, y0, cx, cy, x1, y1] of seg) if (x >= x0 && x <= x1) { const t = (x - x0) / (x1 - x0); return (1 - t) * (1 - t) * y0 + 2 * t * (1 - t) * cy + t * t * y1; }
+        return 540;
+      };
+      for (let i = 0, x = -560; x < 1660; x += 74, i++) {
+        const y0 = sy(x), y1 = sy(x + 54);
+        svgEl("path", { d: `M${x} ${y0} L${x + 54} ${y1} L${x + 27} ${(y0 + y1) / 2 + 62} Z`, fill: FLAG[i % 3] }, NK.$("flags"));
+      }
+      // ---- paper bats hanging on strings
+      const BAT = (x, y, s) => {
+        const g = svgEl("g", { transform: `translate(${x} ${y}) scale(${s})` }, NK.$("bats"));
+        svgEl("path", { d: `M0 -${120 / s} V-18`, stroke: "#0d0d0d", "stroke-width": 3 / s, fill: "none" }, g);
+        svgEl("path", { d: "M0 -16 C-14 -18 -20 -8 -24 -4 C-36 -18 -54 -18 -66 -6 C-56 -6 -50 4 -48 12 C-40 4 -30 4 -24 12 C-18 6 -10 10 0 20 C10 10 18 6 24 12 C30 4 40 4 48 12 C50 4 56 -6 66 -6 C54 -18 36 -18 24 -4 C20 -8 14 -18 0 -16 Z",
+          fill: "#6b3fa0", stroke: "#0d0d0d", "stroke-width": 4.5, "stroke-linejoin": "round" }, g);
+        svgEl("path", { d: "M-10 -14 L-14 -26 L-4 -17 M10 -14 L14 -26 L4 -17", fill: "#6b3fa0", stroke: "#0d0d0d", "stroke-width": 4, "stroke-linejoin": "round" }, g);
+        [-6, 6].forEach((ex) => { svgEl("circle", { cx: ex, cy: -4, r: 4.2, fill: "#fff" }, g); svgEl("circle", { cx: ex, cy: -4, r: 2.2, fill: "#0d0d0d" }, g); });
+        svgEl("path", { d: "M-5 5 Q0 9 5 5", fill: "none", stroke: "#fff", "stroke-width": 2.4, "stroke-linecap": "round" }, g);
+        return g;
+      };
+      BAT(250, 690, 1.15); BAT(470, 760, 1.0); BAT(-120, 700, 1.1); BAT(1120, 720, 1.05);
+
+      // ---- cast (kit pose images): Grandma left of the stove, Grandpa right
+      const gma = NK.place("cast", "grandma", ["front", "laugh"], { prefix: "g", scale: 0.6, x: 165, foot: 1450 });
+      const gpa = NK.place("cast", "grandpa", ["front", "dry-mouth", "laugh"], { prefix: "p", scale: 0.6, x: 915, foot: 1450 });
+      const pBeak = gpa.geo("dry-mouth").beak, pFront = gpa.geo("front").beak;
+
+      // ---- the Strawberry bottle stands on the stove top beside Grandma (pasted kit PNG, label to camera)
+      const BW = 94, BTOP = 1290 - BW * 1.752;
+      const bottle = NK.bottle("bottles", "strawberry", 300, BTOP, BW);
+      const CAP = [300 + BW / 2, BTOP + 8];
+
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
+
+      // ---- camera: #stage zooms/pans with origin 0 0; cam(cx,cy,s,sy) puts stage point (cx,cy) at screen (540, sy)
+      const cam = (cx, cy, s, sy) => ({ scale: s, x: 540 - s * cx, y: sy - s * cy });
+      const [SX, SY] = T.surface;
+      const CLOSE_A = cam(SX, SY, 2.8, 1150), CLOSE_B = cam(SX, SY, 2.95, 1150);
+      const WIDE = cam(540, 960, 1, 1000), GPA = cam(915, 1200, 2.2, 1060), WOW = cam(545, 1000, 1.03, 1030);
+      gsap.set("#stage", { transformOrigin: "0px 0px", ...CLOSE_A });
+      gsap.set([gma.box, gpa.box, bottle, "#salt"], { opacity: 0 }); // they'd only show as slivers at the close-up's edges
+      gsap.set("#decor", { opacity: 0 }); // nothing busy under the caption during the zoomed hook
+      tl.to("#stage", { ...CLOSE_B, duration: T.pull[0], ease: "sine.inOut" }, 0);
+
+      // ================= SOUP BUBBLES: each dome swells and pops on the frame its blop is heard
+      const popFx = (t, x, y, r, small) => {
+        const ring = NK.el("div", "ring", "surf", { width: `${r * 2.2}px`, height: `${r * 0.75}px` });
+        gsap.set(ring, { opacity: 0 });
+        tl.fromTo(ring, { x: x - r * 1.1, y: y - r * 0.375, scale: 0.45, opacity: 1 }, { scale: 1.8, opacity: 0, duration: 0.32, ease: "power2.out", immediateRender: false }, t);
+        const nd = small ? 2 : 3;
+        for (let k = 0; k < nd; k++) {
+          const d = NK.el("div", "drop", "surf", small ? { width: "7px", height: "7px", borderWidth: "1.6px" } : {});
+          gsap.set(d, { opacity: 0 });
+          const dx = (k - (nd - 1) / 2) * r * 0.9 + (NK.rand() - 0.5) * 8, up = r * (1.1 + NK.rand() * 0.6);
+          tl.set(d, { x: x - 5, y: y - r * 0.6, opacity: 1 }, t);
+          tl.to(d, { x: x - 5 + dx, duration: 0.26, ease: "none" }, t);
+          tl.to(d, { y: y - r * 0.6 - up, duration: 0.12, ease: "power2.out" }, t);
+          tl.to(d, { y: y - 4, duration: 0.14, ease: "power2.in" }, t + 0.12);
+          tl.set(d, { opacity: 0 }, t + 0.26);
+        }
+      };
+      const dome = (t, x, y, r, swell, small) => {
+        const w = NK.el("div", "bw", "surf", { left: `${x - r - 4}px`, top: `${y - r - 4}px`, width: `${2 * r + 8}px`, height: `${r + 4}px` });
+        const b = NK.el("div", "bd", w, { top: "4px", left: "4px", width: `${2 * r}px`, height: `${2 * r}px` }, "");
+        if (small) b.style.borderWidth = "2.5px";
+        gsap.set(w, { transformOrigin: "50% 100%" });
+        const start = t - swell;
+        if (start >= 0) {
+          gsap.set(w, { opacity: 0, scale: 0.1 });
+          tl.set(w, { opacity: 1 }, start);
+          tl.fromTo(w, { scale: 0.1 }, { scale: 1, duration: swell, ease: "sine.in", immediateRender: false }, start);
+        } else {
+          const p = -start / swell; // already swelling at frame 0
+          gsap.set(w, { opacity: 1, scale: 0.1 + 0.9 * (1 - Math.cos((p * Math.PI) / 2)) });
+          tl.to(w, { scale: 1, duration: t, ease: "none" }, 0);
+        }
+        tl.set(w, { opacity: 0 }, t);
+        popFx(t, x, y, r, small);
+      };
+      T.bub.forEach(([t, x, y, r, swell, wide]) => dome(t, x, y, r, swell, wide));
+      T.hold.forEach(([t, x, y, r, swell]) => dome(t, x, y, r, swell, true));
+
+      // ================= STIRRING: the wooden spoon goes round once per swish (handle runs to Grandma's flipper)
+      const HAND = [300, 1302];
+      const ST = { rx: 74, ry: 26, a0: Math.PI * 0.62 };
+      const sp = (a) => [SX + ST.rx * Math.cos(a), SY + ST.ry * Math.sin(a)];
+      const setSpoon = (pt, hand, t, dur) => {
+        const v = { x1: pt[0], y1: pt[1], x2: hand[0], y2: hand[1] };
+        if (dur === 0) { gsap.set(["#sHandle", "#sHandleIn"], { attr: v }); gsap.set("#ripple", { attr: { cx: pt[0], cy: pt[1] + 2 } }); return; }
+        tl.to(["#sHandle", "#sHandleIn"], { attr: v, duration: dur, ease: "none" }, t);
+        tl.to("#ripple", { attr: { cx: pt[0], cy: pt[1] + 2 }, duration: dur, ease: "none" }, t);
+      };
+      setSpoon(sp(ST.a0), HAND, 0, 0);
+      for (let k = 0; k < 4; k++) {
+        const c0 = T.stir[k], c1 = T.stir[k + 1], steps = 16;
+        for (let j = 1; j <= steps; j++) {
+          const a = ST.a0 - (j / steps) * Math.PI * 2; // counter-clockwise on screen
+          const hand = [HAND[0] + 10 * Math.cos(a), HAND[1] + 6 * Math.sin(a)];
+          setSpoon(sp(a), hand, c0 + ((j - 1) / steps) * (c1 - c0), (c1 - c0) / steps);
+        }
+        tl.fromTo("#ripple", { attr: { rx: 22, ry: 7 } }, { attr: { rx: 30, ry: 9 }, duration: (c1 - c0) / 2, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, c0);
+      }
+      // the spoon taps the rim (tock) and rests against it
+      const REST = [430, 1104];
+      tl.to(["#sHandle", "#sHandleIn"], { attr: { x1: REST[0] + 8, y1: REST[1] - 10 }, duration: T.tap - T.stir[4], ease: "power2.in" }, T.stir[4]);
+      tl.to("#ripple", { attr: { cx: REST[0] + 8, cy: REST[1] - 6 }, opacity: 0, duration: T.tap - T.stir[4], ease: "power2.in" }, T.stir[4]);
+      tl.to(["#sHandle", "#sHandleIn"], { attr: { x1: REST[0], y1: REST[1] }, duration: 0.12, ease: "back.out(3)" }, T.tap);
+
+      // ================= PUMPKIN CHUNKS: drop in from above, plop, splash ring, bob and sink
+      T.chunks.forEach((t, j) => {
+        const [x, y] = T.chunkX[j];
+        const w = NK.el("div", "bw", "surf", { left: `${x - 30}px`, top: `${y - 640}px`, width: "60px", height: "650px" });
+        const c = NK.el("div", "chunk", w, { top: "0px", left: "8px" });
+        const land = 640 - 22, rot = [14, -20, 8][j];
+        gsap.set(c, { y: 0, rotation: rot - 40, opacity: 0 });
+        tl.set(c, { opacity: 1 }, t - 0.3);
+        tl.fromTo(c, { y: 60 }, { y: land, duration: 0.3, ease: "power2.in", immediateRender: false }, t - 0.3);
+        tl.to(c, { rotation: rot, duration: 0.3, ease: "none" }, t - 0.3);
+        tl.to(c, { y: land + 14, duration: 0.12, ease: "power2.out" }, t);
+        tl.to(c, { y: land + 6, duration: 0.18, ease: "sine.inOut" }, t + 0.12);
+        tl.to(c, { y: land + 52, duration: 0.42, ease: "power1.in" }, t + 0.3);
+        tl.set(c, { opacity: 0 }, t + 0.74);
+        popFx(t, x, y + 4, 34, false);
+        popFx(t + 0.08, x, y + 4, 22, true);
+      });
+
+      // ================= 2.45 – 2.85  pull back: Grandma's Halloween kitchen
+      tl.to("#stage", { ...WIDE, duration: T.pull[1] - T.pull[0], ease: "power2.inOut" }, T.pull[0]);
+      tl.to([gma.box, gpa.box, bottle, "#salt"], { opacity: 1, duration: 0.08, ease: "none" }, T.pull[0]);
+      tl.to("#decor", { opacity: 1, duration: 0.15, ease: "none" }, T.pull[1] - 0.1);
+
+      // ================= 2.86 – 3.45  Grandpa tastes: dip, sip, way too salty
+      const TH = [818, 1322]; // tasting-spoon handle end, by his flipper
+      const tSet = (bx, by, hx, hy, t, dur, ease = "power2.inOut") => {
+        tl.to(["#tHandle", "#tHandleIn"], { attr: { x1: bx, y1: by, x2: hx, y2: hy }, duration: dur, ease }, t);
+        tl.to("#tBowl", { attr: { cx: bx, cy: by }, duration: dur, ease }, t);
+        tl.to("#tSoup", { attr: { cx: bx, cy: by - 2 }, duration: dur, ease }, t);
+      };
+      gsap.set(["#tHandle", "#tHandleIn"], { attr: { x1: 760, y1: 1250, x2: TH[0], y2: TH[1] + 30 } });
+      gsap.set("#tBowl", { attr: { cx: 760, cy: 1250 } });
+      gsap.set("#tSoup", { attr: { cx: 760, cy: 1248 } });
+      tl.to("#taste", { opacity: 1, duration: 0.06, ease: "none" }, T.spoonIn);
+      tSet(T.dipXY[0], T.dipXY[1] + 4, TH[0], TH[1], T.spoonIn, T.dip - T.spoonIn, "power2.out");
+      popFx(T.dip, T.dipXY[0], T.dipXY[1] + 4, 18, true);
+      tl.set("#tSoup", { opacity: 1 }, T.dip + 0.04);
+      tSet(pFront[0] - 8, pFront[1] + 18, TH[0] - 40, TH[1] + 10, T.dip + 0.06, T.sip - T.dip - 0.06);
+      tl.set("#tSoup", { opacity: 0 }, T.sip);
+      tSet(TH[0] - 30, TH[1] + 40, TH[0], TH[1] + 60, T.sip + 0.1, 0.12, "power2.in");
+      tl.to("#taste", { opacity: 0, duration: 0.06, ease: "none" }, T.sip + 0.16);
+      NK.pose(tl, gpa, "dry-mouth", T.dry);
+      tl.fromTo(gpa.box, { y: 0 }, { y: -18, duration: 0.07, ease: "power2.out", immediateRender: false }, T.dry);
+      tl.to(gpa.box, { y: 0, duration: 0.16, ease: "bounce.out" }, T.dry + 0.07);
+
+      // ================= 3.5 – 4.52  push in on his dry mouth: two dusty puffs, then back out
+      tl.to("#decor", { opacity: 0, duration: 0.06, ease: "none" }, T.push[0] - 0.03);
+      tl.to("#stage", { ...GPA, duration: T.push[1] - T.push[0], ease: "power3.out" }, T.push[0]);
+      const PUFF = `<svg viewBox="0 0 130 98"><g fill="#f1e3c4" stroke="#8a6a40" stroke-width="5"><circle cx="40" cy="60" r="27"/><circle cx="92" cy="64" r="23"/><circle cx="68" cy="42" r="31"/></g></svg>`;
+      T.puffs.forEach((t, k) => {
+        const p = NK.el("div", "puff", "puffs", {}, PUFF), dir = k % 2 ? 1 : -1;
+        gsap.set(p, { opacity: 0 });
+        tl.fromTo(p, { x: pBeak[0] - 32 + dir * 30, y: pBeak[1] + 8, scale: 0.3, opacity: 1 },
+          { x: pBeak[0] - 32 + dir * 150, y: pBeak[1] - 4, scale: 1, duration: 0.42, ease: "power2.out", immediateRender: false }, t);
+        tl.to(p, { opacity: 0, duration: 0.14, ease: "none" }, t + 0.28);
+      });
+      tl.to("#stage", { ...WIDE, duration: T.pullOut[1] - T.pullOut[0], ease: "power2.inOut" }, T.pullOut[0]);
+      tl.to("#decor", { opacity: 1, duration: 0.12, ease: "none" }, T.pullOut[1] - 0.04);
+
+      // ================= 4.4 – 5.03  a mint pops out of the bottle cap; Grandma flicks it over the pot into Grandpa's beak
+      const fm = NK.mint("stage");
+      const HOVER = [CAP[0] + 6, CAP[1] - 58];
+      tl.set(fm, { x: CAP[0] - 23, y: CAP[1] - 17, rotation: 0, scale: 0.6 }, T.pop);
+      tl.to(fm, { opacity: 1, duration: 0.03, ease: "none" }, T.pop);
+      tl.to(fm, { x: HOVER[0] - 23, scale: 1, rotation: -20, duration: 0.14, ease: "power2.out" }, T.pop);
+      tl.to(fm, { y: HOVER[1] - 30 - 17, duration: 0.1, ease: "power2.out" }, T.pop);
+      tl.to(fm, { y: HOVER[1] - 17, duration: 0.1, ease: "power2.in" }, T.pop + 0.1);
+      tl.to(fm, { y: HOVER[1] - 6 - 17, duration: 0.1, yoyo: true, repeat: 1, ease: "sine.inOut" }, T.pop + 0.2);
+      tl.fromTo(bottle, { scaleY: 0.94 }, { scaleY: 1, duration: 0.14, ease: "back.out(3)", immediateRender: false, transformOrigin: "50% 100%" }, T.pop);
+      tl.to(gma.box, { rotation: 4, duration: 0.12, ease: "power2.out" }, T.pop + 0.04);
+      tl.to(gma.box, { rotation: -2, duration: 0.08, ease: "sine.inOut" }, T.flick - 0.08);
+      tl.to(gma.box, { rotation: 7, duration: 0.05, ease: "power3.out" }, T.flick);
+      tl.to(gma.box, { rotation: 0, duration: 0.3, ease: "sine.inOut" }, T.flick + 0.1);
+      // custom cubic arc: high over the pot, then level into the beak from the side (never across his eyes)
+      const P = [HOVER, [470, 800], [735, pBeak[1] + 4], [pBeak[0], pBeak[1]]];
+      const FL = T.catch - T.flick, STEPS = 24;
+      const bez = (u) => [0, 1].map((d) => (1 - u) ** 3 * P[0][d] + 3 * (1 - u) ** 2 * u * P[1][d] + 3 * (1 - u) * u * u * P[2][d] + u ** 3 * P[3][d]);
+      for (let j = 1; j <= STEPS; j++) {
+        const [x, y] = bez(j / STEPS);
+        tl.to(fm, { x: x - 23, y: y - 17, rotation: -20 + (j / STEPS) * 560, duration: FL / STEPS, ease: "none" }, T.flick + ((j - 1) / STEPS) * FL);
+      }
+      tl.set(fm, { opacity: 0 }, T.catch);
+      tl.fromTo(gpa.box, { scale: 1 }, { scale: 1.04, duration: 0.05, yoyo: true, repeat: 1, ease: "sine.out", immediateRender: false }, T.catch);
+
+      // ================= 5.1  WOW: the soup goes fizzy; purple + orange bubbles rise and pop one by one up a scale
+      const rays = NK.rays("fx", SX, SY - 30, "#fff3c4", 0.3);
+      NK.raysOn(tl, rays, T.wow, 1.8);
+      NK.pose(tl, gpa, "laugh", T.wow);
+      NK.hop(tl, gpa, T.wow + 0.04, 22, 2);
+      NK.pose(tl, gma, "laugh", T.gmaLaugh);
+      NK.hop(tl, gma, T.gmaLaugh + 0.02, 18, 2);
+      tl.to("#stage", { ...WOW, duration: 0.45, ease: "power3.out" }, T.wow);
+      // the crackle: tiny purple/orange bubbles fizz up all over the surface
+      for (let i = 0; i < 22; i++) {
+        const r = 6 + NK.rand() * 6, x = SX + (NK.rand() * 2 - 1) * 120, y = SY + (NK.rand() * 2 - 1) * 26, t0 = T.wow + (i % 11) * 0.06 + NK.rand() * 0.05;
+        const b = NK.el("div", i % 2 ? "fb og" : "fb pu", "fizz", { width: `${r * 2}px`, height: `${r * 2}px`, borderWidth: "3px" });
+        gsap.set(b, { opacity: 0 });
+        tl.fromTo(b, { x: x - r, y: y - r, scale: 0.3, opacity: 1 }, { y: y - r - 40 - NK.rand() * 70, scale: 1, duration: 0.5, ease: "power2.out", immediateRender: false }, t0);
+        tl.to(b, { opacity: 0, scale: 1.3, duration: 0.06, ease: "none" }, t0 + 0.46);
+      }
+      // the scale: big bubbles leave the soup one by one, rise up the column over the pot, each pops a step higher on its plip
+      const SPLASH = [-112, -58, -8, 168, 214];
+      T.plips.forEach((tp, i) => {
+        const r = 40 - 2 * i, px = SX + (i % 2 ? 34 : -34), py = 1010 - i * 44;
+        const cls = i % 2 ? "og" : "pu";
+        const b = NK.el("div", `fb ${cls}`, "fizz", { width: `${r * 2}px`, height: `${r * 2}px` });
+        const ring = NK.el("div", "fring", "fizz", { width: `${r * 2}px`, height: `${r * 2}px` });
+        const drops = SPLASH.map(() => NK.el("div", `fdrop ${cls}`, "fizz"));
+        gsap.set([b, ring, ...drops], { opacity: 0 });
+        const e = Math.max(T.wow + 0.02, tp - 0.6);
+        tl.fromTo(b, { x: px - r + (i % 2 ? -20 : 20), y: SY - r + 6, scale: 0.2, opacity: 1 },
+          { x: px - r, y: py - r, scale: 1, duration: tp - e, ease: "sine.out", immediateRender: false }, e);
+        tl.to(b, { scale: 1.35, opacity: 0, duration: 0.05, ease: "power1.out" }, tp);
+        tl.fromTo(ring, { x: px - r, y: py - r, scale: 0.8, opacity: 1 }, { scale: 1.7, opacity: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, tp);
+        drops.forEach((dp, k) => {
+          const ang = ((SPLASH[k] + i * 23) * Math.PI) / 180, dist = r * (1.25 + 0.15 * (k % 2));
+          tl.fromTo(dp, { x: px - 7 + Math.cos(ang) * r * 0.7, y: py - 7 + Math.sin(ang) * r * 0.7, scale: 1, opacity: 1 },
+            { x: px - 7 + Math.cos(ang) * dist, y: py - 7 + Math.sin(ang) * dist, scale: 0.4, opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, tp);
+        });
+      });
+      // quiet fizz tail: a few small bubbles drift up off the soup
+      for (let i = 0; i < 6; i++) {
+        const r = 7 + NK.rand() * 5, t0 = 6.45 + i * 0.26, x0 = SX + (NK.rand() * 2 - 1) * 90;
+        const b = NK.el("div", i % 2 ? "fb og" : "fb pu", "fizz", { width: `${r * 2}px`, height: `${r * 2}px`, borderWidth: "3px" });
+        gsap.set(b, { opacity: 0 });
+        tl.fromTo(b, { x: x0 - r, y: SY - r, opacity: 1, scale: 0.5 }, { y: SY - 200 - r, scale: 1, duration: 1.0, ease: "sine.out", immediateRender: false }, t0);
+        tl.to(b, { opacity: 0, duration: 0.2, ease: "none" }, t0 + 0.8);
+      }
+
+      // ================= 7.3 – 9  hold: the cauldron bubbling softly, both laughing, end tag
+      tl.to("#stage", { ...WIDE, duration: T.camFinal[1] - T.camFinal[0], ease: "power2.inOut" }, T.camFinal[0]);
+      NK.endTag(tl, T.endTag);
+      NK.wiggle(tl, gma.box, 7.45, 4, 3, 0.18);
+      NK.wiggle(tl, gpa.box, 7.55, 4, 3, 0.18);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

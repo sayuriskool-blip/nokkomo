@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Noki glow stick sleepover</title>
+    <link rel="stylesheet" href="assets/lib/noki.css" />
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/lib/noki.js"></script>
+    <!-- ring geometry + every crack / shake / land / link time, generated with the soundtrack by tools/make-audio.mjs -->
+    <script src="assets/timing.js"></script>
+    <style>
+      html, body { background: #1b1530; }
+      #room { left: 0; top: 0; width: 1080px; height: 1920px; }
+      #pools, #ringBack, #ringFront, #fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #pools { mix-blend-mode: screen; }
+      .pool { position: absolute; border-radius: 50%; mix-blend-mode: screen; }
+      /* a glow stick: plastic tube with a thick kit outline; the colour floods the core when it cracks */
+      .gs { position: absolute; height: 30px; }
+      .gs .glow { position: absolute; inset: 0; border-radius: 15px; }
+      .gs .tube { position: absolute; inset: 0; border-radius: 15px; border: 5px solid #120d22;
+        background: linear-gradient(180deg, #e6e8f2 0%, #c4c8d8 55%, #a9aec2 100%); overflow: hidden; }
+      .gs .core { position: absolute; left: 0; right: 0; top: 0; bottom: 0; transform: scaleX(0); }
+      .gs .shine { position: absolute; left: 14px; right: 14px; top: 4px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.75); }
+      .gs .spark { position: absolute; left: 50%; top: 50%; width: 70px; height: 70px; margin: -35px 0 0 -35px; }
+      .purple .core { background: linear-gradient(180deg, #e7d2ff 0%, #c08cff 40%, #9a5ee6 100%); }
+      .orange .core { background: linear-gradient(180deg, #ffe6bd 0%, #ffab45 40%, #f28c28 100%); }
+      .green .core { background: linear-gradient(180deg, #efffd2 0%, #b2f064 40%, #8bd346 100%); }
+      .purple .glow { box-shadow: 0 0 26px 12px rgba(184, 128, 255, 0.85); }
+      .orange .glow { box-shadow: 0 0 26px 12px rgba(255, 160, 60, 0.85); }
+      .green .glow { box-shadow: 0 0 26px 12px rgba(160, 240, 90, 0.85); }
+      /* the little plastic connector at each joint */
+      .cn { position: absolute; width: 26px; height: 26px; border-radius: 50%; border: 5px solid #120d22; background: #dfe3ee; }
+      .cn .lit { position: absolute; inset: -5px; border-radius: 50%; background: #ffffff; box-shadow: 0 0 18px 8px rgba(255, 255, 255, 0.8); opacity: 0; }
+      #fx .mint { border: 3px solid #1b1b1b; }
+      /* glowing fizz bubbles in the glow-stick colours */
+      .gb { position: absolute; border-radius: 50%; border: 5px solid #ffffff; }
+      .gb.purple { background: radial-gradient(circle at 32% 30%, #fff 0 14%, rgba(200, 150, 255, 0.55) 16% 72%, rgba(255, 255, 255, 0.7) 100%); box-shadow: 0 0 22px 6px rgba(184, 128, 255, 0.7); }
+      .gb.orange { background: radial-gradient(circle at 32% 30%, #fff 0 14%, rgba(255, 170, 70, 0.55) 16% 72%, rgba(255, 255, 255, 0.7) 100%); box-shadow: 0 0 22px 6px rgba(255, 160, 60, 0.7); }
+      .gb.green { background: radial-gradient(circle at 32% 30%, #fff 0 14%, rgba(170, 240, 100, 0.55) 16% 72%, rgba(255, 255, 255, 0.7) 100%); box-shadow: 0 0 22px 6px rgba(160, 240, 90, 0.7); }
+      .tb { position: absolute; border-radius: 50%; border: 4px solid rgba(255, 255, 255, 0.92);
+        background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.9) 0 14%, rgba(200,160,255,0.25) 15% 100%); }
+      .pring { position: absolute; border-radius: 50%; border: 5px solid rgba(255, 255, 255, 0.95); }
+      .star { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; }
+      .cap.dark .or { color: #ffad4d; }
+      .cap.dark .gr { color: #b5f26a; }
+      #cap1 { font-size: 84px; top: 232px; }
+      #cap3 { font-size: 96px; }
+      #handle { top: 738px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+      <div id="scene" class="clip layer" data-start="0" data-duration="9" data-track-index="0">
+        <div id="shaker" class="layer">
+          <div id="stage" class="layer" data-layout-allow-overflow>
+            <!-- the living room at 2 a.m.: a blanket fort with Halloween string lights, paper bats, a friendly jack-o'-lantern -->
+            <svg id="room" class="abs" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+              <defs>
+                <linearGradient id="wallg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1530"/><stop offset="1" stop-color="#2c2152"/></linearGradient>
+                <linearGradient id="floorg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1f45"/><stop offset="1" stop-color="#3b2c60"/></linearGradient>
+                <radialGradient id="bulb" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff6d8" stop-opacity="0.7"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+                <pattern id="plaid" width="80" height="80" patternUnits="userSpaceOnUse">
+                  <rect width="80" height="80" fill="#8e5cc2"/>
+                  <rect x="0" y="30" width="80" height="18" fill="#7a4bab"/><rect x="30" y="0" width="18" height="80" fill="#7a4bab"/>
+                  <rect x="0" y="36" width="80" height="5" fill="#f28c28"/><rect x="36" y="0" width="5" height="80" fill="#f28c28"/>
+                </pattern>
+                <pattern id="plaid2" width="70" height="70" patternUnits="userSpaceOnUse">
+                  <rect width="70" height="70" fill="#e07a1f"/>
+                  <rect x="0" y="26" width="70" height="16" fill="#c96812"/><rect x="26" y="0" width="16" height="70" fill="#c96812"/>
+                  <rect x="0" y="32" width="70" height="4" fill="#8bd346"/><rect x="32" y="0" width="4" height="70" fill="#8bd346"/>
+                </pattern>
+              </defs>
+              <rect width="1080" height="1190" fill="url(#wallg)"/>
+              <!-- window with the moon -->
+              <g transform="translate(70 520)">
+                <rect x="0" y="0" width="190" height="220" rx="12" fill="#4a3a75" stroke="#0d0a18" stroke-width="7"/>
+                <rect x="16" y="16" width="158" height="188" rx="4" fill="#0f0b26" stroke="#0d0a18" stroke-width="5"/>
+                <path d="M128 60 A34 34 0 1 1 100 28 A26 26 0 1 0 128 60 Z" fill="#fff0bd" stroke="#0d0a18" stroke-width="4"/>
+                <g fill="#ffffff"><circle cx="45" cy="60" r="3.5"/><circle cx="140" cy="150" r="3"/><circle cx="60" cy="170" r="3"/>
+                  <path d="M50 118 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z"/></g>
+                <path d="M95 16 V204 M16 110 H174" stroke="#0d0a18" stroke-width="16"/>
+                <path d="M95 16 V204 M16 110 H174" stroke="#4a3a75" stroke-width="8"/>
+              </g>
+              <!-- wall clock at 2:00 (drawn in code) -->
+              <g transform="translate(930 610)">
+                <circle r="56" fill="#efe6f8" stroke="#0d0a18" stroke-width="7"/>
+                <g stroke="#0d0a18" stroke-width="5" stroke-linecap="round"><path d="M0 -44 V-34 M0 44 V34 M-44 0 H-34 M44 0 H34"/></g>
+                <path d="M0 0 L19 -11" stroke="#0d0a18" stroke-width="9" stroke-linecap="round"/>
+                <path d="M0 0 V-38" stroke="#0d0a18" stroke-width="6" stroke-linecap="round"/>
+                <circle r="6" fill="#0d0a18"/>
+              </g>
+              <!-- inside of the fort -->
+              <path d="M70 800 L1010 800 L1010 1190 L70 1190 Z" fill="#241a3e"/>
+              <!-- floor + round rug -->
+              <rect x="0" y="1186" width="1080" height="734" fill="url(#floorg)"/>
+              <path d="M-10 1188 H1090" stroke="#0d0a18" stroke-width="7"/>
+              <ellipse cx="540" cy="1355" rx="530" ry="230" fill="#4b3478" stroke="#0d0a18" stroke-width="7"/>
+              <ellipse cx="540" cy="1355" rx="470" ry="196" fill="none" stroke="#6c4ea3" stroke-width="10" stroke-dasharray="26 18"/>
+              <!-- pillows in the corners of the fort -->
+              <rect x="40" y="1080" width="170" height="120" rx="40" fill="#5e8f3a" stroke="#0d0a18" stroke-width="7" transform="rotate(-8 125 1140)"/>
+              <rect x="880" y="1078" width="160" height="116" rx="40" fill="#8e5cc2" stroke="#0d0a18" stroke-width="7" transform="rotate(7 960 1136)"/>
+              <!-- friendly jack-o'-lantern on the right pillow -->
+              <g transform="translate(960 1060)">
+                <path d="M-6 -62 q4 -22 20 -26" fill="none" stroke="#0d0a18" stroke-width="14" stroke-linecap="round"/>
+                <path d="M-6 -62 q4 -22 20 -26" fill="none" stroke="#5e8f3a" stroke-width="7" stroke-linecap="round"/>
+                <ellipse cx="-30" cy="-10" rx="44" ry="52" fill="#f28c28" stroke="#0d0a18" stroke-width="7"/>
+                <ellipse cx="30" cy="-10" rx="44" ry="52" fill="#f28c28" stroke="#0d0a18" stroke-width="7"/>
+                <ellipse cx="0" cy="-10" rx="40" ry="54" fill="#f7a043" stroke="#0d0a18" stroke-width="7"/>
+                <circle cx="-24" cy="-24" r="10" fill="#ffd96a" stroke="#0d0a18" stroke-width="5"/>
+                <circle cx="24" cy="-24" r="10" fill="#ffd96a" stroke="#0d0a18" stroke-width="5"/>
+                <path d="M-30 6 Q0 34 30 6 Q0 18 -30 6 Z" fill="#ffd96a" stroke="#0d0a18" stroke-width="5" stroke-linejoin="round"/>
+                <ellipse cx="-44" cy="-4" rx="9" ry="5" fill="#ff9aa8" opacity="0.8"/><ellipse cx="44" cy="-4" rx="9" ry="5" fill="#ff9aa8" opacity="0.8"/>
+              </g>
+              <!-- the blanket fort: side drapes and the roof blanket -->
+              <path d="M0 640 L150 700 Q170 900 150 1060 Q120 1120 140 1196 L0 1196 Z" fill="url(#plaid2)" stroke="#0d0a18" stroke-width="8" stroke-linejoin="round"/>
+              <path d="M1080 640 L930 700 Q910 900 930 1060 Q960 1120 940 1196 L1080 1196 Z" fill="url(#plaid2)" stroke="#0d0a18" stroke-width="8" stroke-linejoin="round"/>
+              <path d="M-20 610 Q540 560 1100 610 L1100 690 Q1010 760 930 724 Q840 790 735 760 Q640 820 540 790 Q440 820 345 760 Q240 790 150 724 Q70 760 -20 690 Z"
+                fill="url(#plaid)" stroke="#0d0a18" stroke-width="8" stroke-linejoin="round"/>
+              <!-- Halloween string lights along the roof edge -->
+              <path id="wire" d="M40 760 Q290 860 540 830 Q790 860 1040 760" fill="none" stroke="#0d0a18" stroke-width="5"/>
+              <g id="bulbs"></g>
+            </svg>
+            <div id="bats" class="layer"></div>
+
+            <!-- light pools thrown on the rug by each lit stick -->
+            <div id="pools" data-layout-allow-overflow data-layout-allow-overlap></div>
+            <!-- back half of the ring (behind Noki and Grandpa) -->
+            <div id="ringBack" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion></div>
+            <!-- Noki and Grandpa (kit pose images only) -->
+            <div id="cast" class="layer"></div>
+            <!-- front half of the ring -->
+            <div id="ringFront" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion></div>
+            <div id="bottles" class="layer" data-layout-allow-overflow data-layout-allow-overlap></div>
+            <div id="fx" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="cap1" class="clip cap dark" data-start="0" data-duration="5.1" data-track-index="1">cracking every <span class="or">glow stick</span><br>at the <span class="gr">halloween</span><br>sleepover:</div>
+      <div id="cap2" class="clip cap dark" data-start="5.1" data-duration="2.2" data-track-index="1">mouths: <span class="tl">watered</span> 💧</div>
+      <div id="cap3" class="clip cap dark" data-start="7.3" data-duration="1.7" data-track-index="1">best <span class="or">sleepover</span> ever</div>
+      <div id="endtag" class="clip layer" data-start="7.3" data-duration="1.7" data-track-index="2">
+        <img id="logo" src="assets/brand/nokkomo-logo.png" alt="Nokkomo, Mouth Watering Mints" />
+        <div id="handle">@nokkomomints · nokkomomints.com</div>
+      </div>
+
+      <!-- one ASMR track: every crack, shake, click, fizz and pop, synthesized at the same times as the picture -->
+      <audio id="a-asmr" src="assets/audio/asmr.wav" data-start="0" data-duration="9" data-volume="1" data-track-index="10"></audio>
+    </div>
+
+    <script>
+      NK.seedRand(1313);
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
+      const lerp = (a, b, u) => a + (b - a) * u;
+      const clamp01 = (v) => Math.min(1, Math.max(0, v));
+      const sm = (a, b, v) => { const u = clamp01((v - a) / (b - a)); return u * u * (3 - 2 * u); };
+      const GLOWC = { purple: "rgba(184,128,255,", orange: "rgba(255,160,60,", green: "rgba(160,240,90," };
+      const STAR = `<svg viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16Z" fill="#ffffff" stroke="#120d22" stroke-width="2"/></svg>`;
+
+      // ---------------------------------------------------------------- string lights + paper bats (scenery)
+      const wire = document.getElementById("wire"), WL = wire.getTotalLength(), BC = ["#f28c28", "#8e5cc2", "#8bd346"];
+      let bulbs = "";
+      for (let i = 0; i < 15; i++) {
+        const p = wire.getPointAtLength((WL * (i + 0.5)) / 15);
+        bulbs += `<circle cx="${p.x}" cy="${p.y + 16}" r="22" fill="url(#bulb)"/><rect x="${p.x - 6}" y="${p.y - 2}" width="12" height="10" fill="#3a3a3a" stroke="#0d0a18" stroke-width="3"/>` +
+          `<ellipse cx="${p.x}" cy="${p.y + 18}" rx="9" ry="13" fill="${BC[i % 3]}" stroke="#0d0a18" stroke-width="4"/><ellipse cx="${p.x - 3}" cy="${p.y + 13}" rx="2.5" ry="4" fill="#fff" opacity="0.7"/>`;
+      }
+      document.getElementById("bulbs").innerHTML = bulbs;
+      const BAT = `<svg viewBox="-60 -30 120 60" width="120" height="60"><path d="M0 -14 C-10 -16 -14 -6 -16 -2 C-26 -14 -44 -16 -56 -6 C-46 -2 -44 6 -40 12 C-32 6 -24 8 -20 14 C-14 8 -8 8 0 14 C8 8 14 8 20 14 C24 8 32 6 40 12 C44 6 46 -2 56 -6 C44 -16 26 -14 16 -2 C14 -6 10 -16 0 -14 Z" fill="#3b2d63" stroke="#0d0a18" stroke-width="5" stroke-linejoin="round"/><path d="M-9 -16 l-4 -9 l9 5 M9 -16 l4 -9 l-9 5" fill="#3b2d63" stroke="#0d0a18" stroke-width="4" stroke-linejoin="round"/><circle cx="-5" cy="-5" r="3.2" fill="#fff"/><circle cx="5" cy="-5" r="3.2" fill="#fff"/><path d="M-4 2 Q0 6 4 2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+      [[200, 760, 110], [455, 800, 95], [625, 800, 95], [880, 760, 110]].forEach(([x, y, len], i) => {
+        const b = NK.el("div", "", "bats", { position: "absolute", left: `${x - 60}px`, top: `${y}px`, width: "120px", height: `${len + 60}px` },
+          `<div style="position:absolute;left:59px;top:0;width:2px;height:${len}px;background:#0d0a18"></div><div style="position:absolute;left:0;top:${len - 18}px">${BAT}</div>`);
+        gsap.set(b, { transformOrigin: "60px 0px", rotation: i % 2 ? 5 : -5 });
+        tl.to(b, { rotation: i % 2 ? -5 : 5, duration: 1.5 + i * 0.12, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0);
+      });
+
+      // ---------------------------------------------------------------- cast
+      const FOOT = 1362;
+      const gpa = NK.place("cast", "grandpa", ["front", "dry-mouth", "laugh"], { prefix: "g", scale: 0.62, x: 300, foot: FOOT });
+      const noki = NK.place("cast", "noki", ["tired", "dry-mouth", "wave", "laugh"], { prefix: "n", scale: 0.5, x: 780, foot: FOOT + 4 });
+      const G_BEAK = [306, 1136], N_BEAK = [779, 1183];
+
+      // the room is dark at first; each lit stick brightens it (room + characters, never the sticks or the mints)
+      const dimmed = ["#room", "#bats", "#cast"];
+      gsap.set(dimmed, { filter: "brightness(0.13) saturate(0.7)" });
+
+      // ---------------------------------------------------------------- the glow-stick ring
+      const CH = T.chords, ORD = T.order, V = T.v;
+      const norm90 = (a) => { while (a > 90) a -= 180; while (a <= -90) a += 180; return a; };
+      const sticks = ORD.map((j, k) => {
+        const ch = CH[j], col = T.cols[k % 3], w = ch.len - 16, ang = norm90(ch.ang);
+        const layer = ch.y < T.c[1] - 2 ? "ringBack" : "ringFront";
+        const s = NK.el("div", `gs ${col}`, layer, { left: `${ch.x - w / 2}px`, top: `${ch.y - 15}px`, width: `${w}px` },
+          `<div class="glow"></div><div class="tube"><div class="core"></div><div class="shine"></div></div><div class="spark">${STAR}</div>`);
+        const pool = NK.el("div", "pool", "pools", { left: `${ch.x - (w + 200) / 2}px`, top: `${ch.y - 80}px`, width: `${w + 200}px`, height: "160px",
+          background: `radial-gradient(ellipse at 50% 50%, ${GLOWC[col]}0.75) 0%, ${GLOWC[col]}0.25) 45%, ${GLOWC[col]}0) 72%)` });
+        return { s, pool, ch, ang, col, w, glow: s.querySelector(".glow"), core: s.querySelector(".core"), spark: s.querySelector(".spark") };
+      });
+      // connectors at the joints
+      const cns = V.map(([x, y]) => {
+        const c = NK.el("div", "cn", y < T.c[1] - 2 ? "ringBack" : "ringFront", { left: `${x - 13}px`, top: `${y - 13}px` }, `<div class="lit"></div>`);
+        gsap.set(c, { opacity: 0 });
+        return { c, lit: c.querySelector(".lit") };
+      });
+
+      const HOVER = 46;
+      let bright = 0.2;
+      sticks.forEach((st, k) => {
+        const c = T.crack[k], L = T.land[k];
+        gsap.set(st.s, { rotation: st.ang + 8, y: -HOVER, transformOrigin: "50% 50%" });
+        gsap.set([st.glow, st.pool], { opacity: 0 });
+        gsap.set(st.spark, { opacity: 0, scale: 0.2 });
+        // floats in (unlit) just above its slot
+        if (k === 0) gsap.set(st.s, { opacity: 1 });
+        else {
+          gsap.set(st.s, { opacity: 0 });
+          tl.fromTo(st.s, { opacity: 0, y: -HOVER - 70 }, { opacity: 1, y: -HOVER, duration: 0.22, ease: "power2.out", immediateRender: false }, c - 0.3);
+        }
+        // CRACK: it snaps (a quick bend), a spark at the break, the colour floods out from the middle
+        tl.to(st.s, { rotation: st.ang + 1, scaleY: 1.22, duration: 0.025, ease: "power3.out" }, c);
+        tl.to(st.s, { rotation: st.ang + 5, scaleY: 1, duration: 0.06, ease: "back.out(3)" }, c + 0.025);
+        tl.fromTo(st.spark, { opacity: 1, scale: 0.3, rotation: 0 }, { opacity: 0, scale: 1.5, rotation: 60, duration: 0.16, ease: "power2.out", immediateRender: false }, c);
+        tl.fromTo(st.core, { scaleX: 0 }, { scaleX: 1, duration: 0.15, ease: "power2.out", immediateRender: false }, c + 0.01);
+        tl.to(st.glow, { opacity: 1, duration: 0.2 }, c + 0.02);
+        tl.to(st.pool, { opacity: 1, duration: 0.35 }, c + 0.03);
+        // SHAKE: jiggles along its length on each rattle hit
+        T.shakes[k].forEach((h, i) => {
+          tl.to(st.s, { x: i % 2 ? -9 : 9, duration: 0.02, ease: "power1.out" }, h);
+          tl.to(st.s, { x: 0, duration: 0.025, ease: "power1.in" }, h + 0.02);
+        });
+        // DROP into its slot, lands with a little squash ("tk")
+        tl.to(st.s, { y: 0, rotation: st.ang, duration: L - (c + 0.19), ease: "power2.in" }, c + 0.19);
+        tl.fromTo(st.s, { scaleY: 0.78, scaleX: 1.04 }, { scaleY: 1, scaleX: 1, duration: 0.14, ease: "back.out(3)", immediateRender: false }, L);
+        // the room gets a little brighter with every stick
+        bright = 0.13 + 0.63 * ((k + 1) / sticks.length);
+        tl.to(dimmed, { filter: `brightness(${bright.toFixed(3)}) saturate(${(0.7 + 0.3 * (k + 1) / sticks.length).toFixed(3)})`, duration: 0.3, ease: "power1.out" }, c + 0.03);
+      });
+      // each joint's connector clicks in when its second stick lands
+      cns.forEach(({ c, lit }, v) => {
+        const t = T.link[v];
+        tl.fromTo(c, { opacity: 1, scale: 1.6 }, { scale: 1, duration: 0.14, ease: "back.out(3)", immediateRender: false }, t);
+        tl.fromTo(lit, { opacity: 1 }, { opacity: 0.35, duration: 0.3, immediateRender: false }, t);
+      });
+      // ring complete: every stick pulses brighter
+      const allGlow = sticks.map((s) => s.glow), allPool = sticks.map((s) => s.pool), allCn = cns.map((c) => c.lit);
+      tl.fromTo(allGlow, { scale: 1.25 }, { scale: 1, duration: 0.5, ease: "power2.out", immediateRender: false }, T.close);
+      tl.fromTo(allCn, { opacity: 1 }, { opacity: 0.35, duration: 0.5, immediateRender: false }, T.close);
+      tl.to(dimmed, { filter: "brightness(0.84) saturate(1)", duration: 0.4 }, T.close);
+
+      // ---------------------------------------------------------------- the dry-mouth beat
+      NK.pose(tl, noki, "tired", 0);
+      NK.pose(tl, gpa, "front", 0);
+      tl.to(noki.box, { rotation: -3, y: 8, duration: 0.8, ease: "sine.inOut" }, 2.5);
+      NK.pose(tl, noki, "dry-mouth", T.nDry);
+      tl.to(noki.box, { rotation: 0, y: 0, duration: 0.14, ease: "back.out(3)" }, T.nDry);
+      NK.pose(tl, gpa, "dry-mouth", T.gDry);
+      tl.fromTo(gpa.box, { scaleY: 0.96 }, { scaleY: 1, duration: 0.16, ease: "back.out(3)", immediateRender: false }, T.gDry);
+
+      // ---------------------------------------------------------------- 4.56 Noki holds up the Passion Fruit bottle; a mint flips into each beak
+      const BW = 112, BH = BW * 1.752, BX = 630, BB = 1206; // bottle centre x, bottom y (at his raised flipper)
+      const bottle = NK.bottle("bottles", "passionfruit", BX - BW / 2, BB - BH, BW);
+      gsap.set(bottle, { opacity: 0, transformOrigin: "50% 100%" });
+      NK.pose(tl, noki, "wave", T.bin);
+      tl.fromTo(bottle, { opacity: 1, scale: 0.3, y: 70, rotation: -20 }, { scale: 1, y: 0, rotation: 0, duration: 0.06, ease: "back.out(2)", immediateRender: false }, T.bin);
+      T.shake.forEach((t, i) => {
+        tl.to(bottle, { rotation: i ? 10 : -9, y: -10, duration: 0.03, ease: "sine.out" }, t);
+        tl.to(bottle, { rotation: 0, y: 0, duration: 0.03, ease: "sine.inOut" }, t + 0.03);
+      });
+      const CAP = [BX, BB - BH + 10];
+      // custom arcs (plain white NK.mint): up out of the cap, over to the beak, then straight down between the eyes into it
+      const arc = (m, to, t, dur, peak) => {
+        tl.set(m, { x: CAP[0] - 23, y: CAP[1] - 17, rotation: 0 }, t);
+        tl.to(m, { opacity: 1, duration: 0.02 }, t);
+        tl.to(m, { x: to[0] - 23, duration: dur * 0.7, ease: "power2.out" }, t);
+        tl.to(m, { rotation: 540, duration: dur, ease: "none" }, t);
+        tl.to(m, { y: peak - 17, duration: dur * 0.45, ease: "power3.out" }, t);
+        tl.to(m, { y: to[1] - 17, duration: dur * 0.55, ease: "power2.in" }, t + dur * 0.45);
+        tl.to(m, { opacity: 0, duration: 0.02 }, t + dur);
+      };
+      const mints = [NK.mint("fx"), NK.mint("fx")];
+      arc(mints[0], G_BEAK, T.mGo[0], T.mDur[0], 1042);
+      arc(mints[1], N_BEAK, T.mGo[1], T.mDur[1], 1100);
+      tl.fromTo(gpa.box, { scaleY: 0.95, scaleX: 1.03 }, { scaleY: 1, scaleX: 1, duration: 0.16, ease: "back.out(3)", immediateRender: false }, T.mLand[0]);
+      tl.fromTo(noki.box, { scaleY: 0.95, scaleX: 1.03 }, { scaleY: 1, scaleX: 1, duration: 0.16, ease: "back.out(3)", immediateRender: false }, T.mLand[1]);
+
+      // ---------------------------------------------------------------- 5.1 WOW: fizz; glowing bubbles rise and pop one by one (rising scale)
+      NK.pose(tl, noki, "laugh", T.wow);
+      NK.pose(tl, gpa, "laugh", T.wow);
+      NK.hop(tl, noki, T.wow + 0.04, 30, 2);
+      NK.hop(tl, gpa, T.wow + 0.1, 22, 2);
+      tl.to(bottle, { y: 40, opacity: 0, duration: 0.25, ease: "power2.in" }, T.wow);
+      tl.to(dimmed, { filter: "brightness(1) saturate(1.05)", duration: 0.35 }, T.wow);
+      tl.fromTo(allGlow, { scale: 1.35 }, { scale: 1, duration: 0.8, ease: "power2.out", immediateRender: false }, T.wow);
+      tl.fromTo(allPool, { scale: 1.3 }, { scale: 1, duration: 0.8, ease: "power2.out", immediateRender: false }, T.wow);
+      // small fizz sprays sideways out of both beaks (never up over the eyes)
+      [G_BEAK, N_BEAK].forEach((B, w) => {
+        for (let i = 0; i < 12; i++) {
+          const side = i % 2 ? 1 : -1, r = 7 + NK.rand() * 9, ang = (-0.1 - NK.rand() * 0.5) * (Math.PI / 2), d = 130 + NK.rand() * 120;
+          const b = NK.el("div", "tb", "fx", { left: `${B[0] - r}px`, top: `${B[1] - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+          gsap.set(b, { opacity: 0 });
+          const t0 = T.wow + (i >> 1) * 0.03 + w * 0.015;
+          tl.fromTo(b, { opacity: 1, x: side * 30, y: 6, scale: 0.3 }, { x: side * Math.cos(ang) * d, y: Math.sin(ang) * d * 0.6, scale: 1, duration: 0.42, ease: "power3.out", immediateRender: false }, t0);
+          tl.to(b, { y: Math.sin(ang) * d * 0.6 - 50, duration: 0.45, ease: "sine.in" }, t0 + 0.42);
+          tl.to(b, { opacity: 0, duration: 0.2 }, t0 + 0.7);
+        }
+      });
+      T.pops.forEach(([tp, x, y, r, col], k) => {
+        const B = k % 2 ? N_BEAK : G_BEAK;
+        const b = NK.el("div", `gb ${col}`, "fx", { left: `${x - r}px`, top: `${y - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        const ring = NK.el("div", "pring", "fx", { left: `${x - r}px`, top: `${y - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        gsap.set([b, ring], { opacity: 0 });
+        const t0 = T.wow + (k >> 1) * 0.02;
+        const fly = Math.min(0.32, tp - t0 - 0.04);
+        tl.fromTo(b, { opacity: 1, x: B[0] - x }, { opacity: 1, x: 0, duration: fly, ease: "power3.out", immediateRender: false }, t0);
+        tl.fromTo(b, { y: B[1] - y, scale: 0.2 }, { y: 0, scale: 1, duration: fly, ease: "power2.in", immediateRender: false }, t0);
+        const avail = tp - t0 - fly;
+        if (avail > 0.12) tl.to(b, { y: -Math.min(40, avail * 30), duration: avail, ease: "sine.inOut" }, t0 + fly);
+        const yEnd = avail > 0.12 ? -Math.min(40, avail * 30) : 0;
+        tl.to(b, { scale: 1.35, opacity: 0, duration: 0.06, ease: "power1.out" }, tp); // pops exactly on its plip
+        tl.fromTo(ring, { opacity: 0.95, scale: 0.7, y: yEnd }, { opacity: 0, scale: 1.9, duration: 0.2, ease: "power2.out", immediateRender: false }, tp);
+      });
+      // quiet fizz tail: a few tiny bubbles drift out sideways from the beaks
+      for (let i = 0; i < 10; i++) {
+        const B = i % 2 ? N_BEAK : G_BEAK, r = 5 + (i % 3) * 2.5, t0 = 6.9 + i * 0.2, side = (i >> 1) % 2 ? 1 : -1, dx = side * (130 + (i % 4) * 20);
+        const b = NK.el("div", "tb", "fx", { left: `${B[0] - r}px`, top: `${B[1] + 4 - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        gsap.set(b, { opacity: 0 });
+        tl.fromTo(b, { opacity: 0.9, x: side * 26, scale: 0.4 }, { x: dx, scale: 1, duration: 1.2, ease: "power2.out", immediateRender: false }, t0);
+        tl.fromTo(b, { y: 0 }, { y: -110 - (i % 3) * 20, duration: 1.2, ease: "power2.in", immediateRender: false }, t0);
+        tl.to(b, { opacity: 0, duration: 0.3 }, t0 + 0.9);
+      }
+      NK.wiggle(tl, noki.box, 7.4, 6, 3, 0.22);
+      // payoff: a white glint runs once around the finished ring, joint by joint
+      cns.forEach(({ c, lit }, i) => {
+        const g = T.glint[i];
+        tl.fromTo(lit, { opacity: 1 }, { opacity: 0.35, duration: 0.25, immediateRender: false }, g);
+        tl.fromTo(c, { scale: 1.5 }, { scale: 1, duration: 0.2, ease: "power2.out", immediateRender: false }, g);
+      });
+
+      NK.endTag(tl, 7.35);
+
+      // ---------------------------------------------------------------- camera (zoom/pan #stage; clamped so no stage edge shows)
+      gsap.set("#stage", { transformOrigin: "0px 0px" });
+      const shot = (s, fx, fy, ax, ay) => {
+        let x = ax - s * fx, y = ay - s * fy;
+        x = Math.min(0, Math.max(1080 - 1080 * s, x));
+        y = Math.min(0, Math.max(1920 - 1920 * s, y));
+        return [s, x, y];
+      };
+      const mix3 = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
+      function camAt(t) {
+        const HOOK = shot(2.2, lerp(600, 540, sm(0, 0.5, t)), 1440, 540, 1180);
+        const MID = shot(1.36, 540, 1380, 540, 1220);
+        const RING = shot(1.12, 540, 1320, 540, 1200);
+        const WIDE = shot(1, 540, 960, 540, 960);
+        const FN = shot(2.0, 790, 1170, 540, 1000);
+        const FG = shot(2.0, 300, 1125, 540, 1000);
+        const MED = shot(1.3 + 0.05 * sm(4.6, 6.6, t), 545, 1150, 540, 1010);
+        const END = shot(1 + 0.03 * sm(7.3, 9, t), 540, 960, 540, 960);
+        if (t < 0.75) return mix3(HOOK, MID, sm(0.3, 0.75, t));
+        if (t < 1.1) return mix3(MID, RING, sm(0.75, 1.1, t));
+        if (t < 3.45) return mix3(RING, WIDE, sm(1.6, 2.5, t));
+        if (t < 3.95) return mix3(WIDE, FN, sm(3.45, 3.62, t));
+        if (t < 4.3) return mix3(FN, FG, sm(3.95, 4.1, t));
+        if (t < 6.6) return mix3(FG, MED, sm(4.3, 4.54, t));
+        return mix3(MED, END, sm(6.6, 7.3, t));
+      }
+      const STEP = 1 / 60;
+      const c0 = camAt(0);
+      gsap.set("#stage", { scale: c0[0], x: c0[1], y: c0[2] });
+      for (let t = 0; t < 9 - 1e-6; t += STEP) {
+        const c = camAt(Math.min(9, t + STEP));
+        tl.to("#stage", { scale: c[0], x: c[1], y: c[2], duration: STEP, ease: "none" }, t);
+      }
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

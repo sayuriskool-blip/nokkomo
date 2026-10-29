@@ -15,6 +15,9 @@ The main 9-second Noki series. One folder per video, numbered in the order they 
 | 9 | [Mint dominoes](9-mint-dominoes) (ASMR) | Lemon | Noki |
 | 10 | [First snow](10-first-snow) (ASMR) | Passion Fruit | Noki, Grandpa |
 | 11 | [Grandma's mint jar](11-grandmas-mint-jar) (ASMR) | Watermelon | Grandma, Grandpa |
+| 12 | [Pumpkin carving](12-pumpkin-carving) (ASMR, Halloween) | Lemon | Noki, Grandma |
+| 13 | [Glow stick sleepover](13-glow-stick-sleepover) (ASMR, Halloween) | Passion Fruit | Noki, Grandpa |
+| 14 | [Cauldron soup](14-cauldron-soup) (ASMR, Halloween) | Strawberry | Grandma, Grandpa |
 
 Each folder has `index.html` (the video), `assets/` (its copy of the shared kit) and, on the PC only, `renders/`.
 

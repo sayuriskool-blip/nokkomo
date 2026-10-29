@@ -1,0 +1,280 @@
+{
+  "id": "2026-10-29-cauldron-soup",
+  "created": "2026-10-29T14:02:15",
+  "mode": "auto",
+  "status": "checked",
+  "title": "Cauldron soup",
+  "idea": {
+    "title": "Cauldron soup",
+    "slug": "cauldron-soup",
+    "style": "asmr",
+    "theme": "halloween",
+    "caption": "grandma's famous halloween cauldron soup:",
+    "beats": [
+      "0.0 Hook: close on a big black cauldron pot of bright orange pumpkin soup, a fat bubble already plopping with a deep blip, from the first frame",
+      "0.3-4.6 Bubbles blip faster and higher in pitch, panning across the surface; Grandma stirs (a soft swish for every visible circle of the spoon) and drops in pumpkin chunks one by one (plop, plop). Pull back: a cozy kitchen with paper bats and pumpkins. Grandpa tastes a spoonful: way too salty, dry mouth (push-in on his face)",
+      "4.6-5.05 Grandma flicks a mint into Grandpa's beak; the Strawberry bottle stands on the counter",
+      "5.1 Wow: the soup's bubbles turn into fizzy purple-and-orange bubbles that rise and pop one by one in a rising scale; Grandpa laughs",
+      "7.3-9 Hold on the bubbling cauldron with both laughing, end tag"
+    ],
+    "who": "the friend who always oversalts the soup",
+    "flavor": "strawberry",
+    "characters": [
+      "grandma",
+      "grandpa"
+    ],
+    "wow_caption": "mouth: watered 💧",
+    "payoff_caption": "seconds, please",
+    "music_mood": "asmr"
+  },
+  "project": "videos/noki-shorts/14-cauldron-soup",
+  "video": "videos/noki-shorts/14-cauldron-soup/renders/14-cauldron-soup.mp4",
+  "check": {
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "visual": "caption always clear; bubbles/stir/chunks read in close-up; Grandpa dry-mouth push-in reads; NOKKOMO label readable; end tag centered, handle above bottom fifth",
+    "facts": {
+      "checker_version": "1.0.0",
+      "checked_at": "2026-10-29T14:16:45-07:00",
+      "project": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\14-cauldron-soup",
+      "video_path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\14-cauldron-soup\\renders\\14-cauldron-soup.mp4",
+      "video": {
+        "path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\14-cauldron-soup\\renders\\14-cauldron-soup.mp4",
+        "size_bytes": 6621923,
+        "width": 1080,
+        "height": 1920,
+        "fps": 60.0,
+        "duration": 9.0,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio_streams": 1,
+        "audio_codec": "aac",
+        "audio_max_volume_db": -1.1
+      },
+      "composition_facts": {
+        "files": [
+          "index.html"
+        ],
+        "composition": {
+          "id": "main",
+          "width": 1080.0,
+          "height": 1920.0,
+          "duration": 9.0
+        },
+        "captions": [
+          {
+            "id": "cap1",
+            "start": 0.0,
+            "duration": 5.1,
+            "top": 240.0,
+            "text": "grandma's famous halloween cauldron soup:",
+            "file": "index.html"
+          },
+          {
+            "id": "cap2",
+            "start": 5.1,
+            "duration": 2.2,
+            "top": 240.0,
+            "text": "mouth: watered 💧",
+            "file": "index.html"
+          },
+          {
+            "id": "cap3",
+            "start": 7.3,
+            "duration": 1.7,
+            "top": 240.0,
+            "text": "seconds, please",
+            "file": "index.html"
+          }
+        ],
+        "poses": [
+          "grandma-front",
+          "grandma-laugh",
+          "grandpa-dry-mouth",
+          "grandpa-front",
+          "grandpa-laugh"
+        ],
+        "characters": [
+          "grandma",
+          "grandpa"
+        ],
+        "bottle_flavors": [
+          "strawberry"
+        ],
+        "end_tag": true,
+        "text_items": 16,
+        "visible_text": [
+          "@nokkomomints · nokkomomints.com",
+          "SALT",
+          "grandma's famous halloween cauldron soup:",
+          "mouth: watered 💧",
+          "seconds, please"
+        ],
+        "sleep_wording": false,
+        "handle_on_screen": true
+      },
+      "hyperframes": {
+        "ran": true,
+        "exit_code": 0,
+        "ok": true,
+        "errors": 0,
+        "warnings": 5,
+        "sections": {
+          "lint": {
+            "errors": 0,
+            "warnings": 3
+          },
+          "runtime": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "layout": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "motion": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "contrast": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "craft": {
+            "errors": 0,
+            "warnings": 2
+          }
+        },
+        "version": "0.8.185",
+        "report": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\14-cauldron-soup\\.hyperframes\\artifacts\\checks\\5a89c4d2-d7b9-47d6-a45d-f6c683723467.json",
+        "error_findings": []
+      }
+    }
+  },
+  "revisions": [],
+  "doc": {
+    "plot": [
+      "An extreme close-up of a big black cauldron of bright orange pumpkin soup in Grandma's Halloween kitchen. A fat bubble pops with a deep 'blop' on the very first frame, and then bubbles keep popping faster and higher in pitch, sweeping left and right across the surface. Grandma's wooden spoon goes round and round (one soft swish per circle), pumpkin chunks drop in one by one with heavy plops and splash rings, and the spoon taps the rim with a woody tock.",
+      "The camera pulls back to the kitchen: paper bats, bunting, a friendly jack-o'-lantern and a night window. A tipped-over, empty SALT shaker is next to the pot. Grandpa tastes a spoonful, slurp, and it's way too salty: dry mouth, with a push-in on his cracked tongue and two dusty puffs. A mint pops out of the Strawberry bottle's cap and Grandma flicks it over the cauldron into his beak. Fizz: purple and orange bubbles rise out of the soup and pop one by one up a rising scale while both of them laugh. It ends on the softly bubbling cauldron with the logo end tag."
+    ],
+    "rows": [
+      [
+        "0-0.3s",
+        "Hook: extreme close-up on the orange soup; a fat bubble already swollen pops with a ring and droplets",
+        "grandma's famous halloween cauldron soup:",
+        "deep wet blop",
+        0.03
+      ],
+      [
+        "0.3-0.9s",
+        "Grandma's wooden spoon starts circling; bubbles keep swelling and popping; the first pumpkin chunk drops in",
+        "caption only",
+        "blops, soft stirring swish, heavy plop + splash",
+        0.74
+      ],
+      [
+        "0.9-1.6s",
+        "Bubbles come faster, sweeping left/right across the surface; second chunk plops in and sinks",
+        "caption only",
+        "faster, slightly higher blops panning with each bubble; swish per circle",
+        1.33
+      ],
+      [
+        "1.6-2.43s",
+        "Third chunk; the bubbles reach their fastest; the spoon taps the rim and rests",
+        "caption only",
+        "fast blops, plop, woody tock",
+        2.43
+      ],
+      [
+        "2.45-2.85s",
+        "Pull back: Grandma at the stove, Grandpa beside it, Halloween decorations, Strawberry bottle and empty SALT shaker",
+        "caption only",
+        "quieter blops, faint simmer and soft pad",
+        2.7
+      ],
+      [
+        "2.86-3.3s",
+        "Grandpa dips a tasting spoon in the soup and sips",
+        "caption only",
+        "small blop at the dip, soft slurp",
+        3.3
+      ],
+      [
+        "3.45-4.3s",
+        "Way too salty: dry-mouth face, camera pushes in on his cracked tongue, two dusty puffs",
+        "caption only",
+        "two dry crackles",
+        4.0
+      ],
+      [
+        "4.3-4.6s",
+        "Pull back out; a mint pops up out of the bottle cap next to Grandma",
+        "caption only",
+        "ceramic tick",
+        4.45
+      ],
+      [
+        "4.62-5.03s",
+        "Grandma flicks the mint high over the cauldron and level into Grandpa's beak",
+        "caption only",
+        "flick tick, soft swish, tk on the catch",
+        4.9
+      ],
+      [
+        "5.1-6.4s",
+        "Wow: the soup goes fizzy; purple and orange bubbles rise out of the pot and pop one by one, each higher; both laugh",
+        "mouth: watered 💧",
+        "fizz crackle swell + 9 bubble plips on a rising pentatonic scale",
+        5.6
+      ],
+      [
+        "6.4-7.3s",
+        "Small fizzy bubbles drift up off the soup; the camera settles wide",
+        "mouth: watered 💧",
+        "quiet fizz tail",
+        6.8
+      ],
+      [
+        "7.3-9s",
+        "Hold on the softly bubbling cauldron with both laughing; logo + @nokkomomints · nokkomomints.com",
+        "seconds, please",
+        "soft blops matched to 4 bubbles, tiny chime, simmer",
+        8.3
+      ]
+    ],
+    "music": "No music track. The whole soundtrack is an ASMR mix built in code (tools/make-audio.mjs with the shared asmr.mjs sound kit) timed to the exact frames of the picture, with a very quiet simmer bed and a faint soft pad under the kitchen shots.",
+    "sfx": "27 thick-soup bubble blops (deep, wet, rising in pitch and panning with each bubble), 4 soft stirring swishes (one per spoon circle), 3 pumpkin-chunk plops with splashes, a woody spoon tock on the rim, a dip blop and slurp, 2 dry crackles, a ceramic tick as the mint pops from the cap, flick tick + swish, the tk of the catch, a fizz crackle swell, 9 bubble plips in a rising scale, a quiet fizz tail, 4 soft blops in the hold and a tiny chime with the logo",
+    "poses": "Grandma: front, laugh. Grandpa: front (tasting), dry-mouth, laugh. No Noki in this one.",
+    "format": "vertical 1080×1920 · 60 fps · 9.0 s · ASMR sound mix, no music, logo end tag"
+  },
+  "delivered": {
+    "folder_name": "10-29 cauldron soup video",
+    "onedrive": "C:/Users/PC/OneDrive/Nokkomo/brand/noki-kit/Sayuri_s work (drop your ideas and videos here)/10-29 cauldron soup video"
+  },
+  "post": null,
+  "log": [
+    {
+      "at": "2026-10-29T14:02:15",
+      "msg": "created (auto mode)"
+    },
+    {
+      "at": "2026-10-29T14:02:16",
+      "msg": "status -> approved: auto mode: Halloween ASMR batch"
+    },
+    {
+      "at": "2026-10-29T14:02:16",
+      "msg": "status -> building"
+    },
+    {
+      "at": "2026-10-29T14:17:07",
+      "msg": "status -> checked: brand check PASS + visual review OK"
+    },
+    {
+      "at": "2026-10-29T14:22:08",
+      "msg": "not posted: ready to post from phone (posting is manual)"
+    }
+  ],
+  "updated": "2026-10-29T14:22:08"
+}

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Noki pumpkin carving</title>
+    <link rel="stylesheet" href="assets/lib/noki.css" />
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/lib/noki.js"></script>
+    <!-- carved-face geometry + every pop/land time, generated with the soundtrack by tools/make-audio.mjs -->
+    <script src="assets/timing.js"></script>
+    <style>
+      html, body { background: #1b1530; }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .piece { position: absolute; }
+      .piece svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      .seed { position: absolute; width: 11px; height: 15px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+        background: #e8c46e; border: 2.5px solid #4a2a0a; }
+      .halo { position: absolute; border-radius: 50%; mix-blend-mode: screen;
+        background: radial-gradient(circle, rgba(255, 196, 90, 0.75) 0%, rgba(255, 150, 40, 0.32) 38%, rgba(255, 140, 40, 0) 70%); }
+      #flash { background: #ffd27a; opacity: 0; }
+      /* the mint that flips into Noki's beak (plain white tablet, kit outline) */
+      #fx .mint { border: 3px solid #1b1b1b; }
+      .pring { position: absolute; border-radius: 50%; border: 5px solid rgba(255, 255, 255, 0.95); }
+      .tb { position: absolute; border-radius: 50%; border: 4px solid #ffb347;
+        background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.9) 0 14%, rgba(255,160,60,0.25) 15% 100%); }
+      .tb.pu { border-color: #b78ce8; background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.9) 0 14%, rgba(142,92,194,0.3) 15% 100%); }
+      /* fizz bubbles that pop on the plips: orange and purple, bright on the night porch */
+      .pb { position: absolute; border-radius: 50%; border: 5px solid #ffb347;
+        background: radial-gradient(circle at 32% 30%, #ffffff 0 15%, rgba(255, 170, 70, 0.45) 17% 70%, rgba(255, 220, 160, 0.7) 100%);
+        box-shadow: 0 0 16px rgba(255, 170, 70, 0.55); }
+      .pb.pu { border-color: #c39af0;
+        background: radial-gradient(circle at 32% 30%, #ffffff 0 15%, rgba(142, 92, 194, 0.5) 17% 70%, rgba(215, 190, 245, 0.7) 100%);
+        box-shadow: 0 0 16px rgba(170, 120, 230, 0.55); }
+      .cap.dark .or { color: #ffb347; }
+      #cap1 { font-size: 88px; }
+      #cap3 { font-size: 96px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+      <div id="scene" class="clip layer" data-start="0" data-duration="9" data-track-index="0">
+        <div id="shaker" class="layer">
+          <div id="stage" class="layer" data-layout-allow-overflow>
+            <!-- the porch at night: sky + moon, the eave with a string of tiny lights, the wall, a lit window, the door -->
+            <svg id="bg" class="full" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140f26"/><stop offset="1" stop-color="#2a1d4a"/></linearGradient>
+                <linearGradient id="wallg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2150"/><stop offset="1" stop-color="#3d2d66"/></linearGradient>
+                <radialGradient id="winglow" cx="250" cy="950" r="330" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#ffc874" stop-opacity="0.45"/><stop offset="1" stop-color="#ffc874" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="1080" height="760" fill="url(#sky)"/>
+              <g fill="#fff6d8">
+                <circle cx="120" cy="180" r="4"/><circle cx="300" cy="110" r="3"/><circle cx="980" cy="160" r="4"/><circle cx="760" cy="90" r="3"/>
+                <circle cx="60" cy="620" r="3.5"/><circle cx="330" cy="660" r="3"/><circle cx="700" cy="610" r="3.5"/><circle cx="1030" cy="560" r="3"/>
+                <path d="M200 560 l4 11 l11 4 l-11 4 l-4 11 l-4 -11 l-11 -4 l11 -4z"/>
+                <path d="M560 640 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z"/>
+              </g>
+              <path d="M918 628 A50 50 0 1 1 878 582 A39 39 0 1 0 918 628 Z" fill="#fff0bd" stroke="#151515" stroke-width="6"/>
+              <!-- wall with siding -->
+              <rect x="-20" y="740" width="1120" height="520" fill="url(#wallg)"/>
+              <g stroke="#251a44" stroke-width="5">
+                <path d="M-20 820 H1100 M-20 900 H1100 M-20 980 H1100 M-20 1060 H1100 M-20 1140 H1100 M-20 1220 H1100"/>
+              </g>
+              <rect x="-20" y="740" width="1120" height="520" fill="url(#winglow)"/>
+              <!-- lit window behind Noki -->
+              <g transform="translate(95 812)">
+                <rect x="0" y="0" width="310" height="270" rx="10" fill="#e8b25e" stroke="#151515" stroke-width="8"/>
+                <rect x="18" y="18" width="274" height="234" rx="4" fill="#ffd98c" stroke="#151515" stroke-width="5"/>
+                <path d="M155 18 V252 M18 135 H292" stroke="#151515" stroke-width="16"/>
+                <path d="M155 18 V252 M18 135 H292" stroke="#e8b25e" stroke-width="8"/>
+              </g>
+              <!-- purple front door behind Grandma -->
+              <g transform="translate(728 790)">
+                <rect x="0" y="0" width="270" height="470" rx="16" fill="#8e5cc2" stroke="#151515" stroke-width="8"/>
+                <rect x="30" y="140" width="210" height="120" rx="10" fill="#ffd98c" stroke="#151515" stroke-width="6"/>
+                <path d="M135 140 V260 M30 200 H240" stroke="#151515" stroke-width="7"/>
+                <rect x="30" y="290" width="210" height="150" rx="10" fill="#7a4cb0" stroke="#151515" stroke-width="5"/>
+                <circle cx="228" cy="275" r="11" fill="#f2c04e" stroke="#151515" stroke-width="4"/>
+              </g>
+              <!-- eave + string of tiny lights -->
+              <rect x="-20" y="712" width="1120" height="40" fill="#1e1638" stroke="#0f0b1d" stroke-width="6"/>
+              <path id="wire" d="M-20 752 Q115 806 250 752 Q385 806 520 752 Q655 806 790 752 Q925 806 1100 752" fill="none" stroke="#0f0b1d" stroke-width="4"/>
+              <g id="bulbs"></g>
+              <!-- porch floor + purple doormat -->
+              <rect x="-20" y="1700" width="1120" height="240" fill="#3a2838"/>
+              <g stroke="#2a1c2a" stroke-width="5"><path d="M-20 1760 H1100 M-20 1830 H1100 M-20 1900 H1100"/></g>
+              <rect x="640" y="1770" width="360" height="90" rx="14" fill="#6b3fa0" stroke="#151515" stroke-width="6"/>
+              <rect x="664" y="1790" width="312" height="50" rx="8" fill="none" stroke="#8bd346" stroke-width="6"/>
+            </svg>
+            <div id="rays" class="full" data-layout-allow-overflow></div>
+
+            <!-- Noki and Grandma stand behind the table (kit pose images only) -->
+            <div id="cast"></div>
+            <div id="held" class="full" data-layout-allow-overflow data-layout-allow-overlap></div>
+
+            <!-- the table with a purple cloth -->
+            <svg id="table" class="full" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+              <path d="M-30 1232 H1110 L1110 1338 H-30 Z" fill="#a8693a" stroke="#151515" stroke-width="8" stroke-linejoin="round"/>
+              <g stroke="#8d5530" stroke-width="5" opacity="0.7"><path d="M-30 1262 H1110 M-30 1298 H1110"/></g>
+              <rect x="-30" y="1334" width="1140" height="400" fill="#6b3fa0" stroke="#151515" stroke-width="8"/>
+              <path id="scallop" d="" fill="#e8731a" stroke="#151515" stroke-width="6" stroke-linejoin="round"/>
+              <g id="clothdots" fill="#8e5cc2"></g>
+            </svg>
+            <div id="halos" class="full" data-layout-allow-overflow data-layout-allow-overlap></div>
+            <!-- the pumpkins: the finished row + the one being carved (all drawn here, flat kit style) -->
+            <svg id="pumpkins" class="full" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+              <defs>
+                <radialGradient id="candle" cx="0.5" cy="0.62" r="0.6">
+                  <stop offset="0" stop-color="#fff6c2"/><stop offset="0.45" stop-color="#ffd65a"/><stop offset="1" stop-color="#ff9f2e"/>
+                </radialGradient>
+              </defs>
+            </svg>
+            <!-- the bowl the pieces land in (back, pieces, front) -->
+            <svg id="bowlBack" class="full" viewBox="0 0 1080 1920" data-layout-allow-overflow></svg>
+            <div id="pieces" class="full" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion></div>
+            <svg id="bowlFront" class="full" viewBox="0 0 1080 1920" data-layout-allow-overflow></svg>
+            <div id="fx" class="full" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion></div>
+          </div>
+        </div>
+        <div id="flash" class="layer"></div>
+      </div>
+
+      <div id="cap1" class="clip cap dark" data-start="0" data-duration="5.1" data-track-index="1">me carving the perfect<br>pumpkin at <span class="or">1am:</span></div>
+      <div id="cap2" class="clip cap dark" data-start="5.1" data-duration="2.2" data-track-index="1">mouth: <span class="tl">watered</span> 💧</div>
+      <div id="cap3" class="clip cap dark" data-start="7.3" data-duration="1.7" data-track-index="1">perfect.<br><span class="or">every. time.</span></div>
+      <div id="endtag" class="clip layer" data-start="7.3" data-duration="1.7" data-track-index="2">
+        <img id="logo" src="assets/brand/nokkomo-logo.png" alt="Nokkomo, Mouth Watering Mints" />
+        <div id="handle">@nokkomomints · nokkomomints.com</div>
+      </div>
+
+      <!-- one ASMR track: every pop, plop, seed, tink, fizz and bubble, synthesized at the same times as the picture -->
+      <audio id="a-asmr" src="assets/audio/asmr.wav" data-start="0" data-duration="9" data-volume="1" data-track-index="10"></audio>
+    </div>
+
+    <script>
+      NK.seedRand(1212);
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
+      const SVGNS = "http://www.w3.org/2000/svg";
+      const lerp = (a, b, u) => a + (b - a) * u;
+      const clamp01 = (v) => Math.min(1, Math.max(0, v));
+      const sm = (a, b, v) => { const u = clamp01((v - a) / (b - a)); return u * u * (3 - 2 * u); };
+      const svgAdd = (parent, tag, attrs) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (typeof parent === "string" ? NK.$(parent) : parent).appendChild(e); return e; };
+      const dPath = (pts) => "M" + pts.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" L") + " Z";
+      const INK = "#24110a";
+
+      // ---------------------------------------------------------------- string lights + cloth trim
+      const BULB = ["#ffb347", "#b78ce8", "#8bd346"];
+      for (let i = 0; i < 24; i++) {
+        const x = -10 + i * 46, sw = Math.floor((x + 20) / 270), u = ((x + 20) - sw * 270) / 270;
+        const y = 752 + 54 * 4 * u * (1 - u) * 0.5 + 6;
+        svgAdd("bulbs", "circle", { cx: x, cy: y + 8, r: 13, fill: BULB[i % 3], opacity: 0.25 });
+        svgAdd("bulbs", "ellipse", { cx: x, cy: y + 8, rx: 6.5, ry: 9, fill: BULB[i % 3], stroke: "#151515", "stroke-width": 3 });
+      }
+      let sc = "M-30 1334";
+      for (let x = -30; x < 1110; x += 60) sc += ` Q${x + 30} 1392 ${x + 60} 1334`;
+      NK.$("scallop").setAttribute("d", sc + " Z");
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 10; c++) svgAdd("clothdots", "circle", { cx: 30 + c * 115 + (r % 2) * 57, cy: 1430 + r * 78, r: 14 });
+
+      // ---------------------------------------------------------------- cast
+      const noki = NK.place("cast", "noki", ["tired", "dry-mouth", "parched", "laugh"], { prefix: "n", scale: 0.5, x: 250, foot: 1250 });
+      const gma = NK.place("cast", "grandma", ["front", "laugh"], { prefix: "g", scale: 0.62, x: 860, foot: 1250 });
+      const BEAK = [252, 1076];
+
+      // ---------------------------------------------------------------- pumpkins
+      const PK = T.pk, S0 = 1; // main pumpkin
+      function drawPumpkin(cx, cy, s, id) {
+        const g = svgAdd("pumpkins", "g", { id });
+        const rx = PK.rx * s, ry = PK.ry * s, sw = 7 * Math.max(0.75, s);
+        const lobes = [[-0.7, 0.3, 0.86, "#e8731a"], [0.7, 0.3, 0.86, "#e8731a"], [-0.4, 0.55, 0.96, "#f28c28"], [0.4, 0.55, 0.96, "#f28c28"], [0, 0.55, 1, "#f59a3a"]];
+        // stem + leaf first (behind the top of the lobes)
+        svgAdd(g, "path", { d: `M${cx - 11 * s} ${cy - ry + 14 * s} Q${cx - 13 * s} ${cy - ry - 22 * s} ${cx + 4 * s} ${cy - ry - 40 * s} L${cx + 20 * s} ${cy - ry - 30 * s} Q${cx + 9 * s} ${cy - ry - 12 * s} ${cx + 12 * s} ${cy - ry + 14 * s} Z`, fill: "#7a8f2e", stroke: INK, "stroke-width": sw * 0.85, "stroke-linejoin": "round" });
+        svgAdd(g, "path", { d: `M${cx + 6 * s} ${cy - ry - 4 * s} Q${cx + 40 * s} ${cy - ry - 40 * s} ${cx + 70 * s} ${cy - ry - 14 * s} Q${cx + 40 * s} ${cy - ry + 6 * s} ${cx + 6 * s} ${cy - ry - 4 * s} Z`, fill: "#8bd346", stroke: INK, "stroke-width": sw * 0.7, "stroke-linejoin": "round" });
+        lobes.forEach(([dx, fr, fy, col]) => svgAdd(g, "ellipse", { cx: cx + dx * rx, cy: cy + (1 - fy) * ry * 0.5, rx: fr * rx, ry: fy * ry, fill: col, stroke: INK, "stroke-width": sw }));
+        // soft highlight
+        svgAdd(g, "path", { d: `M${cx - 0.3 * rx} ${cy - 0.78 * ry} Q${cx - 0.05 * rx} ${cy - 0.9 * ry} ${cx + 0.12 * rx} ${cy - 0.8 * ry}`, fill: "none", stroke: "#ffc27a", "stroke-width": 9 * s, "stroke-linecap": "round" });
+        // carved holes: dark inside, then the candle glow layer on top (opacity 0 until lit)
+        const map = (p) => [cx + (p[0] - PK.cx) * s, cy + (p[1] - PK.cy) * s];
+        const holes = svgAdd(g, "g", {}), glow = svgAdd(g, "g", { opacity: 0 });
+        T.pieces.forEach((pts) => {
+          const d = dPath(pts.map(map));
+          svgAdd(holes, "path", { d, fill: "#3d1704", stroke: INK, "stroke-width": 4 * Math.max(0.7, s), "stroke-linejoin": "round" });
+          svgAdd(glow, "path", { d, fill: "url(#candle)", stroke: INK, "stroke-width": 4 * Math.max(0.7, s), "stroke-linejoin": "round" });
+        });
+        return { g, glow };
+      }
+      const SS = 0.46, ROWB = 1322;
+      const rowP = T.row.map(([x], k) => drawPumpkin(x, ROWB - PK.ry * SS, SS, `row${k}`));
+      const main = drawPumpkin(PK.cx, PK.cy, S0, "mainPk");
+
+      // halos (warm candle light spilling onto the table and the characters) behind each pumpkin's glow
+      const halo = (x, y, r) => { const h = NK.el("div", "halo", "halos", { left: `${x - r}px`, top: `${y - r}px`, width: `${2 * r}px`, height: `${2 * r}px` }); gsap.set(h, { opacity: 0 }); return h; };
+      const mainHalo = halo(PK.cx, PK.cy + 10, 330);
+      const rowHalo = T.row.map(([x]) => halo(x, ROWB - PK.ry * SS, 170));
+
+      // ---------------------------------------------------------------- the bowl
+      const B = T.bowl;
+      svgAdd("bowlBack", "ellipse", { cx: B.cx, cy: B.rim, rx: B.rx, ry: 20, fill: "#3b2160", stroke: INK, "stroke-width": 6 });
+      svgAdd("bowlFront", "path", { d: `M${B.cx - B.rx} ${B.rim} Q${B.cx - B.rx + 6} ${B.rim + 52} ${B.cx - 34} ${B.rim + 56} L${B.cx + 34} ${B.rim + 56} Q${B.cx + B.rx - 6} ${B.rim + 52} ${B.cx + B.rx} ${B.rim} A${B.rx} 20 0 0 1 ${B.cx - B.rx} ${B.rim} Z`, fill: "#6b3fa0", stroke: INK, "stroke-width": 6, "stroke-linejoin": "round" });
+      svgAdd("bowlFront", "path", { d: `M${B.cx - B.rx + 8} ${B.rim + 22} Q${B.cx} ${B.rim + 40} ${B.cx + B.rx - 8} ${B.rim + 22}`, fill: "none", stroke: "#8bd346", "stroke-width": 7, "stroke-linecap": "round" });
+
+      // ---------------------------------------------------------------- the carved pieces (exactly over their holes until they pop)
+      const PIECES = T.pieces.map((pts, i) => {
+        const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+        const x0 = Math.min(...xs) - 8, y0 = Math.min(...ys) - 8, w = Math.max(...xs) - x0 + 8, h = Math.max(...ys) - y0 + 14;
+        const loc = pts.map((p) => [p[0] - x0, p[1] - y0]);
+        const div = NK.el("div", "piece", "pieces", { left: `${x0}px`, top: `${y0}px`, width: `${w}px`, height: `${h}px` });
+        const svg = svgAdd(div, "svg", { width: w, height: h, viewBox: `0 0 ${w} ${h}` });
+        const side = svgAdd(svg, "path", { d: dPath(loc.map((p) => [p[0], p[1] + 6])), fill: "#f7c97a", stroke: INK, "stroke-width": 3.5, "stroke-linejoin": "round", opacity: 0 });
+        svgAdd(svg, "path", { d: dPath(loc), fill: "#f28c28", stroke: "#7a3a0c", "stroke-width": 2.5, "stroke-linejoin": "round" });
+        const [cx, cy] = T.cen[i];
+        gsap.set(div, { transformOrigin: `${cx - x0}px ${cy - y0}px` });
+        return { div, side, cx, cy, x0, y0 };
+      });
+      PIECES.forEach((p, i) => {
+        const t0 = T.pop[i], tl0 = T.land[i], [lx, ly, rot] = T.to[i];
+        const fly = tl0 - t0 - 0.06, dx = lx - p.cx, dy = ly - p.cy, peak = Math.min(0, dy) - 95 - (i % 3) * 12;
+        tl.set(p.side, { opacity: 1 }, t0);
+        // pushes out of its hole on the pop
+        tl.to(p.div, { scale: 1.16, y: -14, rotation: (i % 2 ? -8 : 8), duration: 0.06, ease: "power2.out" }, t0);
+        // arcs into the bowl
+        tl.to(p.div, { x: dx, duration: fly, ease: "power1.inOut" }, t0 + 0.06);
+        tl.to(p.div, { y: peak, duration: fly * 0.42, ease: "power2.out" }, t0 + 0.06);
+        tl.to(p.div, { y: dy, duration: fly * 0.58, ease: "power2.in" }, t0 + 0.06 + fly * 0.42);
+        tl.to(p.div, { rotation: rot, scale: 0.82, duration: fly, ease: "none" }, t0 + 0.06);
+        // lands (soft plop) with a little squash
+        tl.to(p.div, { scaleY: 0.66, scaleX: 0.9, duration: 0.04, ease: "power1.out" }, tl0);
+        tl.to(p.div, { scaleY: 0.8, scaleX: 0.82, duration: 0.09, ease: "back.out(2)" }, tl0 + 0.04);
+        // two seeds tumble out of the hole and plink into the bowl
+        T.seeds[i].forEach(([ts, sx, sy], k) => {
+          const sd = NK.el("div", "seed", "pieces", { left: `${p.cx - 5}px`, top: `${p.cy - 7}px` });
+          gsap.set(sd, { opacity: 0 });
+          const st = t0 + 0.03, d = ts - st, ddx = sx - p.cx, ddy = sy - p.cy, pk2 = Math.min(0, ddy) - 60 - k * 25;
+          tl.set(sd, { opacity: 1, x: (k ? 10 : -10), y: 4 }, st);
+          tl.to(sd, { x: ddx, duration: d, ease: "power1.inOut" }, st);
+          tl.to(sd, { y: pk2, duration: d * 0.42, ease: "power2.out" }, st);
+          tl.to(sd, { y: ddy, duration: d * 0.58, ease: "power2.in" }, st + d * 0.42);
+          tl.to(sd, { rotation: (k ? -1 : 1) * 380, duration: d, ease: "none" }, st);
+        });
+      });
+
+      // ---------------------------------------------------------------- Noki's beats
+      NK.pose(tl, noki, "tired", 0);
+      tl.to(noki.box, { rotation: -3, y: 10, duration: 0.8, ease: "sine.inOut" }, 2.7);
+      NK.pose(tl, noki, "dry-mouth", T.dry);
+      tl.to(noki.box, { rotation: 0, y: 0, duration: 0.16, ease: "back.out(3)" }, T.dry);
+      NK.pose(tl, noki, "parched", T.parch);
+      NK.shake(tl, noki.box, T.parch, 4, 5, 0.045);
+      NK.pose(tl, noki, "laugh", T.wow);
+      NK.hop(tl, noki, T.wow + 0.05, 30, 2);
+      NK.wiggle(tl, noki.box, 7.4, 6, 3, 0.22);
+
+      // ---------------------------------------------------------------- Grandma: behind the table during the close hook, stands up for the reveal
+      NK.pose(tl, gma, "front", 0);
+      gsap.set(gma.box, { y: 480 });
+      tl.to(gma.box, { y: 0, duration: 0.42, ease: "back.out(1.4)" }, 2.05);
+      NK.pose(tl, gma, "laugh", T.wow);
+
+      // ---------------------------------------------------------------- 4.45: Grandma holds up the lemon bottle; a mint flips into Noki's beak
+      const BT = T.bottle, BH = BT.w * 1.752;
+      const bottle = NK.bottle("held", "lemon", BT.x, BT.y, BT.w);
+      gsap.set(bottle, { y: 420, transformOrigin: "50% 100%" });
+      tl.to(bottle, { y: -12, duration: 0.17, ease: "power3.out" }, T.lift);
+      tl.to(bottle, { y: 0, rotation: -4, duration: 0.06, ease: "power1.out" }, T.lift + 0.17);
+      tl.to(bottle, { rotation: 0, duration: 0.1, ease: "sine.inOut" }, T.lift + 0.23);
+      tl.to(bottle, { rotation: -10, duration: 0.05 }, T.mpop - 0.03);       // little flick as the mint pops from the cap
+      tl.to(bottle, { rotation: 0, duration: 0.14, ease: "back.out(2)" }, T.mpop + 0.02);
+      const flip = NK.mint("fx");
+      const cap = [BT.x + 0.5 * BT.w, BT.y + 0.06 * BH], FL = T.gulp - T.mpop;
+      // custom arc: up and over toward Noki, drops beside his face (clear of his eyes), then slides into his beak
+      tl.set(flip, { x: cap[0] - 23, y: cap[1] - 17, rotation: 0 }, T.mpop);
+      tl.to(flip, { opacity: 1, duration: 0.03 }, T.mpop);
+      tl.to(flip, { rotation: 540, duration: FL, ease: "none" }, T.mpop);
+      tl.to(flip, { x: 440 - 23, duration: FL * 0.62, ease: "power1.inOut" }, T.mpop);
+      tl.to(flip, { y: 800 - 17, duration: FL * 0.3, ease: "power2.out" }, T.mpop);
+      tl.to(flip, { y: 1092 - 17, duration: FL * 0.32, ease: "power2.in" }, T.mpop + FL * 0.3);
+      tl.to(flip, { x: BEAK[0] - 23, y: BEAK[1] - 17, duration: FL * 0.38, ease: "power2.in" }, T.mpop + FL * 0.62);
+      tl.to(flip, { opacity: 0, duration: 0.03 }, T.gulp);
+
+      // ---------------------------------------------------------------- 5.1 WOW: the candle catches, the face glows
+      const rays = NK.rays("rays", PK.cx, PK.cy, "#ffb347", 0.16);
+      NK.raysOn(tl, rays, T.wow, 1.9);
+      tl.fromTo("#flash", { opacity: 0.2 }, { opacity: 0, duration: 0.35, immediateRender: false }, T.wow);
+      tl.fromTo(main.glow, { opacity: 0 }, { opacity: 0.75, duration: 0.05, ease: "none", immediateRender: false }, T.wow);
+      tl.to(main.glow, { opacity: 0.45, duration: 0.06, ease: "none" }, T.wow + 0.05);
+      tl.to(main.glow, { opacity: 1, duration: 0.16, ease: "power1.out" }, T.wow + 0.11);
+      tl.fromTo(mainHalo, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, immediateRender: false }, T.wow);
+      // small fizz spray sideways out of the beak (never up over his eyes)
+      for (let i = 0; i < 16; i++) {
+        const side = i % 2 ? 1 : -1, r = 7 + NK.rand() * 9, ang = (-0.1 - NK.rand() * 0.5) * (Math.PI / 2), d = 120 + NK.rand() * 120;
+        const b = NK.el("div", i % 4 < 2 ? "tb" : "tb pu", "fx", { left: `${BEAK[0] - r}px`, top: `${BEAK[1] + 10 - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        gsap.set(b, { opacity: 0 });
+        const t0 = T.wow + (i >> 1) * 0.03;
+        tl.fromTo(b, { opacity: 1, x: side * 28, y: 6, scale: 0.3 }, { x: side * Math.cos(ang) * d, y: Math.sin(ang) * d * 0.6, scale: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, t0);
+        tl.to(b, { y: Math.sin(ang) * d * 0.6 - 50, duration: 0.5, ease: "sine.in" }, t0 + 0.45);
+        tl.to(b, { opacity: 0, duration: 0.2 }, t0 + 0.75);
+      }
+      // nine orange/purple bubbles float out to their spots and pop one by one exactly on their plips (rising scale)
+      T.pops.forEach(([tp, x, y, r], k) => {
+        const b = NK.el("div", k % 2 ? "pb pu" : "pb", "fx", { left: `${x - r}px`, top: `${y - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        const ring = NK.el("div", "pring", "fx", { left: `${x - r}px`, top: `${y - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        gsap.set([b, ring], { opacity: 0 });
+        const t0 = T.wow + k * 0.014, fly = Math.min(0.3, tp - t0 - 0.04);
+        const sx = BEAK[0] + (x > BEAK[0] ? 40 : -40);
+        tl.fromTo(b, { opacity: 1, x: sx - x }, { opacity: 1, x: 0, duration: fly, ease: "power3.out", immediateRender: false }, t0);
+        tl.fromTo(b, { y: BEAK[1] + 20 - y, scale: 0.2 }, { y: 0, scale: 1, duration: fly, ease: "power2.in", immediateRender: false }, t0);
+        const avail = tp - t0 - fly, cyc = Math.max(1, Math.round(avail / 0.6));
+        if (avail > 0.12) tl.to(b, { y: -10, duration: avail / (2 * cyc), ease: "sine.inOut", yoyo: true, repeat: 2 * cyc - 1 }, t0 + fly);
+        tl.to(b, { scale: 1.35, opacity: 0, duration: 0.06, ease: "power1.out" }, tp);
+        tl.fromTo(ring, { opacity: 0.95, scale: 0.7 }, { opacity: 0, scale: 1.9, duration: 0.2, ease: "power2.out", immediateRender: false }, tp);
+      });
+      // the finished row lights up, left to right, one tink each
+      T.row.forEach(([, tt], k) => {
+        tl.fromTo(rowP[k].glow, { opacity: 0 }, { opacity: 0.8, duration: 0.04, ease: "none", immediateRender: false }, tt);
+        tl.to(rowP[k].glow, { opacity: 0.5, duration: 0.05, ease: "none" }, tt + 0.04);
+        tl.to(rowP[k].glow, { opacity: 1, duration: 0.14 }, tt + 0.09);
+        tl.fromTo(rowHalo[k], { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.28, immediateRender: false }, tt);
+      });
+      // gentle candle flicker on the finished row
+      [main.glow, ...rowP.map((p) => p.glow)].forEach((g, k) => {
+        for (let i = 0; i < 6; i++) tl.to(g, { opacity: i % 2 ? 1 : 0.84 + 0.04 * (k % 2), duration: 0.14 + 0.03 * ((i + k) % 3), ease: "sine.inOut" }, 7.25 + i * 0.28 + k * 0.05);
+      });
+
+      // ---------------------------------------------------------------- end tag
+      NK.endTag(tl, 7.35);
+
+      // ---------------------------------------------------------------- camera (zoom/pan #stage; focus points clamped so no stage edge shows)
+      gsap.set("#stage", { transformOrigin: "0px 0px" });
+      const shot = (s, fx, fy, ax, ay) => {
+        let x = ax - s * fx, y = ay - s * fy;
+        x = Math.min(0, Math.max(1080 - 1080 * s, x));
+        y = Math.min(0, Math.max(1920 - 1920 * s, y));
+        return [s, x, y];
+      };
+      const mix3 = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
+      function camAt(t) {
+        const HOOK = shot(2.3 + 0.06 * sm(0, 0.95, t), 662, 1190, 540, 1080);
+        const WIDE = shot(1.1, 540, 1030, 540, 960);
+        const FACE = shot(1.9, 250, 1075, 540, 1000);
+        const MED = shot(1.15 + 0.03 * sm(4.62, 6.3, t), 545, 1060, 540, 1010);
+        const END = shot(1, 540, 960, 540, 960);
+        if (t < 3.72) return mix3(HOOK, WIDE, sm(0.95, 2.5, t));
+        if (t < 4.42) return mix3(WIDE, FACE, sm(3.72, 4.0, t));
+        if (t < 6.3) return mix3(FACE, MED, sm(4.42, 4.64, t));
+        return mix3(MED, END, sm(6.3, 6.95, t));
+      }
+      const STEP = 0.04;
+      const c0 = camAt(0);
+      gsap.set("#stage", { scale: c0[0], x: c0[1], y: c0[2] });
+      for (let t = 0; t < 9 - 1e-6; t += STEP) {
+        const c = camAt(Math.min(9, t + STEP));
+        tl.to("#stage", { scale: c[0], x: c[1], y: c[2], duration: STEP, ease: "none" }, t);
+      }
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

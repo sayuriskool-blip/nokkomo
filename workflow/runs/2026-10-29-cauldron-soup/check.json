@@ -1,0 +1,122 @@
+{
+  "pass": true,
+  "errors": [],
+  "warnings": [],
+  "facts": {
+    "checker_version": "1.0.0",
+    "checked_at": "2026-10-29T14:16:45-07:00",
+    "project": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\14-cauldron-soup",
+    "video_path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\14-cauldron-soup\\renders\\14-cauldron-soup.mp4",
+    "video": {
+      "path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\14-cauldron-soup\\renders\\14-cauldron-soup.mp4",
+      "size_bytes": 6621923,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60.0,
+      "duration": 9.0,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "audio_streams": 1,
+      "audio_codec": "aac",
+      "audio_max_volume_db": -1.1
+    },
+    "composition_facts": {
+      "files": [
+        "index.html"
+      ],
+      "composition": {
+        "id": "main",
+        "width": 1080.0,
+        "height": 1920.0,
+        "duration": 9.0
+      },
+      "captions": [
+        {
+          "id": "cap1",
+          "start": 0.0,
+          "duration": 5.1,
+          "top": 240.0,
+          "text": "grandma's famous halloween cauldron soup:",
+          "file": "index.html"
+        },
+        {
+          "id": "cap2",
+          "start": 5.1,
+          "duration": 2.2,
+          "top": 240.0,
+          "text": "mouth: watered 💧",
+          "file": "index.html"
+        },
+        {
+          "id": "cap3",
+          "start": 7.3,
+          "duration": 1.7,
+          "top": 240.0,
+          "text": "seconds, please",
+          "file": "index.html"
+        }
+      ],
+      "poses": [
+        "grandma-front",
+        "grandma-laugh",
+        "grandpa-dry-mouth",
+        "grandpa-front",
+        "grandpa-laugh"
+      ],
+      "characters": [
+        "grandma",
+        "grandpa"
+      ],
+      "bottle_flavors": [
+        "strawberry"
+      ],
+      "end_tag": true,
+      "text_items": 16,
+      "visible_text": [
+        "@nokkomomints · nokkomomints.com",
+        "SALT",
+        "grandma's famous halloween cauldron soup:",
+        "mouth: watered 💧",
+        "seconds, please"
+      ],
+      "sleep_wording": false,
+      "handle_on_screen": true
+    },
+    "hyperframes": {
+      "ran": true,
+      "exit_code": 0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 5,
+      "sections": {
+        "lint": {
+          "errors": 0,
+          "warnings": 3
+        },
+        "runtime": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "layout": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "motion": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "contrast": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "craft": {
+          "errors": 0,
+          "warnings": 2
+        }
+      },
+      "version": "0.8.185",
+      "report": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\14-cauldron-soup\\.hyperframes\\artifacts\\checks\\5a89c4d2-d7b9-47d6-a45d-f6c683723467.json",
+      "error_findings": []
+    }
+  }
+}

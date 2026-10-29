@@ -23,6 +23,7 @@ Everything is synthesized in code: deterministic, stereo, 48 kHz. Each generator
 | `fizz(dur, {density, hiss, env})` | the wow, fizz tails | `env` shapes the swell; keep the tail quiet |
 | `plip({freq})` | bubble pop | rising pentatonic, one per visible pop |
 | `rattle`, `pour(dur,{f0,f1})`, `lid({clicks})`, `swish`, `chime` | shaking the bottle, filling (rising "fill-up" pitch), twisting a lid, paper, the perfect-fit moment | |
+| custom (built in a project's make-audio from the primitives) | glow-stick crack: 4 bright `tick`s within ~10 ms + a `crunch` at ~35 ms (grains ≈1500, high-passed 2.6 kHz) + a quiet `tink` 4.3–5.3 kHz; thick-soup blop: `plip` 180–500 Hz, len 0.08–0.15 s + low-passed body; chunk plop: low plip + splash noise | see `13-glow-stick-sleepover`, `14-cauldron-soup`, `12-pumpkin-carving` |
 | `pad(dur, notes)` | optional bed | about 0.1 of the ASMR level, or none. No house whooshes, risers or impacts |
 
 **Sync pattern (the reason it works):** each project's `tools/make-audio.mjs` computes every event time, often from the same geometry the picture uses (the chain path, the footprint spacing, the jar rows). It writes `assets/audio/asmr.wav` **and** `assets/timing.js` (`window.T`, via `A.writeTiming`). `index.html` loads `timing.js` before the timeline, and every visible hit is placed at `T[...]`. Picture and sound come from one list, so they can't drift. Re-run `node tools/make-audio.mjs` after any timing change.
@@ -41,6 +42,11 @@ Rules that made the sound feel real:
 - **Bottle:** the kit PNG has its cap drawn on, so never pour from it. Pour from a drawn prop (a scoop or bowl) and stand the bottle beside it with the label facing camera. A mint popping from the cap during a shake or tip is fine (house convention).
 - **Walking:** use `noki-side`, `grandpa-side`, `grandma-side` (mirror them to walk left→right), and add a small waddle-hop per step.
 - Watch the caption band: dark scenes use `.cap.dark` (navy failed contrast on a night wall). Fade or move anything that would slide under the caption during camera moves; keep characters low until the shot is wide enough.
+- **Finish or pause the element before the dry-mouth push-in** when its sources are spread across the frame, so nothing out of shot makes a sound (glow sticks, pumpkin pieces). Fill the gap with small on-face sounds (a dry crackle on the tongue).
+- **Dark scenes that brighten as the element progresses:** tween `filter: brightness()` on the room and cast layers (never on the element or the mints); this also hides characters during the close hook. Alternatively, characters can stand up from behind a long tablecloth during the pull-back.
+- **Liquid surfaces:** a bubble is a circle centred on the bottom edge of an `overflow:hidden` wrapper sitting on the waterline, swelling from `transformOrigin: 50% 100%`, so it reads as a dome. The same trick makes chunks sink cleanly.
+- **Pieces that pop out** (carving): put the score lines exactly over a dark hole, and give the flying piece a light "flesh side" so it reads as a solid chunk on a phone.
+- When a bottle stands beside a character, layer it above the cast and props so flippers and spoons never cover the label.
 - If `NK.mintArc` crosses an eye, write a custom arc that clears the face. Route bubbles so they don't cover faces or the bottle label.
 
 ## 4. Building a batch (what worked)
@@ -89,6 +95,7 @@ Report: render path, beat by beat, brand check result, how you verified sync, ju
 - **Sound kit sanity**, after changing `asmr.mjs`: render every generator, confirm no NaNs and non-zero RMS, and look at an ffmpeg spectrogram (`showspectrumpic`) to see that each sound sits in its band (tick resonance, the pour's rising sweep, fizz crackle 2–10 kHz).
 - **Builder self-checks:** HyperFrames check with 0 errors; contact sheets read and fixed; the WAV is measured at the scheduled hit times (energy about 3× background on-beat vs about 1.1× when shifted 30 ms; onsets within 1 ms in the MP4); the MP4 audio matches the WAV at 0 offset; frames pulled from the MP4 at hit moments (e.g. the last mint still falling one frame and seated the next, exactly on its chime).
 - **Main-session review:** `brand_check.py … [--no-end-tag] --json <run>/check.json`, plus a 12-frame strip from the actual MP4 and a full-size payoff frame (crop in on the bottle). Fail it if the caption is ever unreadable, a face is covered, the dry mouth doesn't read, the mints aren't plain white ovals, the label doesn't read NOKKOMO, or anything important sits in the bottom fifth.
+- **Measuring tips:** keep a short, quiet hit at least 0.06 s clear of loud neighbours (or turn it up), or the energy test reads it as weak even when it's on time. WAVs pulled from an MP4 with ffmpeg carry a LIST chunk (`-map_metadata -1 -fflags +bitexact`, or parse the chunks); the workflow venv has no numpy, so measure with a small Node script.
 - **Not verifiable by Claude:** how it actually sounds. Levels are measured, not heard, so tell Sayuri to listen with headphones.
 
 Then the normal publish steps (`noki-publish`): storyboard doc, OneDrive, Not posted yet, Drive, GitHub commit and release, then send all videos in one SendUserFile call.
@@ -96,3 +103,4 @@ Then the normal publish steps (`noki-publish`): storyboard doc, OneDrive, Not po
 ## Change log
 - 2026-10-26: first ASMR batch (Mint dominoes, First snow, Grandma's mint jar): `asmr.mjs` sound kit, timing.js sync pattern, `--no-end-tag` checker option, side poses for Grandma and Grandpa.
 - 2026-10-29: Sayuri approved the batch ("the sounds are good", and the sound effects are well matched to the objects and actions), so it's saved as a subtype. The logo end tag stays ON unless she asks otherwise.
+- 2026-10-29: Halloween ASMR batch (Pumpkin carving, Glow stick sleepover, Cauldron soup), end tag ON. Added lessons on pausing the element before push-ins, brightening dark scenes, liquid-surface bubbles, popping pieces, bottle layering, custom sounds and measuring tips. Themed ASMR works: set `"theme"` in the idea (e.g. `"halloween"`) and give builders the palette plus a cute, never-scary note.

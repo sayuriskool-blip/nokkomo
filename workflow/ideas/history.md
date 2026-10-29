@@ -17,6 +17,9 @@ New ideas must be a different everyday moment from everything below. Append ever
 | 2026-10-26 | Mint dominoes | me lining up 200 mints instead of studying: | ASMR: a spiral of mints toppling like dominoes, ticks speeding up | Lemon | Noki | videos/noki-shorts/9-mint-dominoes | posted (ASMR, no end tag) |
 | 2026-10-26 | First snow | walking through the first snow of the year: | ASMR: crunchy footsteps in fresh snow, Grandpa steps in Noki's prints | Passion Fruit | Noki, Grandpa | videos/noki-shorts/10-first-snow | made (ASMR, no end tag) |
 | 2026-10-26 | Grandma's mint jar | the sound of grandma refilling the mint jar: | ASMR: mints pouring into a glass jar, filled to the brim, lid clicks shut | Watermelon | Grandma, Grandpa | videos/noki-shorts/11-grandmas-mint-jar | made (ASMR, no end tag) |
+| 2026-10-29 | Pumpkin carving | me carving the perfect pumpkin at 1am: | ASMR Halloween: carved pieces pop out one by one, the row of pumpkins lights up | Lemon | Noki, Grandma | videos/noki-shorts/12-pumpkin-carving | made (ASMR, Halloween) |
+| 2026-10-29 | Glow stick sleepover | cracking every glow stick at the halloween sleepover: | ASMR Halloween: glow sticks crack and light up into a glowing ring | Passion Fruit | Noki, Grandpa | videos/noki-shorts/13-glow-stick-sleepover | made (ASMR, Halloween) |
+| 2026-10-29 | Cauldron soup | grandma's famous halloween cauldron soup: | ASMR Halloween: bubbling pumpkin soup, stirring and plops; salty sip | Strawberry | Grandma, Grandpa | videos/noki-shorts/14-cauldron-soup | made (ASMR, Halloween) |
 
 ## Ideas pitched but not made yet
 (none)

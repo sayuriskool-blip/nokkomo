@@ -1,0 +1,280 @@
+{
+  "id": "2026-10-29-glow-stick-sleepover",
+  "created": "2026-10-29T14:02:15",
+  "mode": "auto",
+  "status": "checked",
+  "title": "Glow stick sleepover",
+  "idea": {
+    "title": "Glow stick sleepover",
+    "slug": "glow-stick-sleepover",
+    "style": "asmr",
+    "theme": "halloween",
+    "caption": "cracking every glow stick at the halloween sleepover:",
+    "beats": [
+      "0.0 Hook: dark room, close on a glow stick snapping with a crisp crack and instantly glowing purple, from the first frame",
+      "0.3-4.6 One after another: crack, shake, glow, faster and faster, alternating left and right, in orange, purple and green; each lands in a neat row that links into one glowing ring. Pull back: Noki and Grandpa in a blanket fort at 2am, mouths dry from staying up (Noki tired then dry-mouth with a push-in, Grandpa dry-mouth)",
+      "4.6-5.05 Noki holds up the Passion Fruit bottle in the glow; a mint flips into each beak",
+      "5.1 Wow: fizz; glowing bubbles in the glow-stick colors rise and pop one by one in a rising scale; both laugh",
+      "7.3-9 Hold on the finished glowing ring around them, end tag"
+    ],
+    "who": "your sleepover crew",
+    "flavor": "passionfruit",
+    "characters": [
+      "noki",
+      "grandpa"
+    ],
+    "wow_caption": "mouths: watered 💧",
+    "payoff_caption": "best sleepover ever",
+    "music_mood": "asmr"
+  },
+  "project": "videos/noki-shorts/13-glow-stick-sleepover",
+  "video": "videos/noki-shorts/13-glow-stick-sleepover/renders/13-glow-stick-sleepover.mp4",
+  "check": {
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "visual": "caption always clear; room brightens stick by stick, ring closes; dry-mouth push-ins read; bottle shown briefly 4.6-5 s, label readable; end tag clean",
+    "facts": {
+      "checker_version": "1.0.0",
+      "checked_at": "2026-10-29T14:18:08-07:00",
+      "project": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\13-glow-stick-sleepover",
+      "video_path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\13-glow-stick-sleepover\\renders\\13-glow-stick-sleepover.mp4",
+      "video": {
+        "path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\13-glow-stick-sleepover\\renders\\13-glow-stick-sleepover.mp4",
+        "size_bytes": 9728296,
+        "width": 1080,
+        "height": 1920,
+        "fps": 60.0,
+        "duration": 9.0,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio_streams": 1,
+        "audio_codec": "aac",
+        "audio_max_volume_db": -1.2
+      },
+      "composition_facts": {
+        "files": [
+          "index.html"
+        ],
+        "composition": {
+          "id": "main",
+          "width": 1080.0,
+          "height": 1920.0,
+          "duration": 9.0
+        },
+        "captions": [
+          {
+            "id": "cap1",
+            "start": 0.0,
+            "duration": 5.1,
+            "top": 232.0,
+            "text": "cracking every glow stick at the halloween sleepover:",
+            "file": "index.html"
+          },
+          {
+            "id": "cap2",
+            "start": 5.1,
+            "duration": 2.2,
+            "top": 240.0,
+            "text": "mouths: watered 💧",
+            "file": "index.html"
+          },
+          {
+            "id": "cap3",
+            "start": 7.3,
+            "duration": 1.7,
+            "top": 240.0,
+            "text": "best sleepover ever",
+            "file": "index.html"
+          }
+        ],
+        "poses": [
+          "grandpa-dry-mouth",
+          "grandpa-front",
+          "grandpa-laugh",
+          "noki-dry-mouth",
+          "noki-laugh",
+          "noki-tired",
+          "noki-wave"
+        ],
+        "characters": [
+          "grandpa",
+          "noki"
+        ],
+        "bottle_flavors": [
+          "passionfruit"
+        ],
+        "end_tag": true,
+        "text_items": 10,
+        "visible_text": [
+          "@nokkomomints · nokkomomints.com",
+          "best sleepover ever",
+          "cracking every glow stick at the halloween sleepover:",
+          "mouths: watered 💧"
+        ],
+        "sleep_wording": true,
+        "handle_on_screen": true
+      },
+      "hyperframes": {
+        "ran": true,
+        "exit_code": 0,
+        "ok": true,
+        "errors": 0,
+        "warnings": 5,
+        "sections": {
+          "lint": {
+            "errors": 0,
+            "warnings": 3
+          },
+          "runtime": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "layout": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "motion": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "contrast": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "craft": {
+            "errors": 0,
+            "warnings": 2
+          }
+        },
+        "version": "0.8.185",
+        "report": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\13-glow-stick-sleepover\\.hyperframes\\artifacts\\checks\\0d9b5064-42a0-4a22-9dc3-8ec053619979.json",
+        "error_findings": []
+      }
+    }
+  },
+  "revisions": [],
+  "doc": {
+    "plot": [
+      "ASMR style, Halloween night: the whole short is built on the crisp snap of glow sticks. It opens pitch dark and tight on one glow stick hovering over the rug: it cracks, glows purple and drops into place. One after another, alternating right and left, orange, purple and green sticks crack, shake, flood with colour and click into a neat row on the rug, faster and faster. Each one lights the room a little more, and the camera pulls back to show Noki and Grandpa standing in a blanket fort at 2 a.m., with Halloween string lights, paper bats and a friendly jack-o'-lantern. The twelfth stick clicks in at both ends and closes one glowing ring around them.",
+      "Up this late, they're parched. The camera pushes in on Noki's tired face as his cracked dry tongue pops out, then pans to Grandpa's dry mouth. Noki holds up the Passion Fruit bottle in the glow and gives it two shakes, and a white mint flips into each beak. Wow: fizz sprays from both beaks while glowing orange, purple and green bubbles float up between them and pop one by one on a rising scale, and both laugh. It ends on the two of them laughing inside the finished glowing ring as a glint runs around it, with the Nokkomo logo and handle."
+    ],
+    "rows": [
+      [
+        "0-0.4s",
+        "Hook: pitch dark, tight on one glow stick hovering over the rug. It snaps (spark at the break), floods purple, shakes and drops into place",
+        "cracking every glow stick at the halloween sleepover:",
+        "crisp plastic snap + glass tink, soft shake rattle, rising shimmer, light tk as it lands (right)",
+        0.1
+      ],
+      [
+        "0.4-0.8s",
+        "Second stick cracks on the left, glows orange and clicks onto the first at the front",
+        "cracking every glow stick at the halloween sleepover:",
+        "snap (left), rattle, shimmer, connector click",
+        0.6
+      ],
+      [
+        "0.8-1.5s",
+        "Camera pulls back; sticks keep cracking right, left, right, each lighting a coloured pool on the rug",
+        "cracking every glow stick at the halloween sleepover:",
+        "snaps ping-ponging left/right, rising pentatonic shimmer",
+        1.2
+      ],
+      [
+        "1.5-2.5s",
+        "Pull back to the blanket fort: Noki (tired) and Grandpa inside the half-built ring; the room brightens with every stick",
+        "cracking every glow stick at the halloween sleepover:",
+        "snaps speeding up, rattles, clicks",
+        2.2
+      ],
+      [
+        "2.5-3.38s",
+        "Faster and faster round the back; the twelfth stick clicks in at both ends and the ring closes and pulses",
+        "cracking every glow stick at the halloween sleepover:",
+        "fast snaps, double click, soft bell",
+        3.4
+      ],
+      [
+        "3.45-3.95s",
+        "Push-in on Noki: his cracked dry tongue pops out (sweat drop)",
+        "cracking every glow stick at the halloween sleepover:",
+        "tiny dry crackle",
+        3.75
+      ],
+      [
+        "3.95-4.3s",
+        "Pan to Grandpa: dry-mouth face, tongue out",
+        "cracking every glow stick at the halloween sleepover:",
+        "tiny dry crackle",
+        4.15
+      ],
+      [
+        "4.3-4.7s",
+        "Pull back to both; Noki holds up the Passion Fruit bottle in the glow and shakes it twice",
+        "cracking every glow stick at the halloween sleepover:",
+        "mints rattling in the bottle",
+        4.65
+      ],
+      [
+        "4.7-5.05s",
+        "A white mint flips out of the cap into Grandpa's beak, then one into Noki's",
+        "cracking every glow stick at the halloween sleepover:",
+        "ticks as each mint pops out and lands in a beak",
+        4.8
+      ],
+      [
+        "5.1-5.5s",
+        "Wow: fizz sprays from both beaks, both laugh and hop, the ring flares brighter",
+        "mouths: watered 💧",
+        "fizz crackle swell",
+        5.25
+      ],
+      [
+        "5.5-7.3s",
+        "Glowing orange, purple and green bubbles rise between them and pop one by one",
+        "mouths: watered 💧",
+        "bubble plips on a rising pentatonic scale, quiet fizz tail",
+        5.9
+      ],
+      [
+        "7.3-9s",
+        "Hold: both laughing inside the finished glowing ring; a glint runs around it; logo and handle",
+        "best sleepover ever",
+        "faint ticks as the glint passes each joint, fizz tail",
+        8.3
+      ]
+    ],
+    "music": "No music (ASMR style): only a very quiet minor-key airy pad under the sound effects, about a tenth of their level.",
+    "sfx": "All synthesized in code (tools/make-audio.mjs with the shared ASMR kit) and placed at the exact animation times: a crisp plastic snap for every glow stick (a tight cluster of bright ticks, a very short high crunch and a tiny glass-vial tink), soft 2-3 hit shake rattles with a faint liquid swish, a rising shimmer and tiny bell (one pentatonic step higher per stick) as each one glows, a light plastic tk as it lands and a connector click at each joint, panned left/right with the stick; a double click and soft bell when the ring closes; tiny dry crackles for the dry tongues; mints rattling in the bottle, ceramic ticks for the mints leaving the cap and landing in each beak; a fizz crackle swell, rising-pitch bubble plips, faint glint ticks around the ring and a quiet fizz tail in the hold.",
+    "poses": "Noki: tired, dry-mouth, wave (holding the bottle), laugh. Grandpa: front, dry-mouth, laugh."
+  },
+  "delivered": {
+    "folder_name": "10-29 glow stick sleepover video",
+    "onedrive": "C:/Users/PC/OneDrive/Nokkomo/brand/noki-kit/Sayuri_s work (drop your ideas and videos here)/10-29 glow stick sleepover video"
+  },
+  "post": null,
+  "log": [
+    {
+      "at": "2026-10-29T14:02:15",
+      "msg": "created (auto mode)"
+    },
+    {
+      "at": "2026-10-29T14:02:15",
+      "msg": "status -> approved: auto mode: Halloween ASMR batch"
+    },
+    {
+      "at": "2026-10-29T14:02:15",
+      "msg": "status -> building"
+    },
+    {
+      "at": "2026-10-29T14:18:26",
+      "msg": "status -> checked: brand check PASS + visual review OK"
+    },
+    {
+      "at": "2026-10-29T14:22:08",
+      "msg": "not posted: ready to post from phone (posting is manual)"
+    }
+  ],
+  "updated": "2026-10-29T14:22:08"
+}

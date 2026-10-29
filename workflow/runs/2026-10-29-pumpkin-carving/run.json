@@ -1,0 +1,279 @@
+{
+  "id": "2026-10-29-pumpkin-carving",
+  "created": "2026-10-29T14:02:12",
+  "mode": "auto",
+  "status": "checked",
+  "title": "Pumpkin carving",
+  "idea": {
+    "title": "Pumpkin carving",
+    "slug": "pumpkin-carving",
+    "style": "asmr",
+    "theme": "halloween",
+    "caption": "me carving the perfect pumpkin at 1am:",
+    "beats": [
+      "0.0 Hook: close-up, a carved triangle eye pops out of an orange pumpkin with a crisp pop, seeds already plinking into a bowl, from the first frame",
+      "0.3-4.6 Piece after piece pops out faster (second eye, nose, each tooth of the grin), each crisp pop panned to its side, pieces and seeds landing in the bowl with ticks. Pull back: Noki at a table on a dark Halloween porch with Grandma and more pumpkins; he's been carving for hours (tired, then dry-mouth with a push-in on his tongue)",
+      "4.6-5.05 Grandma holds up the Lemon bottle; a mint flips into Noki's beak",
+      "5.1 Wow: the candle inside lights with a soft tink and the face glows; fizz bubbles in orange and purple pop one by one in a rising scale; Noki laughs",
+      "7.3-9 Hold on a row of perfectly carved glowing pumpkins, end tag"
+    ],
+    "who": "your roommate who takes pumpkin carving way too seriously",
+    "flavor": "lemon",
+    "characters": [
+      "noki",
+      "grandma"
+    ],
+    "wow_caption": "mouth: watered 💧",
+    "payoff_caption": "perfect. every. time.",
+    "music_mood": "asmr"
+  },
+  "project": "videos/noki-shorts/12-pumpkin-carving",
+  "video": "videos/noki-shorts/12-pumpkin-carving/renders/12-pumpkin-carving.mp4",
+  "check": {
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "visual": "caption always clear; pieces pop out cleanly; dry-mouth/parched push-ins read; glowing pumpkin row payoff; Lemon label readable; end tag clean",
+    "facts": {
+      "checker_version": "1.0.0",
+      "checked_at": "2026-10-29T14:21:44-07:00",
+      "project": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\12-pumpkin-carving",
+      "video_path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\12-pumpkin-carving\\renders\\12-pumpkin-carving.mp4",
+      "video": {
+        "path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\12-pumpkin-carving\\renders\\12-pumpkin-carving.mp4",
+        "size_bytes": 8942953,
+        "width": 1080,
+        "height": 1920,
+        "fps": 60.0,
+        "duration": 9.0,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio_streams": 1,
+        "audio_codec": "aac",
+        "audio_max_volume_db": -1.2
+      },
+      "composition_facts": {
+        "files": [
+          "index.html"
+        ],
+        "composition": {
+          "id": "main",
+          "width": 1080.0,
+          "height": 1920.0,
+          "duration": 9.0
+        },
+        "captions": [
+          {
+            "id": "cap1",
+            "start": 0.0,
+            "duration": 5.1,
+            "top": 240.0,
+            "text": "me carving the perfect pumpkin at 1am:",
+            "file": "index.html"
+          },
+          {
+            "id": "cap2",
+            "start": 5.1,
+            "duration": 2.2,
+            "top": 240.0,
+            "text": "mouth: watered 💧",
+            "file": "index.html"
+          },
+          {
+            "id": "cap3",
+            "start": 7.3,
+            "duration": 1.7,
+            "top": 240.0,
+            "text": "perfect. every. time.",
+            "file": "index.html"
+          }
+        ],
+        "poses": [
+          "grandma-front",
+          "grandma-laugh",
+          "noki-dry-mouth",
+          "noki-laugh",
+          "noki-parched",
+          "noki-tired"
+        ],
+        "characters": [
+          "grandma",
+          "noki"
+        ],
+        "bottle_flavors": [
+          "lemon"
+        ],
+        "end_tag": true,
+        "text_items": 28,
+        "visible_text": [
+          "@nokkomomints · nokkomomints.com",
+          "me carving the perfect pumpkin at 1am:",
+          "mouth: watered 💧",
+          "perfect. every. time."
+        ],
+        "sleep_wording": false,
+        "handle_on_screen": true
+      },
+      "hyperframes": {
+        "ran": true,
+        "exit_code": 0,
+        "ok": true,
+        "errors": 0,
+        "warnings": 5,
+        "sections": {
+          "lint": {
+            "errors": 0,
+            "warnings": 3
+          },
+          "runtime": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "layout": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "motion": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "contrast": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "craft": {
+            "errors": 0,
+            "warnings": 2
+          }
+        },
+        "version": "0.8.185",
+        "report": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\12-pumpkin-carving\\.hyperframes\\artifacts\\checks\\e4dc76f3-65c9-4068-8c54-fc5d20c32122.json",
+        "error_findings": []
+      }
+    }
+  },
+  "revisions": [],
+  "doc": {
+    "plot": [
+      "It's 1 a.m. on a dark Halloween porch and Noki is still carving. The video opens close on a big orange pumpkin as the first triangle eye pops out with a crisp, hollow pop and flies into a purple bowl, seeds plinking in after it. Then the second eye, the nose, and the friendly grin tooth by tooth, each pop a little faster and higher, panned to its side, each piece landing in the bowl with a soft plop.",
+      "The camera pulls back: Noki is behind a table lined with pumpkins he has already carved, Grandma stands up beside him, and he is wiped out. His mouth dries out (dry tongue, then the parched face) as the camera pushes in. Grandma holds up the Lemon Nokkomo bottle and a white mint flips into his beak. The candle inside lights with a soft tink, the face glows, orange and purple fizz bubbles pop one by one up the scale and Noki laughs. Then the rest of the row lights up, left to right: perfect. every. time."
+    ],
+    "rows": [
+      [
+        "0-0.4s",
+        "Hook: tight 2.3x close-up on the pumpkin; the left triangle eye pops out of its scored outline and arcs right into the purple bowl",
+        "me carving the perfect pumpkin at 1am:",
+        "crisp hollow pumpkin pop at 0.03 s, panned left; two seeds plink in after it",
+        0.2
+      ],
+      [
+        "0.4-1.0s",
+        "The right eye pops (0.37 s) and lands in the bowl; the nose pops (0.70 s)",
+        "me carving the perfect pumpkin at 1am:",
+        "pops panned right then centre, soft plops in the bowl at 0.44 / 0.83 s, seed ticks",
+        0.6
+      ],
+      [
+        "1.0-2.0s",
+        "The grin starts popping out segment by segment from the left, leaving bars of pumpkin as teeth; camera starts pulling back",
+        "me carving the perfect pumpkin at 1am:",
+        "pops every ~0.3 s, rising in pitch, sweeping left to right",
+        1.5
+      ],
+      [
+        "2.0-2.5s",
+        "Wide reveal: porch at night (moon, tiny orange/purple/lime string lights, lit window, purple door); Noki tired at the table, Grandma stands up beside him",
+        "me carving the perfect pumpkin at 1am:",
+        "pops about every 0.25 s, plops in the bowl",
+        2.3
+      ],
+      [
+        "2.5-3.3s",
+        "The last teeth of the grin pop out faster; Noki sags",
+        "me carving the perfect pumpkin at 1am:",
+        "pops tightening to 0.12 s apart, last at 3.30 s",
+        3.0
+      ],
+      [
+        "3.3-3.75s",
+        "The last pieces land in the full bowl",
+        "me carving the perfect pumpkin at 1am:",
+        "final plops and seed ticks, last at 3.77 s",
+        3.6
+      ],
+      [
+        "3.75-4.15s",
+        "Dry-mouth beat: push-in on Noki's face, dry-mouth pose (droopy eyes, cracked dry tongue out, sweat drop)",
+        "me carving the perfect pumpkin at 1am:",
+        "tiny dry crackle as the tongue comes out",
+        3.95
+      ],
+      [
+        "4.15-4.45s",
+        "Peak: parched face (> < eyes, tongue out, sweating) with a little shake",
+        "me carving the perfect pumpkin at 1am:",
+        "quiet (pad only)",
+        4.3
+      ],
+      [
+        "4.45-5.05s",
+        "Camera eases out; Grandma holds up the Lemon Nokkomo bottle, a plain white mint pops from the cap and spins over into Noki's beak",
+        "me carving the perfect pumpkin at 1am:",
+        "mints rattle in the bottle, tick from the cap at 4.66 s, soft swish, tick into the beak at 5.04 s",
+        4.9
+      ],
+      [
+        "5.1-5.4s",
+        "Wow: the candle inside catches, the carved face glows warm, soft orange rays; Noki and Grandma laugh",
+        "mouth: watered 💧",
+        "soft glass tink + warm bloom, fizz crackle swell",
+        5.2
+      ],
+      [
+        "5.4-6.6s",
+        "Nine orange and purple fizz bubbles float around Noki and pop one by one",
+        "mouth: watered 💧",
+        "nine plips on a rising pentatonic scale, panned to each bubble",
+        5.8
+      ],
+      [
+        "6.6-9.0s",
+        "Camera widens; the row of finished pumpkins lights up left to right (three tinks); hold on five glowing, identical perfect faces with the Nokkomo logo and handle",
+        "perfect. every. time. + @nokkomomints · nokkomomints.com",
+        "three rising tinks at 6.62 / 6.82 / 7.02 s, quiet fizz tail",
+        8.3
+      ]
+    ],
+    "music": "No music: only a very quiet A-minor pad bed (about 1/20 of the ASMR level) under the synthesized ASMR track.",
+    "sfx": "All synthesized in tools/make-audio.mjs from the shared ASMR kit: 14 hollow pumpkin pops (custom: 330-560 Hz thok + fleshy snap + bright click, accelerating 0.34 s to 0.12 s), 14 soft plops into a ceramic bowl, 28 seed ticks, a dry crackle, bottle rattle, cap tick, swish, beak tick, candle tink + bloom, fizz crackle swell, 9 rising plips, 3 row tinks, quiet fizz tail.",
+    "poses": "Noki: tired, dry-mouth (3.75 s), parched (4.15 s), laugh (5.1 s). Grandma: front, laugh (5.1 s)."
+  },
+  "delivered": {
+    "folder_name": "10-29 pumpkin carving video",
+    "onedrive": "C:/Users/PC/OneDrive/Nokkomo/brand/noki-kit/Sayuri_s work (drop your ideas and videos here)/10-29 pumpkin carving video"
+  },
+  "post": null,
+  "log": [
+    {
+      "at": "2026-10-29T14:02:12",
+      "msg": "created (auto mode)"
+    },
+    {
+      "at": "2026-10-29T14:02:12",
+      "msg": "status -> approved: auto mode: Halloween ASMR batch"
+    },
+    {
+      "at": "2026-10-29T14:02:15",
+      "msg": "status -> building"
+    },
+    {
+      "at": "2026-10-29T14:22:05",
+      "msg": "status -> checked: brand check PASS + visual review OK"
+    },
+    {
+      "at": "2026-10-29T14:22:07",
+      "msg": "not posted: ready to post from phone (posting is manual)"
+    }
+  ],
+  "updated": "2026-10-29T14:22:07"
+}

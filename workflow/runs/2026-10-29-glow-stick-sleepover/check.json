@@ -1,0 +1,123 @@
+{
+  "pass": true,
+  "errors": [],
+  "warnings": [],
+  "facts": {
+    "checker_version": "1.0.0",
+    "checked_at": "2026-10-29T14:18:08-07:00",
+    "project": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\13-glow-stick-sleepover",
+    "video_path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\13-glow-stick-sleepover\\renders\\13-glow-stick-sleepover.mp4",
+    "video": {
+      "path": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\13-glow-stick-sleepover\\renders\\13-glow-stick-sleepover.mp4",
+      "size_bytes": 9728296,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60.0,
+      "duration": 9.0,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "audio_streams": 1,
+      "audio_codec": "aac",
+      "audio_max_volume_db": -1.2
+    },
+    "composition_facts": {
+      "files": [
+        "index.html"
+      ],
+      "composition": {
+        "id": "main",
+        "width": 1080.0,
+        "height": 1920.0,
+        "duration": 9.0
+      },
+      "captions": [
+        {
+          "id": "cap1",
+          "start": 0.0,
+          "duration": 5.1,
+          "top": 232.0,
+          "text": "cracking every glow stick at the halloween sleepover:",
+          "file": "index.html"
+        },
+        {
+          "id": "cap2",
+          "start": 5.1,
+          "duration": 2.2,
+          "top": 240.0,
+          "text": "mouths: watered 💧",
+          "file": "index.html"
+        },
+        {
+          "id": "cap3",
+          "start": 7.3,
+          "duration": 1.7,
+          "top": 240.0,
+          "text": "best sleepover ever",
+          "file": "index.html"
+        }
+      ],
+      "poses": [
+        "grandpa-dry-mouth",
+        "grandpa-front",
+        "grandpa-laugh",
+        "noki-dry-mouth",
+        "noki-laugh",
+        "noki-tired",
+        "noki-wave"
+      ],
+      "characters": [
+        "grandpa",
+        "noki"
+      ],
+      "bottle_flavors": [
+        "passionfruit"
+      ],
+      "end_tag": true,
+      "text_items": 10,
+      "visible_text": [
+        "@nokkomomints · nokkomomints.com",
+        "best sleepover ever",
+        "cracking every glow stick at the halloween sleepover:",
+        "mouths: watered 💧"
+      ],
+      "sleep_wording": true,
+      "handle_on_screen": true
+    },
+    "hyperframes": {
+      "ran": true,
+      "exit_code": 0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 5,
+      "sections": {
+        "lint": {
+          "errors": 0,
+          "warnings": 3
+        },
+        "runtime": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "layout": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "motion": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "contrast": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "craft": {
+          "errors": 0,
+          "warnings": 2
+        }
+      },
+      "version": "0.8.185",
+      "report": "C:\\Users\\PC\\OneDrive\\Nokkomo\\videos\\noki-shorts\\13-glow-stick-sleepover\\.hyperframes\\artifacts\\checks\\0d9b5064-42a0-4a22-9dc3-8ec053619979.json",
+      "error_findings": []
+    }
+  }
+}
