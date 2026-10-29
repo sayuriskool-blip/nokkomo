@@ -7,7 +7,7 @@ A video subtype. When Sayuri asks for an **"ASMR video"** (or "satisfying", "ASM
 ## 1. The idea
 - An everyday moment students have lived, built around **one satisfying physical element** with a sound you can almost feel. Examples: mints toppling like dominoes (ticks), fresh-snow footsteps (crunch), mints pouring into a glass jar (pour + rising pitch, lid clicks). Others that fit: page flips, bubble wrap, rain on a window, ice in a glass, zipper, keyboard, peeling a sticker.
 - The element starts at **frame 0** and **progresses**: it accelerates, layers (a second character joins in sync), rises in pitch, moves left↔right, or fills toward a perfect end state. It builds to the mint at 4.6–5.05 s.
-- The dry-mouth beat (kit dry-mouth faces + push-in) still happens, folded into the same moment: up all night, cold air, waking from a nap.
+- The dry-mouth beat (kit dry-mouth faces + push-in) still happens, folded into the same moment: up all night, cold air, waking from a nap. It **must include desert imagery** (BRIEF.md: sepia + rising sand, dust puffs, a tiny cactus, a tumbleweed, cracked earth). The 10-26 and 10-29 batches only showed the tongue, and Sayuri asked for the desert look from the earlier shorts. Give the desert its own ASMR sounds that match what's on screen: a sand hiss as it rises (`A.swish`, low, long), soft dusty puffs, the dry tumbleweed rustle (a light `crunch`, no squeak) with each bounce, and a tiny crack as the ground splits.
 - The 5.1 s wow is the **fizz**: crackle plus bubbles that pop one by one on a rising pentatonic scale, sometimes transformed (bubbles → snowflakes).
 - The payoff hold is **the finished satisfying image**: a completed spiral of fallen mints, two matched footprint trails, a jar full exactly to the brim.
 - Idea JSON: `"style": "asmr"`, `"music_mood": "asmr"`, and `"end_tag": false` only if asked. Rotate flavors and characters as usual.
@@ -66,7 +66,7 @@ are building sibling videos: never touch other video folders, _shared/, workflow
 deliver or post.
 
 Read first and follow exactly: CLAUDE.md (mints white ovals, kit PNGs only, two hair strands/no hats, paddles not
-fingers, dry-mouth faces + push-in, nothing in the bottom fifth or under the caption band, brand-safe, no health claims);
+fingers, dry-mouth faces + push-in + desert imagery (sand/dust/cactus/tumbleweed/cracks, see BRIEF), nothing in the bottom fifth or under the caption band, brand-safe, no health claims);
 videos/noki-shorts/_shared/BRIEF.md (esp. "ASMR style"); videos/noki-shorts/_shared/subtypes/asmr.md (this recipe);
 _shared/tools/asmr.mjs (whole file); reference compositions <closest existing ASMR short + one character reference>;
 assets/lib/noki.js. End tag: <ON (NK.endTag) | OFF: no endTag, logo, @handle or website>.
@@ -104,3 +104,4 @@ Then the normal publish steps (`noki-publish`): storyboard doc, OneDrive, Not po
 - 2026-10-26: first ASMR batch (Mint dominoes, First snow, Grandma's mint jar): `asmr.mjs` sound kit, timing.js sync pattern, `--no-end-tag` checker option, side poses for Grandma and Grandpa.
 - 2026-10-29: Sayuri approved the batch ("the sounds are good", and the sound effects are well matched to the objects and actions), so it's saved as a subtype. The logo end tag stays ON unless she asks otherwise.
 - 2026-10-29: Halloween ASMR batch (Pumpkin carving, Glow stick sleepover, Cauldron soup), end tag ON. Added lessons on pausing the element before push-ins, brightening dark scenes, liquid-surface bubbles, popping pieces, bottle layering, custom sounds and measuring tips. Themed ASMR works: set `"theme"` in the idea (e.g. `"halloween"`) and give builders the palette plus a cute, never-scary note.
+- 2026-10-29: Sayuri: the dry mouth must read clearly. Desert imagery (as in 8am lecture / the gym) is now required on every dry-mouth beat, with matching ASMR sounds; the two ASMR batches showed only the tongue.

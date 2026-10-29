@@ -1131,6 +1131,8 @@ def check_composition(project: Path, report: Report, dump_text: bool = False, en
         report.warn("blowing_bubble_pose", "the eyes-closed 'blowing-bubble' pose is used; allowed only because the scene is about sleep - confirm it fits the beat")
     if not (pose_names & set(DRY_FACES)):
         report.warn("no_dry_mouth_face", "no dry-mouth / parched / tired face is used (house style for the dry-mouth beat)")
+    if not re.search(r"desert|sahara|cactus|tumbleweed|#weed|sand|#sand|dust|cracked|#cracks|heat[ -]?shimmer", corpus_text, re.I):
+        report.warn("no_dry_imagery", "no desert imagery found for the dry-mouth beat (sand, dust puffs, cactus, tumbleweed, cracks): a tongue alone doesn't read as dry mouth")
     if not poses:
         report.warn("no_character", "no Noki / Grandma / Grandpa pose image found")
 
