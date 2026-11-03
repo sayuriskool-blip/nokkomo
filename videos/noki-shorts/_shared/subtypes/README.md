@@ -8,7 +8,7 @@ Each file here is the saved recipe for one kind of Noki video. When Sayuri asks 
 
 ## Adding or updating a subtype
 - **New subtype:** add `<key>.md` here using the sections below, add a row to the table, and test it on a batch before calling it approved.
-- **Update:** edit the subtype's file when Sayuri gives feedback or a batch teaches something. Change its "Last updated" date and add a line to its change log.
+- **Update:** edit the subtype's file when Sayuri gives feedback or a batch teaches something (`noki-publish` does this as its last step after every batch). Change its "Last updated" date and add a line to its change log. Point to selectors or comment text in reference projects, never line numbers.
 - Shared code a subtype needs (sounds, helpers, poses) goes in `_shared/` (e.g. `tools/asmr.mjs`). The recipe file explains how to use it.
 - Every subtype still follows `CLAUDE.md` and `../BRIEF.md` unless its file says otherwise. The logo end tag stays ON unless Sayuri asks to leave it off.
 

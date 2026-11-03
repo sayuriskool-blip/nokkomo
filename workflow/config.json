@@ -1,5 +1,5 @@
 {
-  "_about": "Settings for the Noki video workflow. Decisions made with Sayuri on 2026-10-24; change them here, not in old conversations.",
+  "_about": "Current settings for the Noki video workflow. Change them here (not in old conversations) and add a dated entry to docs/decisions.md saying what changed and why.",
 
   "instagram": {
     "account": "smokingpenguin23",
@@ -11,7 +11,7 @@
     "share_to_feed": null,
     "_share_to_feed_note": "null = Instagram's default. Meta's docs don't list share_to_feed for local-file (resumable) uploads, so ig_publish.py doesn't send it unless asked (--share-to-feed). Revisit after the first live post if Reels don't show in the profile grid.",
     "login": "facebook",
-    "_login_note": "Facebook Login for Business (graph.facebook.com): the variant Meta documents for collaborators + local-file upload. Setup: workflow/SETUP-instagram.md.",
+    "_login_note": "Only used when posting is 'api'. Facebook Login for Business (graph.facebook.com): the variant Meta documents for collaborators + local-file upload. Setup: workflow/SETUP-instagram.md.",
     "credentials_file": "%USERPROFILE%\\.nokkomo\\instagram.env"
   },
 
@@ -19,7 +19,8 @@
     "auto": "idea -> video -> brand check -> post. Anything that fails the check is HELD (not posted) and reported.",
     "approval": "ideas -> Sayuri picks -> video -> Sayuri reviews / asks for changes -> revise -> post ONLY after she says to post."
   },
-  "cadence": "on demand only (no scheduled runs)",
+  "cadence": "on demand: a batch runs only when Sayuri asks; nothing runs on a recurring schedule.",
+  "_cadence_note": "A finished video can still go up at a time Sayuri gives: a one-time scheduled task (fireAt) posts it on instagram.com at that moment (noki-publish, 'Timed posts'). Never a recurring (cron) task.",
 
   "ideas_per_round": 5,
   "default_length_seconds": 9,
@@ -39,11 +40,13 @@
     "onedrive_folder": "brand/noki-kit/Sayuri_s work (drop your ideas and videos here)",
     "drive_parent_folder_id": "1malvDBtRTnEV-YabzYoitN7Fb5LUzRhI",
     "_drive_note": "Google Drive 'Sayuri's work (drop your ideas and videos here)' in the shared Noki kit. Folder naming: 'MM-DD <title> video', containing the video and '<folder> - storyboard and plot.docx'.",
+    "drive_account": "sschey@usc.edu",
+    "_drive_account_note": "Uploads go through Chrome, which must be signed in to this Google account. It isn't (since 2026-10-26), so noki-publish checks first and skips the Drive step without creating empty folders. OneDrive, the SendUserFile download and the GitHub release still deliver every video.",
     "storyboard_doc": true,
     "videos_folder": "Noki videos",
-    "_videos_folder_note": "Every finished video is also copied to '<videos_folder>/Not posted yet/'; mark_posted.sh moves it to '<videos_folder>/Posted/' once Sayuri has posted it from her phone."
+    "_videos_folder_note": "Every finished video is also copied to '<videos_folder>/Not posted yet/'; mark_posted.sh moves it to '<videos_folder>/Posted/' once it is on Instagram."
   },
 
-  "posting": "manual",
-  "_posting_note": "Sayuri couldn't complete Meta developer registration (2026-10-25), so she posts from her phone. After every batch, send all its videos with SendUserFile so she can download them from the conversation. Switch to 'api' if SETUP-instagram.md is ever completed."
+  "posting": "web",
+  "_posting_note": "How Reels get posted. web (current): Claude posts on instagram.com with Claude in Chrome, signed in as smokingpenguin23 (steps in noki-publish). api: ig_publish.py through Meta's API, only if workflow/SETUP-instagram.md is ever completed (Meta developer registration failed). phone: Claude only delivers and Sayuri posts from her phone. In every mode, all of a batch's videos are sent with SendUserFile so she can download them from the conversation."
 }

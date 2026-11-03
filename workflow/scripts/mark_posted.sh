@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Mark a run as posted after Sayuri posts it from her phone:
+# Mark a run as posted once its Reel is up (posted on instagram.com, or by Sayuri from her phone):
 #   bash workflow/scripts/mark_posted.sh workflow/runs/<run> [reel link]
 # Moves "Noki videos/Not posted yet/<folder>.mp4" to "Noki videos/Posted/", sets the run's post + status.
 set -e
@@ -12,5 +12,5 @@ mkdir -p "$VF/Posted"
 if [ -f "$VF/Not posted yet/$FOLDER.mp4" ]; then mv "$VF/Not posted yet/$FOLDER.mp4" "$VF/Posted/"
 elif [ ! -f "$VF/Posted/$FOLDER.mp4" ]; then echo "warning: $FOLDER.mp4 not found in Not posted yet" >&2; fi
 "$WF_PY" "$WF/scripts/run.py" set "$RUN" post "{\"manual\": true, \"permalink\": \"$LINK\"}"
-"$WF_PY" "$WF/scripts/run.py" status "$RUN" posted "posted from phone${LINK:+: $LINK}"
+"$WF_PY" "$WF/scripts/run.py" status "$RUN" posted "posted on Instagram${LINK:+: $LINK}"
 echo "$VF/Posted/$FOLDER.mp4"

@@ -1,5 +1,7 @@
 # Instagram posting: one-time setup
 
+> **Optional, not in use.** Right now Claude posts on instagram.com with Claude in Chrome (`config.json` → `posting: "web"`; steps in `.claude/skills/noki-publish/SKILL.md`). This guide is only for switching to Meta's API (`posting: "api"`), which needs a Meta developer account; registration failed on 2026-10-25 (`docs/decisions.md`).
+
 This lets the Noki workflow post finished videos as Reels on **@smokingpenguin23** with **@nokkomomints** as collaborator, using Meta's official API (no browser automation, no passwords stored anywhere).
 
 You do this once (about 45 minutes). After that, Claude posts for you, and every ~50 days you renew the access key (step 8, about 2 minutes).
@@ -174,11 +176,11 @@ It gets a fresh 60-day token and writes it into `instagram.env`. The old file is
 
 With a Page token, `--verify-only` says it "could not list the token's permissions"; that's normal. If posting with it fails, go back to the user token.
 
-## No developer account yet? Post from your phone
+## No developer account yet?
 
-Both API routes (Facebook login and Instagram login) need a Meta developer account, so there is no automatic posting without one. Until it's set up, the workflow still makes, checks and delivers every video, then stops with status `checked` ("ready to post from phone") and gives you this checklist:
+Both API routes (Facebook login and Instagram login) need a Meta developer account. Without one, Claude posts on instagram.com in Chrome instead (`posting: "web"`, the current setup). If that isn't possible either (`posting: "phone"`, or Chrome isn't signed in), the workflow makes, checks and delivers every video, then stops with status `checked` ("ready to post from phone") and gives you this checklist:
 
-1. Open the video from its Google Drive folder on your phone and save it to Photos.
+1. Save the video to your phone from the conversation (or from `Noki videos/Not posted yet/`).
 2. Instagram app, signed in as **smokingpenguin23** → **+** → **Reel** → pick the video → **Next**.
 3. **Tag people → Invite collaborator → nokkomomints**.
 4. No caption (unless `config.json` sets one) → **Share**.
