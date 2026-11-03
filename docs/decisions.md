@@ -17,7 +17,7 @@ Why the Noki workflow works the way it does: every decision Sayuri made, with it
 ## 2026-10-29: Claude posts on Instagram directly
 - **Decision:** Claude may act on Instagram for smokingpenguin23: post, schedule, invite @nokkomomints as collaborator and manage the account, on instagram.com or Meta Business Suite in Chrome.
 - **Why:** Sayuri thought something was blocking Claude from Instagram and wants posting handled for her ("access everything on Instagram and do everything"). The earlier "never through the Instagram website" line was a misunderstanding.
-- **How it works in practice:** instagram.com has collaborators but no scheduling. Business Suite (login via Instagram, Page "Nokkomo Mints Reels") can schedule but has no collaborator option for reels. So Noki reels are posted on instagram.com, and a post at a set time is a one-time desktop scheduled task that opens instagram.com at that time (first used for the 10-29 Halloween batch: 16:30, 18:30 and 00:00).
+- **How it works in practice:** instagram.com has collaborators but no scheduling. Business Suite (login via Instagram, Page "Nokkomo Mints Reels") can schedule but has no collaborator option for reels. So Noki reels are posted on instagram.com, and a post at a set time is a one-time desktop scheduled task that opens instagram.com at that time (first used for the 10-29 Halloween batch: 16:30, 18:30 and 00:00). The 18:30 task (Cauldron soup) ended without posting and Sayuri posted it herself, so after timed posts always check that each one was marked posted.
 - The official API (`workflow/scripts/ig_publish.py`) stays an option if a Meta developer account ever works.
 
 ## 2026-10-29: dry mouth needs desert imagery
