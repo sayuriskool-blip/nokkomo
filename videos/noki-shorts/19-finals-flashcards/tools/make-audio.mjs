@@ -9,20 +9,20 @@ const DUR = 9, SR = A.SR;
 // ------------------------------------------------------------------ geometry (stage px, 1080x1920)
 const N = 40;            // cards drawn in the stacks (each one is ~5 of the 200)
 const PRE = 3;           // cards already on the done stack at frame 0 (the flipping is under way)
-const W = 150, D = 56;   // card top face (3/4 view from above)
-const P = 5.6;           // card thickness on screen (stack height N*P = 224)
-const BY = 1262;         // stack base line on the desk
-const TX = 670, DX = 890; // to-do stack centre, done stack centre
+const W = 160, D = 60;   // card top face (3/4 view from above)
+const P = 6;             // card thickness on screen (stack height N*P = 240)
+const BY = 1372;         // stack base line on the desk
+const TX = 668, DX = 885; // to-do stack centre, done stack centre
 const cardTop = (j) => BY - (D + P) - j * P; // element top for stack index j (0 = bottom card)
-const NOKI = { x: 350, foot: 1340, scale: 0.72 };
-const BEAK = [351, 1066];
+const NOKI = { x: 340, foot: 1470, scale: 0.8 };
+const BEAK = [340, 1161];
 
 // ------------------------------------------------------------------ camera (same function runs in index.html)
 const CAM = {
-  hook: [2.4, 780, 1100, 540, 960], hookCreep: 0.08,
-  wide: [1.04, 540, 1060, 540, 1000],
-  face: [1.9, 350, 1062, 540, 1000],
-  med: [1.12, 540, 1090, 540, 1010], medCreep: 0.03,
+  hook: [2.45, 778, 1188, 540, 960], hookCreep: 0.08,
+  wide: [1.04, 540, 1170, 540, 1000],
+  face: [1.9, 340, 1150, 540, 1000],
+  med: [1.12, 540, 1200, 540, 1010], medCreep: 0.03,
   end: [1, 540, 960, 540, 960],
   t: { pull0: 0.85, pull1: 2.2, push0: 2.95, push1: 3.3, out0: 4.42, out1: 4.66, end0: 6.3, end1: 6.95 },
 };
@@ -80,7 +80,7 @@ const cards = Array.from({ length: N }, (_, k) => ({
 const TIRED = 2.2, DRY = 3.0, PARCH = 3.8;
 const SAND = 3.1;                                // sand rises 3.1 -> 4.45
 const PUFFS = [3.28, 3.62, 3.96, 4.3];           // dust puffs from the dry beak (both sides)
-const CACTUS = 3.45, CACTUS_X = 212;             // tiny cactus sprouts by the lamp base
+const CACTUS = 3.45, CACTUS_X = 150;             // tiny cactus sprouts by the lamp base
 const CRACKS = [3.68, 3.8, 3.93];                // three cracks split the desk top
 const WEED0 = 3.86, WEED1 = 4.56, WX0 = 680, WX1 = -140; // tumbleweed rolls right -> left across the desk top
 // it only bounces (rustles) once it is in the face shot (stage x < 560 is on screen during the push-in)
@@ -94,7 +94,7 @@ const pops = [];
 let pt = 5.32;
 for (let q = 0; q < 10; q++) {
   const a = ((208 + (124 * q) / 9) * Math.PI) / 180;
-  pops.push([pt, Math.round(350 + 225 * Math.cos(a)), Math.round(985 + 245 * Math.sin(a)), 24 + ((q * 7) % 4) * 3]);
+  pops.push([pt, Math.round(340 + 225 * Math.cos(a)), Math.round(1080 + 245 * Math.sin(a)), 24 + ((q * 7) % 4) * 3]);
   pt += 0.12 - q * 0.0035;
 }
 // payoff: two taps square the stack, then a glint runs up its edge
@@ -161,7 +161,7 @@ PUFFS.forEach((tp, i) => {
 });
 A.mix(tr, A.biquad(A.crunch({ len: 0.16, squeak: 0, low: 0.15, grains: 380 }), "hp", 900), CACTUS, 0.28, pan(CACTUS_X, CACTUS)); // pushes up through the sand
 A.mix(tr, A.plip({ freq: 520, len: 0.06 }), CACTUS + 0.2, 0.2, pan(CACTUS_X, CACTUS));                                         // the little flower pops open
-const CRACK_X = [170, 330, 470];
+const CRACK_X = [190, 330, 480];
 CRACKS.forEach((tc, i) => A.mix(tr, crack(), tc, 0.36, pan(CRACK_X[i], tc)));
 weedHits.forEach(([th, x]) => A.mix(tr, rustle(A.rr(0.1, 0.15)), th, 0.34 * A.rr(0.85, 1.1), pan(x, th)));
 

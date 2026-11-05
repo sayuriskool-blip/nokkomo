@@ -291,6 +291,8 @@
       const weed2 = NK.el("div", "weed", "weedBack", { width: "170px", height: "170px" }, WEED);
       const PUFF = `<svg viewBox="0 0 120 86"><g fill="#e6cb98" stroke="#8a6a3a" stroke-width="5"><circle cx="36" cy="50" r="28"/><circle cx="84" cy="50" r="28"/><circle cx="60" cy="34" r="30"/></g><circle cx="60" cy="52" r="20" fill="#e6cb98"/></svg>`;
 
+      // explicit neutral filter start: tweening from "none" makes GSAP pass through brightness(0) (a dark flash)
+      gsap.set(["#world", "#bg"], { filter: "sepia(0) saturate(1) brightness(1)" });
       gsap.set("#sandWrap", { y: 900 });
       gsap.set("#cracks", { opacity: 0, scaleX: 0.3, transformOrigin: "50% 50%" });
       gsap.set("#sun", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" });

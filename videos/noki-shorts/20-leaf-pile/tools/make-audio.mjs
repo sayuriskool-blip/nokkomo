@@ -59,6 +59,9 @@ strokes.forEach((s, k) => {
 });
 A.mix(tr, leaf({ len: 0.16, grains: 600, low: 0.35 }), nHop, 0.6, 0.5);
 const pileDone = strokes[NS - 1].land;
+// the finished dome: two soft glints run over it, each with a tiny bright tick
+const glints = [pileDone + 0.04, pileDone + 0.12];
+glints.forEach((t, i) => A.mix(tr, A.tick({ freq: 5200 + i * 400, ring: 0.012, body: 0.02, bright: 0.9 }), t, 0.14, i ? 0.12 : -0.12));
 
 // ================= 2. Noki runs dry: turns to camera, drops the rake, push-in, desert
 const nTurn = 3.1, nRakeLand = 3.3, nDry = 3.55, nParched = 3.95;
@@ -150,7 +153,7 @@ A.mix(tr, A.pad(DUR, [60, 64, 67, 71], { air: 0.08, attack: 2.0, release: 1.6 })
 A.writeWav(new URL("../assets/audio/asmr.wav", import.meta.url), tr);
 A.writeTiming(new URL("../assets/timing.js", import.meta.url), {
   geo: { FOOT, GX, NX, PX, PB, PILE },
-  D, FLY, strokes, nHop, pileDone, nTurn, nRakeLand, nDry, nParched, sand0, puffs, crack, weed,
+  D, FLY, strokes, nHop, pileDone, glints, nTurn, nRakeLand, nDry, nParched, sand0, puffs, crack, weed,
   bottleUp, mintGo, mintDur, mintLand, wow, pops, crouch, leap, splash, burst, gTurn, gRakeLand, tail,
 });
 console.log("strokes", strokes.map((s) => `${s.who}${s.t.toFixed(2)}`).join(" "));
