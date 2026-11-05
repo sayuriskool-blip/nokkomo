@@ -13,7 +13,7 @@
       #bg { background: linear-gradient(180deg, #7fbbdc 0%, #92c6e2 45%, #bfe0f1 100%); }
       #world { left: -600px; top: 500px; width: 2400px; height: 1700px; }
       #sandsvg { left: -600px; top: 1080px; width: 2400px; height: 1100px; }
-      #cracks { left: 600px; top: 1290px; width: 560px; height: 150px; }
+      #cracks { left: 610px; top: 1330px; width: 560px; height: 150px; }
       .lf, .rake, .rhead, .puff, .weed, .grain, .glint, .fleck { position: absolute; left: 0; top: 0; }
       .lf { width: 40px; height: 40px; }
       .lf svg, .rake svg, .rhead svg, .puff svg, .weed svg, .glint svg, #pile svg { width: 100%; height: 100%; display: block; overflow: visible; }
@@ -40,9 +40,9 @@
             <div id="fx" data-layout-allow-overflow data-layout-ignore></div>
             <svg id="sandsvg" class="abs" viewBox="-600 1080 2400 1100" data-layout-allow-overflow data-layout-ignore></svg>
             <div id="grains" data-layout-allow-overflow></div>
-            <svg id="cracks" class="abs" viewBox="0 0 560 150" fill="none" stroke="#6e3f17" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 40 L70 70 L55 110 M70 70 L120 82 L150 128"/><path d="M95 20 L120 50"/>
-              <path d="M420 30 L450 75 L430 120 M450 75 L510 90 L540 130"/><path d="M490 35 L470 60"/>
+            <svg id="cracks" class="abs" viewBox="0 0 560 150" fill="none" stroke="#5a3210" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" data-layout-allow-overflow>
+              <path d="M10 70 L40 58 L58 76 L88 64 L104 84 L136 78"/><path d="M58 76 L52 104 L66 122"/><path d="M88 64 L96 40 L118 30"/><path d="M104 84 L126 112"/>
+              <path d="M330 72 L362 84 L380 66 L412 80 L428 62 L470 70"/><path d="M380 66 L374 38 L392 22"/><path d="M412 80 L420 110 L404 130"/><path d="M362 84 L344 112"/>
             </svg>
             <div id="cast" data-layout-allow-overflow data-layout-allow-overlap>
               <div id="nWalk" class="layer" data-layout-allow-overflow></div>
@@ -272,6 +272,7 @@
       tl.to("#stage", { ...cam(NX, 1207, 2.25, 1000), duration: 0.85, ease: "none" }, 3.56);
       tl.to("#stage", { ...cam(785, 1290, 1.5, 1060), duration: 0.2, ease: "power3.inOut" }, 4.42);     // bottle + mint
       tl.to("#stage", { ...WIDE, duration: 0.6, ease: "power2.out" }, T.wow);                            // wow, wide on the pile
+      tl.to("#stage", { ...cam(418, FOOT, 1.17, 1430), duration: 0.7, ease: "sine.inOut" }, T.splash + 0.3); // payoff hold
 
       // ================= 3.1 Noki runs dry: turns to camera (tired), drops his rake into the leaves
       tl.set(nW.box, { opacity: 0 }, T.nTurn);
@@ -393,7 +394,7 @@
       tl.set(nF.box, { transformOrigin: `${NX}px ${FOOT}px` }, T.crouch - 0.01);
       tl.to(nF.box, { scaleY: 0.84, scaleX: 1.08, duration: T.leap - T.crouch, ease: "power2.out" }, T.crouch);
       tl.set(nF.box, { transformOrigin: `${NX}px ${FOOT - 175}px` }, T.leap);
-      const FLY = T.splash - T.leap, SINK = 1385 - FOOT;
+      const FLY = T.splash - T.leap, SINK = 1400 - FOOT;
       tl.to(nF.box, { scaleY: 1, scaleX: 1, duration: 0.1, ease: "power2.out" }, T.leap);
       tl.to(nF.box, { x: PX - NX, rotation: -360, duration: FLY, ease: "none" }, T.leap);
       tl.to(nF.box, { y: -300, duration: FLY * 0.5, ease: "power2.out" }, T.leap);
@@ -428,9 +429,9 @@
       // ================= hold: little fizz bubbles rise from Noki in the pile and pop
       T.tail.forEach((b, i) => {
         const r = 12 + (i % 3) * 3;
-        const e = NK.el("div", "bubble", "bubbles", { left: `${b.x - r}px`, top: `${1200 - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        const e = NK.el("div", "bubble", "bubbles", { left: `${b.x - r}px`, top: `${1300 - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
         gsap.set(e, { opacity: 0 });
-        tl.fromTo(e, { opacity: 1, y: 0, scale: 0.3 }, { y: -150, scale: 1, duration: 0.5, ease: "sine.out", immediateRender: false }, b.t - 0.5);
+        tl.fromTo(e, { opacity: 1, y: 0, scale: 0.3 }, { y: -170, scale: 1, duration: 0.5, ease: "sine.out", immediateRender: false }, b.t - 0.5);
         tl.to(e, { scale: 1.4, opacity: 0, duration: 0.06 }, b.t);
       });
       NK.wiggle(tl, nF.box, 7.7, 6, 3, 0.18);

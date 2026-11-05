@@ -38,7 +38,7 @@
         box-shadow: 0 0 16px rgba(170, 120, 230, 0.55); }
       #glint { position: absolute; width: 168px; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, 0.9); box-shadow: 0 0 14px rgba(255, 255, 255, 0.9); }
       #fizzword { left: 590px; top: 580px; }
-      #cap1 { font-size: 80px; }
+      #cap1 { font-size: 82px; }
       #cap3 { font-size: 100px; }
       .cap.dark .yl { color: #ffd23f; }
     </style>
@@ -129,7 +129,7 @@
         <div id="fizzword" class="word" data-layout-allow-overflow>FIZZ!</div>
       </div>
 
-      <div id="cap1" class="clip cap dark" data-start="0" data-duration="5.1" data-track-index="1">flipping through 200 flashcards<br><span class="yl">the night before<br>the final:</span></div>
+      <div id="cap1" class="clip cap dark" data-start="0" data-duration="5.1" data-track-index="1">flipping through 200<br>flashcards <span class="yl">the night<br>before the final:</span></div>
       <div id="cap2" class="clip cap dark" data-start="5.1" data-duration="2.2" data-track-index="1">mouth: <span class="tl">watered</span> 💧</div>
       <div id="cap3" class="clip cap dark" data-start="7.3" data-duration="1.7" data-track-index="1">200/200.<br><span class="tl">ready.</span></div>
       <div id="endtag" class="clip layer" data-start="7.3" data-duration="1.7" data-track-index="2">
@@ -204,8 +204,11 @@
 
       // ---------------------------------------------------------------- Noki: mouths every answer (a nod on each slap), wears out, dries out
       NK.pose(tl, noki, "front", 0);
+      // hidden behind the desk during the close hook; pops up once the pull-back can show his whole head
+      gsap.set(noki.box, { y: 640 });
+      tl.to(noki.box, { y: 0, duration: 0.3, ease: "back.out(1.3)" }, T.rise);
       for (let k = T.pre + 1; k < T.n; k++) {
-        if (T.slap[k] < 1.25) continue;
+        if (T.slap[k] - 0.07 < T.rise + 0.32) continue;
         const d = Math.min(0.07, (T.slap[k] - T.slap[k - 1]) / 2);
         tl.to(noki.box, { y: -6, duration: d, ease: "sine.out" }, T.slap[k] - d);
         tl.to(noki.box, { y: 0, duration: d, ease: "sine.in" }, T.slap[k]);

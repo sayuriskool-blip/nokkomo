@@ -21,7 +21,7 @@ const BEAK = [340, 1161];
 const CAM = {
   hook: [2.45, 778, 1188, 540, 960], hookCreep: 0.08,
   wide: [1.04, 540, 1170, 540, 1000],
-  face: [1.9, 340, 1150, 540, 1000],
+  face: [1.9, 340, 1150, 540, 1060],
   med: [1.12, 540, 1200, 540, 1010], medCreep: 0.03,
   end: [1, 540, 960, 540, 960],
   t: { pull0: 0.85, pull1: 2.2, push0: 2.95, push1: 3.3, out0: 4.42, out1: 4.66, end0: 6.3, end1: 6.95 },
@@ -45,6 +45,9 @@ function camAt(t) {
   return mix3(MED, END, sm(k.end0, k.end1, t));
 }
 const screenX = (x, t) => { const c = camAt(t); return c[1] + c[0] * x; };
+// Noki stays down behind the desk until the pull-back shows his whole head (left edge of his head, stage x ~130, on screen)
+let RISE = 0;
+for (let tt = 0; tt < 3; tt += 0.005) if (screenX(130, tt) >= 24) { RISE = tt; break; }
 const pan = (x, t) => Math.max(-0.85, Math.min(0.85, ((screenX(x, t) - 540) / 540) * 0.85));
 
 // ------------------------------------------------------------------ flip schedule
@@ -77,7 +80,7 @@ const cards = Array.from({ length: N }, (_, k) => ({
 }));
 
 // ------------------------------------------------------------------ the dry-mouth beat (desert) + the fix
-const TIRED = 2.2, DRY = 3.0, PARCH = 3.8;
+const TIRED = 2.45, DRY = 3.0, PARCH = 3.8;
 const SAND = 3.1;                                // sand rises 3.1 -> 4.45
 const PUFFS = [3.28, 3.62, 3.96, 4.3];           // dust puffs from the dry beak (both sides)
 const CACTUS = 3.45, CACTUS_X = 150;             // tiny cactus sprouts by the lamp base
@@ -193,7 +196,7 @@ A.mix(tr, A.pad(DUR, [57, 64, 69, 72], { air: 0.06, attack: 1.4, release: 1.6 })
 
 A.writeWav(new URL("../assets/audio/asmr.wav", import.meta.url), tr);
 A.writeTiming(new URL("../assets/timing.js", import.meta.url), {
-  n: N, pre: PRE, w: W, d: D, p: P, by: BY, tx: TX, dx: DX, noki: NOKI, beak: BEAK, cam: CAM,
+  n: N, pre: PRE, rise: RISE, w: W, d: D, p: P, by: BY, tx: TX, dx: DX, noki: NOKI, beak: BEAK, cam: CAM,
   cards, lift, slap, off,
   tired: TIRED, dry: DRY, parch: PARCH, sand: SAND, puffs: PUFFS, cactus: CACTUS, cactusX: CACTUS_X,
   cracks: CRACKS, crackX: CRACK_X, weed: [WEED0, WEED1, WX0, WX1], weedHits,
@@ -202,4 +205,4 @@ A.writeTiming(new URL("../assets/timing.js", import.meta.url), {
 });
 console.log(`cards ${N} (${M} flips), gamma ${gamma.toFixed(2)}, slaps ${slap[PRE].toFixed(3)} .. ${slap[N - 1].toFixed(3)}`);
 console.log("slaps", slap.slice(PRE).map((v) => v.toFixed(2)).join(" "));
-console.log("weed", JSON.stringify(weedHits.map(([a, b]) => [a.toFixed(2), b.toFixed(0)])));
+console.log("rise", RISE.toFixed(3)); console.log("weed", JSON.stringify(weedHits.map(([a, b]) => [a.toFixed(2), b.toFixed(0)])));

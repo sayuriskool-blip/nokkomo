@@ -146,7 +146,7 @@ A.mix(tr, leaf({ len: 0.13, grains: 600, low: 0.35 }), gRakeLand, 0.36, -0.35);
 A.mix(tr, A.tick({ freq: 950, ring: 0.01, body: 0.8, bright: 0.15 }), gRakeLand, 0.16, -0.35);
 
 // ================= 6. hold: little fizz bubbles rise from Noki in the pile and pop (very quiet plips), quiet pad
-const tail = [7.05, 7.4, 7.72, 8.02, 8.3, 8.58].map((t, i) => ({ t, x: PX + [-28, 22, -10, 30, -24, 8][i] }));
+const tail = [7.05, 7.4, 7.72, 8.02, 8.3, 8.58].map((t, i) => ({ t, x: PX + [-140, 142, -146, 150, -138, 146][i] }));
 tail.forEach((b, i) => A.mix(tr, A.plip({ freq: 1300 + i * 90, len: 0.04 }), b.t, 0.1, clamp((b.x - 540) / 300)));
 A.mix(tr, A.pad(DUR, [60, 64, 67, 71], { air: 0.08, attack: 2.0, release: 1.6 }), 0, 0.06, 0);
 
