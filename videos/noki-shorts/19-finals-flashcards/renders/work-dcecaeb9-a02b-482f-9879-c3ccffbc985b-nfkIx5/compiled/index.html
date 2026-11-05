@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" data-resolution="portrait">
+  <head><script data-hf-after-fonts-fallback="">document.addEventListener("DOMContentLoaded", function () {
+  if (window.__hfAfterFontsClaimed) return;
+  var T = "text/hf-after-fonts";
+  var all = [].slice.call(document.querySelectorAll('script[type="text/hf-after-fonts"], script[type="text/hf-after-fonts+module"]'));
+  if (!all.length) return;
+  console.warn("[hyperframes] the runtime has no web-font gate; composition scripts run without waiting for fonts");
+  var late = function (el) { return el.type !== T || el.matches('[defer][src], [defer][data-hf-inlined-src]'); };
+  var queue = all.filter(function (el) { return !late(el); }).concat(all.filter(late));
+  (function next() {
+    var el = queue.shift();
+    if (!el) return;
+    var s = document.createElement("script");
+    for (var i = 0; i < el.attributes.length; i++) s.setAttribute(el.attributes[i].name, el.attributes[i].value);
+    if (el.type === T) s.removeAttribute("type"); else s.type = "module";
+    s.async = el.hasAttribute("async");
+    s.text = el.text;
+    var waits = s.type !== "module" && s.hasAttribute("src") && !s.async && !s.noModule;
+    if (waits) { s.addEventListener("load", next); s.addEventListener("error", next); }
+    el.replaceWith(s);
+    if (!waits) next();
+  })();
+});
+//# sourceURL=hyperframes://after-fonts-fallback</script><style data-hyperframes-text-rendering="true">html,body,*{text-rendering:geometricPrecision}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <title>Noki finals flashcards</title>
+    <link rel="stylesheet" href="assets/lib/noki.css">
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/lib/noki.js"></script>
+    <!-- card stacks, camera and every flick/slap/desert/fizz time, generated with the soundtrack by tools/make-audio.mjs -->
+    <script src="assets/timing.js"></script>
+    <style>
+      html, body { background: #1f3158; }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .card { position: absolute; width: 160px; height: 66px; transform-origin: 50% 50%; }
+      .card .face { position: absolute; left: 0; top: 0; width: 160px; height: 60px; border: 4px solid #1b1b2b; border-radius: 7px; z-index: 2; overflow: hidden; }
+      .card .face svg { position: absolute; left: 0; top: 0; width: 152px; height: 52px; }
+      .card .edge { position: absolute; left: 0; top: 54px; width: 160px; height: 12px; border: 4px solid #1b1b2b; border-top: none;
+        border-bottom-width: 1.5px; border-radius: 0 0 5px 5px; z-index: 1; }
+      .sl { position: absolute; width: 30px; height: 6px; border-radius: 4px; background: rgba(255, 246, 214, 0.95); }
+      .puff { position: absolute; left: 0; top: 0; width: 120px; height: 86px; }
+      #cactus { position: absolute; width: 60px; height: 82px; }
+      #weed { left: 0; top: 0; width: 86px; height: 86px; }
+      #sand { position: absolute; left: -120px; top: 1346px; width: 1320px; height: 800px;
+        background: linear-gradient(180deg, rgba(232, 196, 128, 0) 0%, rgba(232, 196, 128, 0.9) 9%, #d9a95e 40%, #c8924a 100%); }
+      #flash { background: #fff6dc; opacity: 0; }
+      #dsky { background: linear-gradient(180deg, #b9481f 0%, #c9622a 30%, #e39a4f 52%, #f0c070 72%, #e8b462 100%); opacity: 0; }
+      #fx .mint { border: 3px solid #1b1b1b; }
+      .pring { position: absolute; border-radius: 50%; border: 5px solid rgba(255, 255, 255, 0.95); }
+      .tb { position: absolute; border-radius: 50%; border: 4px solid #ffb347;
+        background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.9) 0 14%, rgba(255,160,60,0.25) 15% 100%); }
+      .tb.pu { border-color: #b78ce8; background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.9) 0 14%, rgba(142,92,194,0.3) 15% 100%); }
+      .pb { position: absolute; border-radius: 50%; border: 5px solid #ffb347;
+        background: radial-gradient(circle at 32% 30%, #ffffff 0 15%, rgba(255, 170, 70, 0.45) 17% 70%, rgba(255, 220, 160, 0.7) 100%);
+        box-shadow: 0 0 16px rgba(255, 170, 70, 0.55); }
+      .pb.pu { border-color: #c39af0;
+        background: radial-gradient(circle at 32% 30%, #ffffff 0 15%, rgba(142, 92, 194, 0.5) 17% 70%, rgba(215, 190, 245, 0.7) 100%);
+        box-shadow: 0 0 16px rgba(170, 120, 230, 0.55); }
+      #glint { position: absolute; width: 168px; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, 0.9); box-shadow: 0 0 14px rgba(255, 255, 255, 0.9); }
+      #fizzword { left: 590px; top: 580px; }
+      #cap1 { font-size: 80px; }
+      #cap3 { font-size: 100px; }
+      .cap.dark .yl { color: #ffd23f; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+      <div id="scene" class="clip layer" data-start="0" data-duration="9" data-track-index="0">
+        <div id="shaker" class="layer">
+          <div id="stage" class="layer" data-layout-allow-overflow="">
+            <!-- dorm room at night: wall with faint bubbles, a window with the moon -->
+            <svg id="bg" class="full" viewBox="0 0 1080 1920" data-layout-allow-overflow="">
+              <defs>
+                <lineargradient id="wallg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2c52" /><stop offset="1" stop-color="#2e4778" /></lineargradient>
+                <radialgradient id="lampglow" cx="200" cy="1010" r="640" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#ffd98c" stop-opacity="0.5" /><stop offset="0.55" stop-color="#ffc874" stop-opacity="0.16" /><stop offset="1" stop-color="#ffc874" stop-opacity="0" />
+                </radialgradient>
+              </defs>
+              <rect x="-200" y="-200" width="1480" height="1500" fill="url(#wallg)" />
+              <g id="walldots" fill="#ffffff" opacity="0.06" />
+              <rect x="-200" y="-200" width="1480" height="1500" fill="url(#lampglow)" />
+              <!-- window -->
+              <g transform="translate(748 620)">
+                <rect x="0" y="0" width="250" height="290" rx="12" fill="#3a2f63" stroke="#111" stroke-width="9" />
+                <rect x="16" y="16" width="218" height="258" rx="6" fill="#0f1a38" stroke="#111" stroke-width="5" />
+                <circle cx="168" cy="82" r="34" fill="#fff0bd" stroke="#111" stroke-width="5" />
+                <circle cx="182" cy="74" r="30" fill="#0f1a38" />
+                <g fill="#fff6d8"><circle cx="60" cy="60" r="4" /><circle cx="96" cy="130" r="3" /><circle cx="196" cy="200" r="4" /><circle cx="54" cy="214" r="3" /></g>
+                <path d="M125 16 V274 M16 145 H234" stroke="#111" stroke-width="14" />
+                <path d="M125 16 V274 M16 145 H234" stroke="#3a2f63" stroke-width="7" />
+              </g>
+            </svg>
+            <!-- desk lamp, back-left of the desk -->
+            <svg id="lamp" class="full" viewBox="0 0 1080 1920" data-layout-allow-overflow=""><g transform="translate(-28 110)">
+              <path d="M175 822 L560 1180 L40 1180 L118 852 Z" fill="#ffe7a8" opacity="0.13" />
+              <path d="M98 1180 L66 980 L148 816" fill="none" stroke="#111" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M98 1180 L66 980 L148 816" fill="none" stroke="#ffd23f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="66" cy="980" r="13" fill="#ffd23f" stroke="#111" stroke-width="6" />
+              <g transform="rotate(-38 150 800)">
+                <path d="M118 770 L182 770 L212 846 L88 846 Z" fill="#ffd23f" stroke="#111" stroke-width="8" stroke-linejoin="round" />
+                <ellipse cx="150" cy="846" rx="62" ry="14" fill="#fff6c2" stroke="#111" stroke-width="7" />
+              </g>
+              <ellipse cx="98" cy="1186" rx="62" ry="17" fill="#e8b92a" stroke="#111" stroke-width="7" />
+            </g></svg>
+            <!-- the room turns into a hot desert sky while his mouth dries out -->
+            <div id="dsky" class="full"></div>
+            <div id="raysL" class="full" data-layout-allow-overflow=""></div>
+
+            <!-- Noki behind the desk (kit pose images only) -->
+            <div id="cast"></div>
+
+            <!-- the desk: top surface (seen from above) + front -->
+            <svg id="desk" class="full" viewBox="0 0 1080 1920" data-layout-allow-overflow="">
+              <defs>
+                <radialgradient id="pool" cx="420" cy="1230" r="520" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#fff0c0" stop-opacity="0.45" /><stop offset="1" stop-color="#fff0c0" stop-opacity="0" />
+                </radialgradient>
+              </defs><g transform="translate(0 110)">
+              <path d="M-140 1178 H1220 V1292 H-140 Z" fill="#d99a5a" stroke="#111" stroke-width="8" />
+              <g stroke="#c4834a" stroke-width="4" opacity="0.8"><path d="M-140 1206 H1220 M-140 1236 H1220 M-140 1266 H1220" /></g>
+              <path d="M-140 1178 H1220 V1292 H-140 Z" fill="url(#pool)" />
+              <rect x="-140" y="1290" width="1360" height="700" fill="#a8693a" stroke="#111" stroke-width="8" />
+              <rect x="150" y="1350" width="780" height="150" rx="14" fill="#b87a45" stroke="#111" stroke-width="7" />
+              <rect x="480" y="1410" width="120" height="22" rx="11" fill="#7a4a1e" stroke="#111" stroke-width="5" />
+              <!-- stack shadows -->
+              <ellipse cx="668" cy="1266" rx="96" ry="9" fill="#5a3410" opacity="0.35" />
+              <ellipse cx="885" cy="1266" rx="96" ry="9" fill="#5a3410" opacity="0.35" />
+            </g></svg>
+            <!-- cracks that split the dry desk top -->
+            <svg id="cracks" class="full" viewBox="0 0 1080 1920" fill="none" stroke="#6b3e14" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" data-layout-allow-overflow=""><g transform="translate(0 110)">
+              <path id="cr0" d="M120 1186 L150 1210 L136 1232 L170 1256 M150 1210 L192 1218" />
+              <path id="cr1" d="M300 1190 L330 1214 L312 1240 L346 1262 M330 1214 L372 1206" />
+              <path id="cr2" d="M450 1188 L470 1216 L456 1240 L494 1258 M470 1216 L512 1226" />
+            </g></svg>
+            <div id="sproutL" class="full" data-layout-allow-overflow=""></div>
+            <div id="cards" class="full" data-layout-allow-overflow="" data-layout-allow-overlap="" data-layout-allow-occlusion=""></div>
+            <div id="bottleL" class="full" data-layout-allow-overflow=""></div>
+            <div id="sand"></div>
+            <svg id="weed" class="abs" viewBox="0 0 110 110" data-layout-allow-overflow="">
+              <g fill="none" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round">
+                <circle cx="55" cy="55" r="46" /><path d="M18 36 Q55 76 92 36" /><path d="M14 70 Q55 30 98 74" /><path d="M38 12 Q76 56 34 100" /><path d="M74 12 Q38 56 78 100" />
+              </g>
+            </svg>
+            <div id="dust" class="full" data-layout-allow-overflow="" data-layout-allow-overlap=""></div>
+            <div id="fx" class="full" data-layout-allow-overflow="" data-layout-allow-overlap="" data-layout-allow-occlusion=""></div>
+          </div>
+        </div>
+        <div id="flash" class="layer"></div>
+        <div id="fizzword" class="word" data-layout-allow-overflow="">FIZZ!</div>
+      </div>
+
+      <div id="cap1" class="clip cap dark" data-start="0" data-duration="5.1" data-track-index="1">flipping through 200 flashcards<br><span class="yl">the night before<br>the final:</span></div>
+      <div id="cap2" class="clip cap dark" data-start="5.1" data-duration="2.2" data-track-index="1">mouth: <span class="tl">watered</span> 💧</div>
+      <div id="cap3" class="clip cap dark" data-start="7.3" data-duration="1.7" data-track-index="1">200/200.<br><span class="tl">ready.</span></div>
+      <div id="endtag" class="clip layer" data-start="7.3" data-duration="1.7" data-track-index="2">
+        <img id="logo" src="assets/brand/nokkomo-logo.png" alt="Nokkomo, Mouth Watering Mints">
+        <div id="handle">@nokkomomints · nokkomomints.com</div>
+      </div>
+
+      <!-- one ASMR track: every flick, slap, sand hiss, rustle, crack, fizz and plip, synthesized at the same times as the picture -->
+      <audio id="a-asmr" src="assets/audio/asmr.wav" data-start="0" data-duration="9" data-volume="1" data-track-index="10" data-end="9"></audio>
+    </div>
+
+    
+  <script type="text/hf-after-fonts">NK.seedRand(1919);
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
+      const SVGNS = "http://www.w3.org/2000/svg";
+      const lerp = (a, b, u) => a + (b - a) * u;
+      const sm = (a, b, v) => { const u = Math.min(1, Math.max(0, (v - a) / (b - a))); return u * u * (3 - 2 * u); };
+      const svgAdd = (parent, tag, attrs) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (typeof parent === "string" ? NK.$(parent) : parent).appendChild(e); return e; };
+      const INK = "#1b1b2b";
+
+      // faint polka-dot bubbles on the wall (brand look, kept dim for night)
+      for (let i = 0; i < 26; i++) svgAdd("walldots", "circle", { cx: NK.rand() * 1280 - 100, cy: NK.rand() * 1250, r: 14 + NK.rand() * 40 });
+
+      // ---------------------------------------------------------------- cast
+      const noki = NK.place("cast", "noki", ["front", "tired", "dry-mouth", "parched", "laugh"], { prefix: "n", scale: T.noki.scale, x: T.noki.x, foot: T.noki.foot });
+      const BEAK = T.beak;
+
+      // ---------------------------------------------------------------- the flashcards (one element per card: top face + edge)
+      const COL = ["#ffc9d9", "#fff0a0", "#bff0d2", "#c9e0ff", "#e2cfff"];
+      const SHD = ["#ee93b0", "#e8cc52", "#7fd3a3", "#8db8ee", "#b597e6"];
+      const wavy = (x, y, len) => { let d = `M${x} ${y}`; for (let i = 0; i < len / 12; i++) d += ` q3 ${i % 2 ? 4 : -4} 6 0 t6 0`; return d; };
+      const Q = (k) => `<svg viewBox="0 0 142 48" class="q"><path d="M8 11 H134" stroke="#e8505b" stroke-width="3"/>
+        <path d="${wavy(12, 25, 72)}" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="${wavy(12, 37, 48 + (k % 3) * 8)}" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M112 22 q0 -9 9 -9 q9 0 9 8 q0 6 -7 9 v5" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="123" cy="42" r="3.2" fill="${INK}"/></svg>`;
+      const Aside = (k) => `<svg viewBox="0 0 142 48" class="a" style="opacity:0"><path d="${wavy(12, 17, 60 + (k % 2) * 12)}" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="${wavy(12, 31, 84)}" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M104 26 l9 9 l18 -22" fill="none" stroke="#1f9d55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      const cards = T.cards.map((c, k) => {
+        const ci = k % 5;
+        const e = NK.el("div", "card", "cards", { left: `${c.todo[0]}px`, top: `${c.todo[1]}px`, zIndex: T.n - k },
+          `<div class="face" style="background:${COL[ci]}">${Q(k)}${Aside(k)}</div><div class="edge" style="background:${SHD[ci]}"></div>`);
+        return { e, q: e.querySelector(".q"), a: e.querySelector(".a"), dx: c.done[0] - c.todo[0], dy: c.done[1] - c.todo[1] };
+      });
+      // cards already flipped at frame 0
+      for (let k = 0; k < T.pre; k++) {
+        gsap.set(cards[k].e, { x: cards[k].dx, y: cards[k].dy, zIndex: 100 + k });
+        gsap.set(cards[k].q, { opacity: 0 }); gsap.set(cards[k].a, { opacity: 1 });
+      }
+      // each flip: lifts (flick), turns over mid-air, slaps flat onto the done stack (slap + two little air streaks)
+      for (let k = T.pre; k < T.n; k++) {
+        const C = cards[k], t0 = T.lift[k], t1 = T.slap[k], fl = t1 - t0, dx = C.dx + T.off[k], dy = C.dy;
+        const slow = fl > 0.2, peak = Math.min(0, dy) - (slow ? 62 : 44);
+        tl.set(C.e, { zIndex: 100 + k }, t0);
+        tl.to(C.e, { x: dx, duration: fl, ease: "power1.inOut" }, t0);
+        tl.to(C.e, { y: peak, duration: fl * 0.45, ease: "power2.out" }, t0);
+        tl.to(C.e, { y: dy, duration: fl * 0.55, ease: "power2.in" }, t0 + fl * 0.45);
+        tl.to(C.e, { scaleY: 0.04, rotation: -9, duration: fl * 0.5, ease: "power1.in" }, t0);
+        tl.set(C.q, { opacity: 0 }, t0 + fl * 0.5);
+        tl.set(C.a, { opacity: 1 }, t0 + fl * 0.5);
+        tl.to(C.e, { scaleY: 1, rotation: 0, duration: fl * 0.5, ease: "power1.out" }, t0 + fl * 0.5);
+        // landing squash
+        tl.to(C.e, { scaleX: 1.04, duration: 0.03, ease: "power1.out" }, t1);
+        tl.to(C.e, { scaleX: 1, duration: 0.06, ease: "power1.inOut" }, t1 + 0.03);
+        const ly = T.cards[k].done[1] + 30, lx = T.cards[k].done[0] + T.off[k];
+        [-1, 1].forEach((s) => {
+          const sl = NK.el("div", "sl", "fx", { left: `${s < 0 ? lx - 34 : lx + T.w + 4}px`, top: `${ly}px` });
+          gsap.set(sl, { opacity: 0 });
+          tl.fromTo(sl, { opacity: 1, x: 0, scaleX: 0.5 }, { opacity: 0, x: s * 34, scaleX: 1.2, duration: 0.16, ease: "power2.out", immediateRender: false }, t1);
+        });
+      }
+
+      // ---------------------------------------------------------------- Noki: mouths every answer (a nod on each slap), wears out, dries out
+      NK.pose(tl, noki, "front", 0);
+      for (let k = T.pre + 1; k < T.n; k++) {
+        if (T.slap[k] < 1.25) continue;
+        const d = Math.min(0.07, (T.slap[k] - T.slap[k - 1]) / 2);
+        tl.to(noki.box, { y: -6, duration: d, ease: "sine.out" }, T.slap[k] - d);
+        tl.to(noki.box, { y: 0, duration: d, ease: "sine.in" }, T.slap[k]);
+      }
+      NK.pose(tl, noki, "tired", T.tired);
+      NK.pose(tl, noki, "dry-mouth", T.dry);
+      tl.to(noki.box, { rotation: -2.5, y: 8, duration: 0.7, ease: "sine.inOut" }, T.dry + 0.05);
+      NK.pose(tl, noki, "parched", T.parch);
+      tl.to(noki.box, { rotation: 0, y: 0, duration: 0.14, ease: "back.out(3)" }, T.parch);
+      NK.shake(tl, noki.box, T.parch + 0.14, 4, 5, 0.045);
+      NK.pose(tl, noki, "laugh", T.wow);
+      NK.hop(tl, noki, T.wow + 0.05, 28, 2);
+      NK.wiggle(tl, noki.box, 7.45, 6, 3, 0.22);
+
+      // ---------------------------------------------------------------- 3.0 – 4.6  the mouth dries out: the desk turns into a desert
+      const SEPIA = ["#bg", "#lamp", "#desk", "#cards"];
+      gsap.set(SEPIA, { filter: "sepia(0) saturate(1) brightness(1)" }); // explicit start, or GSAP tweens brightness up from 0
+      tl.to(SEPIA, { filter: "sepia(0.85) saturate(1.25) brightness(1.08)", duration: 1.0, ease: "power1.inOut" }, T.dry + 0.05);
+      tl.to(SEPIA, { filter: "sepia(0) saturate(1) brightness(1)", duration: 0.3 }, T.clear);
+      gsap.set("#sand", { y: 640 });
+      tl.to("#cap1 .yl", { color: "#ffffff", duration: 0.6 }, T.dry + 0.1);
+      tl.to("#dsky", { opacity: 0.92, duration: 0.9, ease: "power1.inOut" }, T.dry + 0.05);
+      tl.to("#dsky", { opacity: 0, duration: 0.3 }, T.clear);
+      tl.to("#sand", { y: 0, duration: 1.35, ease: "power1.out" }, T.sand);
+      tl.to("#sand", { y: 700, duration: 0.5, ease: "power2.in" }, T.clear);
+      // dust puffing out of the dry beak, both sides (sideways, below the eyes)
+      const PUFF = `<svg viewBox="0 0 120 86" width="120" height="86"><g fill="#e6cb98" stroke="#8a6a3a" stroke-width="5"><circle cx="36" cy="50" r="28"/><circle cx="84" cy="50" r="28"/><circle cx="60" cy="34" r="30"/></g><circle cx="60" cy="52" r="20" fill="#e6cb98"/></svg>`;
+      T.puffs.forEach((tp) => {
+        [-1, 1].forEach((side) => {
+          const e = NK.el("div", "puff", "dust", { left: `${BEAK[0] + side * 16 - 60}px`, top: `${BEAK[1] + 34 - 43}px` }, PUFF);
+          gsap.set(e, { opacity: 0 });
+          const t0 = tp + (side > 0 ? 0.05 : 0), dx = side * (150 + NK.rand() * 40), dy = 10 + NK.rand() * 30;
+          tl.fromTo(e, { x: 0, y: 0, scale: 0.25, opacity: 1 }, { x: dx, y: dy, scale: 1.0, duration: 0.55, ease: "power2.out", immediateRender: false }, t0);
+          tl.to(e, { opacity: 0, duration: 0.2 }, t0 + 0.4);
+        });
+      });
+      // tiny cactus sprouts by the lamp base, its flower pops open
+      const cactus = NK.el("div", "", "sproutL", { left: `${T.cactusX - 30}px`, top: `${1300 - 82}px` }, `<svg viewBox="0 0 60 82" width="60" height="82">
+        <g stroke="#0d0d0d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M22 78 L22 18 Q30 4 38 18 L38 78 Z" fill="#4caf50"/>
+          <path d="M22 50 L10 50 Q4 50 4 42 L4 30 Q9 24 14 30 L14 40 L22 40" fill="#4caf50"/>
+          <path d="M38 44 L50 44 Q56 44 56 36 L56 24 Q51 18 46 24 L46 34 L38 34" fill="#4caf50"/>
+        </g>
+        <circle id="cflower" cx="30" cy="10" r="7" fill="#ff4f9a" stroke="#0d0d0d" stroke-width="3"/>
+        <path d="M30 30 L30 36 M30 52 L30 58" stroke="#2e7d32" stroke-width="3"/>
+      </svg>`);
+      cactus.id = "cactus";
+      gsap.set(cactus, { scale: 0, transformOrigin: "50% 100%" });
+      gsap.set("#cflower", { scale: 0, transformOrigin: "30px 10px" });
+      tl.to(cactus, { scale: 1.15, duration: 0.2, ease: "back.out(3)" }, T.cactus);
+      tl.to("#cflower", { scale: 1, duration: 0.12, ease: "back.out(4)" }, T.cactus + 0.2);
+      NK.wiggle(tl, cactus, T.cactus + 0.35, 4, 7, 0.08);
+      tl.to(cactus, { scale: 0, duration: 0.12, ease: "power2.in" }, T.clear - 0.1);
+      // cracks split the desk top one by one
+      ["#cr0", "#cr1", "#cr2"].forEach((id, i) => {
+        const p = document.querySelector(id), L = p.getTotalLength();
+        gsap.set(p, { strokeDasharray: L, strokeDashoffset: L });
+        tl.to(p, { strokeDashoffset: 0, duration: 0.07, ease: "power2.out" }, T.cracks[i]);
+      });
+      tl.to("#cracks", { opacity: 0, duration: 0.25 }, T.clear);
+      // tumbleweed rolls across the desk top, bouncing (a dry rustle on each bounce)
+      const [W0, W1, WX0, WX1] = T.weed, WR = 43, WY = 1390 - 2 * WR;
+      gsap.set("#weed", { x: WX0 - WR, y: WY - 30, opacity: 0 });
+      tl.set("#weed", { opacity: 1 }, W0);
+      tl.to("#weed", { x: WX1 - WR, rotation: -760, duration: W1 - W0, ease: "none" }, W0);
+      let wt = W0;
+      T.weedHits.forEach(([th], i) => {
+        tl.to("#weed", { y: WY, duration: th - wt, ease: "power2.in" }, wt);
+        const nx = i < T.weedHits.length - 1 ? T.weedHits[i + 1][0] : W1 + 0.1;
+        tl.to("#weed", { y: WY - 26, duration: (nx - th) / 2, ease: "power2.out" }, th);
+        wt = th + (nx - th) / 2;
+      });
+      tl.set("#weed", { opacity: 0 }, W1);
+
+      // ---------------------------------------------------------------- 4.6 the passion fruit bottle lands where the to-do stack was; a mint flips into the beak
+      const BT = T.bottle, BH = BT.w * 1.752;
+      const bottle = NK.bottle("bottleL", "passionfruit", BT.x, BT.y, BT.w);
+      gsap.set(bottle, { y: -300, opacity: 0, transformOrigin: "50% 100%" });
+      tl.set(bottle, { opacity: 1 }, T.bot);
+      tl.to(bottle, { y: 0, duration: T.bland - T.bot, ease: "power2.in" }, T.bot);
+      tl.to(bottle, { scaleY: 0.92, scaleX: 1.05, duration: 0.03 }, T.bland);
+      tl.to(bottle, { scaleY: 1, scaleX: 1, duration: 0.08, ease: "back.out(3)" }, T.bland + 0.03);
+      tl.to(bottle, { rotation: 8, duration: 0.04 }, T.mpop - 0.02);
+      tl.to(bottle, { rotation: 0, duration: 0.14, ease: "back.out(2)" }, T.mpop + 0.02);
+      const flip = NK.mint("fx");
+      const cap = [BT.x + 0.5 * BT.w, BT.y + 0.06 * BH], FL = T.gulp - T.mpop;
+      // custom arc: up and over, drops beside his cheek (below the eye), then slides into the beak
+      tl.set(flip, { x: cap[0] - 23, y: cap[1] - 17, rotation: 0 }, T.mpop);
+      tl.to(flip, { opacity: 1, duration: 0.03 }, T.mpop);
+      tl.to(flip, { rotation: 540, duration: FL, ease: "none" }, T.mpop);
+      tl.to(flip, { x: 490 - 23, duration: FL * 0.62, ease: "power1.inOut" }, T.mpop);
+      tl.to(flip, { y: 1030 - 17, duration: FL * 0.3, ease: "power2.out" }, T.mpop);
+      tl.to(flip, { y: 1215 - 17, duration: FL * 0.32, ease: "power2.in" }, T.mpop + FL * 0.3);
+      tl.to(flip, { x: BEAK[0] - 23, y: BEAK[1] + 8 - 17, duration: FL * 0.38, ease: "power2.in" }, T.mpop + FL * 0.62);
+      tl.to(flip, { opacity: 0, duration: 0.03 }, T.gulp);
+
+      // ---------------------------------------------------------------- 5.1 WOW: fizz
+      const rays = NK.rays("raysL", BEAK[0], 1085, "#ffe9a8", 0.2);
+      NK.raysOn(tl, rays, T.wow, 1.9);
+      tl.fromTo("#flash", { opacity: 0.45 }, { opacity: 0, duration: 0.35, immediateRender: false }, T.wow);
+      gsap.set("#fizzword", { opacity: 0 });
+      NK.word(tl, "#fizzword", T.wow + 0.04, 1.1);
+      // fizz spray sideways out of the beak (never up over the eyes)
+      for (let i = 0; i < 16; i++) {
+        const side = i % 2 ? 1 : -1, r = 7 + NK.rand() * 9, ang = (-0.03 - NK.rand() * 0.25) * (Math.PI / 2), d = 120 + NK.rand() * 110;
+        const b = NK.el("div", i % 4 < 2 ? "tb" : "tb pu", "fx", { left: `${BEAK[0] - r}px`, top: `${BEAK[1] + 32 - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        gsap.set(b, { opacity: 0 });
+        const t0 = T.wow + (i >> 1) * 0.03;
+        tl.fromTo(b, { opacity: 1, x: side * 28, y: 6, scale: 0.3 }, { x: side * Math.cos(ang) * d, y: Math.sin(ang) * d * 0.5, scale: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, t0);
+        tl.to(b, { y: Math.sin(ang) * d * 0.5 - 14, duration: 0.5, ease: "sine.in" }, t0 + 0.45);
+        tl.to(b, { opacity: 0, duration: 0.2 }, t0 + 0.75);
+      }
+      // ten bubbles float up into an arc over his head and pop left -> right exactly on their plips (rising scale)
+      T.pops.forEach(([tp, x, y, r], k) => {
+        const b = NK.el("div", k % 2 ? "pb pu" : "pb", "fx", { left: `${x - r}px`, top: `${y - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        const ring = NK.el("div", "pring", "fx", { left: `${x - r}px`, top: `${y - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        gsap.set([b, ring], { opacity: 0 });
+        const t0 = T.wow + k * 0.014, fly = Math.min(0.3, tp - t0 - 0.04);
+        const sx = BEAK[0] + (x > BEAK[0] ? 40 : -40);
+        tl.fromTo(b, { opacity: 1, x: sx - x }, { opacity: 1, x: 0, duration: fly, ease: "power3.out", immediateRender: false }, t0);
+        tl.fromTo(b, { y: BEAK[1] + 30 - y, scale: 0.2 }, { y: 0, scale: 1, duration: fly, ease: "power2.in", immediateRender: false }, t0);
+        const avail = tp - t0 - fly, cyc = Math.max(1, Math.round(avail / 0.6));
+        if (avail > 0.12) tl.to(b, { y: -10, duration: avail / (2 * cyc), ease: "sine.inOut", yoyo: true, repeat: 2 * cyc - 1 }, t0 + fly);
+        tl.to(b, { scale: 1.35, opacity: 0, duration: 0.06, ease: "power1.out" }, tp);
+        tl.fromTo(ring, { opacity: 0.95, scale: 0.7 }, { opacity: 0, scale: 1.9, duration: 0.2, ease: "power2.out", immediateRender: false }, tp);
+      });
+
+      // ---------------------------------------------------------------- payoff: two taps square the stack, a glint runs up its edge
+      T.jog.forEach((tj, i) => {
+        cards.forEach((C, k) => {
+          tl.to(C.e, { y: C.dy - 12, duration: 0.1, ease: "power2.out" }, tj - 0.17);
+          tl.to(C.e, { y: C.dy, duration: 0.07, ease: "power2.in" }, tj - 0.07);
+          tl.to(C.e, { x: C.dx + (i === 0 ? T.off[k] * 0.35 : 0), duration: 0.05, ease: "power2.out" }, tj);
+        });
+      });
+      const topY = T.cards[T.n - 1].done[1];
+      const glint = NK.el("div", "", "fx", { left: `${T.dx - T.w / 2 - 4}px`, top: "0px" });
+      glint.id = "glint";
+      gsap.set(glint, { y: T.by - 6, opacity: 0 });
+      const G0 = T.glint[0], G1 = T.glint[T.glint.length - 1];
+      tl.set(glint, { opacity: 1 }, G0 - 0.01);
+      tl.to(glint, { y: topY + 50, duration: G1 - G0, ease: "none" }, G0);
+      tl.to(glint, { opacity: 0, duration: 0.12 }, G1);
+      const spk = NK.sparkles("fx", [[T.dx + 52, topY - 30]]);
+      NK.sparkleIn(tl, spk, G1, 0.7);
+
+      // ---------------------------------------------------------------- end tag
+      NK.endTag(tl, 7.35);
+
+      // ---------------------------------------------------------------- camera (same function as tools/make-audio.mjs, which pans the sounds with it)
+      const CAM = T.cam;
+      function shot([s, fx, fy, ax, ay]) {
+        let x = ax - s * fx, y = ay - s * fy;
+        x = Math.min(0, Math.max(1080 - 1080 * s, x)); y = Math.min(0, Math.max(1920 - 1920 * s, y));
+        return [s, x, y];
+      }
+      const mix3 = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
+      function camAt(t) {
+        const C = CAM, k = C.t;
+        const HOOK = shot([C.hook[0] + C.hookCreep * sm(0, k.pull0, t), ...C.hook.slice(1)]);
+        const WIDE = shot(C.wide), FACE = shot(C.face), END = shot(C.end);
+        const MED = shot([C.med[0] + C.medCreep * sm(k.out1, k.end0, t), ...C.med.slice(1)]);
+        if (t < k.push0) return mix3(HOOK, WIDE, sm(k.pull0, k.pull1, t));
+        if (t < k.out0) return mix3(WIDE, FACE, sm(k.push0, k.push1, t));
+        if (t < k.end0) return mix3(FACE, MED, sm(k.out0, k.out1, t));
+        return mix3(MED, END, sm(k.end0, k.end1, t));
+      }
+      gsap.set("#stage", { transformOrigin: "0px 0px" });
+      const STEP = 0.04, c0 = camAt(0);
+      gsap.set("#stage", { scale: c0[0], x: c0[1], y: c0[2] });
+      for (let t = 0; t < 9 - 1e-6; t += STEP) {
+        const c = camAt(Math.min(9, t + STEP));
+        tl.to("#stage", { scale: c[0], x: c[1], y: c[2], duration: STEP, ease: "none" }, t);
+      }
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+//# sourceURL=hyperframes-composition://body</script></body>
+</html>

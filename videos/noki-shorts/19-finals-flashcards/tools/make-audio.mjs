@@ -153,8 +153,8 @@ A.mix(tr, A.tick({ freq: 1200, ring: 0.012, body: 0.9, bright: 0.2 }), slap[N - 
 // the dry-mouth desert: dry tongue crackle, sand hiss rising, dust puffs, cactus sprout, cracks, tumbleweed
 A.mix(tr, rustle(0.16), DRY, 0.3, pan(BEAK[0], DRY));
 A.mix(tr, rustle(0.2), PARCH, 0.34, pan(BEAK[0], PARCH));
-A.mix(tr, A.swish({ len: 1.45, freq: 1150 }), SAND, 0.2, -0.45);
-A.mix(tr, A.swish({ len: 1.45, freq: 1500 }), SAND + 0.012, 0.2, 0.45);
+A.mix(tr, A.swish({ len: 1.45, freq: 1150 }), SAND, 0.13, -0.45);
+A.mix(tr, A.swish({ len: 1.45, freq: 1500 }), SAND + 0.012, 0.13, 0.45);
 PUFFS.forEach((tp, i) => {
   A.mix(tr, puff({ len: A.rr(0.2, 0.28) }), tp, 0.34 * A.rr(0.9, 1.1), pan(BEAK[0] - 150, tp));
   A.mix(tr, puff({ len: A.rr(0.2, 0.28) }), tp + 0.05, 0.34 * A.rr(0.9, 1.1), pan(BEAK[0] + 150, tp));
@@ -162,8 +162,8 @@ PUFFS.forEach((tp, i) => {
 A.mix(tr, A.biquad(A.crunch({ len: 0.16, squeak: 0, low: 0.15, grains: 380 }), "hp", 900), CACTUS, 0.28, pan(CACTUS_X, CACTUS)); // pushes up through the sand
 A.mix(tr, A.plip({ freq: 520, len: 0.06 }), CACTUS + 0.2, 0.2, pan(CACTUS_X, CACTUS));                                         // the little flower pops open
 const CRACK_X = [190, 330, 480];
-CRACKS.forEach((tc, i) => A.mix(tr, crack(), tc, 0.36, pan(CRACK_X[i], tc)));
-weedHits.forEach(([th, x]) => A.mix(tr, rustle(A.rr(0.1, 0.15)), th, 0.34 * A.rr(0.85, 1.1), pan(x, th)));
+CRACKS.forEach((tc, i) => A.mix(tr, crack(), tc, 0.62, pan(CRACK_X[i], tc)));
+weedHits.forEach(([th, x]) => A.mix(tr, rustle(A.rr(0.1, 0.15)), th, 0.58 * A.rr(0.9, 1.1), pan(x, th)));
 
 // the fix: bottle lands beside the stack, mint pops from the cap, into the beak
 const bx = TX;

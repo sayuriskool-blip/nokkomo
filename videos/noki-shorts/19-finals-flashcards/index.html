@@ -222,6 +222,7 @@
 
       // ---------------------------------------------------------------- 3.0 – 4.6  the mouth dries out: the desk turns into a desert
       const SEPIA = ["#bg", "#lamp", "#desk", "#cards"];
+      gsap.set(SEPIA, { filter: "sepia(0) saturate(1) brightness(1)" }); // explicit start, or GSAP tweens brightness up from 0
       tl.to(SEPIA, { filter: "sepia(0.85) saturate(1.25) brightness(1.08)", duration: 1.0, ease: "power1.inOut" }, T.dry + 0.05);
       tl.to(SEPIA, { filter: "sepia(0) saturate(1) brightness(1)", duration: 0.3 }, T.clear);
       gsap.set("#sand", { y: 640 });
