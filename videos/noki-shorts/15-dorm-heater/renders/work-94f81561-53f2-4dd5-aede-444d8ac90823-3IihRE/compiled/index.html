@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" data-resolution="portrait">
+  <head><script data-hf-after-fonts-fallback="">document.addEventListener("DOMContentLoaded", function () {
+  if (window.__hfAfterFontsClaimed) return;
+  var T = "text/hf-after-fonts";
+  var all = [].slice.call(document.querySelectorAll('script[type="text/hf-after-fonts"], script[type="text/hf-after-fonts+module"]'));
+  if (!all.length) return;
+  console.warn("[hyperframes] the runtime has no web-font gate; composition scripts run without waiting for fonts");
+  var late = function (el) { return el.type !== T || el.matches('[defer][src], [defer][data-hf-inlined-src]'); };
+  var queue = all.filter(function (el) { return !late(el); }).concat(all.filter(late));
+  (function next() {
+    var el = queue.shift();
+    if (!el) return;
+    var s = document.createElement("script");
+    for (var i = 0; i < el.attributes.length; i++) s.setAttribute(el.attributes[i].name, el.attributes[i].value);
+    if (el.type === T) s.removeAttribute("type"); else s.type = "module";
+    s.async = el.hasAttribute("async");
+    s.text = el.text;
+    var waits = s.type !== "module" && s.hasAttribute("src") && !s.async && !s.noModule;
+    if (waits) { s.addEventListener("load", next); s.addEventListener("error", next); }
+    el.replaceWith(s);
+    if (!waits) next();
+  })();
+});
+//# sourceURL=hyperframes://after-fonts-fallback</script><style data-hyperframes-text-rendering="true">html,body,*{text-rendering:geometricPrecision}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <title>Noki dorm heater</title>
+    <link rel="stylesheet" href="assets/lib/noki.css">
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/lib/noki.js"></script>
+    <style>
+      /* scenery is drawn wider than 1080 so the opening zoom on the radiator never shows a stage edge */
+      #bg { left: -700px; top: 0; width: 2480px; height: 1920px; background: linear-gradient(180deg, #d3e9f5 0%, #b9dbee 55%, #a6d0e8 100%); }
+      #floor { left: -700px; top: 1460px; width: 2480px; height: 460px; background: #7fb3d4; border-top: 8px solid #0d2b4f; }
+      #window { left: 700px; top: 560px; width: 260px; height: 250px; }
+      #sand { left: -700px; width: 2480px; background: linear-gradient(180deg, rgba(232,196,128,0) 0%, rgba(232,196,128,0.85) 28%, #d9a95e 100%); }
+      #dunes { left: -300px; top: 1250px; width: 1680px; height: 230px; }
+      #radiator { left: 30px; top: 1110px; width: 230px; height: 352px; transform-origin: 115px 352px; }
+      #headboard { left: 270px; top: 1000px; width: 560px; height: 470px; }
+      #bgwarm { left: -700px; top: 0; width: 2480px; height: 1920px; background: linear-gradient(180deg, #ffe6c8 0%, #ffd2a6 60%, #ffc08c 100%); opacity: 0; }
+      #quilt { left: 250px; top: 1270px; width: 600px; height: 200px; }
+      #stand { left: 835px; top: 1240px; width: 190px; height: 225px; }
+      #cracks { left: 60px; top: 1478px; width: 960px; height: 80px; opacity: 0; }
+      #cactus { left: 846px; top: 1146px; width: 70px; height: 96px; transform-origin: 35px 96px; }
+      #weed { left: 0; top: 0; width: 120px; height: 120px; }
+      .hw { position: absolute; left: 0; top: 0; width: 190px; height: 170px; }
+      .shim { position: absolute; left: -100px; top: 0; width: 1280px; height: 40px; }
+      .puff { position: absolute; left: 0; top: 0; width: 120px; height: 86px; }
+      .clank { font-size: 150px; color: #d63a55; }
+      .word { z-index: 30; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+      <div id="scene" class="clip layer" data-start="0" data-duration="9" data-track-index="0">
+        <!-- #shaker takes the camera shakes, #stage takes the zooms -->
+        <div id="shaker" class="layer">
+          <div id="stage" class="layer">
+            <!-- the room (goes sepia when it turns into a desert) -->
+            <div id="room" class="layer">
+              <div id="bg" class="abs" data-layout-allow-overflow=""><div id="dots"></div></div>
+              <!-- the room bakes: the wall warms up -->
+              <div id="bgwarm" class="abs" data-layout-allow-overflow=""><div id="dots2"></div></div>
+              <div id="floor" class="abs" data-layout-allow-overflow=""></div>
+
+              <!-- window: first cold night, snow falling outside -->
+              <svg id="window" class="abs" viewBox="0 0 260 250">
+                <rect x="0" y="0" width="260" height="250" fill="#1d3f6e" />
+                <circle cx="190" cy="60" r="30" fill="#fff6d8" stroke="#0d2b4f" stroke-width="6" />
+                <circle cx="178" cy="52" r="6" fill="#f0e2b0" />
+                <g id="snow" fill="#fff" data-layout-allow-overflow="" />
+                <path d="M0 215 Q70 190 130 210 T260 200 L260 250 L0 250Z" fill="#fff" stroke="#0d2b4f" stroke-width="6" />
+                <rect x="5" y="5" width="250" height="240" rx="12" fill="none" stroke="#fff" stroke-width="16" />
+                <rect x="5" y="5" width="250" height="240" rx="12" fill="none" stroke="#0d2b4f" stroke-width="8" />
+                <path d="M130 5 V245 M5 125 H255" stroke="#fff" stroke-width="12" />
+                <path d="M130 5 V245 M5 125 H255" stroke="#0d2b4f" stroke-width="4" />
+              </svg>
+
+              <div id="sand" class="layer" data-layout-allow-overflow=""></div>
+              <svg id="dunes" class="abs" viewBox="0 0 1680 230" data-layout-allow-overflow="">
+                <path d="M0 100 Q220 20 470 90 T940 70 T1680 90 L1680 230 L0 230Z" fill="#e2b36f" stroke="#8a5a2b" stroke-width="8" />
+                <path d="M0 170 Q330 110 660 160 T1680 150 L1680 230 L0 230Z" fill="#d49c55" stroke="#8a5a2b" stroke-width="8" />
+              </svg>
+
+              <!-- the clanky radiator -->
+              <svg id="radiator" class="abs" viewBox="0 0 230 352">
+                <path d="M200 300 H226 V352" fill="none" stroke="#0d2b4f" stroke-width="20" stroke-linecap="round" />
+                <path d="M200 300 H226 V352" fill="none" stroke="#c9c2b6" stroke-width="9" stroke-linecap="round" />
+                <g stroke="#0d2b4f" stroke-width="8" stroke-linejoin="round">
+                  <rect x="22" y="300" width="22" height="48" rx="6" fill="#9a958c" />
+                  <rect x="166" y="300" width="22" height="48" rx="6" fill="#9a958c" />
+                  <rect x="8" y="40" width="194" height="30" rx="12" fill="#ece5d6" />
+                  <rect x="8" y="276" width="194" height="30" rx="12" fill="#ece5d6" />
+                </g>
+                <g id="fins" stroke="#0d2b4f" stroke-width="7">
+                  <rect x="14" y="20" width="30" height="300" rx="15" fill="#f6f0e3" />
+                  <rect x="51" y="20" width="30" height="300" rx="15" fill="#f6f0e3" />
+                  <rect x="88" y="20" width="30" height="300" rx="15" fill="#f6f0e3" />
+                  <rect x="125" y="20" width="30" height="300" rx="15" fill="#f6f0e3" />
+                  <rect x="162" y="20" width="30" height="300" rx="15" fill="#f6f0e3" />
+                </g>
+                <g id="radglow" opacity="0" stroke="#0d2b4f" stroke-width="7">
+                  <rect x="14" y="20" width="30" height="300" rx="15" fill="#ff6a3d" />
+                  <rect x="51" y="20" width="30" height="300" rx="15" fill="#ff6a3d" />
+                  <rect x="88" y="20" width="30" height="300" rx="15" fill="#ff6a3d" />
+                  <rect x="125" y="20" width="30" height="300" rx="15" fill="#ff6a3d" />
+                  <rect x="162" y="20" width="30" height="300" rx="15" fill="#ff6a3d" />
+                </g>
+                <g fill="#fff" opacity="0.7"><rect x="22" y="36" width="8" height="120" rx="4" /><rect x="59" y="36" width="8" height="120" rx="4" /><rect x="96" y="36" width="8" height="120" rx="4" /><rect x="133" y="36" width="8" height="120" rx="4" /><rect x="170" y="36" width="8" height="120" rx="4" /></g>
+                <circle cx="210" cy="290" r="15" fill="#e8455f" stroke="#0d2b4f" stroke-width="6" />
+              </svg>
+
+              <!-- headboard + pillow, behind Noki -->
+              <svg id="headboard" class="abs" viewBox="0 0 560 470">
+                <path d="M20 470 V90 Q20 20 90 20 H470 Q540 20 540 90 V470Z" fill="#f3d9a6" stroke="#0d2b4f" stroke-width="9" />
+                <path d="M70 440 V110 Q70 70 110 70 H450 Q490 70 490 110 V440" fill="none" stroke="#dcb77a" stroke-width="10" />
+                <rect x="60" y="135" width="440" height="150" rx="66" fill="#fff" stroke="#0d2b4f" stroke-width="8" />
+                <path d="M120 200 Q280 175 440 200" fill="none" stroke="#d9eef8" stroke-width="8" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <div id="shimmer" class="layer" data-layout-allow-overflow=""></div>
+            <div id="heat" data-layout-allow-overflow=""></div>
+            <div id="fx"></div>
+
+            <div id="cast"></div>
+
+            <!-- in front of Noki: quilt + nightstand (also go sepia) -->
+            <div id="front" class="layer">
+              <svg id="quilt" class="abs" viewBox="0 0 600 200">
+                <defs>
+                  <pattern id="patch" width="100" height="100" patternUnits="userSpaceOnUse" x="0" y="0">
+                    <rect width="50" height="50" fill="#5fa3cf" /><rect x="50" width="50" height="50" fill="#d9eef8" />
+                    <rect y="50" width="50" height="50" fill="#d9eef8" /><rect x="50" y="50" width="50" height="50" fill="#5fa3cf" />
+                    <circle cx="75" cy="25" r="8" fill="#fff" /><circle cx="25" cy="75" r="8" fill="#fff" />
+                  </pattern>
+                </defs>
+                <path d="M8 30 Q300 4 592 30 L592 190 Q300 200 8 190Z" fill="url(#patch)" stroke="#0d2b4f" stroke-width="9" />
+                <path d="M8 30 Q300 4 592 30 L592 72 Q300 46 8 72Z" fill="#fff" stroke="#0d2b4f" stroke-width="9" />
+              </svg>
+              <svg id="stand" class="abs" viewBox="0 0 190 225">
+                <rect x="14" y="30" width="162" height="190" rx="10" fill="#a6cfe6" stroke="#0d2b4f" stroke-width="8" />
+                <rect x="0" y="6" width="190" height="34" rx="10" fill="#d4ecf8" stroke="#0d2b4f" stroke-width="8" />
+                <rect x="34" y="78" width="122" height="56" rx="8" fill="#d4ecf8" stroke="#0d2b4f" stroke-width="7" />
+                <circle cx="95" cy="106" r="8" fill="#0d2b4f" />
+              </svg>
+              <svg id="cracks" class="abs" viewBox="0 0 960 80" fill="none" stroke="#7a4a1e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M40 10 L90 40 L70 70 M90 40 L150 50" /><path d="M330 8 L300 40 L360 66 M300 40 L240 52" /><path d="M600 12 L640 44 L610 72 M640 44 L700 40" /><path d="M860 8 L830 42 L880 70" />
+              </svg>
+            </div>
+
+            <!-- desert props + payoff (not tinted) -->
+            <svg id="cactus" class="abs" viewBox="0 0 70 96">
+              <g stroke="#0d0d0d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M26 92 L26 22 Q35 6 44 22 L44 92 Z" fill="#4caf50" />
+                <path d="M26 58 L12 58 Q5 58 5 49 L5 35 Q11 28 17 35 L17 47 L26 47" fill="#4caf50" />
+                <path d="M44 52 L58 52 Q65 52 65 43 L65 29 Q59 22 53 29 L53 41 L44 41" fill="#4caf50" />
+              </g>
+              <circle cx="35" cy="12" r="7" fill="#ff4f9a" stroke="#0d0d0d" stroke-width="3" />
+              <path d="M35 36 L35 42 M35 60 L35 66" stroke="#2e7d32" stroke-width="3" />
+            </svg>
+            <svg id="weed" class="abs" viewBox="0 0 120 120" data-layout-allow-overflow="">
+              <g fill="none" stroke="#8a5a2b" stroke-width="8" stroke-linecap="round">
+                <circle cx="60" cy="60" r="50" /><path d="M22 38 Q60 80 98 38" /><path d="M16 74 Q60 34 104 80" /><path d="M42 14 Q78 60 36 106" /><path d="M78 14 Q42 60 84 106" />
+              </g>
+            </svg>
+            <div id="dust" data-layout-allow-overflow=""></div>
+            <div id="fx2"></div>
+            <div id="bubbles" data-layout-allow-overflow=""></div>
+            <div id="sparks"></div>
+          </div>
+        </div>
+        <!-- words sit in screen space, outside the camera -->
+        <div id="clank1" class="word clank" style="left:250px;top:560px" data-layout-allow-overflow="" data-layout-allow-occlusion="">CLANK!</div>
+        <div id="clank2" class="word clank" style="left:330px;top:600px" data-layout-allow-overflow="" data-layout-allow-occlusion="">BANG!</div>
+        <div id="fizz" class="word" style="left:40px;top:620px" data-layout-allow-occlusion="">FIZZ!</div>
+        <div id="flash" class="layer"></div>
+      </div>
+
+      <div id="cap1" class="clip cap" data-start="0" data-duration="5.1" data-track-index="1" style="font-size:92px">my dorm heater on<br>the first <span class="pk">cold night:</span></div>
+      <div id="cap2" class="clip cap" data-start="5.1" data-duration="2.2" data-track-index="1">mouth: <span class="tl">watered</span> 💧</div>
+      <div id="cap3" class="clip cap" data-start="7.3" data-duration="1.7" data-track-index="1">cozy <span class="pk">AND</span><br><span class="tl">hydrated.</span></div>
+      <div id="endtag" class="clip layer" data-start="7.3" data-duration="1.7" data-track-index="2">
+        <img id="logo" src="assets/brand/nokkomo-logo.png" alt="Nokkomo, Mouth Watering Mints">
+        <div id="handle">@nokkomomints · nokkomomints.com</div>
+      </div>
+
+      <audio id="a-music" src="assets/audio/music-wake.wav" data-start="0" data-duration="9" data-volume="0.5" data-fade-out="0.4" data-track-index="10" data-end="9"></audio>
+      <audio id="a-bang1" src="assets/sfx/impact-bass-1.mp3" data-start="0" data-duration="0.9" data-volume="0.6" data-fade-out="0.3" data-track-index="11" data-end="0.9"></audio>
+      <audio id="a-bang2" src="assets/sfx/impact-bass-1.mp3" data-start="0.45" data-duration="1.0" data-volume="0.55" data-fade-out="0.3" data-track-index="12" data-end="1.45"></audio>
+      <audio id="a-huff" src="assets/audio/huff.wav" data-start="1.25" data-duration="1.0" data-volume="0.5" data-fade-out="0.3" data-track-index="13" data-end="2.25"></audio>
+      <audio id="a-creak" src="assets/audio/creak.wav" data-start="1.6" data-duration="0.7" data-volume="0.5" data-track-index="14" data-end="2.3"></audio>
+      <audio id="a-wind" src="assets/sfx/wind.mp3" data-start="2.3" data-duration="2.3" data-volume="0.45" data-fade-out="0.5" data-track-index="15" data-end="4.6"></audio>
+      <audio id="a-cactus" src="assets/sfx/pop.mp3" data-start="2.7" data-duration="0.72" data-volume="0.35" data-track-index="16" data-end="3.42"></audio>
+      <audio id="a-weed" src="assets/sfx/whoosh.mp3" data-start="3.15" data-duration="0.57" data-volume="0.4" data-track-index="17" data-end="3.7199999999999998"></audio>
+      <audio id="a-bottle" src="assets/sfx/pop.mp3" data-start="4.5" data-duration="0.72" data-volume="0.5" data-track-index="18" data-end="5.22"></audio>
+      <audio id="a-flip" src="assets/sfx/whoosh-short.mp3" data-start="4.62" data-duration="0.57" data-volume="0.4" data-track-index="19" data-end="5.19"></audio>
+      <audio id="a-mint" src="assets/sfx/pop.mp3" data-start="5.02" data-duration="0.72" data-volume="0.6" data-track-index="20" data-end="5.739999999999999"></audio>
+      <audio id="a-fizz" src="assets/sfx/fizz.mp3" data-start="5.1" data-duration="2.0" data-volume="0.75" data-fade-out="0.5" data-track-index="21" data-end="7.1"></audio>
+      <audio id="a-twinkle" src="assets/sfx/sparkle.mp3" data-start="5.3" data-duration="1.0" data-volume="0.35" data-fade-out="0.3" data-track-index="22" data-end="6.3"></audio>
+      <audio id="a-end" src="assets/sfx/chime.mp3" data-start="7.3" data-duration="1.7" data-volume="0.5" data-fade-out="0.5" data-track-index="23" data-end="9"></audio>
+    </div>
+
+    
+  <script type="text/hf-after-fonts">NK.seedRand(15);
+      NK.dots("dots", 26);
+      NK.seedRand(15);
+      NK.dots("dots2", 26);
+      const SVGNS = "http://www.w3.org/2000/svg";
+
+      // ---- cast: Noki tucked in bed (quilt drawn in front of him)
+      const NX = 550, NF = 1450;
+      const noki = NK.place("cast", "noki", ["surprised", "tired", "dry-mouth", "parched", "laugh"], { prefix: "n", scale: 0.78, x: NX, foot: NF });
+      const beak = noki.geo("tired").beak;            // [550, ~1167]
+      const MOUTH = [NX, 1196];                       // centre of the open beak / tongue on the dry-mouth faces
+      const bottle = NK.bottle("fx2", "watermelon", 883, 1103, 84);
+      const mint = NK.mint("stage");
+      const sparks = NK.sparkles("sparks", [[850, 1080], [990, 1090], [860, 1200], [995, 1205]]);
+      const fizzBubbles = NK.bubbles("bubbles", MOUTH[0], MOUTH[1] - 20, 40, { spread: 520, rmin: 22, rmax: 68 });
+      const washBubbles = NK.bubbles("bubbles", 540, 1420, 26, { spread: 640, rmin: 26, rmax: 62 });
+      const radBubbles = NK.bubbles("bubbles", 145, 1150, 12, { spread: 260, rmin: 18, rmax: 44 });
+      const rays = NK.rays("fx", NX, 1120);
+
+      // ---- snow outside the window (finite repeats, deterministic)
+      const snow = NK.$("snow");
+      const flakes = Array.from({ length: 9 }, (_, i) => {
+        const c = document.createElementNS(SVGNS, "circle");
+        c.setAttribute("cx", 18 + i * 27 + NK.rand() * 10); c.setAttribute("cy", 0); c.setAttribute("r", 4 + (i % 3) * 2);
+        snow.appendChild(c);
+        return c;
+      });
+
+      // ---- heat waves (three wavy lines, flat style: navy under, orange on top)
+      const WAVE = (c) => `<svg viewBox="0 0 190 170" width="190" height="170">
+        <g fill="none" stroke-linecap="round">
+          <g stroke="#0d2b4f" stroke-width="17"><path d="M40 160 Q15 120 40 85 T40 10"/><path d="M95 160 Q70 120 95 85 T95 10"/><path d="M150 160 Q125 120 150 85 T150 10"/></g>
+          <g stroke="${c}" stroke-width="8"><path d="M40 160 Q15 120 40 85 T40 10"/><path d="M95 160 Q70 120 95 85 T95 10"/><path d="M150 160 Q125 120 150 85 T150 10"/></g>
+        </g></svg>`;
+      const RAD_TOP = [145, 1080];
+      function heatWave(tl, t, { dx, dy, s0 = 0.5, s1 = 1.3, dur = 1.2, rot = 20, color = "#ff7a3d" }) {
+        const w = NK.el("div", "hw", "heat", {}, WAVE(color));
+        gsap.set(w, { x: RAD_TOP[0] - 95, y: RAD_TOP[1] - 150, opacity: 0, scale: s0, transformOrigin: "50% 100%" });
+        tl.fromTo(w, { opacity: 1, x: RAD_TOP[0] - 95, y: RAD_TOP[1] - 150, scale: s0, rotation: 0 },
+          { x: RAD_TOP[0] - 95 + dx, y: RAD_TOP[1] - 150 + dy, scale: s1, rotation: rot, duration: dur, ease: "power2.out", immediateRender: false }, t);
+        tl.to(w, { opacity: 0, duration: 0.3 }, t + dur - 0.3);
+      }
+
+      // ---- heat shimmer lines drifting up the wall
+      const SHIM = `<svg viewBox="0 0 1280 40" width="1280" height="40"><path d="M0 20 Q40 0 80 20 T160 20 T240 20 T320 20 T400 20 T480 20 T560 20 T640 20 T720 20 T800 20 T880 20 T960 20 T1040 20 T1120 20 T1200 20 T1280 20" fill="none" stroke="#fff3e0" stroke-width="7" stroke-linecap="round"/></svg>`;
+
+      // ---- dust puff from the beak
+      const PUFF = `<svg viewBox="0 0 120 86" width="120" height="86"><g fill="#e6cb98" stroke="#8a6a3a" stroke-width="5"><circle cx="36" cy="50" r="28"/><circle cx="84" cy="50" r="28"/><circle cx="60" cy="34" r="30"/></g><circle cx="60" cy="52" r="20" fill="#e6cb98"/></svg>`;
+
+      // ---- initial states
+      const HOOK = { scale: 1.5, x: 395, y: -130, transformOrigin: "145px 1280px" };
+      gsap.set("#stage", HOOK);
+      gsap.set("#sand", { yPercent: 100 });
+      gsap.set(["#room", "#front"], { filter: "sepia(0) saturate(1)" });
+      gsap.set("#dunes", { y: 700, opacity: 0 });
+      gsap.set("#cactus", { scale: 0 });
+      gsap.set("#weed", { x: -200, y: 1335, opacity: 0 });
+      gsap.set(bottle, { scale: 0, opacity: 0, transformOrigin: "50% 100%" });
+      gsap.set(["#clank2", "#fizz"], { opacity: 0 });
+      gsap.set("#clank1", { opacity: 1, scale: 0.8, rotation: -10, transformOrigin: "50% 50%" });
+
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
+
+      // snow keeps falling outside all video long
+      flakes.forEach((f, i) => {
+        const d = 1.6 + (i % 4) * 0.35, off = (i * 0.37) % d;
+        tl.fromTo(f, { attr: { cy: -10 + (off / d) * 230 } }, { attr: { cy: 225 }, duration: d - off, ease: "none", immediateRender: false }, 0);
+        tl.fromTo(f, { attr: { cy: -10 } }, { attr: { cy: 225 }, duration: d, ease: "none", repeat: Math.ceil(9 / d), immediateRender: false }, d - off);
+      });
+
+      // ---- 0 – 0.95  HOOK: smash zoom on the radiator mid-CLANK, heat blasts out, then whip out to Noki in bed
+      tl.fromTo("#stage", { scale: 1.75 }, { scale: 1.5, duration: 0.18, ease: "power3.out", immediateRender: false }, 0);
+      NK.shake(tl, "#shaker", 0.0, 6, 16, 0.04);
+      NK.wiggle(tl, "#radiator", 0.0, 6, 4, 0.04);
+      tl.to("#clank1", { scale: 1, rotation: -6, duration: 0.2, ease: "back.out(3)" }, 0);
+      tl.to("#clank1", { opacity: 0, scale: 1.2, duration: 0.15 }, 0.38);
+      [0, 0.05, 0.1].forEach((t, i) => heatWave(tl, t, { dx: 200 + i * 120, dy: -40 - i * 20, s0: 0.6, s1: 1.2, dur: 0.8, rot: 35 }));
+      // second BANG
+      NK.flash(tl, "#flash", 0.45, 0.4);
+      NK.shake(tl, "#shaker", 0.45, 6, 20, 0.04);
+      NK.wiggle(tl, "#radiator", 0.45, 6, 5, 0.04);
+      NK.word(tl, "#clank2", 0.47, 0.4);
+      tl.to("#radglow", { opacity: 0.35, duration: 0.1 }, 0.45);
+      [0.45, 0.5, 0.55, 0.6].forEach((t, i) => heatWave(tl, t, { dx: 180 + i * 70, dy: -40 - i * 15, s0: 0.7, s1: 1.3, dur: 0.6, rot: 40, color: i % 2 ? "#ff5a3c" : "#ffb03d" }));
+      tl.to("#stage", { scale: 1, x: 0, y: 0, duration: 0.42, ease: "power3.inOut" }, 0.55);
+      tl.fromTo(noki.box, { y: 0 }, { y: -40, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 0.5);
+
+      // ---- 0.95 – 2.3  the room bakes: radiator glows, heat keeps rolling at the bed, shimmer, Noki wilts
+      for (let t = 0.95; t < 2.0; t += 0.25) heatWave(tl, t, { dx: 260 + NK.rand() * 220, dy: -150 - NK.rand() * 100, s0: 0.5, s1: 1.25, dur: 1.3, rot: 15, color: NK.rand() > 0.5 ? "#ff7a3d" : "#ffb03d" });
+      tl.to("#radglow", { opacity: 1, duration: 1.3, ease: "sine.in" }, 0.95);
+      tl.to("#bgwarm", { opacity: 1, duration: 1.3, ease: "sine.in" }, 0.95);
+      tl.to("#floor", { backgroundColor: "#e8b98c", duration: 1.3, ease: "sine.in" }, 0.95);
+      for (let i = 0; i < 7; i++) {
+        const s = NK.el("div", "shim", "shimmer", {}, SHIM);
+        const t = 1.0 + i * 0.45, y0 = 1250 - (i % 3) * 120;
+        gsap.set(s, { y: y0, opacity: 0 });
+        tl.fromTo(s, { y: y0, opacity: 0 }, { y: y0 - 420, opacity: 0.55, duration: 0.8, ease: "sine.out", immediateRender: false }, t);
+        tl.to(s, { opacity: 0, y: y0 - 620, duration: 0.6, ease: "sine.in" }, t + 0.8);
+      }
+      NK.pose(tl, noki, "tired", 1.25);
+      tl.to(noki.box, { y: 26, rotation: -3, duration: 1.0, ease: "sine.inOut" }, 1.25);
+      NK.wiggle(tl, "#radiator", 1.6, 4, 3, 0.06);   // pipes groan
+
+      // ---- 2.3 – 4.4  the mouth dries out: push in on the face, the dorm turns into a desert
+      NK.pose(tl, noki, "dry-mouth", 2.3);
+      tl.to(noki.box, { y: 0, rotation: 0, duration: 0.15, ease: "back.out(3)" }, 2.3);
+      tl.to("#stage", { scale: 1.55, transformOrigin: "724px 1535px", duration: 0.4, ease: "power3.out" }, 2.3);
+      tl.to("#window", { opacity: 0, duration: 0.15 }, 2.15);
+      tl.to("#heat", { opacity: 0, duration: 0.15 }, 2.25);
+      tl.to(["#room", "#front"], { filter: "sepia(0.85) saturate(1.25)", duration: 1.0, ease: "sine.inOut" }, 2.35);
+      tl.to("#sand", { yPercent: 38, duration: 1.4, ease: "power1.out" }, 2.4);
+      tl.set("#dunes", { opacity: 1 }, 2.45);
+      tl.to("#dunes", { y: 0, duration: 1.2, ease: "power1.out" }, 2.45);
+      tl.to("#cracks", { opacity: 1, duration: 0.5 }, 2.6);
+      tl.to("#cactus", { scale: 1, duration: 0.3, ease: "back.out(3)" }, 2.7);
+      NK.wiggle(tl, "#cactus", 3.0, 4, 8, 0.08);
+      [2.55, 2.95, 3.35, 3.75, 4.1].forEach((t) => {
+        [-1, 1].forEach((side) => {
+          const e = NK.el("div", "puff", "dust", {}, PUFF);
+          gsap.set(e, { x: MOUTH[0] + side * 46 - 60, y: MOUTH[1] - 43, opacity: 0, scale: 0.25 });
+          const dx = side * (200 + NK.rand() * 40), dy = 10 + NK.rand() * 40;
+          tl.fromTo(e, { x: MOUTH[0] + side * 46 - 60, y: MOUTH[1] - 43, scale: 0.25, opacity: 1 }, { x: MOUTH[0] + side * 46 - 60 + dx, y: MOUTH[1] - 43 + dy, scale: 1.4, duration: 0.7, ease: "power2.out", immediateRender: false }, t + (side > 0 ? 0.05 : 0));
+          tl.to(e, { opacity: 0, duration: 0.25 }, t + 0.55);
+        });
+      });
+      // tumbleweed rolls across the quilt
+      tl.to("#weed", { opacity: 1, duration: 0.05 }, 3.15);
+      tl.to("#weed", { x: 1100, rotation: 720, duration: 1.2, ease: "none" }, 3.15);
+      tl.to("#weed", { y: 1295, duration: 0.15, yoyo: true, repeat: 7, ease: "sine.out" }, 3.15);
+      tl.to("#weed", { opacity: 0, duration: 0.05 }, 4.35);
+      // peak: parched, a little closer
+      NK.pose(tl, noki, "parched", 3.6);
+      tl.to("#stage", { scale: 1.62, duration: 0.25, ease: "power2.out" }, 3.6);
+      NK.shake(tl, noki.box, 3.6, 4, 6, 0.05);
+      // back out to the room
+      tl.to("#stage", { scale: 1, duration: 0.3, ease: "power3.inOut" }, 4.25);
+      tl.to("#window", { opacity: 1, duration: 0.25 }, 4.35);
+
+      // ---- 4.45 – 5.05  the watermelon bottle pops up on the nightstand, a mint flips into his beak
+      tl.to("#cactus", { scale: 0, duration: 0.12, ease: "power2.in" }, 4.4);
+      tl.to(bottle, { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 4.5);
+      NK.sparkleIn(tl, sparks, 4.55, 0.4);
+      NK.mintArc(tl, mint, [925, 1120], [beak[0], beak[1] + 8], 4.62, 930, 0.42);
+
+      // ---- 5.1  WOW: fizz floods the dorm, the desert washes away in bubbles, Noki laughs
+      NK.flash(tl, "#flash", 5.1);
+      NK.raysOn(tl, rays, 5.1, 1.9);
+      NK.pose(tl, noki, "laugh", 5.1);
+      tl.to(["#room", "#front"], { filter: "sepia(0) saturate(1)", duration: 0.3 }, 5.1);
+      tl.to("#bgwarm", { opacity: 0, duration: 0.3 }, 5.1);
+      tl.to("#floor", { backgroundColor: "#7fb3d4", duration: 0.3 }, 5.1);
+      tl.to("#radglow", { opacity: 0, duration: 0.5 }, 5.1);
+      tl.to("#sand", { yPercent: 100, duration: 0.55, ease: "power2.in" }, 5.12);
+      tl.to("#dunes", { y: 700, duration: 0.55, ease: "power2.in" }, 5.12);
+      tl.set("#dunes", { opacity: 0 }, 5.7);
+      tl.to("#cracks", { opacity: 0, duration: 0.25 }, 5.12);
+      NK.burst(tl, fizzBubbles, 5.12, 1.6);
+      NK.burst(tl, washBubbles, 5.15, 1.2);
+      NK.burst(tl, radBubbles, 5.3, 1.3);
+      NK.word(tl, "#fizz", 5.15, 1.3);
+      NK.hop(tl, noki, 5.3, 60, 2);
+
+      // ---- 6.6 – 9  payoff hold: snuggles back in, cozy
+      tl.to(noki.box, { y: 18, duration: 0.5, ease: "sine.inOut" }, 6.6);
+      NK.endTag(tl, 7.35);
+      NK.wiggle(tl, noki.box, 7.5, 6, 3, 0.2);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+//# sourceURL=hyperframes-composition://body</script></body>
+</html>

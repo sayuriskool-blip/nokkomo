@@ -1,0 +1,132 @@
+{
+  "pass": true,
+  "errors": [],
+  "warnings": [],
+  "facts": {
+    "checker_version": "1.0.0",
+    "checked_at": "2026-11-05T10:29:48+00:00",
+    "project": "/home/user/nokkomo/videos/noki-shorts/16-grandpas-thanksgiving-speech",
+    "video_path": "/home/user/nokkomo/videos/noki-shorts/16-grandpas-thanksgiving-speech/renders/16-grandpas-thanksgiving-speech.mp4",
+    "video": {
+      "path": "/home/user/nokkomo/videos/noki-shorts/16-grandpas-thanksgiving-speech/renders/16-grandpas-thanksgiving-speech.mp4",
+      "size_bytes": 6929001,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60.0,
+      "duration": 9.0,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "audio_streams": 1,
+      "audio_codec": "aac",
+      "audio_max_volume_db": -3.0
+    },
+    "composition_facts": {
+      "files": [
+        "index.html"
+      ],
+      "composition": {
+        "id": "main",
+        "width": 1080.0,
+        "height": 1920.0,
+        "duration": 9.0
+      },
+      "captions": [
+        {
+          "id": "cap1",
+          "start": 0.0,
+          "duration": 5.1,
+          "top": 240.0,
+          "text": "grandpa's thanksgiving speech, minute 40:",
+          "file": "index.html"
+        },
+        {
+          "id": "cap2",
+          "start": 5.1,
+          "duration": 2.2,
+          "top": 240.0,
+          "text": "mouth: watered 💧",
+          "file": "index.html"
+        },
+        {
+          "id": "cap3",
+          "start": 7.3,
+          "duration": 1.7,
+          "top": 240.0,
+          "text": "...and that was chapter 1.",
+          "file": "index.html"
+        }
+      ],
+      "poses": [
+        "grandma-front",
+        "grandma-laugh",
+        "grandma-neutral",
+        "grandma-skeptical",
+        "grandpa-dry-mouth",
+        "grandpa-front",
+        "grandpa-laugh",
+        "noki-front",
+        "noki-laugh",
+        "noki-tired"
+      ],
+      "characters": [
+        "grandma",
+        "grandpa",
+        "noki"
+      ],
+      "bottle_flavors": [
+        "lemon"
+      ],
+      "end_tag": true,
+      "text_items": 9,
+      "visible_text": [
+        "...and that was chapter 1.",
+        "@nokkomomints · nokkomomints.com",
+        "FIZZ!",
+        "grandpa's thanksgiving speech, minute 40:",
+        "mouth: watered 💧"
+      ],
+      "sleep_wording": false,
+      "handle_on_screen": true
+    },
+    "hyperframes": {
+      "ran": true,
+      "exit_code": 0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 6,
+      "sections": {
+        "lint": {
+          "errors": 0,
+          "warnings": 3
+        },
+        "runtime": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "layout": {
+          "errors": 0,
+          "warnings": 1
+        },
+        "motion": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "contrast": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "craft": {
+          "errors": 0,
+          "warnings": 2
+        },
+        "audio": {
+          "errors": 0,
+          "warnings": 0
+        }
+      },
+      "version": "0.9.15",
+      "report": "/home/user/nokkomo/videos/noki-shorts/16-grandpas-thanksgiving-speech/.hyperframes/artifacts/checks/8cac9654-1219-4448-aa3a-975019b2baff.json",
+      "error_findings": []
+    }
+  }
+}
