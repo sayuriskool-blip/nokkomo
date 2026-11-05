@@ -72,14 +72,14 @@ A.mix(tr, hp(A.crunch({ len: 0.09, squeak: 0, low: 0, grains: 900 }), 2200), nDr
 A.mix(tr, hp(A.crunch({ len: 0.1, squeak: 0, low: 0, grains: 800 }), 1900), nParched, 0.34, 0);
 // sand rising: long low hiss with sparse grains
 const sand0 = 3.42;
-A.mix(tr, A.swish({ len: 1.5, freq: 1300 }), sand0, 0.32, 0);
-A.mix(tr, hp(A.crunch({ len: 1.3, squeak: 0, low: 0, grains: 70 }), 2500), sand0 + 0.1, 0.16, -0.2);
+A.mix(tr, A.swish({ len: 1.5, freq: 1300 }), sand0, 0.2, 0);
+A.mix(tr, hp(A.crunch({ len: 1.3, squeak: 0, low: 0, grains: 70 }), 2500), sand0 + 0.1, 0.12, -0.2);
 // dust puffs from the beak (each a pair, left + right)
 const puffs = [3.68, 4.0, 4.3];
-puffs.forEach((t) => { A.mix(tr, puff(A.rr(0.26, 0.32)), t, 0.45, -0.35); A.mix(tr, puff(A.rr(0.26, 0.32)), t + 0.05, 0.45, 0.35); });
+puffs.forEach((t) => { A.mix(tr, puff(A.rr(0.26, 0.32)), t, 0.7, -0.35); A.mix(tr, puff(A.rr(0.26, 0.32)), t + 0.05, 0.7, 0.35); });
 // the ground cracks open around his feet
 const crack = 3.82;
-A.mix(tr, A.tick({ freq: 1300, ring: 0.004, body: 0.7, bright: 0.25 }), crack, 0.35, 0.05);
+A.mix(tr, A.tick({ freq: 1300, ring: 0.004, body: 0.7, bright: 0.25 }), crack, 0.5, 0.05);
 A.mix(tr, hp(A.crunch({ len: 0.07, squeak: 0, low: 0, grains: 1500 }), 1800), crack + 0.008, 0.3, 0.05);
 // tumbleweed rolls in from the right, past his feet and the pile; a dry rustle on every bounce in shot
 const weed = { t0: 3.7, x0: 1260, t1: 4.55, x1: 450, bounces: [3.86, 4.03, 4.2, 4.37] };
@@ -87,7 +87,7 @@ const camPushX = 860, camPushZ = 2.15;
 const weedX = (t) => weed.x0 + ((weed.x1 - weed.x0) * (t - weed.t0)) / (weed.t1 - weed.t0);
 weed.bounces.forEach((t, i) => {
   const x = weedX(t);
-  A.mix(tr, leaf({ len: A.rr(0.07, 0.1), grains: A.rr(900, 1200), low: 0.05 }), t, 0.36 - i * 0.03, clamp(((x - camPushX) * camPushZ) / 540));
+  A.mix(tr, leaf({ len: A.rr(0.07, 0.1), grains: A.rr(900, 1200), low: 0.05 }), t, 0.62 - i * 0.04, clamp(((x - camPushX) * camPushZ) / 540));
 });
 
 // ================= 3. the bottle pops up out of the leaves; one white mint flips from the cap into his beak
@@ -103,7 +103,7 @@ const FZ = DUR - (wow - 0.02);
 A.mix(tr, A.fizz(FZ, { density: 620, hiss: 0.12, env: (p) => {
   const s = p * FZ, a = Math.min(1, s / 0.12);
   return a * (s < 0.5 ? 1 : s < 2.0 ? 1 - 0.6 * ((s - 0.5) / 1.5) : 0.4 - 0.25 * ((s - 2.0) / (FZ - 2.0)));
-} }), wow - 0.02, 0.58, 0);
+} }), wow - 0.02, 0.5, 0);
 A.mix(tr, A.fizz(0.7, { density: 2200, hiss: 0.2, env: (p) => Math.min(1, p * 20) * (1 - p) ** 1.5 }), wow - 0.02, 0.5, 0.2);
 const PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26];
 const pops = PENTA.map((st, i) => {
@@ -115,7 +115,7 @@ const pops = PENTA.map((st, i) => {
   const ly = surf(lxc, 1) + 6;
   const land = pop + 0.1 + (ly - y) / 520;
   const pan = clamp(((x - 540) / 540) * 0.9 * 1.6);
-  A.mix(tr, A.plip({ freq: 600 * Math.pow(2, st / 12), len: 0.05 }), pop, 0.3 + i * 0.005, pan);
+  A.mix(tr, A.plip({ freq: 600 * Math.pow(2, st / 12), len: 0.05 }), pop, 0.44 + i * 0.006, pan);
   A.mix(tr, hp(A.crunch({ len: 0.05, squeak: 0, low: 0, grains: 1300 }), 2500), land, A.rr(0.16, 0.2), pan);
   return { x, y, pop, lx: lxc, ly, land };
 });

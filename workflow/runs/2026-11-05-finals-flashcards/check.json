@@ -4,12 +4,12 @@
   "warnings": [],
   "facts": {
     "checker_version": "1.0.0",
-    "checked_at": "2026-11-05T10:38:54+00:00",
+    "checked_at": "2026-11-05T10:41:06+00:00",
     "project": "/home/user/nokkomo/videos/noki-shorts/19-finals-flashcards",
     "video_path": "/home/user/nokkomo/videos/noki-shorts/19-finals-flashcards/renders/19-finals-flashcards.mp4",
     "video": {
       "path": "/home/user/nokkomo/videos/noki-shorts/19-finals-flashcards/renders/19-finals-flashcards.mp4",
-      "size_bytes": 7483020,
+      "size_bytes": 7441096,
       "width": 1080,
       "height": 1920,
       "fps": 60.0,
@@ -18,7 +18,7 @@
       "pix_fmt": "yuv420p",
       "audio_streams": 1,
       "audio_codec": "aac",
-      "audio_max_volume_db": 0.0
+      "audio_max_volume_db": -2.4
     },
     "composition_facts": {
       "files": [
@@ -118,7 +118,7 @@
         }
       },
       "version": "0.9.15",
-      "report": "/home/user/nokkomo/videos/noki-shorts/19-finals-flashcards/.hyperframes/artifacts/checks/906fbe09-45e6-440c-920f-62640dcf6165.json",
+      "report": "/home/user/nokkomo/videos/noki-shorts/19-finals-flashcards/.hyperframes/artifacts/checks/fcf6b348-e020-4e53-ac76-148b22d180a9.json",
       "error_findings": []
     }
   }
