@@ -1,0 +1,127 @@
+{
+  "pass": true,
+  "errors": [],
+  "warnings": [],
+  "facts": {
+    "checker_version": "1.0.0",
+    "checked_at": "2026-11-05T10:31:37+00:00",
+    "project": "/home/user/nokkomo/videos/noki-shorts/15-dorm-heater",
+    "video_path": "/home/user/nokkomo/videos/noki-shorts/15-dorm-heater/renders/15-dorm-heater.mp4",
+    "video": {
+      "path": "/home/user/nokkomo/videos/noki-shorts/15-dorm-heater/renders/15-dorm-heater.mp4",
+      "size_bytes": 8207760,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60.0,
+      "duration": 9.0,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "audio_streams": 1,
+      "audio_codec": "aac",
+      "audio_max_volume_db": -3.0
+    },
+    "composition_facts": {
+      "files": [
+        "index.html"
+      ],
+      "composition": {
+        "id": "main",
+        "width": 1080.0,
+        "height": 1920.0,
+        "duration": 9.0
+      },
+      "captions": [
+        {
+          "id": "cap1",
+          "start": 0.0,
+          "duration": 5.1,
+          "top": 240.0,
+          "text": "my dorm heater on the first cold night:",
+          "file": "index.html"
+        },
+        {
+          "id": "cap2",
+          "start": 5.1,
+          "duration": 2.2,
+          "top": 240.0,
+          "text": "mouth: watered 💧",
+          "file": "index.html"
+        },
+        {
+          "id": "cap3",
+          "start": 7.3,
+          "duration": 1.7,
+          "top": 240.0,
+          "text": "cozy AND hydrated.",
+          "file": "index.html"
+        }
+      ],
+      "poses": [
+        "noki-dry-mouth",
+        "noki-laugh",
+        "noki-parched",
+        "noki-surprised",
+        "noki-tired"
+      ],
+      "characters": [
+        "noki"
+      ],
+      "bottle_flavors": [
+        "watermelon"
+      ],
+      "end_tag": true,
+      "text_items": 9,
+      "visible_text": [
+        "@nokkomomints · nokkomomints.com",
+        "BANG!",
+        "CLANK!",
+        "FIZZ!",
+        "cozy AND hydrated.",
+        "mouth: watered 💧",
+        "my dorm heater on the first cold night:"
+      ],
+      "sleep_wording": false,
+      "handle_on_screen": true
+    },
+    "hyperframes": {
+      "ran": true,
+      "exit_code": 0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 6,
+      "sections": {
+        "lint": {
+          "errors": 0,
+          "warnings": 3
+        },
+        "runtime": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "layout": {
+          "errors": 0,
+          "warnings": 1
+        },
+        "motion": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "contrast": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "craft": {
+          "errors": 0,
+          "warnings": 2
+        },
+        "audio": {
+          "errors": 0,
+          "warnings": 0
+        }
+      },
+      "version": "0.9.15",
+      "report": "/home/user/nokkomo/videos/noki-shorts/15-dorm-heater/.hyperframes/artifacts/checks/5071863f-10f6-49a2-9344-1df8b36cff68.json",
+      "error_findings": []
+    }
+  }
+}

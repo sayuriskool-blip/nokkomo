@@ -2,7 +2,7 @@
   "id": "2026-11-05-dorm-heater",
   "created": "2026-11-05T10:19:38",
   "mode": "approval",
-  "status": "building",
+  "status": "checked",
   "title": "Dorm heater",
   "idea": {
     "title": "Dorm heater",
@@ -24,11 +24,231 @@
     "music_mood": "wake"
   },
   "project": "videos/noki-shorts/15-dorm-heater",
-  "video": null,
-  "check": null,
+  "video": "videos/noki-shorts/15-dorm-heater/renders/15-dorm-heater.mp4",
+  "check": {
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "visual": "Frames from the MP4 look clean: caption always readable, dry mouth with push-in + sepia/sand/cactus/tumbleweed/cracks, bottle reads NOKKOMO, nothing in the bottom fifth",
+    "facts": {
+      "checker_version": "1.0.0",
+      "checked_at": "2026-11-05T10:31:37+00:00",
+      "project": "/home/user/nokkomo/videos/noki-shorts/15-dorm-heater",
+      "video_path": "/home/user/nokkomo/videos/noki-shorts/15-dorm-heater/renders/15-dorm-heater.mp4",
+      "video": {
+        "path": "/home/user/nokkomo/videos/noki-shorts/15-dorm-heater/renders/15-dorm-heater.mp4",
+        "size_bytes": 8207760,
+        "width": 1080,
+        "height": 1920,
+        "fps": 60.0,
+        "duration": 9.0,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio_streams": 1,
+        "audio_codec": "aac",
+        "audio_max_volume_db": -3.0
+      },
+      "composition_facts": {
+        "files": [
+          "index.html"
+        ],
+        "composition": {
+          "id": "main",
+          "width": 1080.0,
+          "height": 1920.0,
+          "duration": 9.0
+        },
+        "captions": [
+          {
+            "id": "cap1",
+            "start": 0.0,
+            "duration": 5.1,
+            "top": 240.0,
+            "text": "my dorm heater on the first cold night:",
+            "file": "index.html"
+          },
+          {
+            "id": "cap2",
+            "start": 5.1,
+            "duration": 2.2,
+            "top": 240.0,
+            "text": "mouth: watered 💧",
+            "file": "index.html"
+          },
+          {
+            "id": "cap3",
+            "start": 7.3,
+            "duration": 1.7,
+            "top": 240.0,
+            "text": "cozy AND hydrated.",
+            "file": "index.html"
+          }
+        ],
+        "poses": [
+          "noki-dry-mouth",
+          "noki-laugh",
+          "noki-parched",
+          "noki-surprised",
+          "noki-tired"
+        ],
+        "characters": [
+          "noki"
+        ],
+        "bottle_flavors": [
+          "watermelon"
+        ],
+        "end_tag": true,
+        "text_items": 9,
+        "visible_text": [
+          "@nokkomomints · nokkomomints.com",
+          "BANG!",
+          "CLANK!",
+          "FIZZ!",
+          "cozy AND hydrated.",
+          "mouth: watered 💧",
+          "my dorm heater on the first cold night:"
+        ],
+        "sleep_wording": false,
+        "handle_on_screen": true
+      },
+      "hyperframes": {
+        "ran": true,
+        "exit_code": 0,
+        "ok": true,
+        "errors": 0,
+        "warnings": 6,
+        "sections": {
+          "lint": {
+            "errors": 0,
+            "warnings": 3
+          },
+          "runtime": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "layout": {
+            "errors": 0,
+            "warnings": 1
+          },
+          "motion": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "contrast": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "craft": {
+            "errors": 0,
+            "warnings": 2
+          },
+          "audio": {
+            "errors": 0,
+            "warnings": 0
+          }
+        },
+        "version": "0.9.15",
+        "report": "/home/user/nokkomo/videos/noki-shorts/15-dorm-heater/.hyperframes/artifacts/checks/5071863f-10f6-49a2-9344-1df8b36cff68.json",
+        "error_findings": []
+      }
+    }
+  },
   "revisions": [],
-  "doc": null,
-  "delivered": {},
+  "doc": {
+    "plot": "On the first cold night of the semester, Noki is tucked into his dorm bed when the ancient radiator bangs to life (CLANK! BANG!) and starts blasting heat. The room bakes: the radiator glows red, heat waves roll over the bed and Noki wilts. Then the dorm literally turns into a desert: sepia, rising sand, a cactus on the nightstand, a tumbleweed across the quilt, cracked floor and dust puffing from his parched beak.\n\nA Watermelon Nokkomo bottle pops up on the nightstand and a white mint flips into his beak. FIZZ: bubbles flood the room, the desert washes away, the radiator cools and Noki laughs, snuggled back into bed. Cozy AND hydrated.",
+    "rows": [
+      [
+        "0.0–0.4",
+        "Smash zoom on the radiator mid-CLANK, shaking and blasting heat waves; half of Noki visible in bed, startled",
+        "my dorm heater on the first cold night: / CLANK!",
+        "bass impact, music-wake starts",
+        0.1
+      ],
+      [
+        "0.45–0.95",
+        "Second BANG with a flash; radiator turns pink-hot; camera whips out to the whole dorm, Noki flippers-on-cheeks",
+        "BANG!",
+        "second bass impact",
+        0.6
+      ],
+      [
+        "0.95–1.6",
+        "Radiator glows red, heat waves roll toward the bed, shimmer lines rise, Noki goes tired",
+        "caption 1",
+        "huff",
+        1.5
+      ],
+      [
+        "1.6–2.3",
+        "Wall and floor turn peach, more heat waves, radiator groans and wiggles; snow still falling outside the window",
+        "caption 1",
+        "creak",
+        2.0
+      ],
+      [
+        "2.3–2.7",
+        "Camera pushes in on the face: dry-mouth (droopy eyes, cracked tongue); room starts going sepia, sand rises",
+        "caption 1",
+        "wind starts",
+        2.6
+      ],
+      [
+        "2.7–3.15",
+        "Dust puffs shoot from the beak; tiny cactus sprouts on the nightstand; cracked earth on the floor",
+        "caption 1",
+        "pop (cactus)",
+        3.0
+      ],
+      [
+        "3.15–3.6",
+        "Tumbleweed rolls across the quilt; the dorm is a full desert",
+        "caption 1",
+        "whoosh",
+        3.4
+      ],
+      [
+        "3.6–4.25",
+        "Peak: parched face (> < eyes, tongue out, sweat), camera pushes closer, Noki shakes",
+        "caption 1",
+        "wind",
+        3.8
+      ],
+      [
+        "4.25–4.6",
+        "Camera pulls back; cactus shrinks; Watermelon bottle pops up on the nightstand with sparkles",
+        "caption 1",
+        "pop (bottle)",
+        4.5
+      ],
+      [
+        "4.6–5.05",
+        "A white mint flips in an arc from the bottle into Noki's beak",
+        "caption 1",
+        "whoosh-short, pop (mint)",
+        4.9
+      ],
+      [
+        "5.1–7.3",
+        "WOW: flash, rays, FIZZ!, bubbles burst from his beak and wash the room, desert and sepia vanish, radiator cools, Noki laughs and hops",
+        "mouth: watered 💧 / FIZZ!",
+        "fizz, sparkle",
+        5.5
+      ],
+      [
+        "7.3–9.0",
+        "Payoff hold: Noki laughing, snuggled in bed, snow outside; logo and handle appear",
+        "cozy AND hydrated. / @nokkomomints · nokkomomints.com",
+        "chime, music fades",
+        8.3
+      ]
+    ],
+    "music": "music-wake.wav (0–9 s, volume 0.5, 0.4 s fade-out)",
+    "sfx": "impact-bass x2 (radiator CLANK/BANG at 0 and 0.45), huff 1.25, creak 1.6, wind 2.3–4.6, pop 2.7 (cactus), whoosh 3.15 (tumbleweed), pop 4.5 (bottle), whoosh-short 4.62 (mint flip), pop 5.02 (mint lands), fizz 5.1, sparkle 5.3, chime 7.3",
+    "poses": "noki-surprised (0–1.25, startled by the bang) → noki-tired (1.25) → noki-dry-mouth (2.3) → noki-parched (3.6) → noki-laugh (5.1 to end)"
+  },
+  "delivered": {
+    "folder_name": "11-05 dorm heater video"
+  },
   "post": null,
   "log": [
     {
@@ -42,7 +262,11 @@
     {
       "at": "2026-11-05T10:19:39",
       "msg": "status -> building"
+    },
+    {
+      "at": "2026-11-05T10:32:14",
+      "msg": "status -> checked: Frames from the MP4 look clean: caption always readable, dry mouth with push-in + sepia/sand/cactus/tumbleweed/cracks, bottle reads NOKKOMO, nothing in the bottom fifth"
     }
   ],
-  "updated": "2026-11-05T10:19:39"
+  "updated": "2026-11-05T10:32:14"
 }

@@ -4,12 +4,12 @@
   "warnings": [],
   "facts": {
     "checker_version": "1.0.0",
-    "checked_at": "2026-11-05T10:29:48+00:00",
+    "checked_at": "2026-11-05T10:32:18+00:00",
     "project": "/home/user/nokkomo/videos/noki-shorts/16-grandpas-thanksgiving-speech",
     "video_path": "/home/user/nokkomo/videos/noki-shorts/16-grandpas-thanksgiving-speech/renders/16-grandpas-thanksgiving-speech.mp4",
     "video": {
       "path": "/home/user/nokkomo/videos/noki-shorts/16-grandpas-thanksgiving-speech/renders/16-grandpas-thanksgiving-speech.mp4",
-      "size_bytes": 6929001,
+      "size_bytes": 6821377,
       "width": 1080,
       "height": 1920,
       "fps": 60.0,
@@ -125,7 +125,7 @@
         }
       },
       "version": "0.9.15",
-      "report": "/home/user/nokkomo/videos/noki-shorts/16-grandpas-thanksgiving-speech/.hyperframes/artifacts/checks/8cac9654-1219-4448-aa3a-975019b2baff.json",
+      "report": "/home/user/nokkomo/videos/noki-shorts/16-grandpas-thanksgiving-speech/.hyperframes/artifacts/checks/3aa87f9d-9514-4ed0-bd28-de2968f1cd37.json",
       "error_findings": []
     }
   }
