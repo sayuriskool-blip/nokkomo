@@ -24,3 +24,6 @@ Thumbs.db
 
 # HyperFrames cache
 .hyperframes/
+
+# HyperFrames render scratch folders (created while a render runs)
+renders/work-*/
