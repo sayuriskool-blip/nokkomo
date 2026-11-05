@@ -1,0 +1,50 @@
+{
+  "id": "2026-11-05-leaf-pile",
+  "created": "2026-11-05T10:19:40",
+  "mode": "approval",
+  "status": "building",
+  "title": "Leaf pile",
+  "idea": {
+    "title": "Leaf pile",
+    "slug": "leaf-pile",
+    "caption": "raking the crunchiest leaf pile of the fall:",
+    "style": "asmr",
+    "beats": [
+      "0.0 Close on crunchy autumn leaves, a rake sweeps them with crisp crunches",
+      "Grandma rakes in rhythm, the pile grows into a perfect dome, crunches layering and speeding up; Noki joins in sync; all that raking dries Noki out: dry-mouth face, push-in, desert (sepia, rising sand, dust puffs, tumbleweed rolling past the pile) with a sand hiss and dry rustle",
+      "Watermelon bottle on the lawn, a white mint pops into his beak",
+      "FIZZ crackle and plips; payoff: Noki cannonballs into the perfect pile with a giant crunch, leaves settle, both laugh"
+    ],
+    "who": "your sibling who never helps rake",
+    "flavor": "watermelon",
+    "characters": [
+      "grandma",
+      "noki"
+    ],
+    "wow_caption": "mouth: <span class=\"tl\">watered</span> 💧",
+    "payoff_caption": "worth every crunch.",
+    "music_mood": "asmr"
+  },
+  "project": "videos/noki-shorts/20-leaf-pile",
+  "video": null,
+  "check": null,
+  "revisions": [],
+  "doc": null,
+  "delivered": {},
+  "post": null,
+  "log": [
+    {
+      "at": "2026-11-05T10:19:40",
+      "msg": "created (approval mode)"
+    },
+    {
+      "at": "2026-11-05T10:19:40",
+      "msg": "status -> approved: Sayuri asked for six new non-Halloween videos (11-05); ideas chosen by Claude"
+    },
+    {
+      "at": "2026-11-05T10:19:40",
+      "msg": "status -> building"
+    }
+  ],
+  "updated": "2026-11-05T10:19:40"
+}

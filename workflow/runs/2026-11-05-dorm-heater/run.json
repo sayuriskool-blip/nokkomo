@@ -1,0 +1,48 @@
+{
+  "id": "2026-11-05-dorm-heater",
+  "created": "2026-11-05T10:19:38",
+  "mode": "approval",
+  "status": "building",
+  "title": "Dorm heater",
+  "idea": {
+    "title": "Dorm heater",
+    "slug": "dorm-heater",
+    "caption": "my dorm heater on the first cold night:",
+    "beats": [
+      "0.0 Noki tucked in bed, the clanky radiator BANGS on and blasts visible heat waves (smash zoom)",
+      "The room bakes: heat shimmer, Noki tired → dry-mouth → parched as the dorm literally turns into a desert (sepia, rising sand, cracked floor, tiny cactus on the nightstand, tumbleweed past the bed)",
+      "Watermelon bottle on the nightstand, a white mint flips into his beak",
+      "FIZZ: the desert washes away in bubbles, Noki laughs, cozy in bed; payoff hold"
+    ],
+    "who": "your roommate who cranks the heat",
+    "flavor": "watermelon",
+    "characters": [
+      "noki"
+    ],
+    "wow_caption": "mouth: <span class=\"tl\">watered</span> 💧",
+    "payoff_caption": "cozy AND hydrated.",
+    "music_mood": "wake"
+  },
+  "project": "videos/noki-shorts/15-dorm-heater",
+  "video": null,
+  "check": null,
+  "revisions": [],
+  "doc": null,
+  "delivered": {},
+  "post": null,
+  "log": [
+    {
+      "at": "2026-11-05T10:19:38",
+      "msg": "created (approval mode)"
+    },
+    {
+      "at": "2026-11-05T10:19:38",
+      "msg": "status -> approved: Sayuri asked for six new non-Halloween videos (11-05); ideas chosen by Claude"
+    },
+    {
+      "at": "2026-11-05T10:19:39",
+      "msg": "status -> building"
+    }
+  ],
+  "updated": "2026-11-05T10:19:39"
+}

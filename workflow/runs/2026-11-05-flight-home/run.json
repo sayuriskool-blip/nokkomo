@@ -1,0 +1,49 @@
+{
+  "id": "2026-11-05-flight-home",
+  "created": "2026-11-05T10:19:39",
+  "mode": "approval",
+  "status": "building",
+  "title": "Flight home",
+  "idea": {
+    "title": "Flight home",
+    "slug": "flight-home",
+    "caption": "2 hours into the flight home for break:",
+    "beats": [
+      "0.0 Plane cabin, Noki in a window seat, the seatbelt sign DINGS and the air vent blasts at him (whoosh, shake)",
+      "Cabin air dries him out: tired → dry-mouth → parched, push-in on the face, the clouds outside the window turn into a desert with a blazing sun, sand blows in from the vent, tumbleweed rolls down the aisle; Grandpa asleep in the next seat the whole time (asleep pose fits: he is actually asleep)",
+      "Passion Fruit bottle from the seat pocket, a white mint flips into Noki's beak",
+      "FIZZ: window back to blue sky, Noki laughs; payoff hold"
+    ],
+    "who": "your friend flying home for break",
+    "flavor": "passionfruit",
+    "characters": [
+      "noki",
+      "grandpa"
+    ],
+    "wow_caption": "mouth: <span class=\"tl\">watered</span> 💧",
+    "payoff_caption": "now boarding: hydration.",
+    "music_mood": "lecture"
+  },
+  "project": "videos/noki-shorts/17-flight-home",
+  "video": null,
+  "check": null,
+  "revisions": [],
+  "doc": null,
+  "delivered": {},
+  "post": null,
+  "log": [
+    {
+      "at": "2026-11-05T10:19:39",
+      "msg": "created (approval mode)"
+    },
+    {
+      "at": "2026-11-05T10:19:39",
+      "msg": "status -> approved: Sayuri asked for six new non-Halloween videos (11-05); ideas chosen by Claude"
+    },
+    {
+      "at": "2026-11-05T10:19:39",
+      "msg": "status -> building"
+    }
+  ],
+  "updated": "2026-11-05T10:19:39"
+}

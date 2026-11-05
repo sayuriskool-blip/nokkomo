@@ -1,0 +1,50 @@
+{
+  "id": "2026-11-05-grandpa-s-thanksgiving-speech",
+  "created": "2026-11-05T10:19:39",
+  "mode": "approval",
+  "status": "building",
+  "title": "Grandpa's Thanksgiving speech",
+  "idea": {
+    "title": "Grandpa's Thanksgiving speech",
+    "slug": "grandpas-thanksgiving-speech",
+    "caption": "grandpa's thanksgiving speech, minute 40:",
+    "beats": [
+      "0.0 Thanksgiving table (turkey, pie, plates), Grandpa standing mid-speech with a huge talk bubble of scribbles slamming in",
+      "The speech goes on and on (a clock drawn in code spins), Grandma goes skeptical, Noki tired, then Grandpa's own mouth dries out mid-sentence: dry-mouth face, push-in, the table turns into desert (sand over the tablecloth, dust puff from his beak, cactus by the gravy, tumbleweed across the table)",
+      "Grandma slides the Lemon bottle over, a white mint flips into Grandpa's beak",
+      "FIZZ: Grandpa laughs, everyone laughs; payoff hold"
+    ],
+    "who": "your family group chat",
+    "flavor": "lemon",
+    "characters": [
+      "grandpa",
+      "grandma",
+      "noki"
+    ],
+    "wow_caption": "mouth: <span class=\"tl\">watered</span> 💧",
+    "payoff_caption": "...and that was chapter 1.",
+    "music_mood": "grandma"
+  },
+  "project": "videos/noki-shorts/16-grandpas-thanksgiving-speech",
+  "video": null,
+  "check": null,
+  "revisions": [],
+  "doc": null,
+  "delivered": {},
+  "post": null,
+  "log": [
+    {
+      "at": "2026-11-05T10:19:39",
+      "msg": "created (approval mode)"
+    },
+    {
+      "at": "2026-11-05T10:19:39",
+      "msg": "status -> approved: Sayuri asked for six new non-Halloween videos (11-05); ideas chosen by Claude"
+    },
+    {
+      "at": "2026-11-05T10:19:39",
+      "msg": "status -> building"
+    }
+  ],
+  "updated": "2026-11-05T10:19:39"
+}

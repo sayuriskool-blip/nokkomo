@@ -1,0 +1,48 @@
+{
+  "id": "2026-11-05-windy-walk-to-class",
+  "created": "2026-11-05T10:19:39",
+  "mode": "approval",
+  "status": "building",
+  "title": "Windy walk to class",
+  "idea": {
+    "title": "Windy walk to class",
+    "slug": "windy-walk",
+    "caption": "a penguin walking to class in 30° wind:",
+    "beats": [
+      "0.0 Campus path, autumn leaves whipping across, Noki waddling happily into the wind (he's a penguin, the cold is nothing)",
+      "A huge gust: the cold doesn't faze him but the dry wind does: tired → dry-mouth → parched, push-in on the face, the path cracks into desert, dust puffs from his beak, a tumbleweed blows past with the leaves",
+      "Strawberry bottle out, a white mint flips into his beak",
+      "FIZZ: Noki laughs and keeps waddling into the wind; payoff hold"
+    ],
+    "who": "your walk-to-class buddy",
+    "flavor": "strawberry",
+    "characters": [
+      "noki"
+    ],
+    "wow_caption": "mouth: <span class=\"tl\">watered</span> 💧",
+    "payoff_caption": "cold? fine. dry? not today.",
+    "music_mood": "gym"
+  },
+  "project": "videos/noki-shorts/18-windy-walk",
+  "video": null,
+  "check": null,
+  "revisions": [],
+  "doc": null,
+  "delivered": {},
+  "post": null,
+  "log": [
+    {
+      "at": "2026-11-05T10:19:39",
+      "msg": "created (approval mode)"
+    },
+    {
+      "at": "2026-11-05T10:19:39",
+      "msg": "status -> approved: Sayuri asked for six new non-Halloween videos (11-05); ideas chosen by Claude"
+    },
+    {
+      "at": "2026-11-05T10:19:40",
+      "msg": "status -> building"
+    }
+  ],
+  "updated": "2026-11-05T10:19:40"
+}

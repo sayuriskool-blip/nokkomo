@@ -1,0 +1,49 @@
+{
+  "id": "2026-11-05-finals-flashcards",
+  "created": "2026-11-05T10:19:40",
+  "mode": "approval",
+  "status": "building",
+  "title": "Finals flashcards",
+  "idea": {
+    "title": "Finals flashcards",
+    "slug": "finals-flashcards",
+    "caption": "flipping through 200 flashcards the night before the final:",
+    "style": "asmr",
+    "beats": [
+      "0.0 Close on a tall flashcard stack, cards flip and slap down one by one with crisp paper flicks",
+      "The flips speed up, rising in pitch and panning left/right, cards landing in a perfectly neat second stack; pull back to Noki at a desk lamp; mouthing every answer dries him out: dry-mouth face, push-in, desert (sepia + rising sand, a tiny cactus by the lamp, a tumbleweed across the desk) with a sand hiss",
+      "Passion Fruit bottle beside the stacks, a white mint pops into his beak",
+      "FIZZ crackle and bubble plips; payoff: the finished perfectly squared stack, Noki laughing"
+    ],
+    "who": "your study buddy during finals",
+    "flavor": "passionfruit",
+    "characters": [
+      "noki"
+    ],
+    "wow_caption": "mouth: <span class=\"tl\">watered</span> 💧",
+    "payoff_caption": "200/200. ready.",
+    "music_mood": "asmr"
+  },
+  "project": "videos/noki-shorts/19-finals-flashcards",
+  "video": null,
+  "check": null,
+  "revisions": [],
+  "doc": null,
+  "delivered": {},
+  "post": null,
+  "log": [
+    {
+      "at": "2026-11-05T10:19:40",
+      "msg": "created (approval mode)"
+    },
+    {
+      "at": "2026-11-05T10:19:40",
+      "msg": "status -> approved: Sayuri asked for six new non-Halloween videos (11-05); ideas chosen by Claude"
+    },
+    {
+      "at": "2026-11-05T10:19:40",
+      "msg": "status -> building"
+    }
+  ],
+  "updated": "2026-11-05T10:19:40"
+}
