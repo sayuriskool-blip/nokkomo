@@ -4,12 +4,12 @@
   "warnings": [],
   "facts": {
     "checker_version": "1.0.0",
-    "checked_at": "2026-11-05T10:35:34+00:00",
+    "checked_at": "2026-11-05T10:38:28+00:00",
     "project": "/home/user/nokkomo/videos/noki-shorts/18-windy-walk",
     "video_path": "/home/user/nokkomo/videos/noki-shorts/18-windy-walk/renders/18-windy-walk-share.mp4",
     "video": {
       "path": "/home/user/nokkomo/videos/noki-shorts/18-windy-walk/renders/18-windy-walk-share.mp4",
-      "size_bytes": 6862618,
+      "size_bytes": 6707493,
       "width": 1080,
       "height": 1920,
       "fps": 60.0,
@@ -120,7 +120,7 @@
         }
       },
       "version": "0.9.15",
-      "report": "/home/user/nokkomo/videos/noki-shorts/18-windy-walk/.hyperframes/artifacts/checks/cc22279a-c6b5-4e38-82f5-0d93e12a3117.json",
+      "report": "/home/user/nokkomo/videos/noki-shorts/18-windy-walk/.hyperframes/artifacts/checks/e056b76e-dfff-4153-b6b5-a808cf2968b3.json",
       "error_findings": []
     }
   }

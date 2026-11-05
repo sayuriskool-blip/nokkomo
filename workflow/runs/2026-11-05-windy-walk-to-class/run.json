@@ -2,7 +2,7 @@
   "id": "2026-11-05-windy-walk-to-class",
   "created": "2026-11-05T10:19:39",
   "mode": "approval",
-  "status": "building",
+  "status": "checked",
   "title": "Windy walk to class",
   "idea": {
     "title": "Windy walk to class",
@@ -24,11 +24,231 @@
     "music_mood": "gym"
   },
   "project": "videos/noki-shorts/18-windy-walk",
-  "video": null,
-  "check": null,
+  "video": "videos/noki-shorts/18-windy-walk/renders/18-windy-walk-share.mp4",
+  "check": {
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "visual": "After one revision (dark flash before the sepia fixed): caption clear, desert dry mouth reads (sun, sand, cactus, cracks, tumbleweeds, dust puffs), bottle reads NOKKOMO, nothing in the bottom fifth",
+    "facts": {
+      "checker_version": "1.0.0",
+      "checked_at": "2026-11-05T10:38:28+00:00",
+      "project": "/home/user/nokkomo/videos/noki-shorts/18-windy-walk",
+      "video_path": "/home/user/nokkomo/videos/noki-shorts/18-windy-walk/renders/18-windy-walk-share.mp4",
+      "video": {
+        "path": "/home/user/nokkomo/videos/noki-shorts/18-windy-walk/renders/18-windy-walk-share.mp4",
+        "size_bytes": 6707493,
+        "width": 1080,
+        "height": 1920,
+        "fps": 60.0,
+        "duration": 9.0,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio_streams": 1,
+        "audio_codec": "aac",
+        "audio_max_volume_db": -2.2
+      },
+      "composition_facts": {
+        "files": [
+          "index.html"
+        ],
+        "composition": {
+          "id": "main",
+          "width": 1080.0,
+          "height": 1920.0,
+          "duration": 9.0
+        },
+        "captions": [
+          {
+            "id": "cap1",
+            "start": 0.0,
+            "duration": 5.1,
+            "top": 240.0,
+            "text": "a penguin walking to class in 30° wind:",
+            "file": "index.html"
+          },
+          {
+            "id": "cap2",
+            "start": 5.1,
+            "duration": 2.2,
+            "top": 240.0,
+            "text": "mouth: watered 💧",
+            "file": "index.html"
+          },
+          {
+            "id": "cap3",
+            "start": 7.3,
+            "duration": 1.7,
+            "top": 240.0,
+            "text": "cold? fine. dry? not today.",
+            "file": "index.html"
+          }
+        ],
+        "poses": [
+          "noki-dry-mouth",
+          "noki-laugh",
+          "noki-parched",
+          "noki-side",
+          "noki-tired",
+          "noki-wave"
+        ],
+        "characters": [
+          "noki"
+        ],
+        "bottle_flavors": [
+          "strawberry"
+        ],
+        "end_tag": true,
+        "text_items": 14,
+        "visible_text": [
+          "@nokkomomints · nokkomomints.com",
+          "CLASS",
+          "FIZZ!",
+          "a penguin walking to class in 30° wind:",
+          "cold? fine. dry? not today.",
+          "mouth: watered 💧"
+        ],
+        "sleep_wording": false,
+        "handle_on_screen": true
+      },
+      "hyperframes": {
+        "ran": true,
+        "exit_code": 0,
+        "ok": true,
+        "errors": 0,
+        "warnings": 7,
+        "sections": {
+          "lint": {
+            "errors": 0,
+            "warnings": 5
+          },
+          "runtime": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "layout": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "motion": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "contrast": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "craft": {
+            "errors": 0,
+            "warnings": 2
+          },
+          "audio": {
+            "errors": 0,
+            "warnings": 0
+          }
+        },
+        "version": "0.9.15",
+        "report": "/home/user/nokkomo/videos/noki-shorts/18-windy-walk/.hyperframes/artifacts/checks/e056b76e-dfff-4153-b6b5-a808cf2968b3.json",
+        "error_findings": []
+      }
+    }
+  },
   "revisions": [],
-  "doc": null,
-  "delivered": {},
+  "doc": {
+    "plot": "It's 30° and windy on the walk to class, and Noki doesn't care: he's a penguin. He waddles happily along the campus path into the wind while autumn leaves whip past him. Then a huge gust hits. The cold is fine, but the dry wind isn't. His face droops, his tongue dries and cracks, and the camera pushes in while the path turns into a sepia desert with sand dunes, cracked earth, a blazing sun, a cactus, dust puffing from his beak and tumbleweeds blowing by with the leaves.\n\nHe pulls out a Strawberry Nokkomo bottle and a white mint flips into his beak. FIZZ: a flash of light, he bursts out laughing, and the wind fills with fizz bubbles instead of leaves while the bottle floats along beside him. He turns and keeps waddling into the wind, completely unbothered: cold? fine. dry? not today.",
+    "rows": [
+      [
+        "0.0–0.6",
+        "Opens zoomed in on Noki mid-waddle as a swarm of autumn leaves whips past; screen shake",
+        "a penguin walking to class in 30° wind:",
+        "bass hit + whoosh + wind, gym music starts",
+        0.2
+      ],
+      [
+        "0.6–2.0",
+        "Camera pulls back: campus path, brick buildings, bending autumn trees, CLASS sign; Noki waddle-hops into the wind (side pose) while the scenery scrolls",
+        "a penguin walking to class in 30° wind:",
+        "wind, music",
+        1.5
+      ],
+      [
+        "2.0–2.6",
+        "HUGE gust of leaves and speed lines; he stops, turns to camera with droopy tired eyes; camera pushes in on his face",
+        "a penguin walking to class in 30° wind:",
+        "whoosh + soft impact, wind",
+        2.3
+      ],
+      [
+        "2.6–3.0",
+        "Dry-mouth face (cracked tongue out); the campus turns sepia and a sand dune rises",
+        "a penguin walking to class in 30° wind:",
+        "huffing breath, wind",
+        2.8
+      ],
+      [
+        "3.0–3.6",
+        "Path cracks into desert earth, blazing sun, cactus pops up, dust puffs blow from his beak, tumbleweed rolls past",
+        "a penguin walking to class in 30° wind:",
+        "pop (cactus), whoosh (tumbleweed), huff",
+        3.3
+      ],
+      [
+        "3.6–4.4",
+        "Parched face (> < eyes, tongue out, sweat); camera creeps closer; second tumbleweed blows by behind him",
+        "a penguin walking to class in 30° wind:",
+        "whoosh, dry wind",
+        4.0
+      ],
+      [
+        "4.4–4.6",
+        "Camera pulls back; Noki holds up the Strawberry bottle",
+        "a penguin walking to class in 30° wind:",
+        "pop",
+        4.5
+      ],
+      [
+        "4.6–5.05",
+        "A plain white mint flips from the bottle into his beak; the desert clears",
+        "a penguin walking to class in 30° wind:",
+        "whoosh-short, pop",
+        4.9
+      ],
+      [
+        "5.1–5.6",
+        "WOW: flash, rays, FIZZ!, Noki laughs; fizz bubbles burst out and blow away downwind",
+        "mouth: watered 💧",
+        "fizz + sparkle",
+        5.4
+      ],
+      [
+        "5.6–6.5",
+        "The wind is full of fizz bubbles instead of leaves; the bottle floats beside him on its own fizz; Noki hops and wiggles laughing",
+        "mouth: watered 💧",
+        "fizz tail, music",
+        6.0
+      ],
+      [
+        "6.55–7.3",
+        "He turns back and keeps waddling into the wind, leaves blowing again, the campus scrolling",
+        "mouth: watered 💧",
+        "wind, music",
+        7.0
+      ],
+      [
+        "7.3–9.0",
+        "Payoff hold: Noki waddling on, bottle bobbing beside him; Nokkomo logo + handle",
+        "cold? fine. dry? not today. / @nokkomomints · nokkomomints.com",
+        "chime, music fades",
+        8.3
+      ]
+    ],
+    "music": "music-gym.wav (full 9 s, vol 0.45, 0.4 s fade-out)",
+    "sfx": "impact-bass-1 at 0 and 2.05; whoosh at 0 and 2.0 (gusts); wind.mp3 beds 0–3.2, 2.9–5.1, 6.4–9; huff.wav 2.75 (dry-mouth); pop 3.0 (cactus); whoosh 3.0 and 3.55 (tumbleweeds); pop 4.42 (bottle); whoosh-short 4.6 (mint flip); pop 5.0 (mint lands); fizz 5.1; sparkle 5.3; chime 7.3",
+    "poses": "noki-side (mirrored, waddle-hops) 0–2.08 → noki-tired 2.08 → noki-dry-mouth 2.7 → noki-parched 3.6 → noki-wave (holding the bottle) 4.42 → noki-laugh 5.1 → noki-side (mirrored, waddling) 6.55–9.0"
+  },
+  "delivered": {
+    "folder_name": "11-05 windy walk to class video"
+  },
   "post": null,
   "log": [
     {
@@ -42,7 +262,15 @@
     {
       "at": "2026-11-05T10:19:40",
       "msg": "status -> building"
+    },
+    {
+      "at": "2026-11-05T10:38:54",
+      "msg": "status -> checked: After one revision (dark flash before the sepia fixed): caption clear, desert dry mouth reads (sun, sand, cactus, cracks, tumbleweeds, dust puffs), bottle reads NOKKOMO, nothing in the bottom fifth"
+    },
+    {
+      "at": "2026-11-05T10:38:54",
+      "msg": "Claude review fix: sepia fade no longer passes through a dark frame at 2.6 s"
     }
   ],
-  "updated": "2026-11-05T10:19:40"
+  "updated": "2026-11-05T10:38:54"
 }

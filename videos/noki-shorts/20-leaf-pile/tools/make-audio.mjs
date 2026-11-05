@@ -9,8 +9,8 @@ const DUR = 9.0;
 const tr = A.track(DUR);
 
 // ---- geometry shared with index.html (stage px)
-const FOOT = 1410, GX = 165, NX = 880, PX = 550, PB = 1440; // feet line, Grandma, Noki, pile centre + base
-const PILE = { rx: 160, ry: 200 };                          // full-size dome half-width / height
+const FOOT = 1410, GX = 205, NX = 860, PX = 540, PB = 1440; // feet line, Grandma, Noki, pile centre + base
+const PILE = { rx: 150, ry: 200 };                          // full-size dome half-width / height
 const surf = (x, s) => PB - s * PILE.ry * Math.sqrt(Math.max(0, 1 - ((x - PX) / (PILE.rx * s)) ** 2));
 
 // pitch-shift by resampling (f > 1 = higher and shorter)
@@ -83,7 +83,7 @@ A.mix(tr, A.tick({ freq: 1300, ring: 0.004, body: 0.7, bright: 0.25 }), crack, 0
 A.mix(tr, hp(A.crunch({ len: 0.07, squeak: 0, low: 0, grains: 1500 }), 1800), crack + 0.008, 0.3, 0.05);
 // tumbleweed rolls in from the right, past his feet and the pile; a dry rustle on every bounce in shot
 const weed = { t0: 3.7, x0: 1260, t1: 4.55, x1: 450, bounces: [3.86, 4.03, 4.2, 4.37] };
-const camPushX = 880, camPushZ = 2.15;
+const camPushX = 860, camPushZ = 2.15;
 const weedX = (t) => weed.x0 + ((weed.x1 - weed.x0) * (t - weed.t0)) / (weed.t1 - weed.t0);
 weed.bounces.forEach((t, i) => {
   const x = weedX(t);
@@ -108,7 +108,7 @@ A.mix(tr, A.fizz(0.7, { density: 2200, hiss: 0.2, env: (p) => Math.min(1, p * 20
 const PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26];
 const pops = PENTA.map((st, i) => {
   const u = i / (PENTA.length - 1);
-  const x = 420 + u * 280, y = 1160 - 150 * Math.sin(Math.PI * u) + (i % 2 ? 10 : -6);
+  const x = PX - 128 + u * 268, y = 1160 - 150 * Math.sin(Math.PI * u) + (i % 2 ? 10 : -6);
   const pop = 5.42 + i * 0.05;
   const lx = x + (i % 2 ? 12 : -12) * 0.6;
   const lxc = PX + (lx - PX) * 0.85;               // land on the dome
@@ -133,8 +133,8 @@ const burst = [];
 for (let i = 0; i < 18; i++) {
   const side = i % 2 ? 1 : -1, j = Math.floor(i / 2);
   const x0 = PX + side * A.rr(50, 110), y0 = 1330;
-  const x1 = PX + side * A.rr(110, 190), y1 = A.rr(960, 1100);
-  const lx = PX + side * A.rr(120, 250), ly = lx < PX - 165 || lx > PX + 165 ? A.rr(1462, 1500) : surf(lx, 1) + A.rr(4, 14);
+  const x1 = PX + side * A.rr(115, 165), y1 = A.rr(960, 1100);
+  const lx = PX + side * A.rr(110, 200), ly = lx < PX - 155 || lx > PX + 155 ? A.rr(1462, 1500) : surf(lx, 1) + A.rr(4, 14);
   const land = splash + 0.42 + j * 0.07 + A.rr(0, 0.05) + (side > 0 ? 0.03 : 0);
   burst.push({ x0, y0, x1, y1, lx, ly, land });
   A.mix(tr, hp(A.crunch({ len: 0.045, squeak: 0, low: 0, grains: 1300 }), 2400), land, A.rr(0.1, 0.15), clamp(((lx - 540) / 540) * 1.4));

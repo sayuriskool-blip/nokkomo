@@ -127,8 +127,8 @@
       // leaves already lying on the lawn (kept clear of the two raking lanes and the pile)
       for (let i = 0; i < 90; i++) {
         const x = -500 + R() * 2200, y = 1205 + R() * 520;
-        if (x > 290 && x < 820 && y > 1250) continue;      // raking lanes + pile + bottle spot
-        if (x > 130 && x < 290 && y > 1450 && y < 1560) continue;
+        if (x > 300 && x < 800 && y > 1250) continue;      // raking lanes + pile + bottle spot
+        if (x > 150 && x < 300 && y > 1440 && y < 1560) continue;
         leafEl("decor", x, y, { size: 30 + R() * 14, rot: R() * 360, flat: 0.55 + R() * 0.2 });
       }
       // a few leaves drifting down from the trees (silent background)
@@ -143,26 +143,26 @@
       (function pile() {
         let inner = "", rim = "";
         for (let i = 0; i < 70; i++) {
-          const x = 30 + R() * 300, y = 20 + R() * 195;
+          const x = 40 + R() * 280, y = 20 + R() * 195;
           inner += `<g transform="translate(${x} ${y}) rotate(${R() * 360}) scale(${0.9 + R() * 0.5})">${leafPath(i, LCOL[i % LCOL.length], 2.4)}</g>`;
         }
         for (let i = 0; i <= 20; i++) {
-          const a = Math.PI - (i / 20) * Math.PI, x = 180 + 158 * Math.cos(a), y = 215 - 198 * Math.sin(a);
+          const a = Math.PI - (i / 20) * Math.PI, x = 180 + 148 * Math.cos(a), y = 215 - 198 * Math.sin(a);
           rim += `<g transform="translate(${x} ${y}) rotate(${R() * 360}) scale(${1 + R() * 0.3})">${leafPath(i + 1, LCOL[(i * 5) % LCOL.length], 2.6)}</g>`;
         }
-        NK.$("pile").innerHTML = `<svg viewBox="0 0 360 220"><defs><clipPath id="pclip"><path d="M20 215 A160 200 0 0 1 340 215 Z"/></clipPath></defs>
-          <path d="M20 215 A160 200 0 0 1 340 215 Z" fill="#dd7a2a" stroke="#3a1d0b" stroke-width="7"/>
+        NK.$("pile").innerHTML = `<svg viewBox="0 0 360 220"><defs><clipPath id="pclip"><path d="M30 215 A150 200 0 0 1 330 215 Z"/></clipPath></defs>
+          <path d="M30 215 A150 200 0 0 1 330 215 Z" fill="#dd7a2a" stroke="#3a1d0b" stroke-width="7"/>
           <g clip-path="url(#pclip)">${inner}</g>${rim}</svg>`;
       })();
       Object.assign(NK.$("pile").style, { left: `${PX - 180}px`, top: `${PB - 215}px`, width: "360px", height: "220px" });
-      Object.assign(NK.$("pileshadow").style, { left: `${PX - 190}px`, top: `${PB - 16}px`, width: "380px", height: "36px" });
+      Object.assign(NK.$("pileshadow").style, { left: `${PX - 180}px`, top: `${PB - 16}px`, width: "360px", height: "36px" });
       const S0 = 0.4;
       gsap.set("#pile", { transformOrigin: "180px 215px", scale: S0 });
       gsap.set("#pileshadow", { transformOrigin: "50% 50%", scaleX: S0 });
 
       // ================= cast (kit pose images only)
       const gW = NK.place("cast", "grandma", ["side"], { prefix: "gw", scale: 0.6, x: GX, foot: FOOT, mirror: true });
-      const gF = NK.place("cast", "grandma", ["laugh"], { prefix: "gf", scale: 0.6, x: 190, foot: FOOT });
+      const gF = NK.place("cast", "grandma", ["laugh"], { prefix: "gf", scale: 0.6, x: 225, foot: FOOT });
       const nW = NK.place("nWalk", "noki", ["side"], { prefix: "nw", scale: 0.49, x: NX, foot: FOOT });
       const nF = NK.place("cast", "noki", ["tired", "dry-mouth", "parched", "laugh"], { prefix: "nf", scale: 0.49, x: NX, foot: FOOT });
       gsap.set([gF.box, nF.box], { opacity: 0 });
@@ -187,8 +187,8 @@
         return { el, head, grip, L, E, dir, p0, p1, lunge, contact };
       }
       // grip = the flipper tip in each side pose (measured on the kit images)
-      const gR = makeRake("rakes", { grip: [GX + 73, FOOT - 91], L: 200, E: 95, dir: 1, p0: 40, p1: 60, lunge: 40, col: "#d9452b" });
-      const nR = makeRake("nRakeW", { grip: [NX - 4, FOOT - 53], L: 165, E: 70, dir: -1, p0: 45, p1: 62, lunge: 50, col: "#3aa860" });
+      const gR = makeRake("rakes", { grip: [GX + 73, FOOT - 91], L: 200, E: 95, dir: 1, p0: 40, p1: 54, lunge: 22, col: "#d9452b" });
+      const nR = makeRake("nRakeW", { grip: [NX - 4, FOOT - 53], L: 165, E: 70, dir: -1, p0: 45, p1: 64, lunge: 50, col: "#3aa860" });
 
       // ================= leaf spray (feet, bottle, rake drops)
       function spray(t, x, y, n = 5, w = 50) {
@@ -236,8 +236,8 @@
           tl.to(clump, { rotation: rk.dir * 140, scale: 0.8, duration: T.FLY, ease: "none" }, end);
           tl.to(clump, { opacity: 0, duration: 0.12 }, s.land + 0.04);
           // the pile grows a step with a little squash
-          tl.to("#pile", { scaleX: s.scale * 1.05, scaleY: s.scale * 0.94, duration: 0.06, ease: "power2.out" }, s.land);
-          tl.to("#pile", { scaleX: s.scale, scaleY: s.scale, duration: 0.16, ease: "back.out(3)" }, s.land + 0.06);
+          tl.to("#pile", { scaleX: s.scale * 1.05, scaleY: s.scale * 0.94, duration: 0.06, ease: "power2.out", overwrite: "auto" }, s.land);
+          tl.to("#pile", { scaleX: s.scale, scaleY: s.scale, duration: 0.14, ease: "back.out(3)" }, s.land + 0.06);
           tl.to("#pileshadow", { scaleX: s.scale, duration: 0.12 }, s.land);
         });
       }
@@ -263,14 +263,14 @@
 
       // ================= camera (#stage, transform-origin 0 0): stage point (cx,cy) appears at screen (540, sy)
       const cam = (cx, cy, s, sy) => ({ scale: s, x: 540 - s * cx, y: sy - s * cy });
-      const WIDE = cam(548, FOOT, 0.9, 1430);
+      const WIDE = cam(532, FOOT, 1.0, 1430);
       gsap.set("#stage", { transformOrigin: "0px 0px", ...cam(500, 1490, 1.75, 1420) });
       tl.to("#stage", { ...cam(512, 1488, 1.85, 1420), duration: 0.95, ease: "sine.inOut" }, 0);       // close on the rake + leaves
       tl.to("#stage", { ...WIDE, duration: 0.65, ease: "power2.inOut" }, 0.95);                          // pull back: Grandma, the pile, Noki hops in
-      tl.to("#stage", { ...cam(548, FOOT - 6, 0.92, 1430), duration: 1.5, ease: "sine.inOut" }, 1.6);
+      tl.to("#stage", { ...cam(532, FOOT - 6, 1.02, 1430), duration: 1.5, ease: "sine.inOut" }, 1.6);
       tl.to("#stage", { ...cam(NX, 1205, 2.15, 1000), duration: 0.26, ease: "power3.out" }, 3.3);       // push in on the dry mouth
       tl.to("#stage", { ...cam(NX, 1207, 2.25, 1000), duration: 0.85, ease: "none" }, 3.56);
-      tl.to("#stage", { ...cam(800, 1290, 1.5, 1060), duration: 0.2, ease: "power3.inOut" }, 4.42);     // bottle + mint
+      tl.to("#stage", { ...cam(785, 1290, 1.5, 1060), duration: 0.2, ease: "power3.inOut" }, 4.42);     // bottle + mint
       tl.to("#stage", { ...WIDE, duration: 0.6, ease: "power2.out" }, T.wow);                            // wow, wide on the pile
 
       // ================= 3.1 Noki runs dry: turns to camera (tired), drops his rake into the leaves
@@ -336,7 +336,7 @@
       tl.to(weed, { opacity: 0, duration: 0.1 }, W.t1);
 
       // ================= 4.5 the Watermelon bottle pops up out of the leaves; a white mint flips from the cap into his beak
-      const BW = 100, BH = BW * 1.752, BX = 712, BB = 1452;
+      const BW = 100, BH = BW * 1.752, BX = 700, BB = 1452;
       const bottle = NK.bottle("bottles", "watermelon", BX - BW / 2, BB - BH, BW);
       gsap.set(bottle, { opacity: 0, transformOrigin: "50% 100%" });
       tl.fromTo(bottle, { opacity: 1, scale: 0.2, y: 30 }, { scale: 1, y: 0, duration: 0.2, ease: "back.out(2.2)", immediateRender: false }, T.bottleUp);
@@ -364,7 +364,7 @@
       NK.raysOn(tl, rays, T.wow, 2.0);
       NK.pose(tl, nF, "laugh", T.wow);
       NK.wiggle(tl, nF.box, T.wow + 0.12, 6, 3.5, 0.13);
-      const FROM = [842, 1254];
+      const FROM = [NX - 38, 1254];
       T.pops.forEach((p, i) => {
         const r = 24 + ((i * 7) % 5) * 3;
         const b = NK.el("div", i % 3 === 1 ? "bubble pk" : "bubble", "bubbles", { left: `${FROM[0] - r}px`, top: `${FROM[1] - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
