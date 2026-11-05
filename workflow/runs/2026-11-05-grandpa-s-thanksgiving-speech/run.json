@@ -2,7 +2,7 @@
   "id": "2026-11-05-grandpa-s-thanksgiving-speech",
   "created": "2026-11-05T10:19:39",
   "mode": "approval",
-  "status": "checked",
+  "status": "awaiting-approval",
   "title": "Grandpa's Thanksgiving speech",
   "idea": {
     "title": "Grandpa's Thanksgiving speech",
@@ -162,7 +162,10 @@
   },
   "revisions": [],
   "doc": {
-    "plot": "Thanksgiving dinner: Grandpa is standing at the table mid-speech, and the talk bubble above him is just endless scribbles. The wall clock spins through two hours to minute 40, Grandma turns skeptical and Noki starts drooping. Then, mid-sentence, Grandpa's own mouth dries out: the bubble cracks and crumbles, the camera pushes in on his cracked dry tongue, and the table turns into a desert with sand, dust puffs, a cactus by the gravy and a tumbleweed rolling past the turkey.\n\nGrandma slides the Lemon bottle over and a white mint flips into his beak. FIZZ: the desert blows away, the bottle sprays a fountain of bubbles, and Grandpa, Grandma and Noki all laugh. The clock snaps back and starts ticking again: '...and that was chapter 1.'",
+    "plot": [
+      "Thanksgiving dinner: Grandpa is standing at the table mid-speech, and the talk bubble above him is just endless scribbles. The wall clock spins through two hours to minute 40, Grandma turns skeptical and Noki starts drooping. Then, mid-sentence, Grandpa's own mouth dries out: the bubble cracks and crumbles, the camera pushes in on his cracked dry tongue, and the table turns into a desert with sand, dust puffs, a cactus by the gravy and a tumbleweed rolling past the turkey.",
+      "Grandma slides the Lemon bottle over and a white mint flips into his beak. FIZZ: the desert blows away, the bottle sprays a fountain of bubbles, and Grandpa, Grandma and Noki all laugh. The clock snaps back and starts ticking again: '...and that was chapter 1.'"
+    ],
     "rows": [
       [
         "0.0–0.6",
@@ -277,7 +280,11 @@
     {
       "at": "2026-11-05T10:32:55",
       "msg": "Claude review fix: bubble faded before push-in (2.56 s), sparkles moved off faces, hook zoom re-centred"
+    },
+    {
+      "at": "2026-11-05T10:45:13",
+      "msg": "status -> awaiting-approval: sent to Sayuri for review"
     }
   ],
-  "updated": "2026-11-05T10:32:55"
+  "updated": "2026-11-05T10:45:13"
 }

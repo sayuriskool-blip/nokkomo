@@ -2,7 +2,7 @@
   "id": "2026-11-05-flight-home",
   "created": "2026-11-05T10:19:39",
   "mode": "approval",
-  "status": "checked",
+  "status": "awaiting-approval",
   "title": "Flight home",
   "idea": {
     "title": "Flight home",
@@ -158,7 +158,10 @@
   },
   "revisions": [],
   "doc": {
-    "plot": "Two hours into the flight home for break, Noki sits in the window seat beside a sleeping Grandpa when the seatbelt sign dings and his air vent blasts him at full power. The dry cabin air wears him down: sand blows out of the vent, the clouds outside turn into a desert under a blazing sun, the cabin goes sepia as dunes rise over the floor, dust puffs from his beak, a cactus sprouts on the armrest and a tumbleweed rolls past.\n\nA Passion Fruit bottle pops out of the seat pocket and a white mint flips into his beak. FIZZ: the window snaps back to blue sky, the vent blows bubbles instead of sand, and Noki laughs while Grandpa sleeps through all of it. Payoff: \"now boarding: hydration.\"",
+    "plot": [
+      "Two hours into the flight home for break, Noki sits in the window seat beside a sleeping Grandpa when the seatbelt sign dings and his air vent blasts him at full power. The dry cabin air wears him down: sand blows out of the vent, the clouds outside turn into a desert under a blazing sun, the cabin goes sepia as dunes rise over the floor, dust puffs from his beak, a cactus sprouts on the armrest and a tumbleweed rolls past.",
+      "A Passion Fruit bottle pops out of the seat pocket and a white mint flips into his beak. FIZZ: the window snaps back to blue sky, the vent blows bubbles instead of sand, and Noki laughs while Grandpa sleeps through all of it. Payoff: \"now boarding: hydration.\""
+    ],
     "rows": [
       [
         "0.0–0.1",
@@ -273,7 +276,11 @@
     {
       "at": "2026-11-05T10:33:42",
       "msg": "Claude review fix: rays layer moved behind seats and cast (were striping Noki's face 5.1-7.2 s)"
+    },
+    {
+      "at": "2026-11-05T10:45:13",
+      "msg": "status -> awaiting-approval: sent to Sayuri for review"
     }
   ],
-  "updated": "2026-11-05T10:33:42"
+  "updated": "2026-11-05T10:45:13"
 }

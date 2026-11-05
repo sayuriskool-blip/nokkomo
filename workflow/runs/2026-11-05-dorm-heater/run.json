@@ -2,7 +2,7 @@
   "id": "2026-11-05-dorm-heater",
   "created": "2026-11-05T10:19:38",
   "mode": "approval",
-  "status": "checked",
+  "status": "awaiting-approval",
   "title": "Dorm heater",
   "idea": {
     "title": "Dorm heater",
@@ -155,7 +155,10 @@
   },
   "revisions": [],
   "doc": {
-    "plot": "On the first cold night of the semester, Noki is tucked into his dorm bed when the ancient radiator bangs to life (CLANK! BANG!) and starts blasting heat. The room bakes: the radiator glows red, heat waves roll over the bed and Noki wilts. Then the dorm literally turns into a desert: sepia, rising sand, a cactus on the nightstand, a tumbleweed across the quilt, cracked floor and dust puffing from his parched beak.\n\nA Watermelon Nokkomo bottle pops up on the nightstand and a white mint flips into his beak. FIZZ: bubbles flood the room, the desert washes away, the radiator cools and Noki laughs, snuggled back into bed. Cozy AND hydrated.",
+    "plot": [
+      "On the first cold night of the semester, Noki is tucked into his dorm bed when the ancient radiator bangs to life (CLANK! BANG!) and starts blasting heat. The room bakes: the radiator glows red, heat waves roll over the bed and Noki wilts. Then the dorm literally turns into a desert: sepia, rising sand, a cactus on the nightstand, a tumbleweed across the quilt, cracked floor and dust puffing from his parched beak.",
+      "A Watermelon Nokkomo bottle pops up on the nightstand and a white mint flips into his beak. FIZZ: bubbles flood the room, the desert washes away, the radiator cools and Noki laughs, snuggled back into bed. Cozy AND hydrated."
+    ],
     "rows": [
       [
         "0.0–0.4",
@@ -266,7 +269,11 @@
     {
       "at": "2026-11-05T10:32:14",
       "msg": "status -> checked: Frames from the MP4 look clean: caption always readable, dry mouth with push-in + sepia/sand/cactus/tumbleweed/cracks, bottle reads NOKKOMO, nothing in the bottom fifth"
+    },
+    {
+      "at": "2026-11-05T10:45:13",
+      "msg": "status -> awaiting-approval: sent to Sayuri for review"
     }
   ],
-  "updated": "2026-11-05T10:32:14"
+  "updated": "2026-11-05T10:45:13"
 }

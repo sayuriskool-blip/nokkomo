@@ -14,9 +14,19 @@ _ffbin="$(ls -d /c/Users/*/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg*/
 # Workflow deps live outside OneDrive (per machine): created by workflow/scripts/bootstrap.sh.
 # Kept in %USERPROFILE%\.nokkomo (not AppData): the Claude desktop app is MSIX-packaged and silently
 # redirects AppData writes, which would hide them from terminals opened outside Claude.
-_local="$(cygpath -u "${USERPROFILE:-$HOME}")/.nokkomo/workflow-deps"
+if command -v cygpath >/dev/null; then
+  _local="$(cygpath -u "${USERPROFILE:-$HOME}")/.nokkomo/workflow-deps"
+  export WF_PY="$_local/venv/Scripts/python.exe"
+else
+  # Linux (Claude Code cloud sessions): system python3, Playwright's Chromium for HyperFrames.
+  # One-time per session: npm install -g hyperframes@0.8.185; docx goes in $WF_LOCAL/node (see bootstrap.sh).
+  _local="$HOME/.nokkomo/workflow-deps"
+  export WF_PY="$(command -v python3)"
+  _chrome="$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)"
+  [ -n "$_chrome" ] && export HYPERFRAMES_BROWSER_PATH="$_chrome"
+  export HYPERFRAMES_SKIP_SKILLS=1
+fi
 export WF_LOCAL="$_local"
-export WF_PY="$_local/venv/Scripts/python.exe"
 export NODE_PATH="$_local/node/node_modules"
 
 wf_status() {

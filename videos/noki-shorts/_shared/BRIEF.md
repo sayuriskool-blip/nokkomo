@@ -43,6 +43,8 @@ The goal is an "oddly satisfying" loop of sound and picture that starts at frame
 ## Layout and camera
 - One character: scale 0.75–0.85, centered, feet at y≈1450. Two or three: keep feet on one line and match the kit's family lineup, where Noki is about 80% of the grandparents' height (e.g. grandparents 0.6–0.65, Noki 0.5–0.55); spread them so no one covers another's face.
 - Nothing important below y 1536 (bottom fifth) or on the extreme edges. Nothing may cover the caption band (y≈220–470), including during zooms: fade or move anything that would sit under it.
+- During the dry-mouth push-in, props that sit high (talk bubbles, signs, vents, heat waves) slide up into the caption band: fade or drop them before the zoom starts, and keep the top of the character's hair below the caption. If caption 1 wraps to 4 lines, shrink it (about 80 px) until it fits on 3.
+- Rays (`NK.raysOn`) and flash layers go BEHIND the cast and furniture, never on top: on top they stripe the faces (11-05 Flight home).
 - Camera: zoom/pan the `#stage` layer; put `NK.shake` on a separate wrapper (e.g. `#shaker` around `#stage`), because shake sets x/y and resets them to 0. When zooming in on someone off-center, clamp the focus point or draw the scenery wider than 1080 so no stage edge shows.
 
 ## Rules (from the kit and earlier mistakes)
@@ -52,6 +54,8 @@ The goal is an "oddly satisfying" loop of sound and picture that starts at frame
 - Brand-safe: no alcohol, smoking or vaping, nothing mean. Never say the mint treats, cures or prevents anything. No brand names other than Nokkomo.
 - Deterministic only: no Math.random (use `NK.rand` after `NK.seedRand(n)`), no Date, no network.
 - Initial hidden states go through `gsap.set` outside the timeline, not `tl.set` at 0.
+- Before tweening a CSS `filter` (the desert sepia), `gsap.set` its full starting value, e.g. `filter: "sepia(0) saturate(1) brightness(1)"`. Tweening from `none` starts brightness at 0 and the scene flashes charcoal mid-fade (11-05 Windy walk, Finals flashcards).
+- Objects already moving at frame 0 (leaves mid-flight) start at time 0 partway through their path, never at negative times: GSAP shifts the whole timeline to fit them.
 
 ## How to build, check, render (Git Bash, from the Nokkomo folder)
 ```bash

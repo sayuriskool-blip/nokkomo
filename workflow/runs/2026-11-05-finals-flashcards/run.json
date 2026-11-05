@@ -2,7 +2,7 @@
   "id": "2026-11-05-finals-flashcards",
   "created": "2026-11-05T10:19:40",
   "mode": "approval",
-  "status": "checked",
+  "status": "awaiting-approval",
   "title": "Finals flashcards",
   "idea": {
     "title": "Finals flashcards",
@@ -154,7 +154,10 @@
   },
   "revisions": [],
   "doc": {
-    "plot": "It's the night before the final. Close on a tall rainbow stack of flashcards: one by one the cards snap off, flip in mid-air and slap down into a perfectly neat second stack. The flips speed up into a riffle as the camera pulls back and Noki pops up at his desk lamp, nodding along to every answer until he's worn out.\n\nMouthing 200 answers dries him out: the camera pushes in on his cracked tongue while the dorm turns into a desert (hot orange sky, sepia, rising sand, dust puffs, a tiny cactus by the lamp, cracks in the desk, a tumbleweed). A Passion Fruit bottle drops beside the finished stack, a white mint flips into his beak, everything fizzes back to night, and two taps square the stack: 200/200, ready.",
+    "plot": [
+      "It's the night before the final. Close on a tall rainbow stack of flashcards: one by one the cards snap off, flip in mid-air and slap down into a perfectly neat second stack. The flips speed up into a riffle as the camera pulls back and Noki pops up at his desk lamp, nodding along to every answer until he's worn out.",
+      "Mouthing 200 answers dries him out: the camera pushes in on his cracked tongue while the dorm turns into a desert (hot orange sky, sepia, rising sand, dust puffs, a tiny cactus by the lamp, cracks in the desk, a tumbleweed). A Passion Fruit bottle drops beside the finished stack, a white mint flips into his beak, everything fizzes back to night, and two taps square the stack: 200/200, ready."
+    ],
     "rows": [
       [
         "0.0–0.3",
@@ -269,7 +272,11 @@
     {
       "at": "2026-11-05T10:41:36",
       "msg": "Claude review fix: caption 1 shrunk to 3 lines, push-in lowered (hair was under the caption), Noki hidden during the pull-back until his whole head is in shot"
+    },
+    {
+      "at": "2026-11-05T10:45:13",
+      "msg": "status -> awaiting-approval: sent to Sayuri for review"
     }
   ],
-  "updated": "2026-11-05T10:41:36"
+  "updated": "2026-11-05T10:45:13"
 }

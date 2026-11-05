@@ -2,7 +2,7 @@
   "id": "2026-11-05-windy-walk-to-class",
   "created": "2026-11-05T10:19:39",
   "mode": "approval",
-  "status": "checked",
+  "status": "awaiting-approval",
   "title": "Windy walk to class",
   "idea": {
     "title": "Windy walk to class",
@@ -155,7 +155,10 @@
   },
   "revisions": [],
   "doc": {
-    "plot": "It's 30° and windy on the walk to class, and Noki doesn't care: he's a penguin. He waddles happily along the campus path into the wind while autumn leaves whip past him. Then a huge gust hits. The cold is fine, but the dry wind isn't. His face droops, his tongue dries and cracks, and the camera pushes in while the path turns into a sepia desert with sand dunes, cracked earth, a blazing sun, a cactus, dust puffing from his beak and tumbleweeds blowing by with the leaves.\n\nHe pulls out a Strawberry Nokkomo bottle and a white mint flips into his beak. FIZZ: a flash of light, he bursts out laughing, and the wind fills with fizz bubbles instead of leaves while the bottle floats along beside him. He turns and keeps waddling into the wind, completely unbothered: cold? fine. dry? not today.",
+    "plot": [
+      "It's 30° and windy on the walk to class, and Noki doesn't care: he's a penguin. He waddles happily along the campus path into the wind while autumn leaves whip past him. Then a huge gust hits. The cold is fine, but the dry wind isn't. His face droops, his tongue dries and cracks, and the camera pushes in while the path turns into a sepia desert with sand dunes, cracked earth, a blazing sun, a cactus, dust puffing from his beak and tumbleweeds blowing by with the leaves.",
+      "He pulls out a Strawberry Nokkomo bottle and a white mint flips into his beak. FIZZ: a flash of light, he bursts out laughing, and the wind fills with fizz bubbles instead of leaves while the bottle floats along beside him. He turns and keeps waddling into the wind, completely unbothered: cold? fine. dry? not today."
+    ],
     "rows": [
       [
         "0.0–0.6",
@@ -270,7 +273,11 @@
     {
       "at": "2026-11-05T10:38:54",
       "msg": "Claude review fix: sepia fade no longer passes through a dark frame at 2.6 s"
+    },
+    {
+      "at": "2026-11-05T10:45:13",
+      "msg": "status -> awaiting-approval: sent to Sayuri for review"
     }
   ],
-  "updated": "2026-11-05T10:38:54"
+  "updated": "2026-11-05T10:45:13"
 }

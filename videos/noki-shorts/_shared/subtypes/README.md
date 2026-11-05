@@ -4,7 +4,7 @@ Each file here is the saved recipe for one kind of Noki video. When Sayuri asks 
 
 | Subtype | Key (`"style"`) | Ask for it with | Recipe | Approved examples | Last updated |
 |---|---|---|---|---|---|
-| ASMR | `asmr` | "ASMR video", "satisfying video" | [asmr.md](asmr.md) | `9-mint-dominoes`, `10-first-snow`, `11-grandmas-mint-jar` (10-26); Halloween: `12-pumpkin-carving`, `13-glow-stick-sleepover`, `14-cauldron-soup` (10-29) | 2026-10-29 |
+| ASMR | `asmr` | "ASMR video", "satisfying video" | [asmr.md](asmr.md) | `9-mint-dominoes`, `10-first-snow`, `11-grandmas-mint-jar` (10-26); Halloween: `12-pumpkin-carving`, `13-glow-stick-sleepover`, `14-cauldron-soup` (10-29) | 2026-11-05 |
 
 ## Adding or updating a subtype
 - **New subtype:** add `<key>.md` here using the sections below, add a row to the table, and test it on a batch before calling it approved.
