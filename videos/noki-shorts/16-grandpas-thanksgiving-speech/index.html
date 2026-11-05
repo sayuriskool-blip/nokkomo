@@ -119,7 +119,7 @@
       <audio id="a-tick4" src="assets/sfx/click-soft.mp3" data-start="1.98" data-duration="0.36" data-volume="0.45" data-track-index="17"></audio>
       <audio id="a-crack" src="assets/audio/crunch.wav" data-start="2.38" data-duration="0.5" data-volume="0.8" data-track-index="18"></audio>
       <audio id="a-crumble" src="assets/audio/crunch.wav" data-start="2.52" data-duration="0.5" data-volume="0.5" data-track-index="19"></audio>
-      <audio id="a-zoom" src="assets/sfx/whoosh-short.mp3" data-start="2.45" data-duration="0.57" data-volume="0.4" data-track-index="20"></audio>
+      <audio id="a-zoom" src="assets/sfx/whoosh-short.mp3" data-start="2.56" data-duration="0.57" data-volume="0.4" data-track-index="20"></audio>
       <audio id="a-wind" src="assets/sfx/wind.mp3" data-start="2.55" data-duration="2.2" data-volume="0.45" data-fade-out="0.4" data-track-index="21"></audio>
       <audio id="a-cactus" src="assets/sfx/pop.mp3" data-start="2.8" data-duration="0.72" data-volume="0.3" data-track-index="22"></audio>
       <audio id="a-huff" src="assets/audio/huff.wav" data-start="2.95" data-duration="1.4" data-volume="0.45" data-fade-out="0.3" data-track-index="23"></audio>
@@ -248,15 +248,15 @@
       const BW = 92, BH = BW * 1.752;
       const bottle = NK.bottle("bottles", "lemon", 370 - BW / 2, 1350 - BH, BW);
       const mint = NK.mint("stage");
-      const sparksB = NK.sparkles("sparks", [[300, 1170], [420, 1160], [290, 1310], [430, 1300]]);
-      const sparksEnd = NK.sparkles("sparks", [[160, 1180], [330, 1150], [700, 1150], [960, 1190]]);
+      const sparksB = NK.sparkles("sparks", [[325, 1100], [370, 1040], [270, 1300], [420, 1300]]);
+      const sparksEnd = NK.sparkles("sparks", [[40, 1250], [345, 1060], [700, 1010], [1000, 990]]);
       const rays = NK.rays("fx", pBeak[0], pBeak[1]);
       const beakBubbles = NK.bubbles("bubbles", pBeak[0], pBeak[1], 22, { spread: 360, rmin: 18, rmax: 46 });
       beakBubbles.forEach((b) => { b.rise = 200 + NK.rand() * 260; }); // stay below the caption
 
       // ---- initial states
       const cam = (cx, cy, s, sy = 1000) => ({ scale: s, x: 540 - s * cx, y: sy - s * cy });
-      gsap.set("#stage", { transformOrigin: "0px 0px", ...cam(430, 900, 1.18, 960) });
+      gsap.set("#stage", { transformOrigin: "0px 0px", ...cam(515, 900, 1.15, 960) });
       gsap.set("#sand", { yPercent: 100 });
       gsap.set("#weed", { x: 1150, y: 1236, opacity: 0 });
       gsap.set("#cactus", { scale: 0, transformOrigin: "50% 100%" });
@@ -298,9 +298,9 @@
       NK.pose(tl, gpa, "dry-mouth", 2.35);
       tl.to("#talk", { filter: "sepia(1) saturate(0.6)", duration: 0.1, ease: "none" }, 2.36);
       tl.to("#tcrack", { opacity: 1, duration: 0.05 }, 2.4);
-      tl.to("#talk", { y: 260, rotation: 10, scale: 0.7, opacity: 0, duration: 0.3, ease: "power2.in" }, 2.5);
+      tl.to("#talk", { y: 120, rotation: 8, scale: 0.8, opacity: 0, duration: 0.14, ease: "power2.in" }, 2.43); // gone before the push-in carries it under the caption
       // camera pushes in on his face so the dry tongue reads
-      tl.to("#stage", { ...cam(pBeak[0], pBeak[1], 2.1), duration: 0.35, ease: "power3.out" }, 2.45);
+      tl.to("#stage", { ...cam(pBeak[0], pBeak[1], 2.1), duration: 0.35, ease: "power3.out" }, 2.56);
       // the Sahara: sepia + rising sand, sand heaps on the tablecloth, cracked earth, dust from the beak, cactus by the gravy, tumbleweed
       tl.to(["#bg", "#floor", "#table", "#food", "#gravy", "#clock"], { filter: "sepia(0.85) saturate(0.85)", duration: 0.9, ease: "none" }, 2.5);
       tl.to("#sand", { yPercent: 35, duration: 1.4, ease: "power1.out" }, 2.5);

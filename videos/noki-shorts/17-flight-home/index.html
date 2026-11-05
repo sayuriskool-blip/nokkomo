@@ -128,6 +128,7 @@
             </svg>
           </div>
 
+          <div id="raysL" data-layout-allow-overflow></div>
           <div id="seatbacks">
             <svg class="abs" viewBox="0 0 1080 1920" style="left:0;top:0;width:1080px;height:1920px">
               <g stroke="#0d2b4f" stroke-width="9" stroke-linejoin="round">
@@ -260,7 +261,7 @@
       const mint = NK.mint("stage");
       const sparks = NK.sparkles("sparks", [[20, 990], [150, 975], [14, 1150], [160, 1140]]);
       const fizzBubbles = NK.bubbles("bubbles", BEAK[0], BEAK[1], 30, { spread: 480, rmin: 22, rmax: 66 });
-      const rays = NK.rays("fx", BEAK[0], 1150);
+      const rays = NK.rays("raysL", BEAK[0], 1150);
 
       // ---- air blast streaks from the vent down onto Noki
       const STREAK = (c) => `<svg viewBox="0 0 40 220" width="40" height="220"><path d="M20 8 Q34 60 20 110 Q6 160 20 212" fill="none" stroke="#0d2b4f" stroke-width="17" stroke-linecap="round"/><path d="M20 8 Q34 60 20 110 Q6 160 20 212" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/></svg>`;

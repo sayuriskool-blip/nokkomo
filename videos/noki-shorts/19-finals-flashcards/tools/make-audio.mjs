@@ -82,9 +82,9 @@ const SAND = 3.1;                                // sand rises 3.1 -> 4.45
 const PUFFS = [3.28, 3.62, 3.96, 4.3];           // dust puffs from the dry beak (both sides)
 const CACTUS = 3.45, CACTUS_X = 212;             // tiny cactus sprouts by the lamp base
 const CRACKS = [3.68, 3.8, 3.93];                // three cracks split the desk top
-const WEED0 = 3.86, WEED1 = 4.56, WX0 = 700, WX1 = -140, WB = 4; // tumbleweed rolls right -> left, 4 bounces
-const weedHits = [];
-for (let b = 0; b <= WB; b++) { const tt = WEED0 + 0.05 + (b * (WEED1 - WEED0 - 0.1)) / WB; weedHits.push([tt, lerp(WX0, WX1, (tt - WEED0) / (WEED1 - WEED0))]); }
+const WEED0 = 3.86, WEED1 = 4.56, WX0 = 680, WX1 = -140; // tumbleweed rolls right -> left across the desk top
+// it only bounces (rustles) once it is in the face shot (stage x < 560 is on screen during the push-in)
+const weedHits = [520, 370, 220, 70].map((x) => [WEED0 + ((WX0 - x) / (WX0 - WX1)) * (WEED1 - WEED0), x]);
 const BOT = 4.6, BLAND = 4.7, MPOP = 4.77, GULP = 5.03, WOW = 5.1, CLEAR = 5.1;
 const BW = 110, BH = BW * 1.752;
 const bottle = { x: TX - BW / 2, y: BY - BH + 2, w: BW };

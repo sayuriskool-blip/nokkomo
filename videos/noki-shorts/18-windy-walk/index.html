@@ -166,7 +166,8 @@
         .forEach(([x, c1, c2], i) => {
           const t = NK.el("div", "tree", "trees", { left: `${x}px`, top: `${1290 - 430}px` }, TREE(c1, c2));
           gsap.set(t, { transformOrigin: "50% 100%", rotation: -3 });
-          tl.fromTo(t, { rotation: -2 }, { rotation: -7, duration: 0.45 + (i % 3) * 0.08, yoyo: true, repeat: 17, ease: "sine.inOut", immediateRender: false }, (i % 4) * 0.07);
+          const sd = 0.45 + (i % 3) * 0.08, st0 = (i % 4) * 0.07;
+          tl.fromTo(t, { rotation: -2 }, { rotation: -7, duration: sd, yoyo: true, repeat: Math.floor((8.95 - st0) / sd) - 1, ease: "sine.inOut", immediateRender: false }, st0);
           trees.push(t);
         });
       // signpost to class (Noki walks right, toward it)
@@ -205,6 +206,17 @@
       // ================= the wind: autumn leaves and speed lines whipping right -> left
       const LEAFC = [["#f08a2c", "#b85d14"], ["#d9472b", "#8f2414"], ["#f4c430", "#a07c10"], ["#e86a2a", "#9c3e10"]];
       const LEAF = ([c, v]) => `<svg viewBox="0 0 64 44"><path d="M4 22 Q20 2 46 6 Q60 12 60 22 Q60 32 46 38 Q20 42 4 22 Z" fill="${c}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="M8 22 L54 22 M24 22 L34 12 M24 22 L34 32 M38 22 L46 14 M38 22 L46 30" stroke="${v}" stroke-width="3" stroke-linecap="round" fill="none"/></svg>`;
+      // linear pass that may have started before frame 0: GSAP shifts the whole timeline if anything sits at a
+      // negative time, so a pass already in flight at 0 starts at 0 from its interpolated mid-point instead
+      function lin(el, from, to, dur, t) {
+        let f = from, d = dur, at = t;
+        if (t < 0) {
+          const p = -t / dur;
+          f = Object.fromEntries(Object.entries(from).map(([k, v]) => [k, k in to ? v + (to[k] - v) * p : v]));
+          d = dur + t; at = 0;
+        }
+        tl.fromTo(el, f, { ...to, duration: d, ease: "none", immediateRender: false }, at);
+      }
       const gust = (t) => (t >= 1.95 && t < 2.8 ? 2.0 : t >= 2.8 && t < 5.05 ? 1.35 : 1);
       const skip = (t) => t > 5.0 && t < 6.35; // the fizz bubbles take over the wind for a moment
       function leafPasses(parent, n, yMin, yMax, sizeMin, sizeMax, tEnd = 9) {
@@ -216,8 +228,8 @@
           while (t < tEnd) {
             const dur = (0.95 + NK.rand() * 0.4) / gust(Math.max(0, t));
             const y0 = yMin + NK.rand() * (yMax - yMin), r0 = NK.rand() * 360, dy = (NK.rand() - 0.5) * 160;
-            if (!skip(t + dur * 0.5) && t + dur > 0.02) {
-              tl.fromTo(lf, { x: 1260, y: y0, rotation: r0, opacity: 1 }, { x: -260, y: y0 + dy, rotation: r0 - 720, duration: dur, ease: "none", immediateRender: false }, t);
+            if (!skip(t + dur * 0.5) && t + dur > 0.02 && t + dur < 9) {
+              lin(lf, { x: 1260, y: y0, rotation: r0, opacity: 1 }, { x: -260, y: y0 + dy, rotation: r0 - 720 }, dur, t);
               tl.set(lf, { opacity: 0 }, Math.min(8.99, t + dur));
             }
             t += dur * (1.05 + NK.rand() * 0.5);
@@ -234,7 +246,7 @@
           const lf = NK.el("div", "leaf", parent, { width: `${64 * s}px`, height: `${44 * s}px` }, LEAF(LEAFC[i % 4]));
           gsap.set(lf, { opacity: 0 });
           const t0 = t + (i % 8) * 0.03, y0 = yMin + NK.rand() * (yMax - yMin), r0 = NK.rand() * 360, x0 = 1200 + NK.rand() * 500;
-          tl.fromTo(lf, { x: x0, y: y0, rotation: r0, opacity: 1 }, { x: x0 - 1700, y: y0 + (NK.rand() - 0.5) * 120, rotation: r0 - 900, duration: dur, ease: "none", immediateRender: false }, Math.max(0, t0));
+          lin(lf, { x: x0, y: y0, rotation: r0, opacity: 1 }, { x: x0 - 1700, y: y0 + (NK.rand() - 0.5) * 120, rotation: r0 - 900 }, dur, t0);
           tl.set(lf, { opacity: 0 }, t0 + dur);
         }
       }
@@ -252,8 +264,8 @@
           let t = t0 + NK.rand() * 0.4;
           while (t < t1) {
             const dur = 0.42 / gust(t), y = yMin + NK.rand() * (yMax - yMin);
-            if (!skip(t)) {
-              tl.fromTo(st, { x: 1200, y, opacity: 0.9 }, { x: -400, duration: dur, ease: "none", immediateRender: false }, t);
+            if (!skip(t) && t + dur < 9) {
+              lin(st, { x: 1200, y, opacity: 0.9 }, { x: -400 }, dur, t);
               tl.set(st, { opacity: 0 }, t + dur);
             }
             t += dur + 0.15 + NK.rand() * 0.5;
@@ -410,8 +422,8 @@
       tl.to(bottle, { x: FX - BX, y: FY - BB - 60, rotation: -12, duration: 0.3, ease: "power2.out" }, 5.12);
       tl.to(bottle, { y: FY - BB, rotation: 0, duration: 0.35, ease: "sine.inOut" }, 5.42);
       tl.to(bottle, { y: FY - BB - 26, rotation: 4, duration: 0.45, yoyo: true, repeat: 6, ease: "sine.inOut" }, 5.77);
-      for (let i = 0; i < 16; i++) {
-        const r = 8 + (i % 3) * 4, t = 5.5 + i * 0.22;
+      for (let i = 0; i < 15; i++) {
+        const r = 8 + (i % 3) * 4, t = 5.5 + i * 0.2;
         const b = NK.el("div", "bubble", "trail", { left: `${FX - r + ((i * 37) % 50) - 25}px`, top: `${FY - r + 6}px`, width: `${r * 2}px`, height: `${r * 2}px`, borderWidth: "4px" });
         gsap.set(b, { opacity: 0 });
         tl.fromTo(b, { opacity: 1, scale: 0.3, x: 0, y: 0 }, { scale: 1, x: -40, y: 70, duration: 0.6, ease: "power1.out", immediateRender: false }, t);
