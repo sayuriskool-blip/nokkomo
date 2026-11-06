@@ -2,7 +2,7 @@
   "id": "2026-11-05-leaf-pile",
   "created": "2026-11-05T10:19:40",
   "mode": "approval",
-  "status": "awaiting-approval",
+  "status": "checked",
   "title": "Leaf pile",
   "idea": {
     "title": "Leaf pile",
@@ -275,7 +275,12 @@
     {
       "at": "2026-11-05T10:45:13",
       "msg": "status -> awaiting-approval: sent to Sayuri for review"
+    },
+    {
+      "at": "2026-11-06T05:22:44",
+      "msg": "status -> checked: Sayuri said to post (11-06) with hashtags + @nokkomomints collaborator; ready to post from phone: this cloud session has no Claude in Chrome, and Buffer can't add collaborators"
     }
   ],
-  "updated": "2026-11-05T10:45:13"
+  "updated": "2026-11-06T05:22:44",
+  "post_caption": "#nokkomo #nokkomomints #mouthwateringmints #noki #asmr #satisfying #oddlysatisfying #fallvibes #autumnleaves #leafpile #grandma #sugarfree"
 }
