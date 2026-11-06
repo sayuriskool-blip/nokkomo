@@ -183,7 +183,7 @@ Both API routes (Facebook login and Instagram login) need a Meta developer accou
 1. Save the video to your phone from the conversation (or from `Noki videos/Not posted yet/`).
 2. Instagram app, signed in as **smokingpenguin23** → **+** → **Reel** → pick the video → **Next**.
 3. **Tag people → Invite collaborator → nokkomomints**.
-4. No caption (unless `config.json` sets one) → **Share**.
+4. Paste the hashtag caption Claude gives you (the run's `post_caption`) → **Share**.
 5. Send Claude the Reel's link so the run and `ideas/history.md` get marked "posted".
 
 Once developer registration works (the SMS code often arrives a day later, or after you add and verify the phone in Facebook's Accounts Center), pick up again at step 3 above.

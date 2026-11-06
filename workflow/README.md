@@ -19,7 +19,7 @@ Open Claude Code in the `Nokkomo` folder (desktop app: pick the folder; or `clau
 From your phone: start the session on a PC with Remote Control on (Claude app → the session), then talk to it the same way. The PC has to be awake (AwayMode's "leave" keeps it awake with one screen to cut heat).
 
 ## What's where
-- `workflow/config.json`: the current settings (account, collaborator, no caption, posting mode, engine, Kling cap, delivery folders). Change settings here.
+- `workflow/config.json`: the current settings (account, collaborator, hashtag captions, posting mode, engine, Kling cap, delivery folders). Change settings here.
 - `docs/decisions.md`: every decision Sayuri made, with its date and why. Add an entry whenever a rule changes.
 - `workflow/runs/<date>-<title>/run.json`: one folder per video: idea, status, project, render, brand check, revisions, delivery, Instagram result, log.
 - `workflow/ideas/history.md`: everything already made (so ideas don't repeat), with Sayuri's verdict and Instagram results.

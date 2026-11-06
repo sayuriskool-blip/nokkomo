@@ -13,7 +13,7 @@ Input: how many videos (default 1) and an optional theme/topic. Read `workflow/c
 2. **Runs** — one run per idea: `"$WF_PY" workflow/scripts/run.py new --mode auto --title … --idea …` (after `source workflow/scripts/env.sh`).
 3. **Make** — `noki-make` for each (parallel subagents when N > 1, one project folder each). Auto mode is HyperFrames-only: no AI clips (their character fidelity can't be checked automatically).
 4. **Check** — `noki-check` for each render: the automatic checker AND your own look at real frames. Failures → status `held` with reasons; do not post them.
-5. **Publish** — `noki-publish` for each run that passed: storyboard doc → OneDrive → Google Drive (skipped while Chrome can't reach it) → Instagram on instagram.com (smokingpenguin23, collaborator nokkomomints, no caption unless config has one), right away, or at the times Sayuri gave as one-time scheduled tasks.
+5. **Publish** — `noki-publish` for each run that passed: storyboard doc → OneDrive → Google Drive (skipped while Chrome can't reach it) → Instagram on instagram.com (smokingpenguin23, collaborator nokkomomints, a hashtag caption that fits the video), right away, or at the times Sayuri gave as one-time scheduled tasks.
 6. **Report** — a short table: title · status (posted / scheduled / held / failed) · Instagram link · Drive folder (or "skipped"); plus why anything was held. Send every finished video of the batch in one SendUserFile call (`display: "attach"`) so Sayuri can download them all from the conversation.
 7. **Wrap up the batch** — `noki-publish`'s GitHub step (commit, push, release `batch-<MM-DD>`) and its Lessons step (builders' reports and check results into the subtype recipe or `BRIEF.md`).
 

@@ -7,6 +7,10 @@ Why the Noki workflow works the way it does: every decision Sayuri made, with it
 ## Open questions
 - **Deadline:** earlier internship instructions asked for 3 videos a week, due Thursday 7 p.m. Not confirmed as current; ask Sayuri before building anything deadline-based.
 
+## 2026-11-05: every post gets hashtags
+- Sayuri asked for hashtags on the 11-05 posts, then made it the default: each Reel's caption is 10–15 hashtags that fit that video, starting with `#nokkomo #nokkomomints #mouthwateringmints #noki`. This replaces "no caption by default" (2026-10-24).
+- `config.json` → `instagram.hashtags` / `hashtags_always`; `noki-publish` writes the tags to run.json `post_caption` before posting, with no health claims and nothing about smoking or THC.
+
 ## 2026-11-02: docs describe the current state only
 - `CLAUDE.md` keeps hard rules and pointers; the dated history moved here.
 - `config.json` → `posting` is `"web"` (Claude posts on instagram.com) instead of the stale `"manual"`; `cadence` explains on-demand runs vs one-time timed posts.
