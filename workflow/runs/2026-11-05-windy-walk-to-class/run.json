@@ -2,7 +2,7 @@
   "id": "2026-11-05-windy-walk-to-class",
   "created": "2026-11-05T10:19:39",
   "mode": "approval",
-  "status": "checked",
+  "status": "posted",
   "title": "Windy walk to class",
   "idea": {
     "title": "Windy walk to class",
@@ -252,7 +252,11 @@
   "delivered": {
     "folder_name": "11-05 windy walk to class video"
   },
-  "post": null,
+  "post": {
+    "manual": true,
+    "permalink": "https://www.instagram.com/smokingpenguin23/reel/DfY6mxZgb9e/",
+    "collaborator": "nokkomomints"
+  },
   "log": [
     {
       "at": "2026-11-05T10:19:39",
@@ -281,8 +285,12 @@
     {
       "at": "2026-11-06T05:22:44",
       "msg": "status -> checked: Sayuri said to post (11-06) with hashtags + @nokkomomints collaborator; ready to post from phone: this cloud session has no Claude in Chrome, and Buffer can't add collaborators"
+    },
+    {
+      "at": "2026-11-05T22:03:34",
+      "msg": "status -> posted: posted on Instagram: https://www.instagram.com/smokingpenguin23/reel/DfY6mxZgb9e/ (hashtag caption, collaborator nokkomomints invited)"
     }
   ],
-  "updated": "2026-11-06T05:22:44",
+  "updated": "2026-11-05T22:03:34",
   "post_caption": "#nokkomo #nokkomomints #mouthwateringmints #noki #penguin #walkingtoclass #windyday #collegelife #fallsemester #sugarfree #fizzymints"
 }

@@ -2,7 +2,7 @@
   "id": "2026-11-05-leaf-pile",
   "created": "2026-11-05T10:19:40",
   "mode": "approval",
-  "status": "checked",
+  "status": "posted",
   "title": "Leaf pile",
   "idea": {
     "title": "Leaf pile",
@@ -254,7 +254,11 @@
   "delivered": {
     "folder_name": "11-05 leaf pile video"
   },
-  "post": null,
+  "post": {
+    "manual": true,
+    "permalink": "https://www.instagram.com/smokingpenguin23/reel/DfY6m5CgZ8C/",
+    "collaborator": "nokkomomints"
+  },
   "log": [
     {
       "at": "2026-11-05T10:19:40",
@@ -279,8 +283,12 @@
     {
       "at": "2026-11-06T05:22:44",
       "msg": "status -> checked: Sayuri said to post (11-06) with hashtags + @nokkomomints collaborator; ready to post from phone: this cloud session has no Claude in Chrome, and Buffer can't add collaborators"
+    },
+    {
+      "at": "2026-11-05T22:03:40",
+      "msg": "status -> posted: posted on Instagram: https://www.instagram.com/smokingpenguin23/reel/DfY6m5CgZ8C/ (hashtag caption, collaborator nokkomomints invited)"
     }
   ],
-  "updated": "2026-11-06T05:22:44",
+  "updated": "2026-11-05T22:03:40",
   "post_caption": "#nokkomo #nokkomomints #mouthwateringmints #noki #asmr #satisfying #oddlysatisfying #fallvibes #autumnleaves #leafpile #grandma #sugarfree"
 }

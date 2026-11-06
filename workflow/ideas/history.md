@@ -23,9 +23,9 @@ New ideas must be a different everyday moment from everything below. Append ever
 | 2026-11-05 | Dorm heater | my dorm heater on the first cold night: | radiator bangs on, the dorm bakes into a desert | Watermelon | Noki | videos/noki-shorts/15-dorm-heater | made, awaiting Sayuri's review | | |
 | 2026-11-05 | Grandpa's Thanksgiving speech | grandpa's thanksgiving speech, minute 40: | endless speech at the Thanksgiving table; Grandpa's own mouth dries out | Lemon | Grandpa, Grandma, Noki | videos/noki-shorts/16-grandpas-thanksgiving-speech | made, awaiting Sayuri's review | | |
 | 2026-11-05 | Flight home | 2 hours into the flight home for break: | dry cabin air on the flight home; Grandpa asleep next to him | Passion Fruit | Noki, Grandpa | videos/noki-shorts/17-flight-home | made, awaiting Sayuri's review | | |
-| 2026-11-05 | Windy walk to class | a penguin walking to class in 30° wind: | a penguin doesn't mind the cold, but the dry wind gets him | Strawberry | Noki | videos/noki-shorts/18-windy-walk | made, awaiting Sayuri's review | | |
-| 2026-11-05 | Finals flashcards | flipping through 200 flashcards the night before the final: | ASMR: flashcards flip and slap into a perfect stack, speeding up | Passion Fruit | Noki | videos/noki-shorts/19-finals-flashcards | made (ASMR), awaiting Sayuri's review | | |
-| 2026-11-05 | Leaf pile | raking the crunchiest leaf pile of the fall: | ASMR: rake crunches build a perfect leaf dome; Noki cannonballs in | Watermelon | Grandma, Noki | videos/noki-shorts/20-leaf-pile | made (ASMR), awaiting Sayuri's review | | |
+| 2026-11-05 | Windy walk to class | a penguin walking to class in 30° wind: | a penguin doesn't mind the cold, but the dry wind gets him | Strawberry | Noki | videos/noki-shorts/18-windy-walk | posted https://www.instagram.com/smokingpenguin23/reel/DfY6mxZgb9e/ (hashtags) | | |
+| 2026-11-05 | Finals flashcards | flipping through 200 flashcards the night before the final: | ASMR: flashcards flip and slap into a perfect stack, speeding up | Passion Fruit | Noki | videos/noki-shorts/19-finals-flashcards | posted https://www.instagram.com/smokingpenguin23/reel/DfY6lRdgdTI/ (ASMR, hashtags) | | |
+| 2026-11-05 | Leaf pile | raking the crunchiest leaf pile of the fall: | ASMR: rake crunches build a perfect leaf dome; Noki cannonballs in | Watermelon | Grandma, Noki | videos/noki-shorts/20-leaf-pile | posted https://www.instagram.com/smokingpenguin23/reel/DfY6m5CgZ8C/ (ASMR, hashtags) | | |
 
 ## Ideas pitched but not made yet
 (none)
