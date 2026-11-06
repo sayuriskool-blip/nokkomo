@@ -2,7 +2,7 @@
   "id": "2026-10-26-grandma-s-mint-jar",
   "created": "2026-10-26T03:35:11",
   "mode": "auto",
-  "status": "checked",
+  "status": "posted",
   "title": "Grandma's mint jar",
   "idea": {
     "title": "Grandma's mint jar",
@@ -252,7 +252,12 @@
     "onedrive": "C:/Users/PC/OneDrive/Nokkomo/brand/noki-kit/Sayuri_s work (drop your ideas and videos here)/10-26 grandmas mint jar video",
     "drive_folder_id": "12KBxysoK8uJKJ4jX0FAotmxVXKulx1Gq"
   },
-  "post": null,
+  "post": {
+    "manual": true,
+    "permalink": "https://www.instagram.com/smokingpenguin23/reel/DfY4QfVAbEK/",
+    "caption": "hashtags",
+    "collaborator": "nokkomomints"
+  },
   "log": [
     {
       "at": "2026-10-26T03:35:11",
@@ -277,7 +282,11 @@
     {
       "at": "2026-10-26T04:18:31",
       "msg": "not posted: ready to post from phone (posting is manual)"
+    },
+    {
+      "at": "2026-11-05T21:42:37",
+      "msg": "status -> posted: posted on Instagram: https://www.instagram.com/smokingpenguin23/reel/DfY4QfVAbEK/ (with hashtags, collaborator nokkomomints invited)"
     }
   ],
-  "updated": "2026-10-26T04:18:31"
+  "updated": "2026-11-05T21:42:37"
 }

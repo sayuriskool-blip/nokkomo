@@ -2,7 +2,7 @@
   "id": "2026-10-25-flavor-face-off",
   "created": "2026-10-25T14:43:16",
   "mode": "approval",
-  "status": "checked",
+  "status": "posted",
   "title": "Flavor face-off",
   "idea": {
     "title": "Flavor face-off",
@@ -152,7 +152,12 @@
   "delivered": {
     "folder_name": "10-25 flavor face-off video"
   },
-  "post": null,
+  "post": {
+    "manual": true,
+    "permalink": "https://www.instagram.com/smokingpenguin23/reel/DfY4TX_gpHw/",
+    "caption": "hashtags",
+    "collaborator": "nokkomomints"
+  },
   "log": [
     {
       "at": "2026-10-25T14:43:16",
@@ -185,7 +190,11 @@
     {
       "at": "2026-10-25T14:49:11",
       "msg": "status -> checked: brand check passed (auto + visual)"
+    },
+    {
+      "at": "2026-11-05T21:44:10",
+      "msg": "status -> posted: posted on Instagram: https://www.instagram.com/smokingpenguin23/reel/DfY4TX_gpHw/ (with hashtags, collaborator nokkomomints invited)"
     }
   ],
-  "updated": "2026-10-25T14:49:11"
+  "updated": "2026-11-05T21:44:10"
 }
