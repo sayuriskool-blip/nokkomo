@@ -109,7 +109,7 @@ Report: render path, beat by beat, brand check result, how you verified sync, ju
 - **Measuring tips:** keep a short, quiet hit at least 0.06 s clear of loud neighbours (or turn it up), or the energy test reads it as weak even when it's on time. WAVs pulled from an MP4 with ffmpeg carry a LIST chunk (`-map_metadata -1 -fflags +bitexact`, or parse the chunks); the workflow venv has no numpy, so measure with a small Node script.
 - **Not verifiable by Claude:** how it actually sounds. Levels are measured, not heard, so tell Sayuri to listen with headphones.
 
-Then the normal publish steps (`noki-publish`): storyboard doc, OneDrive + Not posted yet, Drive (skipped while Chrome can't reach it), posting on instagram.com, all videos in one SendUserFile call, GitHub commit and release, and last, the batch's lessons added to this file (the right section + a Change log line + "Last updated" in `README.md`).
+Then the normal publish steps (`noki-publish`): storyboard doc, OneDrive + Not posted yet, Google Drive (every finished video; posted ones then leave OneDrive), posting on instagram.com, all videos in one SendUserFile call, GitHub commit and release, and last, the batch's lessons added to this file (the right section + a Change log line + "Last updated" in `README.md`).
 
 ## Change log
 - 2026-10-26: first ASMR batch (Mint dominoes, First snow, Grandma's mint jar): `asmr.mjs` sound kit, timing.js sync pattern, `--no-end-tag` checker option, side poses for Grandma and Grandpa.
