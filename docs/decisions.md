@@ -9,6 +9,11 @@ Why the Noki workflow works the way it does: every decision Sayuri made, with it
 - **Collaborator after posting:** guides disagree on whether Instagram lets you invite a collaborator to a Reel that's already live. Sayuri can test it from her phone on the first scheduled one.
 - **Deadline:** Nokkomo's goal is now one Reel per day (2026-11-09). Earlier internship instructions asked for 3 videos a week, due Thursday 7 p.m.; confirm with Sayuri before building anything deadline-based.
 
+## 2026-11-09: ASMR openings run longer; review of the completion-hook batch
+- **Sayuri's review:** she particularly likes Packing for break, Bubble wrap and Pie lattice "for how they are satisfying and make the viewer want to watch longer to see the completion". Keep all six as they are.
+- **Decision:** future ASMR videos make the opening satisfying sequence a bit longer (about 0–3.3 s instead of 0–2.2 s), with a tighter dry-mouth beat, so the 9 s beat sheet still holds. Recorded in `subtypes/asmr.md` ("Longer opening") and the ASMR line of `BRIEF.md`'s beat sheet.
+- That conversation only generated videos; posting is handled in a separate conversation.
+
 ## 2026-11-09: daily posting through Make + a Cloudinary queue
 - **Decision (Sayuri):** automate one Reel a day for free, without browser control (each browser post cost about 90k Claude tokens) and without the collaborator (scheduled posts can't have one). She created free Make and Cloudinary accounts and connected Instagram; Claude built the rest.
 - **How:** `workflow/scripts/queue_cloudinary.py upload <run>` uploads an approved video with its caption and the next free date; Make's "Publish Daily Instagram Reels" reads the public `noki/queue.json` at 18:30 Pacific and posts the entry dated today. Details: `workflow/SETUP-make.md`. `config.json` → `schedule.method` is `"make"`; Instagram's own scheduler stays as the fallback.
