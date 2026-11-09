@@ -6,8 +6,13 @@ Why the Noki workflow works the way it does: every decision Sayuri made, with it
 
 ## Open questions
 - **Daily posting time:** not decided yet (`config.json` → `schedule.daily_time` is null); `noki-publish` asks Sayuri before the first scheduled batch.
-- **Which scheduler:** Sayuri to pick a free third-party scheduler that tags collaborators (candidates below, 2026-11-09 research) and connect smokingpenguin23 to it herself. Until then, `schedule.method` is `"task"`.
+- **Collaborator after posting:** guides disagree on whether Instagram lets you invite a collaborator to a Reel that's already live. Sayuri can test it from her phone on the first scheduled one.
 - **Deadline:** Nokkomo's goal is now one Reel per day (2026-11-09). Earlier internship instructions asked for 3 videos a week, due Thursday 7 p.m.; confirm with Sayuri before building anything deadline-based.
+
+## 2026-11-09 (later): free, unlimited scheduling on Instagram itself; collaborator set aside
+- **Decision (Sayuri):** stop trying to automate the collaborator for now; what matters is free scheduling with no cap on videos.
+- **Instagram's own scheduler** is free and has no limit that matters (up to 75 days ahead, 25 posts a day, posts even when the PC is off), and Claude can use it on instagram.com ("Schedule content" on the New reel screen). `schedule.method` is `"instagram"`. Scheduled posts can't have a collaborator, so the caption starts with an `@nokkomomints` mention (the brand kit asks to tag @nokkomomints) followed by the hashtags. Live shares still invite the collaborator, and `method: "task"` remains for when Sayuri wants a scheduled post with the collab.
+- **GitHub, rejected:** free Reels uploaders built on `instagrapi` (e.g. `itsrafiul/auto-reels-uploader`) use Instagram's private, unofficial API with the account's password, which risks a ban of the brand account and would need a stored password. Postiz needs our own Meta developer app (entry below). Third-party free plans all cap posts (10–20 a month or 10 queued).
 
 ## 2026-11-09: scheduling collab Reels: Instagram can't, free third-party tools can
 - **Instagram's own scheduler is out:** the app, instagram.com's "Schedule content" toggle and Meta Business Suite can't schedule collab posts (the schedule option disappears once a collaborator is added), so the "try Instagram's toggle first" plan from the entry below is dropped. `schedule.method` is `"task"` (one-time Claude scheduled tasks, which need the desktop app open).

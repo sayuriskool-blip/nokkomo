@@ -5,7 +5,7 @@
     "account": "smokingpenguin23",
     "_account_note": "Nokkomo marketing Instagram account that Sayuri owns.",
     "collaborators": ["nokkomomints"],
-    "_collaborators_note": "nokkomomints is ALWAYS tagged as collaborator on every post.",
+    "_collaborators_note": "Invited as collaborator whenever a Reel is shared live. Scheduled Reels (the default, one a day) can't carry a collaborator on Instagram, so their caption starts with an @nokkomomints mention instead (Sayuri, 2026-11-09: collaborator automation set aside).",
     "caption": "",
     "_caption_note": "Fixed caption text put before the hashtags on every post. Empty = the caption is the hashtags alone.",
     "hashtags": true,
@@ -30,8 +30,8 @@
     "_posts_per_day_note": "Nokkomo's goal (2026-11-09): one Reel every day. A batch is spread one per day, never posted all at once, unless Sayuri says 'post now' or gives her own times. A full week needs 7 videos.",
     "daily_time": null,
     "_daily_time_note": "Local time of day for the daily post, e.g. \"18:30\". null = not decided yet: ask Sayuri before scheduling, then save her answer here (and a dated line in docs/decisions.md).",
-    "method": "task",
-    "_method_note": "task = one one-time Claude scheduled task per video that posts on instagram.com at its time (fires only while the Claude desktop app is open). Instagram's own scheduler (app, web 'Schedule content', Meta Business Suite) can't schedule collab posts: the option disappears once a collaborator is added (research 2026-11-09). A free third-party scheduler that tags collaborators (candidates in docs/decisions.md, 2026-11-09) would post with the PC off; switch method once Sayuri picks and connects one."
+    "method": "instagram",
+    "_method_note": "instagram = Instagram's own free scheduler: the 'Schedule content' toggle on instagram.com's New reel screen (up to 75 days ahead, 25 a day, no monthly cap, posts even when the PC is off). It can't add a collaborator, so the caption mentions @nokkomomints instead. task = one one-time Claude scheduled task per video that shares it live on instagram.com WITH the collaborator (fires only while the Claude desktop app is open); use it only when Sayuri wants the collaborator on a post."
   },
 
   "ideas_per_round": 5,
