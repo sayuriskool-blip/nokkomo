@@ -30,8 +30,8 @@
     "_posts_per_day_note": "Nokkomo's goal (2026-11-09): one Reel every day. A batch is spread one per day, never posted all at once, unless Sayuri says 'post now' or gives her own times. A full week needs 7 videos.",
     "daily_time": null,
     "_daily_time_note": "Local time of day for the daily post, e.g. \"18:30\". null = not decided yet: ask Sayuri before scheduling, then save her answer here (and a dated line in docs/decisions.md).",
-    "method": "instagram",
-    "_method_note": "instagram = the 'Schedule content' toggle on instagram.com's New reel screen (seen 2026-11-05; posts even when the PC is off). Not yet confirmed that a scheduled reel keeps the @nokkomomints collaborator invite: check on the first one, and switch to 'task' if it doesn't. task = one one-time Claude scheduled task per video (fires only while the Claude desktop app is open)."
+    "method": "task",
+    "_method_note": "task = one one-time Claude scheduled task per video that posts on instagram.com at its time (fires only while the Claude desktop app is open). Instagram's own scheduler (app, web 'Schedule content', Meta Business Suite) can't schedule collab posts: the option disappears once a collaborator is added (research 2026-11-09). A free third-party scheduler that tags collaborators (candidates in docs/decisions.md, 2026-11-09) would post with the PC off; switch method once Sayuri picks and connects one."
   },
 
   "ideas_per_round": 5,
