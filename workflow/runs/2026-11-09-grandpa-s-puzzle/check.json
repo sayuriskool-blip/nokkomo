@@ -1,0 +1,130 @@
+{
+  "pass": true,
+  "errors": [],
+  "warnings": [],
+  "facts": {
+    "checker_version": "1.1.0",
+    "checked_at": "2026-11-09T07:06:16-08:00",
+    "project": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\25-grandpas-puzzle",
+    "video_path": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\25-grandpas-puzzle\\renders\\25-grandpas-puzzle.mp4",
+    "video": {
+      "path": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\25-grandpas-puzzle\\renders\\25-grandpas-puzzle.mp4",
+      "size_bytes": 9283638,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60.0,
+      "duration": 9.0,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "audio_streams": 1,
+      "audio_codec": "aac",
+      "audio_max_volume_db": -1.6,
+      "loop_ssim": 0.9941
+    },
+    "composition_facts": {
+      "files": [
+        "index.html"
+      ],
+      "composition": {
+        "id": "main",
+        "width": 1080.0,
+        "height": 1920.0,
+        "duration": 9.0
+      },
+      "captions": [
+        {
+          "id": "cap1",
+          "start": 0.0,
+          "duration": 5.1,
+          "top": 320.0,
+          "text": "grandpa and me finishing the 1000-piece puzzle:",
+          "file": "index.html"
+        },
+        {
+          "id": "cap2",
+          "start": 5.1,
+          "duration": 2.2,
+          "top": 320.0,
+          "text": "mouth: watered 💧",
+          "file": "index.html"
+        },
+        {
+          "id": "cap3",
+          "start": 7.3,
+          "duration": 1.7,
+          "top": 320.0,
+          "text": "the last piece.",
+          "file": "index.html"
+        },
+        {
+          "id": "cap1b",
+          "start": 8.6,
+          "duration": 0.4,
+          "top": 320.0,
+          "text": "grandpa and me finishing the 1000-piece puzzle:",
+          "file": "index.html"
+        }
+      ],
+      "poses": [
+        "grandpa-dry-mouth",
+        "grandpa-front",
+        "grandpa-laugh",
+        "noki-front",
+        "noki-laugh"
+      ],
+      "characters": [
+        "grandpa",
+        "noki"
+      ],
+      "bottle_flavors": [
+        "lemon"
+      ],
+      "end_tag": true,
+      "text_items": 11,
+      "visible_text": [
+        "@nokkomomints · nokkomomints.com",
+        "grandpa and me finishing the 1000-piece puzzle:",
+        "mouth: watered 💧",
+        "the last piece."
+      ],
+      "sleep_wording": false,
+      "handle_on_screen": true
+    },
+    "hyperframes": {
+      "ran": true,
+      "exit_code": 0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 5,
+      "sections": {
+        "lint": {
+          "errors": 0,
+          "warnings": 3
+        },
+        "runtime": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "layout": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "motion": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "contrast": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "craft": {
+          "errors": 0,
+          "warnings": 2
+        }
+      },
+      "version": "0.8.185",
+      "report": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\25-grandpas-puzzle\\.hyperframes\\artifacts\\checks\\1d61e952-9140-405e-aeb5-6a9569b0a7b7.json",
+      "error_findings": []
+    }
+  }
+}

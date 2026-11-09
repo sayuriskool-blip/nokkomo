@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Noki essay at 3am</title>
+    <link rel="stylesheet" href="assets/lib/noki.css" />
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/lib/noki.js"></script>
+    <!-- keyboard, every key press, word counter, camera and every desert/fizz time, generated with the soundtrack by tools/make-audio.mjs -->
+    <script src="assets/timing.js"></script>
+    <style>
+      @font-face { font-family: "Fredoka"; src: url("assets/fonts/fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+      html, body { background: #142347; }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .abs { position: absolute; }
+      /* laptop (drawn in code) */
+      #lid { position: absolute; left: 220px; top: 1008px; width: 410px; height: 288px; background: #2f3440; border: 7px solid #111; border-radius: 18px 18px 6px 6px; }
+      #scr { position: absolute; left: 236px; top: 1024px; width: 378px; height: 256px; background: #eef3fb; border: 3px solid #111; border-radius: 6px; overflow: hidden; }
+      #tbar { position: absolute; left: 236px; top: 1024px; width: 378px; height: 24px; background: #c9d3e3; border: 3px solid #111; border-bottom-width: 2px; border-radius: 6px 6px 0 0;
+        font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 13px; color: #3b4660; line-height: 19px; padding: 0 10px 0 50px; }
+      #tbar .r { position: absolute; right: 10px; top: 0; }
+      #tbar i { position: absolute; top: 6px; width: 8px; height: 8px; border-radius: 50%; }
+      .ln { position: absolute; left: 256px; height: 8px; width: 330px; border-radius: 4px; background: #9aa6b8; transform-origin: 0 50%; }
+      #caret { position: absolute; left: 0; top: 0; width: 3px; height: 15px; background: #2b6cff; border-radius: 2px; }
+      .dbox { position: absolute; top: 1196px; width: 18px; height: 30px; overflow: hidden; }
+      .dstrip { position: absolute; left: 0; top: 0; width: 18px; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 28px; line-height: 30px; color: #1d2b4a; text-align: center; }
+      #wtxt { position: absolute; left: 334px; top: 1196px; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 28px; line-height: 30px; color: #1d2b4a; white-space: nowrap; }
+      #wtxt span { color: #6a7690; }
+      #bar { position: absolute; left: 256px; top: 1234px; width: 338px; height: 24px; background: #dfe6f0; border: 3px solid #111; border-radius: 12px; overflow: hidden; }
+      #fill { position: absolute; left: 0; top: 0; width: 332px; height: 18px; transform-origin: 0 50%;
+        background: linear-gradient(180deg, #ff7d9e 0%, #ff4f7b 55%, #e8335f 100%); border-right: 7px solid #3fbf5f; }
+      #shine { position: absolute; left: 0; top: -4px; width: 34px; height: 30px; background: rgba(255, 255, 255, 0.85); transform: skewX(-20deg); }
+      #toast { position: absolute; left: 288px; top: 1086px; width: 274px; height: 52px; background: #22b06b; border: 4px solid #111; border-radius: 26px;
+        font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 28px; line-height: 44px; color: #fff; text-align: center; }
+      #deck { position: absolute; left: 200px; top: 1290px; width: 450px; height: 132px; background: #4b5262; border: 7px solid #111; border-radius: 6px 6px 22px 22px; }
+      .well { position: absolute; background: #1a1d23; border-radius: 6px; }
+      .cap-k { position: absolute; left: 0; top: 0; width: 100%; height: 20px; background: #6a7385; border-radius: 6px;
+        font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 12px; line-height: 19px; color: #e6ebf5; text-align: center; }
+      #glow { left: 25px; top: 760px; width: 800px; height: 700px; border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(170, 205, 255, 0.42), rgba(140, 180, 255, 0.14) 60%, rgba(140, 180, 255, 0) 100%); }
+      /* desert */
+      .puff { position: absolute; left: 0; top: 0; width: 120px; height: 86px; }
+      #weed { left: 0; top: 0; width: 80px; height: 80px; }
+      #sand { position: absolute; left: -120px; top: 1392px; width: 1320px; height: 800px;
+        background: linear-gradient(180deg, rgba(232, 196, 128, 0) 0%, rgba(232, 196, 128, 0.9) 9%, #d9a95e 40%, #c8924a 100%); }
+      #dsky { background: linear-gradient(180deg, #b9481f 0%, #c9622a 30%, #e39a4f 52%, #f0c070 72%, #e8b462 100%); opacity: 0; }
+      #flash { background: #fff6dc; opacity: 0; }
+      #fx .mint { border: 3px solid #1b1b1b; }
+      .pring { position: absolute; border-radius: 50%; border: 5px solid rgba(255, 255, 255, 0.95); }
+      .tb { position: absolute; border-radius: 50%; border: 4px solid #ff6f91;
+        background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.9) 0 14%, rgba(255,111,145,0.25) 15% 100%); }
+      .tb.gr { border-color: #4fd17a; background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.9) 0 14%, rgba(79,209,122,0.3) 15% 100%); }
+      .pb { position: absolute; border-radius: 50%; border: 5px solid #ff6f91;
+        background: radial-gradient(circle at 32% 30%, #ffffff 0 15%, rgba(255, 111, 145, 0.45) 17% 70%, rgba(255, 200, 215, 0.7) 100%);
+        box-shadow: 0 0 16px rgba(255, 111, 145, 0.55); }
+      .pb.gr { border-color: #4fd17a;
+        background: radial-gradient(circle at 32% 30%, #ffffff 0 15%, rgba(79, 209, 122, 0.5) 17% 70%, rgba(200, 245, 210, 0.7) 100%);
+        box-shadow: 0 0 16px rgba(79, 209, 122, 0.55); }
+      #fizzword { left: 70px; top: 700px; }
+      #cap1, #cap1b { font-size: 86px; }
+      #cap3 { font-size: 100px; }
+      .cap.dark .yl { color: #ffd23f; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+      <div id="scene" class="clip layer" data-start="0" data-duration="9" data-track-index="0">
+        <div id="shaker" class="layer">
+          <div id="stage" class="layer" data-layout-allow-overflow>
+            <!-- dorm room at 3am: dark wall with faint bubbles, a moonlit window, a clock at 3:00 (drawn in code) -->
+            <svg id="bg" class="full" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+              <defs>
+                <linearGradient id="wallg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16264c"/><stop offset="1" stop-color="#2a4272"/></linearGradient>
+                <radialGradient id="lampglow" cx="190" cy="980" r="560" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#ffd98c" stop-opacity="0.5"/><stop offset="0.55" stop-color="#ffc874" stop-opacity="0.15"/><stop offset="1" stop-color="#ffc874" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect x="-200" y="-200" width="1480" height="1500" fill="url(#wallg)"/>
+              <g id="walldots" fill="#ffffff" opacity="0.06"></g>
+              <rect x="-200" y="-200" width="1480" height="1500" fill="url(#lampglow)"/>
+              <g transform="translate(712 590)">
+                <rect x="0" y="0" width="250" height="290" rx="12" fill="#3a2f63" stroke="#111" stroke-width="9"/>
+                <rect x="16" y="16" width="218" height="258" rx="6" fill="#0f1a38" stroke="#111" stroke-width="5"/>
+                <circle cx="176" cy="212" r="30" fill="#fff0bd" stroke="#111" stroke-width="5"/>
+                <circle cx="189" cy="205" r="26" fill="#0f1a38"/>
+                <g fill="#fff6d8"><circle cx="60" cy="60" r="4"/><circle cx="96" cy="130" r="3"/><circle cx="196" cy="200" r="4"/><circle cx="54" cy="214" r="3"/></g>
+                <path d="M125 16 V274 M16 145 H234" stroke="#111" stroke-width="14"/>
+                <path d="M125 16 V274 M16 145 H234" stroke="#3a2f63" stroke-width="7"/>
+              </g>
+              <g transform="translate(430 776)">
+                <circle r="56" fill="#fff6e0" stroke="#111" stroke-width="8"/>
+                <g stroke="#111" stroke-width="5" stroke-linecap="round"><path d="M0 -44 V-36 M44 0 H36 M0 44 V36 M-44 0 H-36"/></g>
+                <path d="M0 0 V-38" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+                <path d="M0 0 H26" stroke="#111" stroke-width="8" stroke-linecap="round"/>
+                <circle r="6" fill="#e8335f" stroke="#111" stroke-width="3"/>
+              </g>
+            </svg>
+            <div id="glow" class="abs"></div>
+            <!-- the room turns into a hot desert sky while his mouth dries out -->
+            <div id="dsky" class="full"></div>
+            <div id="raysL" class="full" data-layout-allow-overflow></div>
+
+            <!-- Noki behind the desk (kit pose images only) -->
+            <div id="cast"></div>
+
+            <!-- the desk: top surface + front -->
+            <svg id="desk" class="full" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+              <defs>
+                <radialGradient id="pool" cx="330" cy="1330" r="560" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#fff0c0" stop-opacity="0.5"/><stop offset="1" stop-color="#fff0c0" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <path d="M-140 1268 H1220 V1436 H-140 Z" fill="#d99a5a" stroke="#111" stroke-width="8"/>
+              <g stroke="#c4834a" stroke-width="4" opacity="0.8"><path d="M-140 1300 H1220 M-140 1340 H1220 M-140 1380 H1220 M-140 1414 H1220"/></g>
+              <path d="M-140 1268 H1220 V1436 H-140 Z" fill="url(#pool)"/>
+              <rect x="-140" y="1434" width="1360" height="700" fill="#a8693a" stroke="#111" stroke-width="8"/>
+              <rect x="150" y="1494" width="780" height="150" rx="14" fill="#b87a45" stroke="#111" stroke-width="7"/>
+              <rect x="480" y="1554" width="120" height="22" rx="11" fill="#7a4a1e" stroke="#111" stroke-width="5"/>
+            </svg>
+            <svg id="cracks" class="full" viewBox="0 0 1080 1920" fill="none" stroke="#6b3e14" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" data-layout-allow-overflow>
+              <path id="cr0" d="M690 1276 L716 1300 L700 1322 L734 1346 M716 1300 L756 1308"/>
+              <path id="cr1" d="M820 1278 L846 1304 L828 1330 L862 1352 M846 1304 L888 1296"/>
+              <path id="cr2" d="M952 1276 L972 1304 L958 1328 L996 1346 M972 1304 L1014 1314"/>
+            </svg>
+            <div id="sproutL" class="full" data-layout-allow-overflow></div>
+            <!-- desk lamp, back-left -->
+            <svg id="lamp" class="full" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+              <path d="M150 905 L560 1290 L40 1290 L100 930 Z" fill="#ffe7a8" opacity="0.1"/>
+              <path d="M70 1290 L36 1090 L128 900" fill="none" stroke="#111" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M70 1290 L36 1090 L128 900" fill="none" stroke="#ffd23f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="36" cy="1090" r="13" fill="#ffd23f" stroke="#111" stroke-width="6"/>
+              <g transform="rotate(-38 132 885)">
+                <path d="M100 855 L164 855 L194 931 L70 931 Z" fill="#ffd23f" stroke="#111" stroke-width="8" stroke-linejoin="round"/>
+                <ellipse cx="132" cy="931" rx="62" ry="14" fill="#fff6c2" stroke="#111" stroke-width="7"/>
+              </g>
+              <ellipse cx="70" cy="1294" rx="58" ry="16" fill="#e8b92a" stroke="#111" stroke-width="7"/>
+            </svg>
+            <div id="bottleL" class="full" data-layout-allow-overflow></div>
+
+            <!-- the laptop (drawn in code): screen with the essay, word counter and progress bar; keyboard with every key -->
+            <div id="laptop" class="full" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>
+              <div id="lid"></div>
+              <div id="scr"></div>
+              <div id="tbar" data-layout-ignore><i style="left:10px;background:#ff5f57"></i><i style="left:22px;background:#febc2e"></i><i style="left:34px;background:#28c840"></i>essay_FINAL_v3.doc<span class="r">3:00 AM</span></div>
+              <div id="lines"></div>
+              <div id="caret"></div>
+              <div id="digits" data-layout-allow-occlusion data-layout-allow-overflow></div>
+              <div id="wtxt">/ 2000 <span>words</span></div>
+              <div id="bar"><div id="fill"></div><div id="shine"></div></div>
+              <div id="toast">submitted ✓</div>
+              <div id="deck"></div>
+              <div id="keys" data-layout-ignore></div>
+            </div>
+
+            <div id="sand"></div>
+            <svg id="weed" class="abs" viewBox="0 0 110 110" data-layout-allow-overflow>
+              <g fill="none" stroke-linecap="round">
+                <g stroke="#2a1606" stroke-width="12"><circle cx="55" cy="55" r="46"/><path d="M18 36 Q55 76 92 36"/><path d="M14 70 Q55 30 98 74"/><path d="M38 12 Q76 56 34 100"/><path d="M74 12 Q38 56 78 100"/></g>
+                <g stroke="#e0b070" stroke-width="6"><circle cx="55" cy="55" r="46"/><path d="M18 36 Q55 76 92 36"/><path d="M14 70 Q55 30 98 74"/><path d="M38 12 Q76 56 34 100"/><path d="M74 12 Q38 56 78 100"/></g>
+              </g>
+            </svg>
+            <div id="dust" class="full" data-layout-allow-overflow data-layout-allow-overlap></div>
+            <div id="fx" class="full" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion></div>
+          </div>
+        </div>
+        <div id="flash" class="layer"></div>
+        <div id="fizzword" class="word" data-layout-allow-overflow>FIZZ!</div>
+      </div>
+
+      <div id="cap1" class="clip cap dark" data-start="0" data-duration="5.1" data-track-index="1">typing the last 500<br>words of my essay<br><span class="yl">at 3am:</span></div>
+      <div id="cap2" class="clip cap dark" data-start="5.1" data-duration="2.2" data-track-index="1">mouth: <span class="tl">watered</span> 💧</div>
+      <div id="cap3" class="clip cap dark" data-start="7.3" data-duration="1.7" data-track-index="1">2000/2000.<br><span class="tl">submitted.</span></div>
+      <div id="endtag" class="clip layer" data-start="7.3" data-duration="1.7" data-track-index="2">
+        <img id="logo" src="assets/brand/nokkomo-logo.png" alt="Nokkomo, Mouth Watering Mints" />
+        <div id="handle">@nokkomomints · nokkomomints.com</div>
+      </div>
+      <!-- loop: caption 1 comes back for the last frames, so the last frame equals the first -->
+      <div id="cap1b" class="clip cap dark" data-start="8.6" data-duration="0.4" data-track-index="3">typing the last 500<br>words of my essay<br><span class="yl">at 3am:</span></div>
+
+      <!-- one ASMR track: every key clack, sand hiss, rustle, crack, fizz, plip, ENTER and chime, synthesized at the same times as the picture -->
+      <audio id="a-asmr" src="assets/audio/asmr.wav" data-start="0" data-duration="9" data-volume="1" data-track-index="10"></audio>
+    </div>
+
+    <script>
+      NK.seedRand(2424);
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
+      const SVGNS = "http://www.w3.org/2000/svg";
+      const lerp = (a, b, u) => a + (b - a) * u;
+      const sm = (a, b, v) => { const u = Math.min(1, Math.max(0, (v - a) / (b - a))); return u * u * (3 - 2 * u); };
+      const svgAdd = (parent, tag, attrs) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (typeof parent === "string" ? NK.$(parent) : parent).appendChild(e); return e; };
+
+      for (let i = 0; i < 26; i++) svgAdd("walldots", "circle", { cx: NK.rand() * 1280 - 100, cy: NK.rand() * 1250, r: 14 + NK.rand() * 40 });
+
+      // ---------------------------------------------------------------- 3am lighting: the room is dim, the screen glows; it brightens with the fizz
+      const ROOM = ["#bg", "#desk"], CAST = ["#cast"];
+      gsap.set(ROOM, { filter: "brightness(0.62) saturate(0.85)" });
+      gsap.set(CAST, { filter: "brightness(0.84) saturate(0.95)" });
+
+      // ---------------------------------------------------------------- cast
+      const noki = NK.place("cast", "noki", ["side", "tired", "dry-mouth", "parched", "laugh"], { prefix: "n", scale: T.noki.scale, x: T.noki.x, foot: T.noki.foot });
+      const BEAK = T.beak;
+
+      // ---------------------------------------------------------------- the laptop: keys, document lines, caret, counter, bar
+      const CAPC = "#6a7385", DOWNC = "#3c4250";
+      const caps = T.keys.map((k) => {
+        const w = NK.el("div", "well", "keys", { left: `${k.x}px`, top: `${k.y}px`, width: `${k.w}px`, height: `${k.h}px` });
+        return NK.el("div", "cap-k", w, {}, k.label === "space" ? "" : k.label);
+      });
+      const LH = 17, LY = 1060, LW = 330;
+      const lines = T.lines.map((m, j) => NK.el("div", "ln", "lines", { top: `${LY + j * LH}px` }));
+      const lineScale = (L, j) => Math.max(0, Math.min(1, L - j)) * T.lines[j];
+      const caretAt = (L) => {
+        const j = Math.min(T.lines.length - 1, Math.floor(L)), f = lineScale(L, j);
+        return { x: 256 + LW * f + 3, y: LY + j * LH - 4 };
+      };
+      lines.forEach((e, j) => gsap.set(e, { scaleX: lineScale(T.l0, j) }));
+      const c0 = caretAt(T.l0);
+      gsap.set("#caret", { x: c0.x, y: c0.y, opacity: 1 });
+      // word counter: four digit strips (0-9), each shows its digit by its y
+      const DH = 30;
+      const strips = [0, 1, 2, 3].map((d) => {
+        const b = NK.el("div", "dbox", "digits", { left: `${256 + d * 18}px` });
+        const st = NK.el("div", "dstrip", b, {}, "0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9");
+        [b, st].forEach((e) => { e.setAttribute("data-layout-allow-occlusion", ""); e.setAttribute("data-layout-allow-overflow", ""); });
+        return st;
+      });
+      const digitsOf = (v) => String(v).padStart(4, "0").split("").map(Number);
+      digitsOf(T.w0).forEach((d, i) => gsap.set(strips[i], { y: -d * DH }));
+      let shown = digitsOf(T.w0);
+      function showCount(v, t) {
+        const ds = digitsOf(v);
+        ds.forEach((d, i) => { if (d !== shown[i]) tl.set(strips[i], { y: -d * DH }, t); });
+        shown = ds;
+      }
+      gsap.set("#fill", { scaleX: T.w0 / T.w1 });
+      gsap.set("#shine", { x: -60, opacity: 0 });
+      gsap.set("#toast", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" });
+
+      // frame 0: the first key is already down (its clack is the first sound)
+      const P = T.presses;
+      gsap.set(caps[P[0].k], { y: 3, backgroundColor: DOWNC });
+      let L = T.l0;
+      P.forEach((p, i) => {
+        const cap = caps[p.k];
+        if (i > 0) tl.set(cap, { y: 3, backgroundColor: DOWNC }, p.t);
+        tl.to(cap, { y: 0, backgroundColor: CAPC, duration: 0.035, ease: "power1.out" }, p.up);
+        if (i === 0) return;
+        showCount(p.v, p.t);
+        tl.to("#fill", { scaleX: p.v / T.w1, duration: 0.06, ease: "power2.out" }, p.t);
+        lines.forEach((e, j) => { const a = lineScale(L, j), b = lineScale(p.L, j); if (a !== b) tl.set(e, { scaleX: b }, p.t); });
+        L = p.L;
+        const c = caretAt(L);
+        tl.set("#caret", { x: c.x, y: c.y }, p.t);
+      });
+      // the caret blinks while the typing pauses (the dry-mouth beat)
+      for (let t = 2.4; t < 5.7; t += 0.5) { tl.set("#caret", { opacity: 0 }, t); tl.set("#caret", { opacity: 1 }, t + 0.25); }
+      // 2000/2000: a shine runs across the full bar, ENTER, the "submitted" toast
+      tl.set("#shine", { opacity: 1 }, T.shine);
+      tl.to("#shine", { x: 360, duration: 0.2, ease: "power1.in" }, T.shine);
+      tl.set("#shine", { opacity: 0 }, T.shine + 0.2);
+      const ent = caps[T.enter];
+      tl.set(ent, { y: 4, backgroundColor: DOWNC }, T.enterT);
+      tl.to(ent, { y: 0, backgroundColor: CAPC, duration: 0.06 }, T.enterT + 0.12);
+      tl.to("#laptop", { y: 3, duration: 0.03, ease: "power1.out" }, T.enterT);
+      tl.to("#laptop", { y: 0, duration: 0.12, ease: "back.out(3)" }, T.enterT + 0.03);
+      tl.to("#toast", { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.4)" }, T.toast);
+      tl.to("#caret", { opacity: 0, duration: 0.05 }, T.toast);
+
+      // ---------------------------------------------------------------- Noki: types (a nod on each spacebar), dries out, gets fixed, submits
+      gsap.set(noki.box, { y: 560 }); // hidden behind the desk during the close hook
+      tl.to(noki.box, { y: 0, duration: 0.3, ease: "back.out(1.3)" }, T.rise);
+      const nod = (t0, t1) => P.forEach((p) => {
+        if (p.k !== T.space || p.t < t0 || p.t > t1) return;
+        tl.to(noki.box, { y: -7, duration: 0.05, ease: "sine.out" }, p.t - 0.05);
+        tl.to(noki.box, { y: 0, duration: 0.06, ease: "sine.in" }, p.t);
+      });
+      nod(T.rise + 0.35, 2.2);
+      NK.pose(tl, noki, "tired", T.tired);
+      tl.to(noki.box, { y: 8, rotation: -2, duration: 0.5, ease: "sine.inOut" }, T.tired + 0.05);
+      NK.pose(tl, noki, "dry-mouth", T.dry);
+      NK.pose(tl, noki, "parched", T.parch);
+      tl.to(noki.box, { rotation: 0, y: 0, duration: 0.14, ease: "back.out(3)" }, T.parch);
+      NK.shake(tl, noki.box, T.parch + 0.14, 4, 5, 0.045);
+      NK.pose(tl, noki, "laugh", T.wow);
+      NK.hop(tl, noki, T.wow + 0.05, 28, 1);
+      NK.pose(tl, noki, "side", T.back); // back to the keyboard for the last words
+      nod(T.back + 0.05, 6.9);
+      NK.pose(tl, noki, "laugh", T.laugh);
+      NK.hop(tl, noki, T.laugh, 34, 1);
+      NK.wiggle(tl, noki.box, 7.5, 4, 3, 0.18); // done by 8.4 (before the loop-back)
+
+      // ---------------------------------------------------------------- 2.95 – 5.1  the mouth dries out: the desk turns into a desert
+      tl.to("#cap1 .yl", { color: "#ffffff", duration: 0.6 }, T.dry + 0.1);
+      tl.to("#dsky", { opacity: 0.92, duration: 0.9, ease: "power1.inOut" }, T.dry);
+      tl.to("#dsky", { opacity: 0, duration: 0.3 }, T.clear);
+      tl.to("#glow", { opacity: 0, duration: 0.6 }, T.dry);
+      tl.to("#glow", { opacity: 1, duration: 0.3 }, T.clear);
+      gsap.set("#sand", { y: 640 });
+      tl.to("#sand", { y: 0, duration: 1.35, ease: "power1.out" }, T.sand);
+      tl.to("#sand", { y: 700, duration: 0.5, ease: "power2.in" }, T.clear);
+      const PUFF = `<svg viewBox="0 0 120 86" width="120" height="86"><g fill="#e6cb98" stroke="#8a6a3a" stroke-width="5"><circle cx="36" cy="50" r="28"/><circle cx="84" cy="50" r="28"/><circle cx="60" cy="34" r="30"/></g><circle cx="60" cy="52" r="20" fill="#e6cb98"/></svg>`;
+      T.puffs.forEach((tp) => {
+        [-1, 1].forEach((side) => {
+          const e = NK.el("div", "puff", "dust", { left: `${BEAK[0] + side * 16 - 60}px`, top: `${BEAK[1] + 34 - 43}px` }, PUFF);
+          gsap.set(e, { opacity: 0 });
+          const t0 = tp + (side > 0 ? 0.05 : 0), dx = side * (150 + NK.rand() * 40), dy = 10 + NK.rand() * 30;
+          tl.fromTo(e, { x: 0, y: 0, scale: 0.25, opacity: 1 }, { x: dx, y: dy, scale: 1.0, duration: 0.55, ease: "power2.out", immediateRender: false }, t0);
+          tl.to(e, { opacity: 0, duration: 0.2 }, t0 + 0.4);
+        });
+      });
+      const cactus = NK.el("div", "", "sproutL", { left: `${T.cactusX - 30}px`, top: `${1300 - 82}px`, width: "60px", height: "82px" }, `<svg viewBox="0 0 60 82" width="60" height="82">
+        <g stroke="#0d0d0d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M22 78 L22 18 Q30 4 38 18 L38 78 Z" fill="#4caf50"/>
+          <path d="M22 50 L10 50 Q4 50 4 42 L4 30 Q9 24 14 30 L14 40 L22 40" fill="#4caf50"/>
+          <path d="M38 44 L50 44 Q56 44 56 36 L56 24 Q51 18 46 24 L46 34 L38 34" fill="#4caf50"/>
+        </g>
+        <circle id="cflower" cx="30" cy="10" r="7" fill="#ff4f9a" stroke="#0d0d0d" stroke-width="3"/>
+      </svg>`);
+      cactus.id = "cactus";
+      cactus.style.position = "absolute";
+      gsap.set(cactus, { scale: 0, transformOrigin: "50% 100%" });
+      gsap.set("#cflower", { scale: 0, transformOrigin: "30px 10px" });
+      tl.to(cactus, { scale: 1.15, duration: 0.2, ease: "back.out(3)" }, T.cactus);
+      tl.to("#cflower", { scale: 1, duration: 0.12, ease: "back.out(4)" }, T.cactus + 0.2);
+      NK.wiggle(tl, cactus, T.cactus + 0.35, 4, 7, 0.08);
+      tl.to(cactus, { scale: 0, duration: 0.12, ease: "power2.in" }, T.clear - 0.1);
+      ["#cr0", "#cr1", "#cr2"].forEach((id, i) => {
+        const p = document.querySelector(id), Lp = p.getTotalLength();
+        gsap.set(p, { strokeDasharray: Lp, strokeDashoffset: Lp });
+        tl.to(p, { strokeDashoffset: 0, duration: 0.07, ease: "power2.out" }, T.cracks[i]);
+      });
+      tl.to("#cracks", { opacity: 0, duration: 0.25 }, T.clear);
+      const [W0, W1, WX0, WX1] = T.weed, WR = 40, WY = 1392 - 2 * WR;
+      gsap.set("#weed", { x: WX0 - WR, y: WY - 30, opacity: 0 });
+      tl.set("#weed", { opacity: 1 }, W0);
+      tl.to("#weed", { x: WX1 - WR, rotation: -760, duration: W1 - W0, ease: "none" }, W0);
+      let wt = W0;
+      T.weedHits.forEach(([th], i) => {
+        tl.to("#weed", { y: WY, duration: th - wt, ease: "power2.in" }, wt);
+        const nx = i < T.weedHits.length - 1 ? T.weedHits[i + 1][0] : W1 + 0.1;
+        tl.to("#weed", { y: WY - 26, duration: (nx - th) / 2, ease: "power2.out" }, th);
+        wt = th + (nx - th) / 2;
+      });
+      tl.set("#weed", { opacity: 0 }, W1);
+
+      // ---------------------------------------------------------------- 4.46 the Watermelon bottle lands by the lamp; a mint flips into the beak
+      const BT = T.bottle, BH = BT.w * 1.752;
+      const bottle = NK.bottle("bottleL", "watermelon", BT.x, BT.y, BT.w);
+      gsap.set(bottle, { y: -300, opacity: 0, transformOrigin: "50% 100%" });
+      tl.set(bottle, { opacity: 1 }, T.bot);
+      tl.to(bottle, { y: 0, duration: T.bland - T.bot, ease: "power2.in" }, T.bot);
+      tl.to(bottle, { scaleY: 0.92, scaleX: 1.05, duration: 0.03 }, T.bland);
+      tl.to(bottle, { scaleY: 1, scaleX: 1, duration: 0.08, ease: "back.out(3)" }, T.bland + 0.03);
+      tl.to(bottle, { rotation: -8, duration: 0.04 }, T.mpop - 0.02);
+      tl.to(bottle, { rotation: 0, duration: 0.14, ease: "back.out(2)" }, T.mpop + 0.02);
+      const flip = NK.mint("fx");
+      const cap = [BT.x + 0.5 * BT.w, BT.y + 0.06 * BH], FL = T.gulp - T.mpop;
+      // custom arc: up over the laptop, drops beside his cheek (below the eye), then slides into the beak
+      tl.set(flip, { x: cap[0] - 23, y: cap[1] - 17, rotation: 0 }, T.mpop);
+      tl.to(flip, { opacity: 1, duration: 0.03 }, T.mpop);
+      tl.to(flip, { rotation: 720, duration: FL, ease: "none" }, T.mpop);
+      tl.to(flip, { x: BEAK[0] - 175 - 23, duration: FL * 0.66, ease: "power1.inOut" }, T.mpop);
+      tl.to(flip, { y: 905 - 17, duration: FL * 0.32, ease: "power2.out" }, T.mpop);
+      tl.to(flip, { y: 1232 - 17, duration: FL * 0.34, ease: "power2.in" }, T.mpop + FL * 0.32);
+      tl.to(flip, { x: BEAK[0] - 23, y: BEAK[1] + 10 - 17, duration: FL * 0.34, ease: "power2.in" }, T.mpop + FL * 0.66);
+      tl.to(flip, { opacity: 0, duration: 0.03 }, T.gulp);
+
+      // ---------------------------------------------------------------- 5.1 WOW: fizz; the room brightens
+      tl.to(ROOM, { filter: "brightness(0.86) saturate(1)", duration: 0.4 }, T.wow);
+      tl.to(CAST, { filter: "brightness(1) saturate(1)", duration: 0.4 }, T.wow);
+      const rays = NK.rays("raysL", BEAK[0], 1085, "#ffe9a8", 0.2);
+      NK.raysOn(tl, rays, T.wow, 1.6);
+      tl.fromTo("#flash", { opacity: 0.45 }, { opacity: 0, duration: 0.35, immediateRender: false }, T.wow);
+      gsap.set("#fizzword", { opacity: 0 });
+      NK.word(tl, "#fizzword", T.wow + 0.04, 1.0);
+      for (let i = 0; i < 16; i++) {
+        const side = i % 2 ? 1 : -1, r = 7 + NK.rand() * 9, ang = (-0.03 - NK.rand() * 0.25) * (Math.PI / 2), d = 110 + NK.rand() * 90;
+        const b = NK.el("div", i % 4 < 2 ? "tb" : "tb gr", "fx", { left: `${BEAK[0] - r}px`, top: `${BEAK[1] + 32 - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        gsap.set(b, { opacity: 0 });
+        const t0 = T.wow + (i >> 1) * 0.03;
+        tl.fromTo(b, { opacity: 1, x: side * 28, y: 6, scale: 0.3 }, { x: side * Math.cos(ang) * d, y: Math.sin(ang) * d * 0.5, scale: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, t0);
+        tl.to(b, { y: Math.sin(ang) * d * 0.5 - 14, duration: 0.5, ease: "sine.in" }, t0 + 0.45);
+        tl.to(b, { opacity: 0, duration: 0.2 }, t0 + 0.75);
+      }
+      T.pops.forEach(([tp, x, y, r], k) => {
+        const b = NK.el("div", k % 2 ? "pb gr" : "pb", "fx", { left: `${x - r}px`, top: `${y - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        const ring = NK.el("div", "pring", "fx", { left: `${x - r}px`, top: `${y - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        gsap.set([b, ring], { opacity: 0 });
+        const t0 = T.wow + k * 0.012, fly = Math.min(0.13, tp - t0 - 0.03);
+        const sx = BEAK[0] + (x > BEAK[0] ? 40 : -40);
+        tl.fromTo(b, { opacity: 1, x: sx - x }, { opacity: 1, x: 0, duration: fly, ease: "power3.out", immediateRender: false }, t0);
+        tl.fromTo(b, { y: BEAK[1] + 30 - y, scale: 0.2 }, { y: 0, scale: 1, duration: fly, ease: "power2.in", immediateRender: false }, t0);
+        tl.to(b, { scale: 1.35, opacity: 0, duration: 0.06, ease: "power1.out" }, tp);
+        tl.fromTo(ring, { opacity: 0.95, scale: 0.7 }, { opacity: 0, scale: 1.9, duration: 0.2, ease: "power2.out", immediateRender: false }, tp);
+      });
+
+      // ---------------------------------------------------------------- end tag
+      NK.endTag(tl, 7.35);
+
+      // ---------------------------------------------------------------- camera (same function as tools/make-audio.mjs, which pans the sounds with it)
+      const CAM = T.cam;
+      function shot([s, fx, fy, ax, ay]) {
+        let x = ax - s * fx, y = ay - s * fy;
+        x = Math.min(0, Math.max(1080 - 1080 * s, x)); y = Math.min(0, Math.max(1920 - 1920 * s, y));
+        return [s, x, y];
+      }
+      const mix3 = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
+      function camAt(t) {
+        const C = CAM, k = C.t;
+        const HOOK = shot([C.hook[0] + C.hookCreep * sm(0, k.pull0, t), ...C.hook.slice(1)]);
+        const WIDE = shot(C.wide), FACE = shot(C.face);
+        const TYPE = shot([C.type[0] + C.typeCreep * sm(k.type1, k.loop0, t), ...C.type.slice(1)]);
+        if (t < k.push0) return mix3(HOOK, WIDE, sm(k.pull0, k.pull1, t));
+        if (t < k.out0) return mix3(WIDE, FACE, sm(k.push0, k.push1, t));
+        if (t < k.type0) return mix3(FACE, WIDE, sm(k.out0, k.out1, t));
+        return mix3(WIDE, TYPE, sm(k.type0, k.type1, t));
+      }
+      gsap.set("#stage", { transformOrigin: "0px 0px" });
+      const STEP = 0.04, cam0 = camAt(0);
+      gsap.set("#stage", { scale: cam0[0], x: cam0[1], y: cam0[2] });
+      for (let t = 0; t < CAM.t.loop0 - 1e-6; t += STEP) {
+        const c = camAt(Math.min(CAM.t.loop0, t + STEP));
+        tl.to("#stage", { scale: c[0], x: c[1], y: c[2], duration: STEP, ease: "none" }, t);
+      }
+
+      // ---------------------------------------------------------------- 8.5 – 9  LOOP BACK: the counter rewinds to 1500, the camera swings back to the keyboard
+      const key0 = caps[P[0].k];
+      NK.loopBack(tl, CAM.t.loop0, 0.42, { skip: ["#logo", "#handle", ".dstrip", key0] });
+      T.rewind.forEach(([t, v]) => showCount(v, t));
+      tl.set(key0, { y: 3, backgroundColor: DOWNC }, T.key0Down);
+      gsap.set("#cap1b", { opacity: 0 });
+      tl.to(["#cap3", "#logo", "#handle"], { opacity: 0, duration: 0.15 }, 8.5);
+      tl.to("#cap1b", { opacity: 1, duration: 0.2 }, 8.65);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

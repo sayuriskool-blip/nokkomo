@@ -1,0 +1,289 @@
+{
+  "id": "2026-11-09-grandpa-s-puzzle",
+  "created": "2026-11-09T06:40:45",
+  "mode": "approval",
+  "status": "awaiting-approval",
+  "title": "Grandpa's puzzle",
+  "idea": {
+    "title": "Grandpa's puzzle",
+    "slug": "grandpas-puzzle",
+    "style": "asmr",
+    "music_mood": "asmr",
+    "caption": "grandpa and me finishing the 1000-piece puzzle:",
+    "beats": [
+      "0s: close on a nearly finished jigsaw (a snowy mountain lake, drawn in code), pieces sliding in and snapping into place with a wooden click, one after another, the gaps closing",
+      "pull back: Grandpa and Noki at the card table under the lamp, hours in; Grandpa's mouth dries out (push-in on his dry-mouth face, sepia, sand drifting over the table, dust puffs, tumbleweed)",
+      "Noki slides him the Lemon bottle; a mint flips into his beak, FIZZ",
+      "one piece left: Grandpa presses the very last piece in with a perfect click, a glint runs across the finished picture; payoff hold"
+    ],
+    "who": "your puzzle-obsessed grandpa",
+    "flavor": "lemon",
+    "characters": [
+      "grandpa",
+      "noki"
+    ],
+    "wow_caption": "mouth: watered 💧",
+    "payoff_caption": "the last piece."
+  },
+  "project": "videos/noki-shorts/25-grandpas-puzzle",
+  "video": "videos/noki-shorts/25-grandpas-puzzle/renders/25-grandpas-puzzle.mp4",
+  "check": {
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "facts": {
+      "checker_version": "1.1.0",
+      "checked_at": "2026-11-09T07:06:16-08:00",
+      "project": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\25-grandpas-puzzle",
+      "video_path": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\25-grandpas-puzzle\\renders\\25-grandpas-puzzle.mp4",
+      "video": {
+        "path": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\25-grandpas-puzzle\\renders\\25-grandpas-puzzle.mp4",
+        "size_bytes": 9283638,
+        "width": 1080,
+        "height": 1920,
+        "fps": 60.0,
+        "duration": 9.0,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio_streams": 1,
+        "audio_codec": "aac",
+        "audio_max_volume_db": -1.6,
+        "loop_ssim": 0.9941
+      },
+      "composition_facts": {
+        "files": [
+          "index.html"
+        ],
+        "composition": {
+          "id": "main",
+          "width": 1080.0,
+          "height": 1920.0,
+          "duration": 9.0
+        },
+        "captions": [
+          {
+            "id": "cap1",
+            "start": 0.0,
+            "duration": 5.1,
+            "top": 320.0,
+            "text": "grandpa and me finishing the 1000-piece puzzle:",
+            "file": "index.html"
+          },
+          {
+            "id": "cap2",
+            "start": 5.1,
+            "duration": 2.2,
+            "top": 320.0,
+            "text": "mouth: watered 💧",
+            "file": "index.html"
+          },
+          {
+            "id": "cap3",
+            "start": 7.3,
+            "duration": 1.7,
+            "top": 320.0,
+            "text": "the last piece.",
+            "file": "index.html"
+          },
+          {
+            "id": "cap1b",
+            "start": 8.6,
+            "duration": 0.4,
+            "top": 320.0,
+            "text": "grandpa and me finishing the 1000-piece puzzle:",
+            "file": "index.html"
+          }
+        ],
+        "poses": [
+          "grandpa-dry-mouth",
+          "grandpa-front",
+          "grandpa-laugh",
+          "noki-front",
+          "noki-laugh"
+        ],
+        "characters": [
+          "grandpa",
+          "noki"
+        ],
+        "bottle_flavors": [
+          "lemon"
+        ],
+        "end_tag": true,
+        "text_items": 11,
+        "visible_text": [
+          "@nokkomomints · nokkomomints.com",
+          "grandpa and me finishing the 1000-piece puzzle:",
+          "mouth: watered 💧",
+          "the last piece."
+        ],
+        "sleep_wording": false,
+        "handle_on_screen": true
+      },
+      "hyperframes": {
+        "ran": true,
+        "exit_code": 0,
+        "ok": true,
+        "errors": 0,
+        "warnings": 5,
+        "sections": {
+          "lint": {
+            "errors": 0,
+            "warnings": 3
+          },
+          "runtime": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "layout": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "motion": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "contrast": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "craft": {
+            "errors": 0,
+            "warnings": 2
+          }
+        },
+        "version": "0.8.185",
+        "report": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\25-grandpas-puzzle\\.hyperframes\\artifacts\\checks\\1d61e952-9140-405e-aeb5-6a9569b0a7b7.json",
+        "error_findings": []
+      }
+    },
+    "visual": "Main-session review of a 12-frame strip + payoff from the MP4: frame 0 opens mid-sequence with the unfinished part visible, caption 1 inside the grid crop, dry mouth reads with desert imagery, mints white, label reads NOKKOMO, last frame = first frame"
+  },
+  "revisions": [],
+  "doc": {
+    "plot": [
+      "Close on a nearly finished jigsaw of a snowy mountain lake (drawn in code) lying on a cream puzzle mat: ten piece-shaped holes are still open and one piece is already gliding into its hole at the first frame. Piece after piece lifts off the felt, straightens and snaps in with a dry wooden click, faster and faster. The camera pulls back: Grandpa (brown glasses) and Noki pop up behind the card table under the floor lamp, hours in.",
+      "Grandpa's mouth dries out: push-in on his dry-mouth face while the room goes sepia, sand drifts over the table, dust puffs from his beak, a tiny cactus sprouts, the felt cracks and a tumbleweed rolls past. Noki slides him the Lemon Nokkomo bottle across the felt; a white mint pops out into his beak. FIZZ: bubbles pop one by one between them, the last few pieces click in, and with one piece left Grandpa lifts it, it hovers, and he presses it in with the biggest click. A glint sweeps across the finished picture. The last piece. Then the pieces pop back out and hop to their opening spots, so the Reel loops."
+    ],
+    "rows": [
+      [
+        "0.0–0.5",
+        "Close (1.75x) on the puzzle with 10 cream holes; a piece is already gliding in and snaps into place; loose pieces on the felt",
+        "grandpa and me finishing the 1000-piece puzzle:",
+        "wooden click + small knock at 0.06 s (no silent intro)",
+        0.2
+      ],
+      [
+        "0.5–1.8",
+        "Pieces lift, straighten and snap in one after another, faster each time (from the felt and from off-screen)",
+        "(caption 1)",
+        "accelerating wooden clicks rising in pitch, panned by each hole's on-screen x; soft felt slides",
+        1.0
+      ],
+      [
+        "0.9–2.2",
+        "Camera pulls back; Grandpa and Noki pop up behind the card table once their whole heads fit; floor lamp glows",
+        "(caption 1)",
+        "two soft cloth swishes as they pop up",
+        2.0
+      ],
+      [
+        "2.4–2.8",
+        "Grandpa's dry-mouth face; camera pushes in on it",
+        "(caption 1)",
+        "dry tongue crackle",
+        2.7
+      ],
+      [
+        "2.6–3.5",
+        "Room turns sepia, sand rises over the table, grains drift, dust puffs from his beak, a tiny cactus sprouts",
+        "(caption 1)",
+        "low sand hiss, soft dusty puffs, cactus crunch + tiny pop",
+        3.2
+      ],
+      [
+        "3.5–4.3",
+        "Cracks split the felt; a tumbleweed bounces across in front of him",
+        "(caption 1)",
+        "tiny cracks, dry rustle on every bounce, drier crackle",
+        3.8
+      ],
+      [
+        "4.3–4.8",
+        "Camera back out; Noki leans and slides the Lemon bottle across the felt to Grandpa's side",
+        "(caption 1)",
+        "felt slide, bottle stops with a tock and a mint rattle",
+        4.6
+      ],
+      [
+        "4.84–5.05",
+        "A white oval mint pops from the cap and flips up into Grandpa's beak",
+        "(caption 1)",
+        "mint tick out, tick into the beak",
+        4.95
+      ],
+      [
+        "5.1–6.3",
+        "WOW: flash, rays behind the cast, desert clears, both laugh; ten fizz bubbles float between them and pop one by one; three more pieces click in",
+        "mouth: watered 💧",
+        "fizz crackle swell, pentatonic plips rising, wooden clicks in between",
+        5.5
+      ],
+      [
+        "6.2–6.95",
+        "One piece left: Grandpa lifts it, it hovers over the last hole, he leans in and presses it home; camera eases in",
+        "mouth: watered 💧",
+        "lift tick, slide, the biggest double click + settle tick + soft bell",
+        6.85
+      ],
+      [
+        "6.95–8.5",
+        "Glint sweeps across the finished picture; sparkles; both laughing; end tag",
+        "the last piece. + @nokkomomints · nokkomomints.com",
+        "quiet rising glint ticks, glass tink, quiet fizz tail",
+        7.6
+      ],
+      [
+        "8.5–9.0",
+        "Loop back: the pieces pop out and hop to their opening spots, the cast sinks behind the table, camera returns to the frame-0 close-up",
+        "grandpa and me finishing the 1000-piece puzzle:",
+        "quick riffle of pop ticks, soft taps as pieces land, then the hook's first click on the loop",
+        8.75
+      ]
+    ],
+    "music": "None: ASMR only, with a very quiet synth pad (about 0.045) under everything, faded before the loop.",
+    "sfx": "All synthesized with the shared ASMR kit and timed to the picture: wooden jigsaw clicks (1.2–2 kHz tick + small knock + cardboard snap, accelerating and rising in pitch, panned by on-screen x with the camera), felt slides and lift ticks, cloth swishes, dry tongue crackles, sand hiss, dusty puffs, cactus crunch + pop, tiny cracks, tumbleweed rustles, bottle slide + tock + mint rattle, mint ticks, fizz swell and tail, pentatonic bubble plips, the big final click + settle + soft bell, glint ticks + glass tink, loop-back pop riffle and landing taps.",
+    "poses": "Grandpa: front → dry-mouth 2.42 → laugh 5.1 → front 6.2 (concentrating on the last piece) → laugh 6.95. Noki: front → laugh 5.22 → front 6.2 → laugh 6.99. Both hidden behind the table during the close hook. No blowing-bubble pose."
+  },
+  "delivered": {
+    "folder_name": "11-09 grandpa's puzzle video",
+    "onedrive": "brand/noki-kit/Sayuri_s work (drop your ideas and videos here)/11-09 grandpa's puzzle video",
+    "drive_folder_id": "17RAGryjL5YHUbw_gXRLU-GUAxms7T8Nb",
+    "drive_url": "https://drive.google.com/drive/folders/17RAGryjL5YHUbw_gXRLU-GUAxms7T8Nb",
+    "drive_file_id": "1qtgKq3kDXclm7-stgtLsRofHLrPOKUtF",
+    "drive_size": 9283638
+  },
+  "post": null,
+  "log": [
+    {
+      "at": "2026-11-09T06:40:45",
+      "msg": "created (approval mode)"
+    },
+    {
+      "at": "2026-11-09T06:40:46",
+      "msg": "status -> approved: Sayuri asked for 6 ASMR-hook videos (11-09); all six made"
+    },
+    {
+      "at": "2026-11-09T07:17:20",
+      "msg": "status -> checked: brand_check 1.1.0 pass + main-session visual review"
+    },
+    {
+      "at": "2026-11-09T07:17:23",
+      "msg": "status -> awaiting-approval: sent to Sayuri for review"
+    },
+    {
+      "at": "2026-11-09T07:22:00",
+      "msg": "video + storyboard doc in Google Drive (9283638 bytes, verified)"
+    }
+  ],
+  "updated": "2026-11-09T07:17:23"
+}

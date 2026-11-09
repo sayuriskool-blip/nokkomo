@@ -1,0 +1,135 @@
+{
+  "pass": true,
+  "errors": [],
+  "warnings": [],
+  "facts": {
+    "checker_version": "1.1.0",
+    "checked_at": "2026-11-09T07:02:22-08:00",
+    "project": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\22-bubble-wrap",
+    "video_path": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\22-bubble-wrap\\renders\\22-bubble-wrap-share.mp4",
+    "video": {
+      "path": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\22-bubble-wrap\\renders\\22-bubble-wrap-share.mp4",
+      "size_bytes": 5839811,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60.0,
+      "duration": 9.0,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "audio_streams": 1,
+      "audio_codec": "aac",
+      "audio_max_volume_db": -2.7,
+      "loop_ssim": 0.9891
+    },
+    "composition_facts": {
+      "files": [
+        "index.html"
+      ],
+      "composition": {
+        "id": "main",
+        "width": 1080.0,
+        "height": 1920.0,
+        "duration": 9.0
+      },
+      "captions": [
+        {
+          "id": "cap1",
+          "start": 0.0,
+          "duration": 5.1,
+          "top": 320.0,
+          "text": "popping every bubble in grandpa's care package:",
+          "file": "index.html"
+        },
+        {
+          "id": "cap2",
+          "start": 5.1,
+          "duration": 2.2,
+          "top": 320.0,
+          "text": "mouth: watered 💧",
+          "file": "index.html"
+        },
+        {
+          "id": "cap3",
+          "start": 7.3,
+          "duration": 1.7,
+          "top": 320.0,
+          "text": "every. last. bubble.",
+          "file": "index.html"
+        },
+        {
+          "id": "cap1b",
+          "start": 8.6,
+          "duration": 0.4,
+          "top": 320.0,
+          "text": "popping every bubble in grandpa's care package:",
+          "file": "index.html"
+        }
+      ],
+      "poses": [
+        "grandpa-front",
+        "grandpa-laugh",
+        "grandpa-surprised",
+        "noki-dry-mouth",
+        "noki-front",
+        "noki-laugh",
+        "noki-parched",
+        "noki-tired",
+        "noki-wave"
+      ],
+      "characters": [
+        "grandpa",
+        "noki"
+      ],
+      "bottle_flavors": [
+        "lemon"
+      ],
+      "end_tag": true,
+      "text_items": 10,
+      "visible_text": [
+        "@nokkomomints · nokkomomints.com",
+        "POP!",
+        "every. last. bubble.",
+        "mouth: watered 💧",
+        "popping every bubble in grandpa's care package:"
+      ],
+      "sleep_wording": false,
+      "handle_on_screen": true
+    },
+    "hyperframes": {
+      "ran": true,
+      "exit_code": 0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 5,
+      "sections": {
+        "lint": {
+          "errors": 0,
+          "warnings": 3
+        },
+        "runtime": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "layout": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "motion": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "contrast": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "craft": {
+          "errors": 0,
+          "warnings": 2
+        }
+      },
+      "version": "0.8.185",
+      "report": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\22-bubble-wrap\\.hyperframes\\artifacts\\checks\\8d41629e-43c8-4c30-97f0-99ad53a8ad37.json",
+      "error_findings": []
+    }
+  }
+}

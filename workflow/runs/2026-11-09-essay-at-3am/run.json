@@ -1,0 +1,327 @@
+{
+  "id": "2026-11-09-essay-at-3am",
+  "created": "2026-11-09T06:40:43",
+  "mode": "approval",
+  "status": "awaiting-approval",
+  "title": "Essay at 3am",
+  "idea": {
+    "title": "Essay at 3am",
+    "slug": "essay-at-3am",
+    "style": "asmr",
+    "music_mood": "asmr",
+    "caption": "typing the last 500 words of my essay at 3am:",
+    "beats": [
+      "0s: close on a laptop keyboard in the dark, keys clacking, a glowing word counter (1500 / 2000) and a progress bar creeping toward full (drawn in code); the typing speeds up",
+      "pull back: Noki hunched at his desk at 3am, hasn't had a sip all night; his mouth dries out (push-in, warm desert sky behind him, sand, dust puffs, tumbleweed across the desk)",
+      "the Watermelon bottle by the lamp; a mint flips into his beak, FIZZ",
+      "a final burst of typing: the counter hits 2000 / 2000, the bar fills, one big ENTER clack, a soft 'submitted' chime; payoff hold"
+    ],
+    "who": "your 3am essay buddy",
+    "flavor": "watermelon",
+    "characters": [
+      "noki"
+    ],
+    "wow_caption": "mouth: watered 💧",
+    "payoff_caption": "2000/2000. submitted."
+  },
+  "project": "videos/noki-shorts/24-essay-at-3am",
+  "video": "videos/noki-shorts/24-essay-at-3am/renders/24-essay-at-3am.mp4",
+  "check": {
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "facts": {
+      "checker_version": "1.1.0",
+      "checked_at": "2026-11-09T06:58:49-08:00",
+      "project": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\24-essay-at-3am",
+      "video_path": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\24-essay-at-3am\\renders\\24-essay-at-3am.mp4",
+      "video": {
+        "path": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\24-essay-at-3am\\renders\\24-essay-at-3am.mp4",
+        "size_bytes": 7139770,
+        "width": 1080,
+        "height": 1920,
+        "fps": 60.0,
+        "duration": 9.0,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio_streams": 1,
+        "audio_codec": "aac",
+        "audio_max_volume_db": -1.1,
+        "loop_ssim": 0.9955
+      },
+      "composition_facts": {
+        "files": [
+          "index.html"
+        ],
+        "composition": {
+          "id": "main",
+          "width": 1080.0,
+          "height": 1920.0,
+          "duration": 9.0
+        },
+        "captions": [
+          {
+            "id": "cap1",
+            "start": 0.0,
+            "duration": 5.1,
+            "top": 320.0,
+            "text": "typing the last 500 words of my essay at 3am:",
+            "file": "index.html"
+          },
+          {
+            "id": "cap2",
+            "start": 5.1,
+            "duration": 2.2,
+            "top": 320.0,
+            "text": "mouth: watered 💧",
+            "file": "index.html"
+          },
+          {
+            "id": "cap3",
+            "start": 7.3,
+            "duration": 1.7,
+            "top": 320.0,
+            "text": "2000/2000. submitted.",
+            "file": "index.html"
+          },
+          {
+            "id": "cap1b",
+            "start": 8.6,
+            "duration": 0.4,
+            "top": 320.0,
+            "text": "typing the last 500 words of my essay at 3am:",
+            "file": "index.html"
+          }
+        ],
+        "poses": [
+          "noki-dry-mouth",
+          "noki-laugh",
+          "noki-parched",
+          "noki-side",
+          "noki-tired"
+        ],
+        "characters": [
+          "noki"
+        ],
+        "bottle_flavors": [
+          "watermelon"
+        ],
+        "end_tag": true,
+        "text_items": 49,
+        "visible_text": [
+          ",",
+          ".",
+          "/ 2000 words",
+          "0 1 2 3 4 5 6 7 8 9",
+          "2000/2000. submitted.",
+          "@nokkomomints · nokkomomints.com",
+          "FIZZ!",
+          "a",
+          "alt",
+          "b",
+          "c",
+          "ctl",
+          "d",
+          "e",
+          "enter",
+          "essay_FINAL_v3.doc3:00 AM",
+          "f",
+          "fn",
+          "g",
+          "h",
+          "i",
+          "j",
+          "k",
+          "l",
+          "m",
+          "mouth: watered 💧",
+          "n",
+          "o",
+          "p",
+          "q",
+          "r",
+          "s",
+          "space",
+          "submitted ✓",
+          "t",
+          "typing the last 500 words of my essay at 3am:",
+          "u",
+          "v",
+          "w",
+          "x",
+          "y",
+          "z",
+          "▸",
+          "◂"
+        ],
+        "sleep_wording": false,
+        "handle_on_screen": true
+      },
+      "hyperframes": {
+        "ran": true,
+        "exit_code": 0,
+        "ok": true,
+        "errors": 0,
+        "warnings": 5,
+        "sections": {
+          "lint": {
+            "errors": 0,
+            "warnings": 3
+          },
+          "runtime": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "layout": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "motion": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "contrast": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "craft": {
+            "errors": 0,
+            "warnings": 2
+          }
+        },
+        "version": "0.8.185",
+        "report": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\24-essay-at-3am\\.hyperframes\\artifacts\\checks\\1da25bab-461e-4326-b7c4-96a902cf4967.json",
+        "error_findings": []
+      }
+    },
+    "visual": "Main-session review of a 12-frame strip + payoff from the MP4: frame 0 opens mid-sequence with the unfinished part visible, caption 1 inside the grid crop, dry mouth reads with desert imagery, mints white, label reads NOKKOMO, last frame = first frame"
+  },
+  "revisions": [],
+  "doc": {
+    "plot": [
+      "3am, a dark dorm room, the only light the laptop screen and a desk lamp. We open close on the keyboard mid-sprint: keys clacking, a glowing word counter at 1500 / 2000 and a watermelon-pink progress bar at 75%, every key press ticking the count up as the typing speeds up. The camera pulls back to Noki at his desk, typing away. Then the typing stops: he hasn't had a sip all night. His eyes droop, his tongue cracks, and the room turns into a desert: warm desert sky, rising sand, dust puffing from his beak, a cactus sprouting on the desk, the desk cracking and a tumbleweed rolling past.",
+      "A Watermelon Nokkomo bottle lands by the lamp and a white mint flips over the laptop into his beak. FIZZ: bubbles pop over his head one note at a time and the room brightens. Back to the keyboard for one last burst: the counter races to 2000 / 2000, the bar fills with a shine, one big ENTER clack, a 'submitted' toast and a soft chime. Noki laughs. Then the counter rewinds and the camera swings back to the keyboard, so the Reel loops."
+    ],
+    "rows": [
+      [
+        "0.0–0.6",
+        "Close (2x) on the laptop: a key already down, counter 1500 / 2000, bar at 75%, text lines growing",
+        "typing the last 500 words of my essay at 3am:",
+        "first key clack right at 0 (bright tick + low thock), panned by key position",
+        0.0
+      ],
+      [
+        "0.6–1.0",
+        "Typing speeds up (7 → 16 keys a second); each key dips on its clack, the counter ticks up, the caret moves along",
+        "(caption 1)",
+        "accelerating clacks, deeper spacebar thunks, quiet upstrokes",
+        0.6
+      ],
+      [
+        "1.0–2.1",
+        "Camera pulls back; Noki pops up beside the laptop once his whole head fits, nodding on each spacebar",
+        "(caption 1)",
+        "clacks narrowing in the stereo as the camera pulls back",
+        1.6
+      ],
+      [
+        "2.1–2.9",
+        "Typing stops at 1791; Noki turns to camera, tired; push-in on his face; the caret blinks",
+        "(caption 1)",
+        "a quiet pause under a very soft night pad",
+        2.6
+      ],
+      [
+        "2.95–3.6",
+        "Dry-mouth face: warm desert sky behind him, sand rising, dust puffs from the beak, a cactus sprouts on the desk",
+        "(caption 1)",
+        "dry tongue crackle, low sand hiss, soft dusty puffs, cactus crunch + plip",
+        3.3
+      ],
+      [
+        "3.6–4.3",
+        "Parched face (> <); the desk cracks; a tumbleweed bounces across the desk",
+        "(caption 1)",
+        "three dry cracks, a rustle on every tumbleweed bounce, more puffs",
+        3.9
+      ],
+      [
+        "4.3–5.05",
+        "Camera eases out; the Watermelon bottle lands by the lamp; a white mint flips over the laptop into his beak",
+        "(caption 1)",
+        "bottle tok + rattle, mint tick out of the cap, swish, tick into the beak",
+        4.75
+      ],
+      [
+        "5.1–5.8",
+        "WOW: flash, rays, FIZZ!, Noki laughs; bubbles pop over his head one by one; the room brightens",
+        "mouth: watered 💧",
+        "fizz crackle swell, rising pentatonic bubble plips",
+        5.35
+      ],
+      [
+        "5.8–6.8",
+        "Back to the keyboard: the last burst (13 → 22 keys a second), the counter races to 2000 / 2000",
+        "mouth: watered 💧",
+        "fast clack burst, the last key a full stop",
+        6.3
+      ],
+      [
+        "6.8–7.3",
+        "The bar fills and a shine runs across it; one big ENTER clack; 'submitted ✓' toast; Noki laughs",
+        "mouth: watered 💧",
+        "three glint ticks, heavy ENTER thock with a soft low boom, two-note chime",
+        7.1
+      ],
+      [
+        "7.3–8.5",
+        "Payoff hold: 2000/2000 on screen, Noki laughing, end tag",
+        "2000/2000. submitted. + @nokkomomints · nokkomomints.com",
+        "quiet fizz tail",
+        7.7
+      ],
+      [
+        "8.5–9.0",
+        "Loop back: the counter rewinds to 1500, lines retract, the camera swings back to the keyboard; the first key goes down again",
+        "typing the last 500 words of my essay at 3am:",
+        "soft rewind ticks falling in pitch, a breath of air; the loop restarts on the first clack",
+        8.98
+      ]
+    ],
+    "music": "None: ASMR only, with a very quiet synth pad (about 0.05) under everything.",
+    "sfx": "All synthesized with the shared ASMR kit and timed to the picture: laptop key clacks (bright tick + low thock, accelerating, panned by each key's on-screen x, camera included), spacebar thunks, upstroke ticks, dry tongue crackle, sand hiss, dusty puffs, cactus sprout, desk cracks, tumbleweed rustles, bottle tok and rattle, mint ticks, fizz swell and tail, pentatonic bubble plips, bar glint ticks, heavy ENTER clack, 'submitted' chime, rewind ticks for the loop.",
+    "poses": "Noki: side (typing, hidden behind the desk until 1.89 s) → tired 2.32 → dry-mouth 2.95 → parched 3.62 → laugh 5.1 → side 5.78 (typing the last words) → laugh 7.08 (payoff). No blowing-bubble pose."
+  },
+  "delivered": {
+    "folder_name": "11-09 essay at 3am video",
+    "onedrive": "brand/noki-kit/Sayuri_s work (drop your ideas and videos here)/11-09 essay at 3am video",
+    "drive_folder_id": "1jVT0-GAgUbBU2ZVVvq5B4kUofOacIBAm",
+    "drive_url": "https://drive.google.com/drive/folders/1jVT0-GAgUbBU2ZVVvq5B4kUofOacIBAm",
+    "drive_file_id": "1jpEf0nbuT4vMXRbawLhN4oShaGwfTrSh",
+    "drive_size": 7139770
+  },
+  "post": null,
+  "log": [
+    {
+      "at": "2026-11-09T06:40:43",
+      "msg": "created (approval mode)"
+    },
+    {
+      "at": "2026-11-09T06:40:44",
+      "msg": "status -> approved: Sayuri asked for 6 ASMR-hook videos (11-09); all six made"
+    },
+    {
+      "at": "2026-11-09T07:17:17",
+      "msg": "status -> checked: brand_check 1.1.0 pass + main-session visual review"
+    },
+    {
+      "at": "2026-11-09T07:17:20",
+      "msg": "status -> awaiting-approval: sent to Sayuri for review"
+    },
+    {
+      "at": "2026-11-09T07:22:00",
+      "msg": "video + storyboard doc in Google Drive (7139770 bytes, verified)"
+    }
+  ],
+  "updated": "2026-11-09T07:17:20"
+}

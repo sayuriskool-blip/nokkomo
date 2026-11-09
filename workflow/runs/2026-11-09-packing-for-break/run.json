@@ -1,0 +1,290 @@
+{
+  "id": "2026-11-09-packing-for-break",
+  "created": "2026-11-09T06:40:38",
+  "mode": "approval",
+  "status": "awaiting-approval",
+  "title": "Packing for break",
+  "idea": {
+    "title": "Packing for break",
+    "slug": "packing-for-break",
+    "style": "asmr",
+    "music_mood": "asmr",
+    "caption": "packing for break like it's tetris:",
+    "beats": [
+      "0s: close on an open suitcase, a half-built Tetris-perfect wall of folded clothes, socks and books; each item drops in with a soft thud and a click as it locks into its exact gap, faster and faster",
+      "the dorm heater has been blasting for an hour: Noki's mouth dries out mid-pack (push-in, sepia, sand pours out of a sweater, tumbleweed rolls over the suitcase)",
+      "a Passion Fruit bottle sits on the bed; a white mint flips into his beak, FIZZ; the last piece drops into the last gap",
+      "the zipper runs all the way around in one long satisfying zip; payoff hold on the perfectly packed suitcase"
+    ],
+    "who": "your roommate who overpacks",
+    "flavor": "passionfruit",
+    "characters": [
+      "noki"
+    ],
+    "wow_caption": "mouth: watered 💧",
+    "payoff_caption": "packed. zipped. hydrated."
+  },
+  "project": "videos/noki-shorts/21-packing-for-break",
+  "video": "videos/noki-shorts/21-packing-for-break/renders/21-packing-for-break.mp4",
+  "check": {
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "facts": {
+      "checker_version": "1.1.0",
+      "checked_at": "2026-11-09T07:15:00-08:00",
+      "project": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\21-packing-for-break",
+      "video_path": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\21-packing-for-break\\renders\\21-packing-for-break.mp4",
+      "video": {
+        "path": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\21-packing-for-break\\renders\\21-packing-for-break.mp4",
+        "size_bytes": 6013743,
+        "width": 1080,
+        "height": 1920,
+        "fps": 60.0,
+        "duration": 9.0,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio_streams": 1,
+        "audio_codec": "aac",
+        "audio_max_volume_db": -1.3,
+        "loop_ssim": 0.9949
+      },
+      "composition_facts": {
+        "files": [
+          "index.html"
+        ],
+        "composition": {
+          "id": "main",
+          "width": 1080.0,
+          "height": 1920.0,
+          "duration": 9.0
+        },
+        "captions": [
+          {
+            "id": "cap1",
+            "start": 0.0,
+            "duration": 5.1,
+            "top": 320.0,
+            "text": "packing for break like it's tetris:",
+            "file": "index.html"
+          },
+          {
+            "id": "cap2",
+            "start": 5.1,
+            "duration": 2.2,
+            "top": 320.0,
+            "text": "mouth: watered 💧",
+            "file": "index.html"
+          },
+          {
+            "id": "cap3",
+            "start": 7.3,
+            "duration": 1.7,
+            "top": 320.0,
+            "text": "packed. zipped. hydrated.",
+            "file": "index.html"
+          },
+          {
+            "id": "cap1b",
+            "start": 8.6,
+            "duration": 0.4,
+            "top": 320.0,
+            "text": "packing for break like it's tetris:",
+            "file": "index.html"
+          }
+        ],
+        "poses": [
+          "noki-dry-mouth",
+          "noki-front",
+          "noki-laugh",
+          "noki-parched",
+          "noki-side",
+          "noki-tired",
+          "noki-wave"
+        ],
+        "characters": [
+          "noki"
+        ],
+        "bottle_flavors": [
+          "passionfruit"
+        ],
+        "end_tag": true,
+        "text_items": 28,
+        "visible_text": [
+          "@nokkomomints · nokkomomints.com",
+          "FIZZ!",
+          "mouth: watered 💧",
+          "packed. zipped. hydrated.",
+          "packing for break like it's tetris:"
+        ],
+        "sleep_wording": false,
+        "handle_on_screen": true
+      },
+      "hyperframes": {
+        "ran": true,
+        "exit_code": 0,
+        "ok": true,
+        "errors": 0,
+        "warnings": 5,
+        "sections": {
+          "lint": {
+            "errors": 0,
+            "warnings": 3
+          },
+          "runtime": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "layout": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "motion": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "contrast": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "craft": {
+            "errors": 0,
+            "warnings": 2
+          }
+        },
+        "version": "0.8.185",
+        "report": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\21-packing-for-break\\.hyperframes\\artifacts\\checks\\b1945e35-f492-4760-8d06-b14157744523.json",
+        "error_findings": []
+      }
+    },
+    "visual": "Main-session review of a 12-frame strip + payoff from the MP4: frame 0 opens mid-sequence with the unfinished part visible, caption 1 inside the grid crop, dry mouth reads with desert imagery, mints white, label reads NOKKOMO, last frame = first frame"
+  },
+  "revisions": [],
+  "doc": {
+    "plot": [
+      "Noki packs for winter break like it's Tetris. The video opens close on an open purple suitcase with a half-built wall of folded clothes. A teal book is already falling into its notch, and every item drops into its exact gap with a soft thud and a click, faster and faster. The camera pulls back to the dorm, where the wall heater has been blasting, and Noki waddles in. Then his mouth dries out mid-pack: tongue out and parched, the room turns sepia, sand dunes rise, dust puffs from his beak, sand trickles out of his sweater, a tiny cactus sprouts in an empty gap and a tumbleweed bounces across the suitcase.",
+      "A Passion Fruit Nokkomo bottle pops up on the bed and a white mint flips into his beak. FIZZ: the desert washes away and seven bubbles pop over the suitcase on a rising scale. The last pieces drop in: a rolled towel down the 3-deep shaft, jeans across the top, and a purple T-shirt into the T-shaped hole. The lid swings shut, the zipper runs all the way round in one long zip, and the pull clicks home. Packed. Zipped. Hydrated. Then the case pops open and the last pieces lift back out, so the Reel loops back to its first frame."
+    ],
+    "rows": [
+      [
+        "0.0–0.5",
+        "Close on the open suitcase, about half packed with a Tetris wall; a teal book falls into its 2x2 notch (0.05 s), then a striped scarf fills the row above and the row glints",
+        "packing for break like it's tetris:",
+        "soft fabric thud + lock click (the book adds a cardboard tok); light tink as the row completes",
+        0.0
+      ],
+      [
+        "0.5–1.2",
+        "Items keep dropping faster: a sock, a sneaker; the empty slots shrink",
+        "(caption 1)",
+        "thud + click per item, click pitch rising, panned with each item",
+        0.9
+      ],
+      [
+        "1.2–1.75",
+        "Camera pulls back to the dorm: bed, snowy window, the wall heater glowing with hot air rolling out; Noki waddles in from the left and turns to camera",
+        "(caption 1)",
+        "locks getting faster, soft carpet pats as he hops in",
+        1.5
+      ],
+      [
+        "1.75–2.35",
+        "Last quick locks (folded tee, sneaker, socks); Noki nods on each, then droops (tired). Gaps left: a 3-deep shaft, the top-left row and a T-shaped hole",
+        "(caption 1)",
+        "thud-clicks at 0.16–0.13 s spacing, then packing stops",
+        2.0
+      ],
+      [
+        "2.35–2.9",
+        "Push in on Noki's face, dry tongue out; the room turns sepia, sand dunes rise behind him, dust puffs from his beak, sand trickles out of the pink sweater onto the quilt",
+        "(caption 1)",
+        "dry tongue crackle, low sand hiss, trickle of sand grains, dusty puffs",
+        2.8
+      ],
+      [
+        "2.9–3.5",
+        "A tiny cactus sprouts out of the empty gap in the suitcase, its flower pops; a tumbleweed bounces across the case",
+        "(caption 1)",
+        "sprout crunch + flower plip, dry rustle on each bounce",
+        3.3
+      ],
+      [
+        "3.5–4.4",
+        "Parched (> < eyes, sweat), camera pushes closer with a shake; the tumbleweed rolls on behind him; more dust puffs",
+        "(caption 1)",
+        "bigger tongue crackle, rustles, puffs",
+        3.6
+      ],
+      [
+        "4.4–5.05",
+        "Camera back out; the Passion Fruit bottle pops up on the bed; a white mint pops from the cap and arcs over the lid into his beak",
+        "(caption 1)",
+        "quilt pmf + pop, mint tick, tiny flight swish, gulp tick",
+        4.9
+      ],
+      [
+        "5.1–5.9",
+        "WOW: flash, rays, Noki laughs and hops, fizz sprays sideways, sepia and sand wash away; seven bubbles pop one by one over the suitcase",
+        "mouth: watered 💧",
+        "fizz crackle swell + bubble plips on a rising pentatonic scale",
+        5.5
+      ],
+      [
+        "5.9–6.6",
+        "The last gaps fill: a rolled towel slides down the shaft, jeans across the top, then the purple T-shirt into the T-shaped hole; rows glint, sparkles",
+        "mouth: watered 💧",
+        "thud-clicks, then the biggest tok-click and a perfect-fit chime",
+        6.5
+      ],
+      [
+        "6.6–8.5",
+        "The lid swings shut, one long zip runs all the way round and the pull clicks home; the zipped case shines, Noki waves; logo + @nokkomomints",
+        "packed. zipped. hydrated.",
+        "lid swish + soft heavy thump, zipper (teeth ticks over a rising sweep, panned with the pull), tab click, glint ticks, quiet fizz tail",
+        7.8
+      ],
+      [
+        "8.5–9.0",
+        "Loop back: quick unzip, the lid pops open, the last pieces lift back out and the camera swings back to the exact first frame",
+        "packing for break like it's tetris:",
+        "fast unzip, lid pop, lift swish, then the falling book's air leads into the first thud",
+        8.98
+      ]
+    ],
+    "music": "None: ASMR only, with a very quiet synth pad (about 0.035) under everything.",
+    "sfx": "All synthesized with the shared ASMR kit and timed to the picture through timing.js: soft fabric thuds and lock clicks (accelerating, rising pitch, panned by on-screen x), book toks, row-complete tinks, falling-air swishes, carpet pats, dry tongue crackle, sand hiss, sand-grain trickle, dusty puffs, cactus crunch and plip, tumbleweed rustles, bottle pop, mint ticks, fizz swell and tail, pentatonic bubble plips, perfect-fit chime, lid thump, a long zipper run, tab click, glint ticks, and an unzip for the loop.",
+    "poses": "Noki: side (mirrored, waddling in) → front 1.72 → tired 2.2 → dry-mouth 2.38 → parched 3.5 → laugh 5.1 → wave 7.56. No blowing-bubble pose."
+  },
+  "delivered": {
+    "folder_name": "11-09 packing for break video",
+    "onedrive": "brand/noki-kit/Sayuri_s work (drop your ideas and videos here)/11-09 packing for break video",
+    "drive_folder_id": "1v-vDZttDiqQvG79DMBDO_SNAZY3jq_n1",
+    "drive_url": "https://drive.google.com/drive/folders/1v-vDZttDiqQvG79DMBDO_SNAZY3jq_n1",
+    "drive_file_id": "1AjXDG_JzLeaEWACjSoiGhhJW4ilV7oLS",
+    "drive_size": 6013743
+  },
+  "post": null,
+  "log": [
+    {
+      "at": "2026-11-09T06:40:38",
+      "msg": "created (approval mode)"
+    },
+    {
+      "at": "2026-11-09T06:40:40",
+      "msg": "status -> approved: Sayuri asked for 6 ASMR-hook videos (11-09); all six made"
+    },
+    {
+      "at": "2026-11-09T07:17:07",
+      "msg": "status -> checked: brand_check 1.1.0 pass + main-session visual review"
+    },
+    {
+      "at": "2026-11-09T07:17:10",
+      "msg": "status -> awaiting-approval: sent to Sayuri for review"
+    },
+    {
+      "at": "2026-11-09T07:22:00",
+      "msg": "video + storyboard doc in Google Drive (6013743 bytes, verified)"
+    }
+  ],
+  "updated": "2026-11-09T07:17:10"
+}

@@ -1,0 +1,131 @@
+{
+  "pass": true,
+  "errors": [],
+  "warnings": [],
+  "facts": {
+    "checker_version": "1.1.0",
+    "checked_at": "2026-11-09T07:07:59-08:00",
+    "project": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\26-grandmas-scarf",
+    "video_path": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\26-grandmas-scarf\\renders\\26-grandmas-scarf.mp4",
+    "video": {
+      "path": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\26-grandmas-scarf\\renders\\26-grandmas-scarf.mp4",
+      "size_bytes": 9279998,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60.0,
+      "duration": 9.0,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "audio_streams": 1,
+      "audio_codec": "aac",
+      "audio_max_volume_db": -1.2,
+      "loop_ssim": 0.9968
+    },
+    "composition_facts": {
+      "files": [
+        "index.html"
+      ],
+      "composition": {
+        "id": "main",
+        "width": 1080.0,
+        "height": 1920.0,
+        "duration": 9.0
+      },
+      "captions": [
+        {
+          "id": "cap1",
+          "start": 0.0,
+          "duration": 5.1,
+          "top": 320.0,
+          "text": "grandma knitting my scarf for winter break:",
+          "file": "index.html"
+        },
+        {
+          "id": "cap2",
+          "start": 5.1,
+          "duration": 2.2,
+          "top": 320.0,
+          "text": "mouth: watered 💧",
+          "file": "index.html"
+        },
+        {
+          "id": "cap3",
+          "start": 7.3,
+          "duration": 1.7,
+          "top": 320.0,
+          "text": "made with love (and fizz).",
+          "file": "index.html"
+        },
+        {
+          "id": "cap1b",
+          "start": 8.6,
+          "duration": 0.4,
+          "top": 320.0,
+          "text": "grandma knitting my scarf for winter break:",
+          "file": "index.html"
+        }
+      ],
+      "poses": [
+        "grandma-dry-mouth",
+        "grandma-laugh",
+        "grandma-neutral",
+        "noki-front",
+        "noki-laugh",
+        "noki-wave"
+      ],
+      "characters": [
+        "grandma",
+        "noki"
+      ],
+      "bottle_flavors": [
+        "strawberry"
+      ],
+      "end_tag": true,
+      "text_items": 8,
+      "visible_text": [
+        "@nokkomomints · nokkomomints.com",
+        "grandma knitting my scarf for winter break:",
+        "made with love (and fizz).",
+        "mouth: watered 💧"
+      ],
+      "sleep_wording": false,
+      "handle_on_screen": true
+    },
+    "hyperframes": {
+      "ran": true,
+      "exit_code": 0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 6,
+      "sections": {
+        "lint": {
+          "errors": 0,
+          "warnings": 3
+        },
+        "runtime": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "layout": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "motion": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "contrast": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "craft": {
+          "errors": 0,
+          "warnings": 3
+        }
+      },
+      "version": "0.8.185",
+      "report": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\26-grandmas-scarf\\.hyperframes\\artifacts\\checks\\fd03f614-c48f-4439-885f-9a1d4d909f64.json",
+      "error_findings": []
+    }
+  }
+}

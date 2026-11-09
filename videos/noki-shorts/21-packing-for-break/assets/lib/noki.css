@@ -1,0 +1,59 @@
+/* Shared look for the Noki shorts. */
+@font-face { font-family: "Lilita One"; src: url("../fonts/lilita-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Luckiest Guy"; src: url("../fonts/luckiest-guy-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Fredoka"; src: url("../fonts/fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+
+:root {
+  --sky: #92c6e2;
+  --navy: #0d2b4f;
+  --pink: #b0124f;
+  --teal: #0b7d8c;
+  --yellow: #ffd23f;
+  --font-display: "Lilita One", "Fredoka", sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--sky); }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+.layer { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+.abs { position: absolute; }
+.pose { position: absolute; display: block; }
+
+/* captions: centered near the top, navy with a white outline (dark scenes use .cap.dark).
+   top 320: Instagram's profile grid shows the cover as a centered 3:4 crop (y 240-1680), so caption 1 must start at y >= 300 */
+.cap { position: absolute; left: 50px; width: 980px; top: 320px; text-align: center; font-family: var(--font-display);
+  font-size: 100px; line-height: 1.0; color: var(--navy); letter-spacing: 0.01em;
+  text-shadow: 6px 0 0 #fff, -6px 0 0 #fff, 0 6px 0 #fff, 0 -6px 0 #fff, 4px 4px 0 #fff, -4px 4px 0 #fff, 4px -4px 0 #fff, -4px -4px 0 #fff, 0 14px 0 rgba(13,43,79,0.25); }
+.cap .pk { color: var(--pink); }
+.cap .tl { color: var(--teal); }
+.cap.dark { color: #fff; text-shadow: 0 8px 0 var(--navy), 5px 5px 0 var(--navy), -5px 5px 0 var(--navy), 5px -3px 0 var(--navy), -5px -3px 0 var(--navy), 0 16px 24px rgba(0,0,0,0.45); }
+.cap.dark .pk { color: #ff8fbf; }
+.cap.dark .tl { color: #5ef2d1; }
+
+.say { position: absolute; padding: 18px 32px; background: #fff; color: var(--navy); border-radius: 44px; border: 7px solid var(--navy);
+  font-family: var(--font-display); font-size: 60px; white-space: nowrap; }
+.say::after { content: ""; position: absolute; left: 50px; bottom: -24px; width: 36px; height: 36px; background: #fff;
+  border-right: 7px solid var(--navy); border-bottom: 7px solid var(--navy); transform: rotate(45deg); }
+.say.right::after { left: auto; right: 50px; }
+
+.word { position: absolute; font-family: "Luckiest Guy", var(--font-display); font-size: 160px; color: #c2185b; letter-spacing: 0.04em;
+  text-shadow: 0 8px 0 #fff, 7px 0 0 #fff, -7px 0 0 #fff, 0 -7px 0 #fff, 0 18px 0 var(--navy); white-space: nowrap; }
+
+.bottle { position: absolute; }
+.bottle img { width: 100%; height: 100%; display: block; }
+/* Nokkomo mint: plain white oval tablet, domed face, flat side edge */
+.mint { position: absolute; left: 0; top: 0; width: 46px; height: 34px; border-radius: 50%;
+  background: radial-gradient(ellipse at 40% 35%, #fff 0%, #fff 55%, #ececec 100%); box-shadow: 0 5px 0 #d2d2d2, 0 6px 0 #9a9a9a; z-index: 20; }
+.spark { position: absolute; width: 46px; height: 46px; }
+.bubble { position: absolute; border-radius: 50%; border: 6px solid rgba(255, 255, 255, 0.95);
+  background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.9) 0 12%, rgba(94,242,209,0.18) 13% 100%); }
+.bubble.pk { background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.9) 0 12%, rgba(255,79,154,0.2) 13% 100%); }
+.rays { position: absolute; }
+.rays svg { width: 100%; height: 100%; }
+.dot { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.3); }
+.dot.dk { background: rgba(40, 110, 170, 0.16); }
+#flash { background: #fff; opacity: 0; }
+
+/* end tag: real logo + handle, kept above the bottom fifth; the logo starts below the caption band (y 310-580) so a 2-line payoff caption at top 320 stays clear */
+#logo { position: absolute; left: 420px; top: 580px; width: 240px; height: 240px; opacity: 0; }
+#handle { position: absolute; left: 215px; top: 1466px; width: 650px; padding: 10px 0; border-radius: 60px; background: var(--navy); color: #fff;
+  text-align: center; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 36px; opacity: 0; }

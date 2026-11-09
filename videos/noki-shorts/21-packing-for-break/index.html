@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Noki packing for break</title>
+    <link rel="stylesheet" href="assets/lib/noki.css" />
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/lib/noki.js"></script>
+    <!-- grid, pieces, camera and every drop/lock/zip/desert/fizz time, generated with the soundtrack by tools/make-audio.mjs -->
+    <script src="assets/timing.js"></script>
+    <style>
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .piece { position: absolute; transform-origin: 50% 100%; }
+      .piece svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      .rowwrap { position: absolute; overflow: hidden; }
+      .rowglint { position: absolute; left: 0; top: -6px; width: 54px; height: 56px; background: rgba(255, 255, 255, 0.9); transform: skewX(-22deg); }
+      #lid { position: absolute; left: 428px; top: 792px; width: 484px; height: 258px; }
+      #base { position: absolute; left: 428px; top: 1050px; width: 484px; height: 352px; }
+      #shell { position: absolute; left: 428px; top: 1050px; width: 484px; height: 352px; }
+      #shell svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      #shine { position: absolute; left: 10px; top: 10px; width: 464px; height: 332px; overflow: hidden; border-radius: 30px; }
+      #shinebar { position: absolute; left: 0; top: -40px; width: 70px; height: 420px; background: rgba(255, 255, 255, 0.55); transform: skewX(-24deg); }
+      .ztab { position: absolute; left: -12px; top: -8px; width: 24px; height: 34px; border-radius: 8px; background: #ffd23f; border: 5px solid #1b1b2b; }
+      .ztab::after { content: ""; position: absolute; left: 4px; top: 14px; width: 6px; height: 8px; border-radius: 3px; background: #1b1b2b; }
+      #sand { position: absolute; left: -100px; top: 950px; width: 1280px; height: 1000px; }
+      #flow { position: absolute; width: 16px; height: 66px; border-radius: 8px; background: linear-gradient(90deg, #d9a95e, #f0c98a 50%, #d9a95e); border: 3px solid #8a5a2b; transform-origin: 50% 0%; }
+      .grain { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #c8924a; }
+      #pile { position: absolute; width: 120px; height: 46px; transform-origin: 50% 100%; }
+      #cactus { position: absolute; width: 60px; height: 82px; transform-origin: 50% 100%; }
+      #weed { left: 0; top: 0; width: 80px; height: 80px; }
+      .puff { position: absolute; left: 0; top: 0; width: 120px; height: 86px; }
+      .hw { position: absolute; left: 0; top: 0; width: 170px; height: 30px; }
+      .tb { position: absolute; border-radius: 50%; border: 4px solid #b78ce8;
+        background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.9) 0 14%, rgba(142,92,194,0.3) 15% 100%); }
+      .tb.or { border-color: #ffb347; background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.9) 0 14%, rgba(255,160,60,0.25) 15% 100%); }
+      .pb { position: absolute; border-radius: 50%; border: 5px solid #9b6bd6;
+        background: radial-gradient(circle at 32% 30%, #ffffff 0 15%, rgba(155, 107, 214, 0.45) 17% 70%, rgba(220, 200, 250, 0.75) 100%); }
+      .pb.or { border-color: #ff9a2e; background: radial-gradient(circle at 32% 30%, #ffffff 0 15%, rgba(255, 170, 70, 0.45) 17% 70%, rgba(255, 225, 170, 0.75) 100%); }
+      .pring { position: absolute; border-radius: 50%; border: 5px solid rgba(255, 255, 255, 0.95); }
+      #fizzword { left: 470px; top: 600px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+      <div id="scene" class="clip layer" data-start="0" data-duration="9" data-track-index="0">
+        <!-- #shaker takes the lid thump shake, #stage the camera -->
+        <div id="shaker" class="layer">
+          <div id="stage" class="layer" data-layout-allow-overflow>
+            <!-- the dorm room (goes sepia when it turns into a desert) -->
+            <div id="room" class="full" data-layout-allow-overflow>
+              <svg class="full" viewBox="0 0 1080 1920">
+                <defs><linearGradient id="wallg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3e9f5"/><stop offset="0.6" stop-color="#b9dbee"/><stop offset="1" stop-color="#a6d0e8"/></linearGradient></defs>
+                <rect x="0" y="0" width="1080" height="1460" fill="url(#wallg)"/>
+              </svg>
+              <div id="dots" class="full"></div>
+              <svg class="full" viewBox="0 0 1080 1920">
+                <rect x="-20" y="1440" width="1120" height="500" fill="#7fb3d4" stroke="#0d2b4f" stroke-width="8"/>
+              </svg>
+              <!-- window: snowy day outside (winter break) -->
+              <svg id="window" class="abs" style="left:40px;top:650px;width:250px;height:240px" viewBox="0 0 250 240">
+                <rect x="0" y="0" width="250" height="240" rx="12" fill="#e4f4ff"/>
+                <path d="M0 186 Q70 160 130 182 T250 172 L250 240 L0 240Z" fill="#fff" stroke="#0d2b4f" stroke-width="5"/>
+                <g fill="#fff" stroke="#9cc3dd" stroke-width="2"><circle cx="40" cy="40" r="6"/><circle cx="96" cy="88" r="5"/><circle cx="190" cy="52" r="6"/><circle cx="160" cy="130" r="5"/><circle cx="60" cy="138" r="4"/><circle cx="214" cy="110" r="4"/></g>
+                <rect x="5" y="5" width="240" height="230" rx="12" fill="none" stroke="#fff" stroke-width="16"/>
+                <rect x="5" y="5" width="240" height="230" rx="12" fill="none" stroke="#0d2b4f" stroke-width="8"/>
+                <path d="M125 5 V235 M5 120 H245" stroke="#fff" stroke-width="12"/>
+                <path d="M125 5 V235 M5 120 H245" stroke="#0d2b4f" stroke-width="4"/>
+              </svg>
+              <!-- the dorm heater, blasting -->
+              <svg id="heater" class="abs" style="left:850px;top:672px;width:190px;height:122px" viewBox="0 0 190 122">
+                <rect x="4" y="4" width="182" height="114" rx="16" fill="#ece5d6" stroke="#0d2b4f" stroke-width="8"/>
+                <g stroke="#0d2b4f" stroke-width="6" stroke-linecap="round"><path d="M26 34 H136 M26 56 H136 M26 78 H136 M26 100 H136"/></g>
+                <g id="hglow" opacity="0" stroke-width="12" stroke-linecap="round"><path d="M26 34 H136 M26 56 H136 M26 78 H136 M26 100 H136" stroke="#ff6a3d"/></g>
+                <g stroke="#0d2b4f" stroke-width="3" stroke-linecap="round"><path d="M26 34 H136 M26 56 H136 M26 78 H136 M26 100 H136" opacity="0.35"/></g>
+                <circle cx="162" cy="40" r="12" fill="#e8455f" stroke="#0d2b4f" stroke-width="5"/>
+                <circle cx="162" cy="82" r="8" fill="#ffd23f" stroke="#0d2b4f" stroke-width="4"/>
+              </svg>
+              <div id="heat" class="full"></div>
+            </div>
+
+            <!-- desert sand + dunes rise behind the bed and Noki -->
+            <div id="sand" data-layout-allow-overflow>
+              <svg viewBox="0 0 1280 1000" width="1280" height="1000">
+                <path d="M0 40 Q180 0 360 36 T720 30 T1080 36 T1280 30 L1280 1000 L0 1000Z" fill="#e2b36f" stroke="#8a5a2b" stroke-width="8"/>
+                <path d="M0 110 Q260 60 520 100 T1040 96 T1280 100 L1280 1000 L0 1000Z" fill="#d49c55" stroke="#8a5a2b" stroke-width="7"/>
+              </svg>
+            </div>
+            <div id="raysL" class="full" data-layout-allow-overflow></div>
+
+            <!-- the bed (quilt seen from above, pillow, front edge) -->
+            <svg id="bedL" class="full" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+              <path d="M330 1530 V1452 H1300 V1530 Z" fill="#e8c27e" stroke="#0d2b4f" stroke-width="8"/>
+              <rect x="350" y="1528" width="34" height="34" fill="#a8693a" stroke="#0d2b4f" stroke-width="6"/>
+              <rect x="330" y="965" width="980" height="490" rx="30" fill="#fff1c9" stroke="#0d2b4f" stroke-width="9"/>
+              <g stroke="#f0d79a" stroke-width="5" stroke-dasharray="14 10" fill="none"><path d="M360 1060 H1300 M360 1180 H1300 M360 1300 H1300 M360 1420 H1300"/></g>
+              <rect x="955" y="985" width="260" height="122" rx="44" fill="#fff" stroke="#0d2b4f" stroke-width="8"/>
+              <path d="M990 1046 Q1080 1030 1180 1046" fill="none" stroke="#d9eef8" stroke-width="7" stroke-linecap="round"/>
+              <ellipse cx="670" cy="1404" rx="250" ry="16" fill="#c9a865" opacity="0.45"/>
+            </svg>
+
+            <!-- the suitcase: open lid, base with the packing grid, the pieces, and the closed shell + zipper -->
+            <div id="case" class="full" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>
+              <svg id="lid" viewBox="0 0 484 258">
+                <rect x="4" y="4" width="476" height="260" rx="30" fill="#7d4fb5" stroke="#1b1b2b" stroke-width="8"/>
+                <rect x="24" y="24" width="436" height="234" rx="14" fill="#efe6fb" stroke="#1b1b2b" stroke-width="5"/>
+                <rect x="42" y="198" width="400" height="48" rx="10" fill="#e2d4f7" stroke="#1b1b2b" stroke-width="5"/>
+                <path d="M52 204 L92 244 M92 204 L52 244 M100 204 L140 244 M140 204 L100 244 M148 204 L188 244 M188 204 L148 244 M196 204 L236 244 M236 204 L196 244 M244 204 L284 244 M284 204 L244 244 M292 204 L332 244 M332 204 L292 244 M340 204 L380 244 M380 204 L340 244 M388 204 L428 244 M428 204 L388 244" stroke="#c7b2ea" stroke-width="3"/>
+                <rect x="42" y="198" width="400" height="12" rx="6" fill="#b58be8" stroke="#1b1b2b" stroke-width="5"/>
+              </svg>
+              <svg id="base" viewBox="0 0 484 352">
+                <rect x="4" y="4" width="476" height="344" rx="30" fill="#7d4fb5" stroke="#1b1b2b" stroke-width="8"/>
+                <rect x="20" y="20" width="444" height="312" rx="6" fill="#e4d8f5" stroke="#1b1b2b" stroke-width="5"/>
+                <g id="slots" stroke="#c4afe6" stroke-width="3" stroke-dasharray="6 6"></g>
+                <path d="M30 6 H454" stroke="#1b1b2b" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+              <div id="pieces" class="full" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion></div>
+              <div id="glints" class="full"></div>
+              <div id="shell" data-layout-allow-overflow>
+                <svg viewBox="0 0 484 352" width="484" height="352">
+                  <rect x="4" y="4" width="476" height="344" rx="34" fill="#8a5cc7" stroke="#1b1b2b" stroke-width="8"/>
+                  <g fill="#9d72d6"><rect x="70" y="40" width="34" height="272" rx="17"/><rect x="166" y="40" width="34" height="272" rx="17"/><rect x="284" y="40" width="34" height="272" rx="17"/><rect x="380" y="40" width="34" height="272" rx="17"/></g>
+                  <rect x="196" y="140" width="92" height="72" rx="14" fill="#ffd23f" stroke="#1b1b2b" stroke-width="6"/>
+                  <circle cx="242" cy="160" r="7" fill="#fff" stroke="#1b1b2b" stroke-width="4"/>
+                  <path d="M212 186 H272 M212 198 H256" stroke="#1b1b2b" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M14 12 V338 H470 V12" fill="none" stroke="#5b3a8f" stroke-width="16" stroke-linejoin="round"/>
+                  <path d="M14 12 V338 H470 V12" fill="none" stroke="#e9dcff" stroke-width="10" stroke-dasharray="3 5"/>
+                  <path id="zclosed" d="M14 12 V338 H470 V12" fill="none" stroke="#1b1b2b" stroke-width="14" stroke-linejoin="round"/>
+                  <path d="M196 352 V370 Q196 384 210 384 H274 Q288 384 288 370 V352" fill="none" stroke="#1b1b2b" stroke-width="16" stroke-linecap="round"/>
+                  <path d="M196 352 V370 Q196 384 210 384 H274 Q288 384 288 370 V352" fill="none" stroke="#4b2d7a" stroke-width="7" stroke-linecap="round"/>
+                </svg>
+                <div id="shine"><div id="shinebar"></div></div>
+                <div id="ztab" class="ztab"></div>
+              </div>
+            </div>
+
+            <!-- desert props (not tinted): sand trickling out of the pink sweater, a cactus in the empty gap -->
+            <div id="desert" class="full" data-layout-allow-overflow data-layout-allow-overlap>
+              <svg id="pile" viewBox="0 0 120 46"><path d="M4 42 Q30 4 60 4 Q90 4 116 42 Z" fill="#e2b36f" stroke="#8a5a2b" stroke-width="6" stroke-linejoin="round"/><g fill="#c8924a"><circle cx="40" cy="28" r="3"/><circle cx="70" cy="20" r="3"/><circle cx="86" cy="32" r="3"/></g></svg>
+              <div id="flow"></div>
+              <div id="grains"></div>
+              <svg id="cactus" viewBox="0 0 60 82">
+                <g stroke="#0d0d0d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M22 78 L22 18 Q30 4 38 18 L38 78 Z" fill="#4caf50"/>
+                  <path d="M22 50 L10 50 Q4 50 4 42 L4 30 Q9 24 14 30 L14 40 L22 40" fill="#4caf50"/>
+                  <path d="M38 44 L50 44 Q56 44 56 36 L56 24 Q51 18 46 24 L46 34 L38 34" fill="#4caf50"/>
+                </g>
+                <circle id="cflower" cx="30" cy="10" r="7" fill="#ff4f9a" stroke="#0d0d0d" stroke-width="3"/>
+                <path d="M30 30 L30 36 M30 52 L30 58" stroke="#2e7d32" stroke-width="3"/>
+              </svg>
+            </div>
+
+            <div id="bottleL" class="full"></div>
+            <!-- the tumbleweed rolls across the case and on behind Noki (never over his face) -->
+            <svg id="weed" class="abs" viewBox="0 0 80 80" data-layout-allow-overflow>
+              <g fill="none" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round">
+                <circle cx="40" cy="40" r="34"/><path d="M14 26 Q40 54 66 26"/><path d="M10 50 Q40 22 70 54"/><path d="M28 8 Q54 40 24 72"/><path d="M52 8 Q26 40 56 72"/>
+              </g>
+            </svg>
+            <div id="cast"></div>
+            <div id="dust" class="full" data-layout-allow-overflow data-layout-allow-overlap></div>
+            <div id="fx" class="full" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion></div>
+          </div>
+        </div>
+        <div id="flash" class="layer"></div>
+        <div id="fizzword" class="word" data-layout-allow-overflow data-layout-allow-occlusion>FIZZ!</div>
+      </div>
+
+      <div id="cap1" class="clip cap" data-start="0" data-duration="5.1" data-track-index="1">packing for break<br>like it's <span class="pk">tetris:</span></div>
+      <div id="cap2" class="clip cap" data-start="5.1" data-duration="2.2" data-track-index="1">mouth: <span class="tl">watered</span> 💧</div>
+      <div id="cap3" class="clip cap" data-start="7.3" data-duration="1.7" data-track-index="1">packed. zipped.<br><span class="tl">hydrated.</span></div>
+      <div id="endtag" class="clip layer" data-start="7.3" data-duration="1.7" data-track-index="2">
+        <img id="logo" src="assets/brand/nokkomo-logo.png" alt="Nokkomo, Mouth Watering Mints" />
+        <div id="handle">@nokkomomints · nokkomomints.com</div>
+      </div>
+      <!-- loop: caption 1 comes back for the last frames, so the last frame equals the first -->
+      <div id="cap1b" class="clip cap" data-start="8.6" data-duration="0.4" data-track-index="3">packing for break<br>like it's <span class="pk">tetris:</span></div>
+
+      <!-- one ASMR track: every thud, click, zip, sand hiss, rustle, fizz and plip, synthesized at the same times as the picture -->
+      <audio id="a-asmr" src="assets/audio/asmr.wav" data-start="0" data-duration="9" data-volume="1" data-track-index="10"></audio>
+    </div>
+
+    <script>
+      NK.seedRand(2121);
+      NK.dots("dots", 24);
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
+      const SVGNS = "http://www.w3.org/2000/svg";
+      const INK = "#1b1b2b";
+      const { cell: CELL, cols: COLS, rows: ROWS, gx: GX, gy: GY } = T;
+      const lerp = (a, b, u) => a + (b - a) * u;
+      const sm = (a, b, v) => { const u = Math.min(1, Math.max(0, (v - a) / (b - a))); return u * u * (3 - 2 * u); };
+      const p3 = (a, b, v) => { const p = Math.min(1, Math.max(0, (v - a) / (b - a))); return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; };
+      const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16); const f = (v) => Math.max(0, Math.min(255, Math.round(v * k))); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
+
+      // ---------------------------------------------------------------- empty slots: faint dashed grid in the case lining
+      const slots = NK.$("slots");
+      for (let c = 1; c < COLS; c++) { const p = document.createElementNS(SVGNS, "path"); p.setAttribute("d", `M${22 + c * CELL} 22 V330`); slots.appendChild(p); }
+      for (let r = 1; r < ROWS; r++) { const p = document.createElementNS(SVGNS, "path"); p.setAttribute("d", `M22 ${22 + r * CELL} H462`); slots.appendChild(p); }
+
+      // ---------------------------------------------------------------- the pieces (outline of the cell union, inset so neighbours read apart)
+      function outline(cells, cmin, rmax, inset) {
+        const has = new Set(cells.map(([c, r]) => `${c - cmin},${rmax - r}`)); // local grid (i right, j down)
+        const H = (i, j) => has.has(`${i},${j}`);
+        const edges = new Map();
+        cells.forEach(([c, r]) => {
+          const i = c - cmin, j = rmax - r;
+          if (!H(i, j - 1)) edges.set(`${i},${j}`, [i + 1, j]);
+          if (!H(i + 1, j)) edges.set(`${i + 1},${j}`, [i + 1, j + 1]);
+          if (!H(i, j + 1)) edges.set(`${i + 1},${j + 1}`, [i, j + 1]);
+          if (!H(i - 1, j)) edges.set(`${i},${j + 1}`, [i, j]);
+        });
+        const start = edges.keys().next().value.split(",").map(Number);
+        const pts = [start];
+        let cur = edges.get(`${start[0]},${start[1]}`);
+        while (!(cur[0] === start[0] && cur[1] === start[1])) { pts.push(cur); cur = edges.get(`${cur[0]},${cur[1]}`); }
+        // drop collinear points
+        const v = pts.filter((p, k) => { const a = pts[(k - 1 + pts.length) % pts.length], b = pts[(k + 1) % pts.length]; return (p[0] - a[0]) * (b[1] - p[1]) - (p[1] - a[1]) * (b[0] - p[0]) !== 0; });
+        const nrm = (a, b) => { const dx = Math.sign(b[0] - a[0]), dy = Math.sign(b[1] - a[1]); return [-dy, dx]; }; // inward (y down, clockwise)
+        return v.map((p, k) => {
+          const a = v[(k - 1 + v.length) % v.length], b = v[(k + 1) % v.length], n1 = nrm(a, p), n2 = nrm(p, b);
+          return [p[0] * CELL + inset * (n1[0] + n2[0]), p[1] * CELL + inset * (n1[1] + n2[1])];
+        });
+      }
+      const ptsToD = (pts) => "M" + pts.map((p) => p.map((n) => Math.round(n * 10) / 10).join(" ")).join(" L") + " Z";
+      function details(p, w, h) {
+        const dk = shade(p.color, 0.72), lt = shade(p.color, 1.18);
+        switch (p.type) {
+          case "sweater": {
+            let s = `<rect x="0" y="${h - 16}" width="${w}" height="16" fill="${dk}"/>`;
+            for (let x = 8; x < w; x += 9) s += `<path d="M${x} ${h - 15} V${h - 3}" stroke="${shade(p.color, 0.55)}" stroke-width="2.5"/>`;
+            const n = Math.max(1, Math.round(w / 66));
+            for (let k = 0; k < n; k++) { const cx = (w * (k + 0.5)) / n; let d = `M${cx} 8`; for (let y = 8; y < h - 22; y += 10) d += ` L${cx + (((y - 8) / 10) % 2 ? -6 : 6)} ${y + 10}`; s += `<path d="${d}" fill="none" stroke="${dk}" stroke-width="3.5" stroke-linejoin="round"/>`; }
+            return s;
+          }
+          case "book":
+            return `<rect x="0" y="0" width="14" height="${h}" fill="${dk}"/><path d="M14 0 V${h}" stroke="${INK}" stroke-width="3"/>
+              <rect x="${w - 11}" y="0" width="11" height="${h}" fill="#fffaf0"/><path d="M${w - 8} 6 V${h - 6} M${w - 4} 6 V${h - 6}" stroke="#d8cfc0" stroke-width="1.5"/>
+              <rect x="${(w + 6) / 2 - 18}" y="${h / 2 - 14}" width="36" height="28" rx="5" fill="${lt}" stroke="${INK}" stroke-width="3"/>
+              <path d="M${(w + 6) / 2 - 10} ${h / 2 - 3} h20 M${(w + 6) / 2 - 10} ${h / 2 + 5} h13" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>`;
+          case "jeans":
+            return `<path d="M4 ${h / 2} H${w - 4}" stroke="${dk}" stroke-width="3.5"/>
+              <path d="M6 9 H${w - 6} M6 ${h - 9} H${w - 6}" stroke="#ffcf6b" stroke-width="2.5" stroke-dasharray="5 4"/>
+              <path d="M${w - 34} 10 Q${w - 22} 22 ${w - 34} 34" fill="none" stroke="#ffcf6b" stroke-width="2.5" stroke-dasharray="4 3"/>
+              <circle cx="${w - 16}" cy="${h / 2}" r="3.5" fill="#d9a441" stroke="${INK}" stroke-width="1.5"/>`;
+          case "towel":
+            return h > w
+              ? `<g fill="#fff"><rect x="0" y="${h * 0.16}" width="${w}" height="6"/><rect x="0" y="${h * 0.16 + 10}" width="${w}" height="3"/><rect x="0" y="${h * 0.8}" width="${w}" height="6"/><rect x="0" y="${h * 0.8 - 7}" width="${w}" height="3"/></g>
+                 <ellipse cx="${w / 2}" cy="9" rx="13" ry="5" fill="none" stroke="${dk}" stroke-width="3"/>`
+              : "";
+          case "pouch":
+            return `<path d="M6 12 H${w - 6}" stroke="${INK}" stroke-width="3"/><path d="M6 12 H${w - 6}" stroke="#ffd23f" stroke-width="2" stroke-dasharray="3 3"/>
+              <circle cx="${w - 22}" cy="16" r="5" fill="#ffd23f" stroke="${INK}" stroke-width="2.5"/><path d="M14 ${h - 12} H${w - 14}" stroke="${dk}" stroke-width="3" stroke-linecap="round"/>`;
+          case "sock":
+            return `<circle cx="${w / 2}" cy="${h / 2}" r="14" fill="${lt}" stroke="${INK}" stroke-width="3"/><path d="M${w / 2 - 7} ${h / 2} a7 7 0 1 1 7 7" fill="none" stroke="${dk}" stroke-width="3" stroke-linecap="round"/>
+              <path d="M4 7 H${w - 4}" stroke="#fff" stroke-width="4"/>`;
+          case "socks":
+            return [w / 4, (3 * w) / 4].map((cx) => `<circle cx="${cx}" cy="${h / 2}" r="14" fill="${lt}" stroke="${INK}" stroke-width="3"/><path d="M${cx - 7} ${h / 2} a7 7 0 1 1 7 7" fill="none" stroke="${dk}" stroke-width="3" stroke-linecap="round"/>`).join("")
+              + `<path d="M${w / 2} 4 V${h - 4}" stroke="${dk}" stroke-width="3"/>`;
+          case "tee":
+            return `<path d="M${w / 2 - 14} 0 Q${w / 2} 18 ${w / 2 + 14} 0 Z" fill="#fff" stroke="${INK}" stroke-width="3"/>
+              <path d="M6 ${h * 0.58} H${w - 6}" stroke="${dk}" stroke-width="3"/><path d="M${w * 0.24} 4 L${w * 0.3} ${h * 0.55} M${w * 0.76} 4 L${w * 0.7} ${h * 0.55}" stroke="${dk}" stroke-width="2.5"/>`;
+          case "tshirt":
+            return `<path d="M${w / 2 - 16} 0 Q${w / 2} 20 ${w / 2 + 16} 0 Z" fill="#fff" stroke="${INK}" stroke-width="3"/>
+              <path d="M14 6 V38 M${w - 14} 6 V38" stroke="${dk}" stroke-width="3"/>
+              <path d="M${w / 2} 50 l4 9 l10 1 l-7 7 l2 10 l-9 -5 l-9 5 l2 -10 l-7 -7 l10 -1 z" fill="#ffd23f" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`;
+          case "scarf": {
+            let s = "";
+            for (let x = 14; x < w - 10; x += 22) s += `<rect x="${x}" y="0" width="9" height="${h}" fill="#fff"/>`;
+            return s + `<path d="M3 8 V${h - 8} M${w - 3} 8 V${h - 8}" stroke="${dk}" stroke-width="4" stroke-dasharray="3 3"/>`;
+          }
+          case "shoeL": case "shoeR": {
+            const g = `<rect x="0" y="${h - 15}" width="${w}" height="15" fill="#3fb6a8"/><path d="M0 ${h - 15} H${w}" stroke="${INK}" stroke-width="3"/>
+              <path d="M0 ${h - 7} H${w}" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/>
+              <ellipse cx="22" cy="9" rx="13" ry="5" fill="#3d3d55" stroke="${INK}" stroke-width="2.5"/>
+              <path d="M26 30 l10 8 M36 30 l-10 8 M36 44 l10 8 M46 44 l-10 8" stroke="#e8505b" stroke-width="3" stroke-linecap="round"/>
+              <path d="M10 ${h - 26} Q40 ${h - 40} ${w - 12} ${h - 22}" fill="none" stroke="#e8505b" stroke-width="5" stroke-linecap="round"/>`;
+            return p.type === "shoeR" ? `<g transform="translate(${w} 0) scale(-1 1)">${g}</g>` : g;
+          }
+        }
+        return "";
+      }
+      const pieces = T.pieces.map((p, k) => {
+        const cmin = Math.min(...p.cells.map((c) => c[0])), rmax = Math.max(...p.cells.map((c) => c[1]));
+        const [bx, by, w, h] = p.box;
+        const d = ptsToD(outline(p.cells, cmin, rmax, 4));
+        const e = NK.el("div", "piece", "pieces", { left: `${bx}px`, top: `${by}px`, width: `${w}px`, height: `${h}px` },
+          `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+            <defs><clipPath id="cp${k}"><path d="${d}"/></clipPath></defs>
+            <path d="${d}" fill="${p.color}"/>
+            <g clip-path="url(#cp${k})">${details(p, w, h)}</g>
+            <path d="${d}" fill="none" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+            <path class="pflash" d="${d}" fill="#fff" opacity="0"/>
+          </svg>`);
+        e.id = "pc-" + p.id;
+        return { ...p, e, flash: e.querySelector(".pflash") };
+      });
+
+      // ---------------------------------------------------------------- Noki: waddles in (side pose), packs, wilts, dries out
+      const NO = T.noki;
+      const nside = NK.place("cast", "noki", ["side"], { prefix: "ns", scale: NO.scale, x: NO.x, foot: NO.foot, mirror: true });
+      const noki = NK.place("cast", "noki", ["front", "tired", "dry-mouth", "parched", "laugh", "wave"], { prefix: "n", scale: NO.scale, x: NO.x, foot: NO.foot });
+      gsap.set("#n-front", { opacity: 0 });
+      const W = T.walk;
+      gsap.set([nside.box, noki.box], { x: W.from });
+      {
+        let t0 = W.t0;
+        W.hops.forEach((th, i) => {
+          const x = W.from * (1 - (i + 1) / W.hops.length), dt = th - t0;
+          tl.to([nside.box, noki.box], { x, duration: dt, ease: "none" }, t0);
+          tl.to(nside.box, { y: -26, duration: dt / 2, ease: "sine.out" }, t0);
+          tl.to(nside.box, { y: 0, duration: dt / 2, ease: "sine.in" }, t0 + dt / 2);
+          t0 = th;
+        });
+      }
+      tl.set("#ns-side", { opacity: 0 }, T.front);
+      NK.pose(tl, noki, "front", T.front);
+      // a little satisfied nod on every lock once he's there
+      T.pieces.filter((p) => p.lock && p.lock > T.front + 0.05 && p.lock < 3).forEach((p) => {
+        tl.to(noki.box, { y: -7, duration: 0.06, ease: "sine.out" }, p.lock - 0.06);
+        tl.to(noki.box, { y: 0, duration: 0.06, ease: "sine.in" }, p.lock);
+      });
+      NK.pose(tl, noki, "tired", T.tired);
+      tl.to(noki.box, { y: 8, rotation: -2, duration: 0.18, ease: "sine.inOut" }, T.tired);
+      NK.pose(tl, noki, "dry-mouth", T.dry);
+      tl.to(noki.box, { y: 0, rotation: 0, duration: 0.14, ease: "back.out(3)" }, T.dry);
+      NK.pose(tl, noki, "parched", T.parch);
+      NK.shake(tl, noki.box, T.parch + 0.02, 4, 5, 0.045);
+      NK.pose(tl, noki, "laugh", T.wow);
+      NK.hop(tl, noki, T.wow + 0.05, 46, 1);
+      NK.hop(tl, noki, T.pieces.find((p) => p.id === "tshirt").lock + 0.04, 26, 1);
+      NK.pose(tl, noki, "wave", T.wave);
+
+      // ---------------------------------------------------------------- the packing: each piece falls into its exact gap, thud + click on the lock
+      pieces.forEach((p) => {
+        if (p.lock == null) return;
+        const ts = p.lock - p.fall;
+        if (ts < 0) {
+          // already falling at frame 0: start part-way down the same gravity curve
+          const u0 = -ts / p.fall, y0 = -p.d * (1 - u0 * u0);
+          gsap.set(p.e, { y: y0, opacity: 1 });
+          tl.to(p.e, { y: 0, duration: p.lock, ease: (q) => { const u = u0 + q * (1 - u0); return (u * u - u0 * u0) / (1 - u0 * u0); } }, 0);
+        } else {
+          gsap.set(p.e, { y: -p.d, opacity: 0 });
+          tl.to(p.e, { opacity: 1, duration: 0.05, ease: "none" }, ts);
+          tl.to(p.e, { y: 0, duration: p.fall, ease: "power2.in" }, ts);
+        }
+        tl.to(p.e, { scaleY: 0.9, scaleX: 1.05, duration: 0.035, ease: "power2.out" }, p.lock);
+        tl.to(p.e, { scaleY: 1, scaleX: 1, duration: 0.1, ease: "back.out(3)" }, p.lock + 0.035);
+        tl.fromTo(p.flash, { opacity: 0.75 }, { opacity: 0, duration: 0.2, ease: "power1.out", immediateRender: false }, p.lock);
+        // completed rows: a glint sweeps across
+        p.rows.forEach((r, j) => {
+          const wrap = NK.el("div", "rowwrap", "glints", { left: `${GX}px`, top: `${GY + (ROWS - 1 - r) * CELL}px`, width: `${COLS * CELL}px`, height: `${CELL}px` });
+          const g = NK.el("div", "rowglint", wrap);
+          gsap.set(g, { x: -70, opacity: 0 });
+          const t0 = p.lock + 0.05 + 0.06 * j;
+          tl.set(g, { opacity: 1 }, t0);
+          tl.to(g, { x: COLS * CELL + 20, duration: 0.24, ease: "power1.inOut" }, t0);
+          tl.set(g, { opacity: 0 }, t0 + 0.24);
+        });
+      });
+      const LAST = T.pieces.find((p) => p.id === "tshirt").lock;
+      const spk = NK.sparkles("fx", [[GX + 300, GY - 20], [GX + 445, GY + 30], [GX - 18, GY + 120], [GX + 452, GY + 200]]);
+      NK.sparkleIn(tl, spk, LAST + 0.04, 0.5);
+
+      // ---------------------------------------------------------------- heater blasting: glows up, hot air rolls out toward the bed
+      tl.to("#hglow", { opacity: 1, duration: T.heat[1] - T.heat[0], ease: "sine.in" }, T.heat[0]);
+      tl.to("#hglow", { opacity: 0.35, duration: 0.6 }, T.wow);
+      const WAVE = `<svg viewBox="0 0 170 30" width="170" height="30"><path d="M5 15 Q25 0 45 15 T85 15 T125 15 T165 15" fill="none" stroke="#0d2b4f" stroke-width="13" stroke-linecap="round"/><path d="M5 15 Q25 0 45 15 T85 15 T125 15 T165 15" fill="none" stroke="#ff8a3d" stroke-width="6" stroke-linecap="round"/></svg>`;
+      for (let i = 0; i < 8; i++) {
+        const w = NK.el("div", "hw", "heat", {}, WAVE), y = 690 + (i % 3) * 32, t = 1.15 + i * 0.13;
+        gsap.set(w, { x: 760, y, opacity: 0, scale: 0.6 });
+        tl.fromTo(w, { x: 760, y, opacity: 0, scale: 0.6 }, { x: 560, y: y - 10, opacity: 0.85, scale: 1, duration: 0.5, ease: "sine.out", immediateRender: false }, t);
+        tl.to(w, { x: 470, opacity: 0, duration: 0.35, ease: "sine.in" }, t + 0.5);
+      }
+
+      // ---------------------------------------------------------------- 2.4 - 4.4  the mouth dries out: the dorm turns into a desert
+      const SEPIA = ["#room", "#bedL", "#case"];
+      gsap.set(SEPIA, { filter: "sepia(0) saturate(1) brightness(1)" }); // explicit start, or GSAP tweens brightness up from 0
+      tl.to(SEPIA, { filter: "sepia(0.85) saturate(1.25) brightness(1.06)", duration: 1.0, ease: "power1.inOut" }, T.sepia);
+      tl.to(SEPIA, { filter: "sepia(0) saturate(1) brightness(1)", duration: 0.3 }, T.wow);
+      tl.to("#window", { opacity: 0, duration: 0.15 }, T.dry - 0.12);
+      tl.to("#window", { opacity: 1, duration: 0.25 }, T.cam.t.out0 + 0.1);
+      gsap.set("#sand", { y: 700, opacity: 0 });
+      tl.to("#sand", { opacity: 1, duration: 0.2 }, T.sand);
+      tl.to("#sand", { y: 0, duration: 1.4, ease: "power1.out" }, T.sand);
+      tl.to("#sand", { y: 700, duration: 0.55, ease: "power2.in" }, T.wow + 0.02);
+      tl.to("#sand", { opacity: 0, duration: 0.1 }, T.wow + 0.5);
+      // sand trickles out of the pink sweater's hem, over the rim, into a little pile on the quilt
+      const FX = T.flowX, [F0, F1] = T.flow;
+      gsap.set("#flow", { left: FX - 8, top: 1376, scaleY: 0, opacity: 1 });
+      gsap.set("#pile", { left: FX - 60, top: 1408, scale: 0 });
+      tl.to("#flow", { scaleY: 1, duration: 0.15, ease: "power1.in" }, F0);
+      tl.to("#pile", { scale: 1, duration: F1 - F0, ease: "sine.out" }, F0 + 0.1);
+      for (let i = 0; i < 6; i++) {
+        const g = NK.el("div", "grain", "grains", { left: `${FX - 3 + ((i % 3) - 1) * 4}px`, top: "1372px" });
+        gsap.set(g, { opacity: 0 });
+        const off = (i * 0.07) % 0.4;
+        tl.set(g, { opacity: 1 }, F0 + off);
+        tl.fromTo(g, { y: 0 }, { y: 54, duration: 0.4, ease: "power1.in", repeat: Math.floor((F1 - F0 - off) / 0.4) - 1, immediateRender: false }, F0 + off);
+        tl.set(g, { opacity: 0 }, F0 + off + 0.4 * Math.floor((F1 - F0 - off) / 0.4));
+      }
+      tl.to("#flow", { scaleY: 0, duration: 0.12 }, F1);
+      tl.to(["#pile", "#flow"], { opacity: 0, duration: 0.25 }, T.wow);
+      // tiny cactus sprouts out of the empty top-left gap, its flower pops
+      gsap.set("#cactus", { left: T.cactusX - 30, top: 1112 - 82, scale: 0 });
+      gsap.set("#cflower", { scale: 0, transformOrigin: "30px 10px" });
+      tl.to("#cactus", { scale: 1.1, duration: 0.2, ease: "back.out(3)" }, T.cactus);
+      tl.to("#cflower", { scale: 1, duration: 0.12, ease: "back.out(4)" }, T.cactus + 0.2);
+      NK.wiggle(tl, "#cactus", T.cactus + 0.4, 4, 7, 0.08);
+      tl.to("#cactus", { scale: 0, duration: 0.12, ease: "power2.in" }, T.wow - 0.12);
+      // dust puffs out of the dry beak, both sides
+      const PUFF = `<svg viewBox="0 0 120 86" width="120" height="86"><g fill="#e6cb98" stroke="#8a6a3a" stroke-width="5"><circle cx="36" cy="50" r="28"/><circle cx="84" cy="50" r="28"/><circle cx="60" cy="34" r="30"/></g><circle cx="60" cy="52" r="20" fill="#e6cb98"/></svg>`;
+      const BEAK = T.beak;
+      T.puffs.forEach((tp) => {
+        [-1, 1].forEach((side) => {
+          const e = NK.el("div", "puff", "dust", { left: `${BEAK[0] + side * 30 - 60}px`, top: `${BEAK[1] + 30 - 43}px` }, PUFF);
+          gsap.set(e, { opacity: 0 });
+          const t0 = tp + (side > 0 ? 0.05 : 0), dx = side * (120 + NK.rand() * 30), dy = 8 + NK.rand() * 24;
+          tl.fromTo(e, { x: 0, y: 0, scale: 0.25, opacity: 1 }, { x: dx, y: dy, scale: 0.85, duration: 0.5, ease: "power2.out", immediateRender: false }, t0);
+          tl.to(e, { opacity: 0, duration: 0.18 }, t0 + 0.36);
+        });
+      });
+      // tumbleweed rolls right -> left across the case and past Noki's belly, bouncing (a dry rustle on each bounce)
+      const [W0, W1, WX0, WX1] = T.weed, WR = 40, WY = 1352 - WR;
+      gsap.set("#weed", { x: WX0 - WR, y: WY - 22, opacity: 0 });
+      tl.set("#weed", { opacity: 1 }, W0);
+      tl.to("#weed", { x: WX1 - WR, rotation: -760, duration: W1 - W0, ease: "none" }, W0);
+      {
+        let wt = W0;
+        T.weedHits.forEach(([th], i) => {
+          tl.to("#weed", { y: WY, duration: th - wt, ease: "power2.in" }, wt);
+          const nx = i < T.weedHits.length - 1 ? T.weedHits[i + 1][0] : W1 + 0.1;
+          tl.to("#weed", { y: WY - 20, duration: (nx - th) / 2, ease: "power2.out" }, th);
+          wt = th + (nx - th) / 2;
+        });
+      }
+      tl.set("#weed", { opacity: 0 }, W1);
+
+      // ---------------------------------------------------------------- 4.45 the passion fruit bottle pops up on the bed, a mint flips into the beak
+      const BT = T.bottle, BH = BT.w * 1.752;
+      const bottle = NK.bottle("bottleL", "passionfruit", BT.x, BT.y, BT.w);
+      gsap.set(bottle, { scale: 0, transformOrigin: "50% 100%" });
+      tl.to(bottle, { scale: 1.1, duration: 0.1, ease: "power2.out" }, T.bot);
+      tl.to(bottle, { scale: 1, duration: 0.12, ease: "back.out(3)" }, T.bot + 0.1);
+      tl.to(bottle, { rotation: -8, duration: 0.04 }, T.mpop - 0.02);
+      tl.to(bottle, { rotation: 0, duration: 0.14, ease: "back.out(2)" }, T.mpop + 0.02);
+      const flip = NK.mint("fx");
+      const cap = [BT.x + 0.5 * BT.w, BT.y + 0.06 * BH], FL = T.gulp - T.mpop;
+      // custom arc: up over the lid, down to beak height beside his cheek (below the eye), then into the beak
+      tl.set(flip, { x: cap[0] - 23, y: cap[1] - 17, rotation: 0 }, T.mpop);
+      tl.to(flip, { opacity: 1, duration: 0.03 }, T.mpop);
+      tl.to(flip, { rotation: -540, duration: FL, ease: "none" }, T.mpop);
+      tl.to(flip, { x: 360 - 23, duration: FL * 0.66, ease: "power1.inOut" }, T.mpop);
+      tl.to(flip, { y: 880 - 17, duration: FL * 0.3, ease: "power2.out" }, T.mpop);
+      tl.to(flip, { y: 1240 - 17, duration: FL * 0.36, ease: "power2.in" }, T.mpop + FL * 0.3);
+      tl.to(flip, { x: BEAK[0] - 23, duration: FL * 0.34, ease: "power2.in" }, T.mpop + FL * 0.66);
+      tl.to(flip, { opacity: 0, duration: 0.03 }, T.gulp);
+
+      // ---------------------------------------------------------------- 5.1 WOW: fizz
+      const rays = NK.rays("raysL", BEAK[0], 1180, "#ffffff", 0.3);
+      NK.raysOn(tl, rays, T.wow, 1.9);
+      NK.flash(tl, "#flash", T.wow, 0.7);
+      gsap.set("#fizzword", { opacity: 0 });
+      NK.word(tl, "#fizzword", T.wow + 0.04, 1.1);
+      // fizz spray sideways out of the beak (never up over the eyes)
+      for (let i = 0; i < 16; i++) {
+        const side = i % 2 ? 1 : -1, r = 7 + NK.rand() * 9, ang = (-0.03 - NK.rand() * 0.25) * (Math.PI / 2), d = 120 + NK.rand() * 110;
+        const b = NK.el("div", i % 4 < 2 ? "tb" : "tb or", "fx", { left: `${BEAK[0] - r}px`, top: `${BEAK[1] + 30 - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        gsap.set(b, { opacity: 0 });
+        const t0 = T.wow + (i >> 1) * 0.03;
+        tl.fromTo(b, { opacity: 1, x: side * 28, y: 6, scale: 0.3 }, { x: side * Math.cos(ang) * d, y: Math.sin(ang) * d * 0.5, scale: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, t0);
+        tl.to(b, { y: Math.sin(ang) * d * 0.5 - 14, duration: 0.5, ease: "sine.in" }, t0 + 0.45);
+        tl.to(b, { opacity: 0, duration: 0.2 }, t0 + 0.75);
+      }
+      // seven bubbles float up into an arc over the case and pop left -> right exactly on their plips (rising scale)
+      T.pops.forEach(([tp, x, y, r], k) => {
+        const b = NK.el("div", k % 2 ? "pb or" : "pb", "fx", { left: `${x - r}px`, top: `${y - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        const ring = NK.el("div", "pring", "fx", { left: `${x - r}px`, top: `${y - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        gsap.set([b, ring], { opacity: 0 });
+        const t0 = T.wow + k * 0.02, fly = Math.min(0.3, tp - t0 - 0.04);
+        tl.fromTo(b, { opacity: 1, x: BEAK[0] + 40 - x }, { opacity: 1, x: 0, duration: fly, ease: "power3.out", immediateRender: false }, t0);
+        tl.fromTo(b, { y: BEAK[1] + 20 - y, scale: 0.2 }, { y: 0, scale: 1, duration: fly, ease: "power2.out", immediateRender: false }, t0);
+        const avail = tp - t0 - fly;
+        if (avail > 0.12) tl.to(b, { y: -8, duration: avail / 2, ease: "sine.inOut", yoyo: true, repeat: 1 }, t0 + fly);
+        tl.to(b, { scale: 1.35, opacity: 0, duration: 0.06, ease: "power1.out" }, tp);
+        tl.fromTo(ring, { opacity: 0.95, scale: 0.7 }, { opacity: 0, scale: 1.9, duration: 0.2, ease: "power2.out", immediateRender: false }, tp);
+      });
+
+      // ---------------------------------------------------------------- the lid swings shut, one long zip all the way round, the pull clicks home
+      gsap.set("#lid", { transformOrigin: "50% 100%" });
+      gsap.set("#shell", { scaleY: 0, transformOrigin: "50% 0%" });
+      tl.to("#lid", { scaleY: 0, duration: 0.12, ease: "power2.in" }, T.lidfold);
+      tl.to("#shell", { scaleY: 1, duration: T.thump - T.lidfold - 0.12, ease: "power2.in" }, T.lidfold + 0.12);
+      NK.shake(tl, "#shaker", T.thump, 4, 5, 0.035);
+      const zc = NK.$("zclosed"), ZL = T.zipLen;
+      gsap.set(zc, { strokeDasharray: `${ZL} ${ZL}`, strokeDashoffset: ZL });
+      const zipU = (p) => p - Math.sin(2 * Math.PI * p) / (2 * Math.PI);
+      const [Z0, Z1] = T.zip;
+      tl.to(zc, { strokeDashoffset: 0, duration: Z1 - Z0, ease: zipU }, Z0);
+      const ZP = T.zpath;
+      function zipPoint(u) {
+        let d = u * ZL;
+        for (let i = 1; i < ZP.length; i++) {
+          const a = ZP[i - 1], b = ZP[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+          if (d <= L || i === ZP.length - 1) { const f = Math.min(1, d / L); return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; }
+          d -= L;
+        }
+      }
+      gsap.set("#ztab", { x: ZP[0][0], y: ZP[0][1] });
+      {
+        const n = Math.round((Z1 - Z0) * 60);
+        for (let i = 1; i <= n; i++) {
+          const [x, y] = zipPoint(zipU(i / n));
+          tl.to("#ztab", { x, y, duration: (Z1 - Z0) / n, ease: "none" }, Z0 + ((i - 1) * (Z1 - Z0)) / n);
+        }
+      }
+      tl.to("#ztab", { scale: 1.3, duration: 0.05, ease: "power2.out" }, T.zclick);
+      tl.to("#ztab", { scale: 1, duration: 0.12, ease: "back.out(3)" }, T.zclick + 0.05);
+      gsap.set("#shinebar", { x: -120 });
+      tl.to("#shinebar", { x: 560, duration: 0.4, ease: "power1.inOut" }, T.glint);
+      const spk2 = NK.sparkles("fx", [[420, 1040], [895, 1090], [880, 1360]]);
+      NK.sparkleIn(tl, spk2, T.glint + 0.05, 0.6);
+
+      // ---------------------------------------------------------------- end tag
+      NK.endTag(tl, 7.35);
+
+      // ---------------------------------------------------------------- camera (same function as tools/make-audio.mjs, which pans the sounds with it)
+      const CAM = T.cam;
+      function shot([s, fx, fy, ax, ay]) {
+        let x = ax - s * fx, y = ay - s * fy;
+        x = Math.min(0, Math.max(1080 - 1080 * s, x)); y = Math.min(0, Math.max(1920 - 1920 * s, y));
+        return [s, x, y];
+      }
+      const mix3 = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
+      function camAt(t) {
+        const C = CAM, k = C.t;
+        const H0 = shot(C.hook), HOOK = shot([C.hook[0] + C.hookCreep * sm(0, k.pull0, t), ...C.hook.slice(1)]);
+        const WIDE = shot(C.wide), FACE = shot(C.face), PEAK = shot(C.peak);
+        if (t < k.push0) return mix3(HOOK, WIDE, sm(k.pull0, k.pull1, t));
+        if (t < k.peak0) return mix3(WIDE, FACE, sm(k.push0, k.push1, t));
+        if (t < k.out0) return mix3(FACE, PEAK, sm(k.peak0, k.peak1, t));
+        if (t < k.back0) return mix3(PEAK, WIDE, sm(k.out0, k.out1, t));
+        return mix3(WIDE, H0, p3(k.back0, k.back1, t));
+      }
+      gsap.set("#stage", { transformOrigin: "0px 0px" });
+      const STEP = 0.04, c0 = camAt(0);
+      gsap.set("#stage", { scale: c0[0], x: c0[1], y: c0[2] });
+      for (let i = 0; i < 225; i++) {
+        const t = Math.round(i * 4) / 100, t1 = Math.round((i + 1) * 4) / 100, c = camAt(Math.min(9, t1));
+        tl.to("#stage", { scale: c[0], x: c[1], y: c[2], duration: t1 - t - 1e-6, ease: "none" }, t);
+      }
+
+      // ---------------------------------------------------------------- 8.5 - 9  LOOP BACK: unzip, the lid pops open, the last pieces lift back out, camera swings to the hook
+      NK.loopBack(tl, 8.5, 0.42, { skip: ["#logo", "#handle", "#stage"] });
+      gsap.set("#cap1b", { opacity: 0 });
+      tl.to(["#cap3", "#logo", "#handle"], { opacity: 0, duration: 0.15 }, 8.5);
+      tl.to("#cap1b", { opacity: 1, duration: 0.2 }, 8.65);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

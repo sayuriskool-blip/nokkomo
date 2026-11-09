@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Noki bubble wrap</title>
+    <link rel="stylesheet" href="assets/lib/noki.css" />
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/lib/noki.js"></script>
+    <!-- bubble grid, snake path, camera and every pop/desert/fizz time, generated with the soundtrack by tools/make-audio.mjs -->
+    <script src="assets/timing.js"></script>
+    <style>
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .bub { position: absolute; width: 60px; height: 48px; }
+      .bub svg { position: absolute; left: 0; top: 0; width: 60px; height: 48px; overflow: visible; }
+      .puff { position: absolute; width: 110px; height: 90px; }
+      .dpuff { position: absolute; left: 0; top: 0; width: 120px; height: 86px; }
+      #sand { position: absolute; left: -300px; top: 1290px; width: 1680px; height: 800px;
+        background: linear-gradient(180deg, rgba(232, 196, 128, 0) 0%, rgba(232, 196, 128, 0.9) 10%, #d9a95e 45%, #c8924a 100%); }
+      #dsky { position: absolute; left: -400px; top: -200px; width: 1880px; height: 1250px;
+        background: linear-gradient(180deg, #e9874a 0%, #f2a85c 35%, #f6c77c 70%, #f3d39a 100%); opacity: 0; }
+      #weed { left: 0; top: 0; width: 86px; height: 86px; }
+      #cactus { position: absolute; width: 60px; height: 82px; }
+      .pring { position: absolute; border-radius: 50%; border: 5px solid rgba(255, 255, 255, 0.95); }
+      .pb { position: absolute; border-radius: 50%; border: 5px solid #f2c200;
+        background: radial-gradient(circle at 32% 30%, #ffffff 0 15%, rgba(255, 221, 60, 0.45) 17% 70%, rgba(255, 244, 170, 0.7) 100%);
+        box-shadow: 0 0 14px rgba(255, 215, 60, 0.5); }
+      .tb { position: absolute; border-radius: 50%; border: 4px solid #f2c200;
+        background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.9) 0 14%, rgba(255,221,60,0.3) 15% 100%); }
+      #popword { left: 520px; top: 1196px; color: #e8a400; }
+      #cap1, #cap1b { font-size: 96px; }
+      #logo { left: 462px; top: 548px; width: 216px; height: 216px; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <radialGradient id="domeG" cx="0.38" cy="0.32" r="0.8">
+          <stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#eefaff"/><stop offset="1" stop-color="#b9dcec"/>
+        </radialGradient>
+      </defs>
+    </svg>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+      <div id="scene" class="clip layer" data-start="0" data-duration="9" data-track-index="0">
+        <!-- #shaker takes the big-pop shake, #stage takes the camera -->
+        <div id="shaker" class="layer">
+          <div id="stage" class="layer" data-layout-allow-overflow>
+            <!-- wall: kit sky blue with polka-dot bubbles (drawn wider than the frame for the camera) -->
+            <svg id="wall" class="full" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+              <rect x="-400" y="-300" width="1880" height="1350" fill="#92c6e2"/>
+              <g id="walldots"></g>
+            </svg>
+            <!-- desert sky + dunes that rise behind the cast while his mouth dries out -->
+            <div id="dsky"></div>
+            <svg id="dunes" class="full" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+              <circle cx="190" cy="760" r="70" fill="#fff1b8" stroke="#c9822e" stroke-width="8"/>
+              <path d="M-300 1000 Q-60 880 220 960 T740 930 T1380 960 L1380 1100 L-300 1100Z" fill="#e2b36f" stroke="#8a5a2b" stroke-width="8"/>
+              <path d="M-300 1030 Q120 960 520 1010 T1380 1000 L1380 1100 L-300 1100Z" fill="#d49c55" stroke="#8a5a2b" stroke-width="8"/>
+            </svg>
+            <!-- floor: light wood planks + baseboard -->
+            <svg id="floor" class="full" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+              <rect x="-400" y="1044" width="1880" height="1100" fill="#efc48c"/>
+              <g stroke="#d9a466" stroke-width="5"><path d="M-400 1090 H1480 M-400 1150 H1480 M-400 1230 H1480 M-400 1330 H1480 M-400 1450 H1480 M-400 1600 H1480 M-400 1780 H1480"/></g>
+              <g stroke="#d9a466" stroke-width="4"><path d="M120 1044 V1090 M560 1044 V1090 M980 1044 V1090 M330 1090 V1150 M790 1090 V1150 M90 1150 V1230 M640 1150 V1230 M1040 1150 V1230"/></g>
+              <rect x="-400" y="1022" width="1880" height="26" fill="#ffffff" stroke="#0d2b4f" stroke-width="6"/>
+            </svg>
+            <!-- cracks that split the dry floor -->
+            <svg id="cracks" class="full" viewBox="0 0 1080 1920" fill="none" stroke="#6b3e14" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" data-layout-allow-overflow>
+              <path id="cr0" d="M560 1056 L590 1078 L574 1100 L610 1122 M590 1078 L634 1084"/>
+              <path id="cr1" d="M720 1054 L700 1082 L742 1104 L726 1124 M742 1104 L782 1096"/>
+              <path id="cr2" d="M930 1056 L962 1080 L944 1104 L986 1124 M962 1080 L1006 1072"/>
+            </svg>
+            <!-- grandpa's care package: open cardboard box -->
+            <svg id="boxL" class="full" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+              <g stroke="#3b2410" stroke-width="7" stroke-linejoin="round">
+                <path d="M14 952 L-30 900 L40 912 L60 952Z" fill="#b97a3e"/>
+                <path d="M206 952 L250 896 L176 910 L160 952Z" fill="#b97a3e"/>
+                <path d="M20 952 H200 L192 972 H28Z" fill="#6e4520"/>
+                <rect x="20" y="952" width="180" height="150" rx="6" fill="#d39552"/>
+                <rect x="96" y="952" width="28" height="150" fill="#e9c27e" stroke-width="5"/>
+              </g>
+              <path d="M52 1024 q8 -12 16 0 q8 -12 16 0 q0 12 -16 24 q-16 -12 -16 -24z" fill="#e8455f" stroke="#3b2410" stroke-width="4"/>
+            </svg>
+            <div id="raysL" class="full" data-layout-allow-overflow></div>
+
+            <!-- Noki and Grandpa (kit pose images only) -->
+            <div id="cast"></div>
+            <div id="bottleL" class="full" data-layout-allow-overflow></div>
+
+            <!-- the bubble wrap sheet on the floor -->
+            <svg id="sheet" class="full" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+              <rect x="140" y="1134" width="830" height="330" rx="18" fill="#0d2b4f" opacity="0.18" transform="translate(8 10)"/>
+              <rect x="140" y="1128" width="830" height="330" rx="18" fill="#e4f4fb" stroke="#0d2b4f" stroke-width="6"/>
+              <defs><clipPath id="sheetclip"><rect x="143" y="1131" width="824" height="324" rx="16"/></clipPath></defs>
+              <g clip-path="url(#sheetclip)"><rect id="glint" x="-200" y="1100" width="90" height="400" fill="#ffffff" opacity="0.75" transform="skewX(-24)"/></g>
+            </svg>
+            <div id="bubs" class="full" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion></div>
+            <div id="puffs" class="full" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion></div>
+            <div id="sproutL" class="full" data-layout-allow-overflow></div>
+            <div id="sand"></div>
+            <svg id="weed" class="abs" viewBox="0 0 110 110" data-layout-allow-overflow>
+              <g fill="none" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round">
+                <circle cx="55" cy="55" r="46"/><path d="M18 36 Q55 76 92 36"/><path d="M14 70 Q55 30 98 74"/><path d="M38 12 Q76 56 34 100"/><path d="M74 12 Q38 56 78 100"/>
+              </g>
+            </svg>
+            <div id="dust" class="full" data-layout-allow-overflow data-layout-allow-overlap></div>
+            <div id="fx" class="full" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion></div>
+          </div>
+        </div>
+        <div id="flash" class="layer"></div>
+        <div id="popword" class="word" data-layout-allow-overflow data-layout-allow-occlusion>POP!</div>
+      </div>
+
+      <div id="cap1" class="clip cap" data-start="0" data-duration="5.1" data-track-index="1">popping every<br>bubble in <span class="pk">grandpa's<br>care package:</span></div>
+      <div id="cap2" class="clip cap" data-start="5.1" data-duration="2.2" data-track-index="1">mouth: <span class="tl">watered</span> 💧</div>
+      <div id="cap3" class="clip cap" data-start="7.3" data-duration="1.7" data-track-index="1">every. last.<br><span class="tl">bubble.</span></div>
+      <div id="endtag" class="clip layer" data-start="7.3" data-duration="1.7" data-track-index="2">
+        <img id="logo" src="assets/brand/nokkomo-logo.png" alt="Nokkomo, Mouth Watering Mints" />
+        <div id="handle">@nokkomomints · nokkomomints.com</div>
+      </div>
+      <!-- loop: caption 1 comes back for the last frames, so the last frame equals the first -->
+      <div id="cap1b" class="clip cap" data-start="8.6" data-duration="0.4" data-track-index="3">popping every<br>bubble in <span class="pk">grandpa's<br>care package:</span></div>
+
+      <!-- one ASMR track: every pop, crinkle, sand hiss, puff, crack, rustle, fizz and plip, synthesized at the same times as the picture -->
+      <audio id="a-asmr" src="assets/audio/asmr.wav" data-start="0" data-duration="9" data-volume="1" data-track-index="10"></audio>
+    </div>
+
+    <script>
+      NK.seedRand(2222);
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
+      const SVGNS = "http://www.w3.org/2000/svg";
+      const lerp = (a, b, u) => a + (b - a) * u;
+      const sm = (a, b, v) => { const u = Math.min(1, Math.max(0, (v - a) / (b - a))); return u * u * (3 - 2 * u); };
+      const svgAdd = (parent, tag, attrs) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (typeof parent === "string" ? NK.$(parent) : parent).appendChild(e); return e; };
+
+      // polka-dot bubbles on the wall (brand look)
+      for (let i = 0; i < 30; i++) {
+        const r = 14 + NK.rand() * 42;
+        svgAdd("walldots", "circle", { cx: NK.rand() * 1480 - 200, cy: NK.rand() * 1000 - 40, r, fill: i % 3 === 0 ? "rgba(40,110,170,0.16)" : "rgba(255,255,255,0.32)" });
+      }
+
+      // ---------------------------------------------------------------- cast
+      const gpa = NK.place("cast", "grandpa", ["front", "surprised", "laugh"], { prefix: "g", scale: T.gpa.scale, x: T.gpa.x, foot: T.gpa.foot });
+      const noki = NK.place("cast", "noki", ["front", "tired", "dry-mouth", "parched", "laugh", "wave"], { prefix: "n", scale: T.noki.scale, x: T.noki.x, foot: T.noki.foot });
+      const BEAK = T.beak;
+      // hidden during the close hook; each pops into shot once the pull-back shows the whole head
+      gsap.set([gpa.box, noki.box], { opacity: 0, y: 40 });
+      tl.to(gpa.box, { opacity: 1, y: 0, duration: 0.22, ease: "back.out(2)" }, T.riseG);
+      tl.to(noki.box, { opacity: 1, y: 0, duration: 0.22, ease: "back.out(2)" }, T.riseN);
+
+      // ---------------------------------------------------------------- the bubble wrap
+      const DOME = `<svg viewBox="-30 -24 60 48"><ellipse cx="0" cy="4" rx="24" ry="17" fill="#7fb0c8" opacity="0.45"/>
+        <ellipse cx="0" cy="0" rx="23" ry="17" fill="url(#domeG)" stroke="#0d2b4f" stroke-width="3.5"/>
+        <path d="M-14 -4 Q-10 -12 0 -13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="11" cy="-7" r="2.6" fill="#fff"/></svg>`;
+      const FLAT = (k) => {
+        let d = "M-15 0";
+        for (let i = 1; i <= 6; i++) d += ` L${-15 + i * 5} ${(i % 2 ? -1 : 1) * (2 + ((k + i) % 3) * 1.5)}`;
+        return `<svg viewBox="-30 -24 60 48"><ellipse cx="0" cy="2" rx="21" ry="14" fill="#d3e8f1" stroke="#5f8aa2" stroke-width="3"/>
+          <path d="${d}" fill="none" stroke="#7aa3b8" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M-9 8 L-3 5 L4 9" fill="none" stroke="#9fc0d0" stroke-width="2" stroke-linejoin="round"/></svg>`;
+      };
+      const PUFFSVG = `<svg viewBox="-55 -45 110 90" width="110" height="90"><ellipse cx="0" cy="0" rx="34" ry="25" fill="none" stroke="#ffffff" stroke-width="5"/>
+        <g stroke="#0d2b4f" stroke-width="4" stroke-linecap="round"><path d="M-44 -10 L-52 -16 M44 -10 L52 -16 M-30 -30 L-36 -40 M30 -30 L36 -40 M0 -34 L0 -44"/></g></svg>`;
+      const B = T.bubbles.map(([x, y], k) => {
+        const w = NK.el("div", "bub", "bubs", { left: `${x - 30}px`, top: `${y - 24}px` }, `${FLAT(k)}${DOME}`);
+        const [flat, dome] = w.querySelectorAll("svg");
+        flat.classList.add("flat"); dome.classList.add("dome");
+        const p = NK.el("div", "puff", "puffs", { left: `${x - 55}px`, top: `${y - 45}px` }, PUFFSVG);
+        gsap.set(dome, { transformOrigin: "50% 70%" });
+        gsap.set(p, { opacity: 0 });
+        return { w, flat, dome, p, x, y };
+      });
+      const prePopped = new Set(T.snake.slice(0, T.pre));
+      B.forEach((b, k) => {
+        if (prePopped.has(k)) { gsap.set(b.dome, { opacity: 0 }); gsap.set(b.flat, { opacity: 1 }); }
+        else gsap.set(b.flat, { opacity: 0 });
+      });
+      // the bigger last bubble, and the head being pressed at frame 0
+      gsap.set(B[T.final].w, { scale: 1.3, transformOrigin: "50% 60%" });
+      const PRESSED = { scaleX: 1.08, scaleY: 0.8 };
+      gsap.set(B[T.head].dome, PRESSED);
+
+      // each pop: the dome squashes under the press, bursts flat (little bounce), a ring of air + pop lines
+      T.pop.forEach((tp, k) => {
+        if (tp === null) return;
+        const b = B[k], pr = T.press[k], big = k === T.final;
+        if (pr > 0) tl.to(b.dome, { scaleX: 1.08, scaleY: 0.8, duration: pr, ease: "power1.in" }, tp - pr);
+        tl.set(b.dome, { opacity: 0 }, tp);
+        tl.fromTo(b.flat, { opacity: 1, scale: big ? 1.35 : 1.18 }, { scale: 1, duration: big ? 0.25 : 0.12, ease: "power2.out", immediateRender: false }, tp);
+        tl.fromTo(b.p, { opacity: 0.95, scale: big ? 0.8 : 0.5 }, { opacity: 0, scale: big ? 3.2 : 1.45, duration: big ? 0.45 : 0.22, ease: "power2.out", immediateRender: false }, tp);
+      });
+
+      // Noki presses along: a little dip on each pop once he's in shot, a drumroll during the wave
+      T.popsA.forEach((k, i) => {
+        const tp = T.pop[k];
+        if (tp < T.riseN + 0.25) return;
+        const prev = T.pop[T.popsA[i - 1]], d = Math.min(0.06, (tp - prev) / 2);
+        tl.to(noki.box, { scaleY: 0.965, duration: d, ease: "sine.out" }, tp - d);
+        tl.to(noki.box, { scaleY: 1, duration: d, ease: "sine.in" }, tp);
+      });
+      for (let t = T.resume; t < T.lastLane - 0.05; t += 0.09) {
+        tl.to(noki.box, { scaleY: 0.965, duration: 0.045, ease: "sine.out" }, t);
+        tl.to(noki.box, { scaleY: 1, duration: 0.045, ease: "sine.in" }, t + 0.045);
+      }
+      // wind-up for the last one: flipper up, the big bubble wobbles... POP
+      NK.pose(tl, noki, "wave", T.wind);
+      tl.to(noki.box, { scaleY: 0.94, duration: T.big - T.wind - 0.02, ease: "power2.in" }, T.wind);
+      tl.to(noki.box, { scaleY: 1, duration: 0.12, ease: "back.out(3)" }, T.big);
+      tl.to(B[T.final].w, { scaleX: 1.4, scaleY: 1.2, duration: 0.05, ease: "sine.inOut", yoyo: true, repeat: 1 }, T.wind + 0.02);
+      tl.to(B[T.final].w, { scaleX: 1.2, scaleY: 1.4, duration: 0.03, ease: "sine.inOut", yoyo: true, repeat: 1 }, T.wind + 0.02 + 0.1);
+      NK.shake(tl, "#shaker", T.big, 6, 14, 0.04);
+      tl.fromTo("#flash", { opacity: 0.3 }, { opacity: 0, duration: 0.25, immediateRender: false }, T.big);
+      gsap.set("#popword", { opacity: 0 });
+      NK.word(tl, "#popword", T.big + 0.01, 0.75);
+
+      // ---------------------------------------------------------------- poses
+      NK.pose(tl, noki, "front", 0);
+      NK.pose(tl, gpa, "front", 0);
+      NK.pose(tl, noki, "tired", T.tired);
+      tl.to(noki.box, { rotation: -2, duration: 0.4, ease: "sine.inOut" }, T.tired);
+      NK.pose(tl, noki, "dry-mouth", T.dry);
+      NK.pose(tl, noki, "parched", T.parch);
+      tl.to(noki.box, { rotation: 0, duration: 0.14, ease: "back.out(3)" }, T.parch);
+      NK.shake(tl, noki.box, T.parch + 0.14, 4, 5, 0.045);
+      NK.pose(tl, gpa, "surprised", T.parch);
+      NK.pose(tl, gpa, "front", T.botUp - 0.04);
+      NK.pose(tl, noki, "laugh", T.wow);
+      NK.pose(tl, gpa, "laugh", T.wow + 0.02);
+      NK.hop(tl, noki, T.wow + 0.05, 26, 1);
+      NK.pose(tl, noki, "front", T.resume - 0.08);
+      NK.pose(tl, noki, "laugh", T.big);
+      NK.hop(tl, noki, T.big + 0.1, 40, 2);
+      NK.hop(tl, gpa, T.big + 0.16, 22, 1);
+      NK.wiggle(tl, noki.box, 7.9, 4, 3, 0.12);
+      NK.wiggle(tl, gpa.box, 7.95, 4, 2, 0.12);
+
+      // ---------------------------------------------------------------- 2.3 – 4.4  the mouth dries out: the room turns into a desert
+      const SEPIA = ["#wall", "#floor", "#boxL", "#sheet", "#bubs"];
+      gsap.set(SEPIA, { filter: "sepia(0) saturate(1) brightness(1)" }); // explicit start, or GSAP tweens brightness up from 0
+      tl.to(SEPIA, { filter: "sepia(0.85) saturate(1.25) brightness(1.05)", duration: 1.0, ease: "power1.inOut" }, T.dry + 0.05);
+      tl.to(SEPIA, { filter: "sepia(0) saturate(1) brightness(1)", duration: 0.3 }, T.clear);
+      tl.to("#dsky", { opacity: 0.92, duration: 0.9, ease: "power1.inOut" }, T.dry + 0.05);
+      tl.to("#dsky", { opacity: 0, duration: 0.3 }, T.clear);
+      gsap.set("#dunes", { y: 300 });
+      tl.to("#dunes", { y: 0, duration: 1.3, ease: "power1.out" }, T.sand);
+      tl.to("#dunes", { y: 300, duration: 0.45, ease: "power2.in" }, T.clear);
+      gsap.set("#sand", { y: 640 });
+      tl.to("#sand", { y: 0, duration: 1.35, ease: "power1.out" }, T.sand);
+      tl.to("#sand", { y: 700, duration: 0.5, ease: "power2.in" }, T.clear);
+      // dust puffing out of the dry beak, both sides
+      const DPUFF = `<svg viewBox="0 0 120 86" width="120" height="86"><g fill="#e6cb98" stroke="#8a6a3a" stroke-width="5"><circle cx="36" cy="50" r="28"/><circle cx="84" cy="50" r="28"/><circle cx="60" cy="34" r="30"/></g><circle cx="60" cy="52" r="20" fill="#e6cb98"/></svg>`;
+      T.puffs.forEach((tp) => {
+        [-1, 1].forEach((side) => {
+          const e = NK.el("div", "dpuff", "dust", { left: `${BEAK[0] + side * 16 - 60}px`, top: `${BEAK[1] + 30 - 43}px` }, DPUFF);
+          gsap.set(e, { opacity: 0 });
+          const t0 = tp + (side > 0 ? 0.05 : 0), dx = side * (130 + NK.rand() * 40), dy = 10 + NK.rand() * 30;
+          tl.fromTo(e, { x: 0, y: 0, scale: 0.25, opacity: 1 }, { x: dx, y: dy, scale: 0.9, duration: 0.55, ease: "power2.out", immediateRender: false }, t0);
+          tl.to(e, { opacity: 0, duration: 0.2 }, t0 + 0.4);
+        });
+      });
+      // a tiny cactus sprouts between the bubbles, its flower pops open
+      const [CX, CY] = T.cactusXY;
+      const cactus = NK.el("div", "", "sproutL", { left: `${CX - 30}px`, top: `${CY - 82}px` }, `<svg viewBox="0 0 60 82" width="60" height="82">
+        <g stroke="#0d0d0d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M22 78 L22 18 Q30 4 38 18 L38 78 Z" fill="#4caf50"/>
+          <path d="M22 50 L10 50 Q4 50 4 42 L4 30 Q9 24 14 30 L14 40 L22 40" fill="#4caf50"/>
+          <path d="M38 44 L50 44 Q56 44 56 36 L56 24 Q51 18 46 24 L46 34 L38 34" fill="#4caf50"/>
+        </g>
+        <circle id="cflower" cx="30" cy="10" r="7" fill="#ff4f9a" stroke="#0d0d0d" stroke-width="3"/>
+        <path d="M30 30 L30 36 M30 52 L30 58" stroke="#2e7d32" stroke-width="3"/>
+      </svg>`);
+      cactus.id = "cactus";
+      gsap.set(cactus, { scale: 0, transformOrigin: "50% 100%" });
+      gsap.set("#cflower", { scale: 0, transformOrigin: "30px 10px" });
+      tl.to(cactus, { scale: 1.15, duration: 0.2, ease: "back.out(3)" }, T.cactus);
+      tl.to("#cflower", { scale: 1, duration: 0.12, ease: "back.out(4)" }, T.cactus + 0.2);
+      NK.wiggle(tl, cactus, T.cactus + 0.35, 4, 7, 0.08);
+      tl.to(cactus, { scale: 0, duration: 0.12, ease: "power2.in" }, T.clear - 0.1);
+      // cracks split the floor one by one
+      ["#cr0", "#cr1", "#cr2"].forEach((id, i) => {
+        const p = document.querySelector(id), L = p.getTotalLength();
+        gsap.set(p, { strokeDasharray: L, strokeDashoffset: L });
+        tl.to(p, { strokeDashoffset: 0, duration: 0.07, ease: "power2.out" }, T.cracks[i]);
+      });
+      tl.to("#cracks", { opacity: 0, duration: 0.25 }, T.clear);
+      // tumbleweed rolls along the floor at Noki's feet, a dry rustle on each bounce
+      const [W0, W1, WX0, WX1] = T.weed, WR = 43, WY = 1124 - 2 * WR;
+      gsap.set("#weed", { x: WX0 - WR, y: WY - 30, opacity: 0 });
+      tl.set("#weed", { opacity: 1 }, W0);
+      tl.to("#weed", { x: WX1 - WR, rotation: -760, duration: W1 - W0, ease: "none" }, W0);
+      let wt = W0;
+      T.weedHits.forEach(([th], i) => {
+        tl.to("#weed", { y: WY, duration: th - wt, ease: "power2.in" }, wt);
+        const nx = i < T.weedHits.length - 1 ? T.weedHits[i + 1][0] : W1 + 0.1;
+        tl.to("#weed", { y: WY - 26, duration: (nx - th) / 2, ease: "power2.out" }, th);
+        wt = th + (nx - th) / 2;
+      });
+      tl.set("#weed", { opacity: 0 }, W1);
+
+      // ---------------------------------------------------------------- 4.46 the lemon bottle hops out of the box, Grandpa slides it over; a mint flips into the beak
+      const BH = T.bw * 1.752;
+      const bottle = NK.bottle("bottleL", "lemon", T.botX - T.bw / 2, T.botFoot - BH, T.bw);
+      const toX = (cx) => cx - T.botX;
+      gsap.set(bottle, { opacity: 0, x: toX(T.botFrom[0]), y: -110, scale: 0.7, transformOrigin: "50% 100%" });
+      tl.set(bottle, { opacity: 1 }, T.botUp);
+      tl.to(bottle, { scale: 1, duration: T.botLand - T.botUp, ease: "power1.out" }, T.botUp);
+      tl.to(bottle, { x: toX(T.botLandX), duration: T.botLand - T.botUp, ease: "none" }, T.botUp);
+      tl.to(bottle, { y: -190, duration: (T.botLand - T.botUp) * 0.45, ease: "power2.out" }, T.botUp);
+      tl.to(bottle, { y: 0, duration: (T.botLand - T.botUp) * 0.55, ease: "power2.in" }, T.botUp + (T.botLand - T.botUp) * 0.45);
+      tl.to(bottle, { scaleY: 0.92, scaleX: 1.05, duration: 0.03 }, T.botLand);
+      tl.to(bottle, { scaleY: 1, scaleX: 1, duration: 0.06 }, T.botLand + 0.03);
+      tl.to(bottle, { x: 0, duration: T.slide1 - T.slide0, ease: "power2.out" }, T.slide0);
+      tl.to(bottle, { rotation: 7, duration: 0.03 }, T.slide1 - 0.01);
+      tl.to(bottle, { rotation: 0, duration: 0.12, ease: "back.out(2)" }, T.slide1 + 0.02);
+      // Grandpa leans into the slide
+      tl.to(gpa.box, { rotation: 4, duration: 0.08, ease: "power2.out" }, T.slide0 - 0.04);
+      tl.to(gpa.box, { rotation: 0, duration: 0.18, ease: "back.out(2)" }, T.slide0 + 0.08);
+      const flip = NK.mint("fx");
+      NK.mintArc(tl, flip, [T.botX, T.botFoot - BH + 12], [BEAK[0] - 4, BEAK[1] + 6], T.mpop, 890, T.gulp - T.mpop);
+
+      // ---------------------------------------------------------------- 5.1 WOW: fizz
+      const rays = NK.rays("raysL", BEAK[0], 860, "#ffffff", 0.3);
+      NK.raysOn(tl, rays, T.wow, 1.6);
+      tl.fromTo("#flash", { opacity: 0.45 }, { opacity: 0, duration: 0.35, immediateRender: false }, T.wow);
+      // fizz spray sideways out of the beak (never up over the eyes)
+      for (let i = 0; i < 14; i++) {
+        const side = i % 2 ? 1 : -1, r = 7 + NK.rand() * 9, ang = (-0.03 - NK.rand() * 0.25) * (Math.PI / 2), d = 110 + NK.rand() * 100;
+        const b = NK.el("div", "tb", "fx", { left: `${BEAK[0] - r}px`, top: `${BEAK[1] + 26 - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        gsap.set(b, { opacity: 0 });
+        const t0 = T.wow + (i >> 1) * 0.03;
+        tl.fromTo(b, { opacity: 1, x: side * 26, y: 6, scale: 0.3 }, { x: side * Math.cos(ang) * d, y: Math.sin(ang) * d * 0.5, scale: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, t0);
+        tl.to(b, { y: Math.sin(ang) * d * 0.5 - 14, duration: 0.5, ease: "sine.in" }, t0 + 0.45);
+        tl.to(b, { opacity: 0, duration: 0.2 }, t0 + 0.75);
+      }
+      // nine fizz bubbles float up around his head and pop left -> right exactly on their plips (rising scale)
+      T.plips.forEach(([tp, x, y, r], k) => {
+        const b = NK.el("div", "pb", "fx", { left: `${x - r}px`, top: `${y - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        const ring = NK.el("div", "pring", "fx", { left: `${x - r}px`, top: `${y - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        gsap.set([b, ring], { opacity: 0 });
+        const t0 = T.wow + k * 0.012, fly = Math.min(0.26, tp - t0 - 0.03);
+        const sx = BEAK[0] + (x > BEAK[0] ? 40 : -40);
+        tl.fromTo(b, { opacity: 1, x: sx - x }, { opacity: 1, x: 0, duration: fly, ease: "power3.out", immediateRender: false }, t0);
+        tl.fromTo(b, { y: BEAK[1] + 26 - y, scale: 0.2 }, { y: 0, scale: 1, duration: fly, ease: "power2.in", immediateRender: false }, t0);
+        const avail = tp - t0 - fly;
+        if (avail > 0.12) tl.to(b, { y: -8, duration: avail / 2, ease: "sine.inOut", yoyo: true, repeat: 1 }, t0 + fly);
+        tl.to(b, { scale: 1.35, opacity: 0, duration: 0.06, ease: "power1.out" }, tp);
+        tl.fromTo(ring, { opacity: 0.95, scale: 0.7 }, { opacity: 0, scale: 1.9, duration: 0.2, ease: "power2.out", immediateRender: false }, tp);
+      });
+
+      // ---------------------------------------------------------------- payoff: a glint sweeps the fully flattened sheet
+      tl.to("#glint", { attr: { x: 1500 }, duration: T.glint[4] - T.glint[0] + 0.1, ease: "none" }, T.glint[0] - 0.05);
+      NK.endTag(tl, 7.35);
+
+      // ---------------------------------------------------------------- camera (same function as tools/make-audio.mjs, which pans the sounds with it)
+      function shot([s, fx, fy, ax, ay]) {
+        let x = ax - s * fx, y = ay - s * fy;
+        x = Math.min(0, Math.max(1080 - 1080 * s, x)); y = Math.min(0, Math.max(1920 - 1920 * s, y));
+        return [s, x, y];
+      }
+      function camAt(t) {
+        const K = T.cam.keys;
+        if (t <= K[0][0]) return shot(K[0][1]);
+        for (let i = 0; i < K.length - 1; i++) {
+          const [t0, a] = K[i], [t1, b] = K[i + 1];
+          if (t <= t1) { const u = sm(t0, t1, t), A0 = shot(a), B0 = shot(b); return [lerp(A0[0], B0[0], u), lerp(A0[1], B0[1], u), lerp(A0[2], B0[2], u)]; }
+        }
+        return shot(K[K.length - 1][1]);
+      }
+      gsap.set("#stage", { transformOrigin: "0px 0px" });
+      const STEP = 0.04, c0 = camAt(0), CAM_END = 8.5;
+      gsap.set("#stage", { scale: c0[0], x: c0[1], y: c0[2] });
+      for (let t = 0; t < CAM_END - 1e-6; t += STEP) {
+        const t1 = Math.min(CAM_END, t + STEP), c = camAt(t1);
+        tl.to("#stage", { scale: c[0], x: c[1], y: c[2], duration: t1 - t, ease: "none" }, t);
+      }
+
+      // ---------------------------------------------------------------- 8.5 – 9  LOOP BACK to the exact frame-0 picture
+      // everything else returns by itself; the bubbles re-inflate by hand in a quick wave (reverse pop order),
+      // the last one being the hook's pressed head, so the hook's first POP plays right on the loop
+      NK.loopBack(tl, 8.5, 0.42, { skip: ["#logo", "#handle", ".bub", ".dome", ".flat", ".puff"] });
+      Object.entries(T.reinflate).forEach(([k, t]) => {
+        const b = B[+k], target = +k === T.head ? PRESSED : { scaleX: 1, scaleY: 1 };
+        tl.to(b.flat, { opacity: 0, duration: 0.05 }, t);
+        tl.set(b.dome, { opacity: 1, scaleX: 0.3, scaleY: 0.3 }, t);
+        tl.to(b.dome, { ...target, duration: 0.1, ease: "back.out(2.5)" }, t);
+      });
+      gsap.set("#cap1b", { opacity: 0 });
+      tl.to(["#cap3", "#logo", "#handle"], { opacity: 0, duration: 0.15 }, 8.5);
+      tl.to("#cap1b", { opacity: 1, duration: 0.2 }, 8.65);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

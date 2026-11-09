@@ -1,0 +1,294 @@
+{
+  "id": "2026-11-09-bubble-wrap",
+  "created": "2026-11-09T06:40:40",
+  "mode": "approval",
+  "status": "awaiting-approval",
+  "title": "Bubble wrap",
+  "idea": {
+    "title": "Bubble wrap",
+    "slug": "bubble-wrap",
+    "style": "asmr",
+    "music_mood": "asmr",
+    "caption": "popping every bubble in grandpa's care package:",
+    "beats": [
+      "0s: close on a big sheet of bubble wrap, a snake-path of already-popped bubbles leading to hundreds still full; each pop is crisp, the path speeds up and rises in pitch",
+      "pull back: Noki pops with his flippers on the floor next to the open box, Grandpa watching; popping for an hour dries his mouth out (push-in, sepia, a cactus pops up between the bubbles, cracked earth, dust puffs)",
+      "Grandpa slides over the Lemon bottle from the care package; a mint flips into Noki's beak, FIZZ: the fizz bubbles pop on a rising scale",
+      "the very last bubble: one big satisfying POP; payoff hold on the fully flattened sheet"
+    ],
+    "who": "the friend who can't stop popping bubble wrap",
+    "flavor": "lemon",
+    "characters": [
+      "noki",
+      "grandpa"
+    ],
+    "wow_caption": "mouth: watered 💧",
+    "payoff_caption": "every. last. bubble."
+  },
+  "project": "videos/noki-shorts/22-bubble-wrap",
+  "video": "videos/noki-shorts/22-bubble-wrap/renders/22-bubble-wrap-share.mp4",
+  "check": {
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "facts": {
+      "checker_version": "1.1.0",
+      "checked_at": "2026-11-09T07:02:22-08:00",
+      "project": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\22-bubble-wrap",
+      "video_path": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\22-bubble-wrap\\renders\\22-bubble-wrap-share.mp4",
+      "video": {
+        "path": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\22-bubble-wrap\\renders\\22-bubble-wrap-share.mp4",
+        "size_bytes": 5839811,
+        "width": 1080,
+        "height": 1920,
+        "fps": 60.0,
+        "duration": 9.0,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio_streams": 1,
+        "audio_codec": "aac",
+        "audio_max_volume_db": -2.7,
+        "loop_ssim": 0.9891
+      },
+      "composition_facts": {
+        "files": [
+          "index.html"
+        ],
+        "composition": {
+          "id": "main",
+          "width": 1080.0,
+          "height": 1920.0,
+          "duration": 9.0
+        },
+        "captions": [
+          {
+            "id": "cap1",
+            "start": 0.0,
+            "duration": 5.1,
+            "top": 320.0,
+            "text": "popping every bubble in grandpa's care package:",
+            "file": "index.html"
+          },
+          {
+            "id": "cap2",
+            "start": 5.1,
+            "duration": 2.2,
+            "top": 320.0,
+            "text": "mouth: watered 💧",
+            "file": "index.html"
+          },
+          {
+            "id": "cap3",
+            "start": 7.3,
+            "duration": 1.7,
+            "top": 320.0,
+            "text": "every. last. bubble.",
+            "file": "index.html"
+          },
+          {
+            "id": "cap1b",
+            "start": 8.6,
+            "duration": 0.4,
+            "top": 320.0,
+            "text": "popping every bubble in grandpa's care package:",
+            "file": "index.html"
+          }
+        ],
+        "poses": [
+          "grandpa-front",
+          "grandpa-laugh",
+          "grandpa-surprised",
+          "noki-dry-mouth",
+          "noki-front",
+          "noki-laugh",
+          "noki-parched",
+          "noki-tired",
+          "noki-wave"
+        ],
+        "characters": [
+          "grandpa",
+          "noki"
+        ],
+        "bottle_flavors": [
+          "lemon"
+        ],
+        "end_tag": true,
+        "text_items": 10,
+        "visible_text": [
+          "@nokkomomints · nokkomomints.com",
+          "POP!",
+          "every. last. bubble.",
+          "mouth: watered 💧",
+          "popping every bubble in grandpa's care package:"
+        ],
+        "sleep_wording": false,
+        "handle_on_screen": true
+      },
+      "hyperframes": {
+        "ran": true,
+        "exit_code": 0,
+        "ok": true,
+        "errors": 0,
+        "warnings": 5,
+        "sections": {
+          "lint": {
+            "errors": 0,
+            "warnings": 3
+          },
+          "runtime": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "layout": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "motion": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "contrast": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "craft": {
+            "errors": 0,
+            "warnings": 2
+          }
+        },
+        "version": "0.8.185",
+        "report": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\22-bubble-wrap\\.hyperframes\\artifacts\\checks\\8d41629e-43c8-4c30-97f0-99ad53a8ad37.json",
+        "error_findings": []
+      }
+    },
+    "visual": "Main-session review of a 12-frame strip + payoff from the MP4: frame 0 opens mid-sequence with the unfinished part visible, caption 1 inside the grid crop, dry mouth reads with desert imagery, mints white, label reads NOKKOMO, last frame = first frame"
+  },
+  "revisions": [],
+  "doc": {
+    "plot": [
+      "Close on a big sheet of bubble wrap from Grandpa's care package: a snake of flattened bubbles winds up from the bottom rows into rows that are still full, and the next bubble bursts right at frame 0. Every pop is a crisp little crack, and the snake speeds up and rises in pitch. The camera pulls back: Noki is pressing away on the floor next to the open cardboard box while Grandpa watches. An hour of popping dries Noki out: tired, then a cracked dry tongue, then parched. The room turns into a desert (sepia, desert sky, rising dunes and sand, dust puffing from his beak, a tiny cactus sprouting between the bubbles, the floor cracking, a tumbleweed rolling past his feet).",
+      "A Lemon Nokkomo bottle hops out of the care package and Grandpa slides it over; a white mint flips into Noki's beak. FIZZ: the desert washes away and nine fizz bubbles pop around his head on a rising scale. Popping resumes at full speed: the rest of the row, then four rows burst left to right in one diagonal wave. One big bubble is left. Noki raises a flipper, it wobbles... one big satisfying POP. Payoff hold on the fully flattened sheet, both laughing. Then every bubble re-inflates in a quick wave back to the opening picture, so the Reel loops."
+    ],
+    "rows": [
+      [
+        "0.0–0.85",
+        "Close (2×) on the sheet: snake of popped bubbles, the head bubble pressed and bursting",
+        "popping every bubble in grandpa's care package:",
+        "crisp bubble-wrap pop at 0.02 s, quiet plastic crinkle on each slow press, panned by on-screen x",
+        0.0
+      ],
+      [
+        "0.85–1.6",
+        "Pops speed up (0.30 s → 0.07 s apart); camera pulls back; Noki and Grandpa pop into shot once their heads fit",
+        "(caption 1)",
+        "pops rising in pitch and moving left/right with the snake",
+        1.6
+      ],
+      [
+        "1.6–2.25",
+        "Wide: Noki dips on every pop, Grandpa watches beside the open box; the snake races down row 4",
+        "(caption 1)",
+        "fast pop run, highest pitch",
+        2.0
+      ],
+      [
+        "2.3–2.85",
+        "Popping stops; Noki tired; push-in on his face",
+        "(caption 1)",
+        "silence after the run, soft bed",
+        2.6
+      ],
+      [
+        "2.85–3.5",
+        "Dry-mouth face: sepia, desert sky, dunes and sand rise, dust puffs from the beak, a cactus sprouts between the bubbles",
+        "(caption 1)",
+        "dry tongue crackle, low sand hiss, dusty puffs, cactus crunch + tiny plip",
+        3.3
+      ],
+      [
+        "3.5–4.4",
+        "Parched face (closer), the floor cracks, a tumbleweed bounces past his feet",
+        "(caption 1)",
+        "three dry cracks, rustle on each tumbleweed bounce, more puffs",
+        4.1
+      ],
+      [
+        "4.45–4.9",
+        "Camera out; the Lemon bottle hops out of the care package, Grandpa slides it over to Noki",
+        "(caption 1)",
+        "cardboard thump + rattle, bottle tok, floor slide, stop tick",
+        4.75
+      ],
+      [
+        "4.87–5.05",
+        "A plain white mint flips from the cap into Noki's beak",
+        "(caption 1)",
+        "mint tick out, tick in",
+        4.95
+      ],
+      [
+        "5.1–5.85",
+        "WOW: flash, rays behind the cast, desert washes away, both laugh; nine fizz bubbles pop around his head",
+        "mouth: watered 💧",
+        "fizz crackle swell, rising pentatonic plips",
+        5.4
+      ],
+      [
+        "5.9–6.85",
+        "Popping resumes: rest of row 4, then four rows burst left → right in one diagonal wave; Noki drums along",
+        "mouth: watered 💧",
+        "dense crackle of pops sweeping left → right",
+        6.5
+      ],
+      [
+        "6.86–7.3",
+        "One big bubble left: Noki raises a flipper, it wobbles... big POP with a shake",
+        "mouth: watered 💧",
+        "creaky crinkle, then a deep crack + boomy thup + breath of air",
+        7.05
+      ],
+      [
+        "7.3–9.0",
+        "Payoff hold on the fully flattened sheet, a glint sweeps it, both laugh; 8.5 every bubble re-inflates back to the opening picture",
+        "every. last. bubble. + @nokkomomints · nokkomomints.com",
+        "glint ticks, quiet fizz tail; rising air sweep + soft ticks as the bubbles re-inflate, into the first pop on the loop",
+        7.8
+      ]
+    ],
+    "music": "None: ASMR only, with a very quiet synth pad (about 0.04) under everything.",
+    "sfx": "All synthesized with the shared ASMR kit and timed to the picture: bubble-wrap pops (sharp plastic crack + tiny body + air, pitch rising, panned by on-screen x including the camera), press crinkles, the four-lane pop wave, the big final POP, dry tongue crackle, sand hiss, dusty puffs, cactus crunch and plip, floor cracks, tumbleweed rustles, cardboard thump, bottle rattle/tok/slide, mint ticks, fizz swell and tail, pentatonic plips, glint ticks, re-inflation air sweep.",
+    "poses": "Noki: front (hidden in the hook, pops in at 1.4 s) → tired 2.3 → dry-mouth 2.85 → parched 3.55 → laugh 5.1 → front 5.82 → wave 6.86 (flipper up for the last bubble) → laugh 7.02. Grandpa: front (pops in at 1.5 s) → surprised 3.55 → front 4.42 → laugh 5.12. No blowing-bubble pose."
+  },
+  "delivered": {
+    "folder_name": "11-09 bubble wrap video",
+    "onedrive": "brand/noki-kit/Sayuri_s work (drop your ideas and videos here)/11-09 bubble wrap video",
+    "drive_folder_id": "1xzh1e10vFwOeK7DFV7K49CHboF-Z8tU6",
+    "drive_url": "https://drive.google.com/drive/folders/1xzh1e10vFwOeK7DFV7K49CHboF-Z8tU6",
+    "drive_file_id": "1Kl_hvyqU0dyb3DX_ZfSORvoG_av0GsJw",
+    "drive_size": 5839811
+  },
+  "post": null,
+  "log": [
+    {
+      "at": "2026-11-09T06:40:40",
+      "msg": "created (approval mode)"
+    },
+    {
+      "at": "2026-11-09T06:40:41",
+      "msg": "status -> approved: Sayuri asked for 6 ASMR-hook videos (11-09); all six made"
+    },
+    {
+      "at": "2026-11-09T07:17:10",
+      "msg": "status -> checked: brand_check 1.1.0 pass + main-session visual review"
+    },
+    {
+      "at": "2026-11-09T07:17:14",
+      "msg": "status -> awaiting-approval: sent to Sayuri for review"
+    },
+    {
+      "at": "2026-11-09T07:22:00",
+      "msg": "video + storyboard doc in Google Drive (5839811 bytes, verified)"
+    }
+  ],
+  "updated": "2026-11-09T07:17:14"
+}
