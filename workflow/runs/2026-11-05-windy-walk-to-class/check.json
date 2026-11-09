@@ -1,0 +1,127 @@
+{
+  "pass": true,
+  "errors": [],
+  "warnings": [],
+  "facts": {
+    "checker_version": "1.0.0",
+    "checked_at": "2026-11-05T10:38:28+00:00",
+    "project": "/home/user/nokkomo/videos/noki-shorts/18-windy-walk",
+    "video_path": "/home/user/nokkomo/videos/noki-shorts/18-windy-walk/renders/18-windy-walk-share.mp4",
+    "video": {
+      "path": "/home/user/nokkomo/videos/noki-shorts/18-windy-walk/renders/18-windy-walk-share.mp4",
+      "size_bytes": 6707493,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60.0,
+      "duration": 9.0,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "audio_streams": 1,
+      "audio_codec": "aac",
+      "audio_max_volume_db": -2.2
+    },
+    "composition_facts": {
+      "files": [
+        "index.html"
+      ],
+      "composition": {
+        "id": "main",
+        "width": 1080.0,
+        "height": 1920.0,
+        "duration": 9.0
+      },
+      "captions": [
+        {
+          "id": "cap1",
+          "start": 0.0,
+          "duration": 5.1,
+          "top": 240.0,
+          "text": "a penguin walking to class in 30° wind:",
+          "file": "index.html"
+        },
+        {
+          "id": "cap2",
+          "start": 5.1,
+          "duration": 2.2,
+          "top": 240.0,
+          "text": "mouth: watered 💧",
+          "file": "index.html"
+        },
+        {
+          "id": "cap3",
+          "start": 7.3,
+          "duration": 1.7,
+          "top": 240.0,
+          "text": "cold? fine. dry? not today.",
+          "file": "index.html"
+        }
+      ],
+      "poses": [
+        "noki-dry-mouth",
+        "noki-laugh",
+        "noki-parched",
+        "noki-side",
+        "noki-tired",
+        "noki-wave"
+      ],
+      "characters": [
+        "noki"
+      ],
+      "bottle_flavors": [
+        "strawberry"
+      ],
+      "end_tag": true,
+      "text_items": 14,
+      "visible_text": [
+        "@nokkomomints · nokkomomints.com",
+        "CLASS",
+        "FIZZ!",
+        "a penguin walking to class in 30° wind:",
+        "cold? fine. dry? not today.",
+        "mouth: watered 💧"
+      ],
+      "sleep_wording": false,
+      "handle_on_screen": true
+    },
+    "hyperframes": {
+      "ran": true,
+      "exit_code": 0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 7,
+      "sections": {
+        "lint": {
+          "errors": 0,
+          "warnings": 5
+        },
+        "runtime": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "layout": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "motion": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "contrast": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "craft": {
+          "errors": 0,
+          "warnings": 2
+        },
+        "audio": {
+          "errors": 0,
+          "warnings": 0
+        }
+      },
+      "version": "0.9.15",
+      "report": "/home/user/nokkomo/videos/noki-shorts/18-windy-walk/.hyperframes/artifacts/checks/e056b76e-dfff-4153-b6b5-a808cf2968b3.json",
+      "error_findings": []
+    }
+  }
+}

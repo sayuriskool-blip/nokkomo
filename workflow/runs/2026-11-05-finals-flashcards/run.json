@@ -1,0 +1,295 @@
+{
+  "id": "2026-11-05-finals-flashcards",
+  "created": "2026-11-05T10:19:40",
+  "mode": "approval",
+  "status": "posted",
+  "title": "Finals flashcards",
+  "idea": {
+    "title": "Finals flashcards",
+    "slug": "finals-flashcards",
+    "caption": "flipping through 200 flashcards the night before the final:",
+    "style": "asmr",
+    "beats": [
+      "0.0 Close on a tall flashcard stack, cards flip and slap down one by one with crisp paper flicks",
+      "The flips speed up, rising in pitch and panning left/right, cards landing in a perfectly neat second stack; pull back to Noki at a desk lamp; mouthing every answer dries him out: dry-mouth face, push-in, desert (sepia + rising sand, a tiny cactus by the lamp, a tumbleweed across the desk) with a sand hiss",
+      "Passion Fruit bottle beside the stacks, a white mint pops into his beak",
+      "FIZZ crackle and bubble plips; payoff: the finished perfectly squared stack, Noki laughing"
+    ],
+    "who": "your study buddy during finals",
+    "flavor": "passionfruit",
+    "characters": [
+      "noki"
+    ],
+    "wow_caption": "mouth: <span class=\"tl\">watered</span> 💧",
+    "payoff_caption": "200/200. ready.",
+    "music_mood": "asmr"
+  },
+  "project": "videos/noki-shorts/19-finals-flashcards",
+  "video": "videos/noki-shorts/19-finals-flashcards/renders/19-finals-flashcards.mp4",
+  "check": {
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "visual": "After one revision (caption 1 on 3 lines and push-in lowered so the hair strands stay clear; Noki hidden until fully in shot): caption clear, desert dry mouth reads, bottle reads NOKKOMO. Sound levels measured, not listened to",
+    "facts": {
+      "checker_version": "1.0.0",
+      "checked_at": "2026-11-05T10:41:06+00:00",
+      "project": "/home/user/nokkomo/videos/noki-shorts/19-finals-flashcards",
+      "video_path": "/home/user/nokkomo/videos/noki-shorts/19-finals-flashcards/renders/19-finals-flashcards.mp4",
+      "video": {
+        "path": "/home/user/nokkomo/videos/noki-shorts/19-finals-flashcards/renders/19-finals-flashcards.mp4",
+        "size_bytes": 7441096,
+        "width": 1080,
+        "height": 1920,
+        "fps": 60.0,
+        "duration": 9.0,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio_streams": 1,
+        "audio_codec": "aac",
+        "audio_max_volume_db": -2.4
+      },
+      "composition_facts": {
+        "files": [
+          "index.html"
+        ],
+        "composition": {
+          "id": "main",
+          "width": 1080.0,
+          "height": 1920.0,
+          "duration": 9.0
+        },
+        "captions": [
+          {
+            "id": "cap1",
+            "start": 0.0,
+            "duration": 5.1,
+            "top": 240.0,
+            "text": "flipping through 200 flashcards the night before the final:",
+            "file": "index.html"
+          },
+          {
+            "id": "cap2",
+            "start": 5.1,
+            "duration": 2.2,
+            "top": 240.0,
+            "text": "mouth: watered 💧",
+            "file": "index.html"
+          },
+          {
+            "id": "cap3",
+            "start": 7.3,
+            "duration": 1.7,
+            "top": 240.0,
+            "text": "200/200. ready.",
+            "file": "index.html"
+          }
+        ],
+        "poses": [
+          "noki-dry-mouth",
+          "noki-front",
+          "noki-laugh",
+          "noki-parched",
+          "noki-tired"
+        ],
+        "characters": [
+          "noki"
+        ],
+        "bottle_flavors": [
+          "passionfruit"
+        ],
+        "end_tag": true,
+        "text_items": 9,
+        "visible_text": [
+          "200/200. ready.",
+          "@nokkomomints · nokkomomints.com",
+          "FIZZ!",
+          "flipping through 200 flashcards the night before the final:",
+          "mouth: watered 💧"
+        ],
+        "sleep_wording": false,
+        "handle_on_screen": true
+      },
+      "hyperframes": {
+        "ran": true,
+        "exit_code": 0,
+        "ok": true,
+        "errors": 0,
+        "warnings": 5,
+        "sections": {
+          "lint": {
+            "errors": 0,
+            "warnings": 3
+          },
+          "runtime": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "layout": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "motion": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "contrast": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "craft": {
+            "errors": 0,
+            "warnings": 2
+          },
+          "audio": {
+            "errors": 0,
+            "warnings": 0
+          }
+        },
+        "version": "0.9.15",
+        "report": "/home/user/nokkomo/videos/noki-shorts/19-finals-flashcards/.hyperframes/artifacts/checks/fcf6b348-e020-4e53-ac76-148b22d180a9.json",
+        "error_findings": []
+      }
+    }
+  },
+  "revisions": [],
+  "doc": {
+    "plot": [
+      "It's the night before the final. Close on a tall rainbow stack of flashcards: one by one the cards snap off, flip in mid-air and slap down into a perfectly neat second stack. The flips speed up into a riffle as the camera pulls back and Noki pops up at his desk lamp, nodding along to every answer until he's worn out.",
+      "Mouthing 200 answers dries him out: the camera pushes in on his cracked tongue while the dorm turns into a desert (hot orange sky, sepia, rising sand, dust puffs, a tiny cactus by the lamp, cracks in the desk, a tumbleweed). A Passion Fruit bottle drops beside the finished stack, a white mint flips into his beak, everything fizzes back to night, and two taps square the stack: 200/200, ready."
+    ],
+    "rows": [
+      [
+        "0.0–0.3",
+        "Close on the tall to-do stack; the top card snaps off, flips mid-air and slaps onto the done stack",
+        "flipping through 200 flashcards the night before the final:",
+        "paper flick + crisp card slap",
+        0.3
+      ],
+      [
+        "0.3–0.9",
+        "Card after card flips and lands neatly; done stack grows, to-do stack shrinks",
+        "flipping through 200 flashcards the night before the final:",
+        "flick/slap pairs, panned left (lift) to right (land)",
+        0.6
+      ],
+      [
+        "0.9–1.98",
+        "Flips speed up; camera pulls back over the desk",
+        "flipping through 200 flashcards the night before the final:",
+        "slaps faster and rising in pitch",
+        1.5
+      ],
+      [
+        "1.98–2.9",
+        "Noki pops up behind the desk; riffle: cards stream across; he nods on every slap, turns tired (2.45); last card lands",
+        "flipping through 200 flashcards the night before the final:",
+        "rapid paper riffle, heavier last slap",
+        2.6
+      ],
+      [
+        "2.9–3.4",
+        "Push-in on Noki's face: dry-mouth pose; sky turns orange, sepia, sand starts rising",
+        "flipping through 200 flashcards the night before the final:",
+        "dry tongue crackle, low sand hiss",
+        3.3
+      ],
+      [
+        "3.4–3.8",
+        "Dust puffs from the beak; a tiny cactus sprouts by the lamp, its flower pops",
+        "flipping through 200 flashcards the night before the final:",
+        "dusty puffs, sandy crunch, tiny plip",
+        3.6
+      ],
+      [
+        "3.8–4.6",
+        "Parched pose; cracks split the desk; a tumbleweed bounces across",
+        "flipping through 200 flashcards the night before the final:",
+        "three dry cracks, rustle on every bounce",
+        4.2
+      ],
+      [
+        "4.6–4.8",
+        "Camera eases out; the Passion Fruit bottle drops onto the desk beside the finished stack",
+        "flipping through 200 flashcards the night before the final:",
+        "bottle tock + mint rattle",
+        4.75
+      ],
+      [
+        "4.8–5.1",
+        "A white mint pops from the cap and arcs into Noki's beak",
+        "flipping through 200 flashcards the night before the final:",
+        "cap tick, gulp tick",
+        4.98
+      ],
+      [
+        "5.1–6.3",
+        "WOW: flash, rays, FIZZ!, Noki laughs; desert clears to night; 10 bubbles pop over his head",
+        "mouth: watered 💧",
+        "fizz crackle + rising pentatonic plips L→R",
+        5.6
+      ],
+      [
+        "6.3–7.3",
+        "Two taps square the finished stack; a glint runs up its edge",
+        "mouth: watered 💧",
+        "wooden tok + paper x2, glint ticks + tink",
+        6.9
+      ],
+      [
+        "7.3–9.0",
+        "Hold on Noki laughing, the bottle and the perfect stack; logo + handle",
+        "200/200. ready. / @nokkomomints · nokkomomints.com",
+        "quiet fizz tail",
+        8.3
+      ]
+    ],
+    "music": "No music: synthesized ASMR track only, with a very soft night pad at about a tenth of the ASMR level.",
+    "sfx": "All synthesized in tools/make-audio.mjs: paper flicks and card slaps (rising pitch, panned by on-screen position), dry tongue crackle, sand hiss, dust puffs, cactus crunch/plip, desk cracks, tumbleweed rustles, bottle tock + rattle, mint ticks, fizz crackle + 10 pentatonic plips, stack-jog toks, glint ticks + tink, fizz tail.",
+    "poses": "Noki only: front (pops up 1.98) → tired (2.45) → dry-mouth (3.0) → parched (3.8) → laugh (5.1 to end). No blowing-bubble pose."
+  },
+  "delivered": {
+    "folder_name": "11-05 finals flashcards video"
+  },
+  "post": {
+    "manual": true,
+    "permalink": "https://www.instagram.com/smokingpenguin23/reel/DfY6lRdgdTI/",
+    "collaborator": "nokkomomints"
+  },
+  "log": [
+    {
+      "at": "2026-11-05T10:19:40",
+      "msg": "created (approval mode)"
+    },
+    {
+      "at": "2026-11-05T10:19:40",
+      "msg": "status -> approved: Sayuri asked for six new non-Halloween videos (11-05); ideas chosen by Claude"
+    },
+    {
+      "at": "2026-11-05T10:19:40",
+      "msg": "status -> building"
+    },
+    {
+      "at": "2026-11-05T10:41:35",
+      "msg": "status -> checked: After one revision (caption 1 on 3 lines and push-in lowered so the hair strands stay clear; Noki hidden until fully in shot): caption clear, desert dry mouth reads, bottle reads NOKKOMO. Sound levels measured, not listened to"
+    },
+    {
+      "at": "2026-11-05T10:41:36",
+      "msg": "Claude review fix: caption 1 shrunk to 3 lines, push-in lowered (hair was under the caption), Noki hidden during the pull-back until his whole head is in shot"
+    },
+    {
+      "at": "2026-11-05T10:45:13",
+      "msg": "status -> awaiting-approval: sent to Sayuri for review"
+    },
+    {
+      "at": "2026-11-06T05:22:44",
+      "msg": "status -> checked: Sayuri said to post (11-06) with hashtags + @nokkomomints collaborator; ready to post from phone: this cloud session has no Claude in Chrome, and Buffer can't add collaborators"
+    },
+    {
+      "at": "2026-11-05T22:02:54",
+      "msg": "status -> posted: posted on Instagram: https://www.instagram.com/smokingpenguin23/reel/DfY6lRdgdTI/ (hashtag caption, collaborator nokkomomints invited)"
+    }
+  ],
+  "updated": "2026-11-05T22:02:54",
+  "post_caption": "#nokkomo #nokkomomints #mouthwateringmints #noki #asmr #satisfying #oddlysatisfying #finalsweek #flashcards #studygram #collegelife #sugarfree"
+}

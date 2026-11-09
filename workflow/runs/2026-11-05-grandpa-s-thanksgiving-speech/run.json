@@ -1,0 +1,290 @@
+{
+  "id": "2026-11-05-grandpa-s-thanksgiving-speech",
+  "created": "2026-11-05T10:19:39",
+  "mode": "approval",
+  "status": "awaiting-approval",
+  "title": "Grandpa's Thanksgiving speech",
+  "idea": {
+    "title": "Grandpa's Thanksgiving speech",
+    "slug": "grandpas-thanksgiving-speech",
+    "caption": "grandpa's thanksgiving speech, minute 40:",
+    "beats": [
+      "0.0 Thanksgiving table (turkey, pie, plates), Grandpa standing mid-speech with a huge talk bubble of scribbles slamming in",
+      "The speech goes on and on (a clock drawn in code spins), Grandma goes skeptical, Noki tired, then Grandpa's own mouth dries out mid-sentence: dry-mouth face, push-in, the table turns into desert (sand over the tablecloth, dust puff from his beak, cactus by the gravy, tumbleweed across the table)",
+      "Grandma slides the Lemon bottle over, a white mint flips into Grandpa's beak",
+      "FIZZ: Grandpa laughs, everyone laughs; payoff hold"
+    ],
+    "who": "your family group chat",
+    "flavor": "lemon",
+    "characters": [
+      "grandpa",
+      "grandma",
+      "noki"
+    ],
+    "wow_caption": "mouth: <span class=\"tl\">watered</span> 💧",
+    "payoff_caption": "...and that was chapter 1.",
+    "music_mood": "grandma"
+  },
+  "project": "videos/noki-shorts/16-grandpas-thanksgiving-speech",
+  "video": "videos/noki-shorts/16-grandpas-thanksgiving-speech/renders/16-grandpas-thanksgiving-speech.mp4",
+  "check": {
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "visual": "After one revision (bubble no longer under the caption during the push-in, sparkles off faces): caption clear, desert dry mouth reads, bottle reads NOKKOMO, nothing in the bottom fifth",
+    "facts": {
+      "checker_version": "1.0.0",
+      "checked_at": "2026-11-05T10:32:18+00:00",
+      "project": "/home/user/nokkomo/videos/noki-shorts/16-grandpas-thanksgiving-speech",
+      "video_path": "/home/user/nokkomo/videos/noki-shorts/16-grandpas-thanksgiving-speech/renders/16-grandpas-thanksgiving-speech.mp4",
+      "video": {
+        "path": "/home/user/nokkomo/videos/noki-shorts/16-grandpas-thanksgiving-speech/renders/16-grandpas-thanksgiving-speech.mp4",
+        "size_bytes": 6821377,
+        "width": 1080,
+        "height": 1920,
+        "fps": 60.0,
+        "duration": 9.0,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio_streams": 1,
+        "audio_codec": "aac",
+        "audio_max_volume_db": -3.0
+      },
+      "composition_facts": {
+        "files": [
+          "index.html"
+        ],
+        "composition": {
+          "id": "main",
+          "width": 1080.0,
+          "height": 1920.0,
+          "duration": 9.0
+        },
+        "captions": [
+          {
+            "id": "cap1",
+            "start": 0.0,
+            "duration": 5.1,
+            "top": 240.0,
+            "text": "grandpa's thanksgiving speech, minute 40:",
+            "file": "index.html"
+          },
+          {
+            "id": "cap2",
+            "start": 5.1,
+            "duration": 2.2,
+            "top": 240.0,
+            "text": "mouth: watered 💧",
+            "file": "index.html"
+          },
+          {
+            "id": "cap3",
+            "start": 7.3,
+            "duration": 1.7,
+            "top": 240.0,
+            "text": "...and that was chapter 1.",
+            "file": "index.html"
+          }
+        ],
+        "poses": [
+          "grandma-front",
+          "grandma-laugh",
+          "grandma-neutral",
+          "grandma-skeptical",
+          "grandpa-dry-mouth",
+          "grandpa-front",
+          "grandpa-laugh",
+          "noki-front",
+          "noki-laugh",
+          "noki-tired"
+        ],
+        "characters": [
+          "grandma",
+          "grandpa",
+          "noki"
+        ],
+        "bottle_flavors": [
+          "lemon"
+        ],
+        "end_tag": true,
+        "text_items": 9,
+        "visible_text": [
+          "...and that was chapter 1.",
+          "@nokkomomints · nokkomomints.com",
+          "FIZZ!",
+          "grandpa's thanksgiving speech, minute 40:",
+          "mouth: watered 💧"
+        ],
+        "sleep_wording": false,
+        "handle_on_screen": true
+      },
+      "hyperframes": {
+        "ran": true,
+        "exit_code": 0,
+        "ok": true,
+        "errors": 0,
+        "warnings": 6,
+        "sections": {
+          "lint": {
+            "errors": 0,
+            "warnings": 3
+          },
+          "runtime": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "layout": {
+            "errors": 0,
+            "warnings": 1
+          },
+          "motion": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "contrast": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "craft": {
+            "errors": 0,
+            "warnings": 2
+          },
+          "audio": {
+            "errors": 0,
+            "warnings": 0
+          }
+        },
+        "version": "0.9.15",
+        "report": "/home/user/nokkomo/videos/noki-shorts/16-grandpas-thanksgiving-speech/.hyperframes/artifacts/checks/3aa87f9d-9514-4ed0-bd28-de2968f1cd37.json",
+        "error_findings": []
+      }
+    }
+  },
+  "revisions": [],
+  "doc": {
+    "plot": [
+      "Thanksgiving dinner: Grandpa is standing at the table mid-speech, and the talk bubble above him is just endless scribbles. The wall clock spins through two hours to minute 40, Grandma turns skeptical and Noki starts drooping. Then, mid-sentence, Grandpa's own mouth dries out: the bubble cracks and crumbles, the camera pushes in on his cracked dry tongue, and the table turns into a desert with sand, dust puffs, a cactus by the gravy and a tumbleweed rolling past the turkey.",
+      "Grandma slides the Lemon bottle over and a white mint flips into his beak. FIZZ: the desert blows away, the bottle sprays a fountain of bubbles, and Grandpa, Grandma and Noki all laugh. The clock snaps back and starts ticking again: '...and that was chapter 1.'"
+    ],
+    "rows": [
+      [
+        "0.0–0.6",
+        "Zoomed in: a huge scribble talk bubble slams in above Grandpa (behind the turkey), camera shake",
+        "grandpa's thanksgiving speech, minute 40:",
+        "bass impact, whoosh, 'blah blah' voice, grandma music",
+        0.2
+      ],
+      [
+        "0.6–0.9",
+        "Camera pulls back to the full table (Grandma, Grandpa, Noki), the scribbles fill the bubble",
+        "grandpa's thanksgiving speech, minute 40:",
+        "blah voice, music",
+        0.6
+      ],
+      [
+        "0.9–1.5",
+        "Scribbles keep scrolling up, the wall clock starts spinning, Grandma goes skeptical",
+        "grandpa's thanksgiving speech, minute 40:",
+        "clock ticks, blah voice",
+        1.2
+      ],
+      [
+        "1.5–2.3",
+        "Noki goes tired and droops; the clock lands on minute 40 and shakes; the bubble trails off into '...'",
+        "grandpa's thanksgiving speech, minute 40:",
+        "clock ticks, blah voice fades",
+        1.9
+      ],
+      [
+        "2.35–2.8",
+        "Grandpa's dry-mouth face (tongue out, sweat drop); the bubble cracks, drops and fades; push-in on his face from 2.56",
+        "grandpa's thanksgiving speech, minute 40:",
+        "crack/crumble, whoosh, wind starts",
+        2.7
+      ],
+      [
+        "2.8–3.1",
+        "The scene goes sepia, sand rises, sand heaps and cracks on the tablecloth, a cactus sprouts by the gravy, dust puffs from his beak",
+        "grandpa's thanksgiving speech, minute 40:",
+        "wind, pop, dry huff",
+        3.0
+      ],
+      [
+        "3.1–4.15",
+        "A tumbleweed rolls across the table past the turkey, more dust puffs",
+        "grandpa's thanksgiving speech, minute 40:",
+        "wind, whoosh, huff",
+        3.6
+      ],
+      [
+        "4.15–4.6",
+        "Pull back: Grandma leans in and slides the Lemon bottle across the table, sparkles",
+        "grandpa's thanksgiving speech, minute 40:",
+        "whoosh, slide, pop",
+        4.5
+      ],
+      [
+        "4.6–5.05",
+        "A white mint flips from the bottle into Grandpa's beak",
+        "grandpa's thanksgiving speech, minute 40:",
+        "flip whoosh, pop",
+        4.9
+      ],
+      [
+        "5.1–6.0",
+        "FLASH + rays + 'FIZZ!': the desert blows away, bubbles burst from his beak, the bottle sprays a bubble fountain, Grandpa laughs",
+        "mouth: watered 💧",
+        "fizz, whoosh, sparkle",
+        5.5
+      ],
+      [
+        "6.0–7.3",
+        "Grandma and Noki laugh too, everyone hops, the clock snaps back to 12",
+        "mouth: watered 💧",
+        "fizz tail, applause",
+        6.5
+      ],
+      [
+        "7.3–9.0",
+        "Payoff hold: all three laughing, the bottle bounces, the clock starts ticking again; logo + handle",
+        "...and that was chapter 1. / @nokkomomints · nokkomomints.com",
+        "chime, music out",
+        8.3
+      ]
+    ],
+    "music": "music-grandma.wav (0–9 s, vol 0.5, fade-out 0.4 s)",
+    "sfx": "impact-bass + whoosh-short (slam 0.0), blah.wav (0.05–2.25), click-soft ticks (0.95/1.35/1.7/1.98), crunch x2 (2.38, 2.52), whoosh-short push-in (2.56), wind (2.55–4.75), pop cactus (2.8), huff (2.95), whoosh tumbleweed (3.1), whoosh-short pull-back (4.15) + slide (4.3), pop bottle (4.5), whoosh-short flip (4.62), pop mint (5.0), fizz (5.1), whoosh (5.12), sparkle (5.3), clap (5.6), chime (7.3)",
+    "poses": "Grandpa: front (0–2.35) → dry-mouth (2.35–5.1) → laugh (5.1–9). Grandma: neutral (0–1.1) → skeptical (1.1–4.28) → front (4.28, slides the bottle) → laugh (5.3–9). Noki: front (0–1.5) → tired (1.5–5.4) → laugh (5.4–9). No asleep or blowing-bubble poses."
+  },
+  "delivered": {
+    "folder_name": "11-05 grandpa's thanksgiving speech video"
+  },
+  "post": null,
+  "log": [
+    {
+      "at": "2026-11-05T10:19:39",
+      "msg": "created (approval mode)"
+    },
+    {
+      "at": "2026-11-05T10:19:39",
+      "msg": "status -> approved: Sayuri asked for six new non-Halloween videos (11-05); ideas chosen by Claude"
+    },
+    {
+      "at": "2026-11-05T10:19:39",
+      "msg": "status -> building"
+    },
+    {
+      "at": "2026-11-05T10:32:55",
+      "msg": "status -> checked: After one revision (bubble no longer under the caption during the push-in, sparkles off faces): caption clear, desert dry mouth reads, bottle reads NOKKOMO, nothing in the bottom fifth"
+    },
+    {
+      "at": "2026-11-05T10:32:55",
+      "msg": "Claude review fix: bubble faded before push-in (2.56 s), sparkles moved off faces, hook zoom re-centred"
+    },
+    {
+      "at": "2026-11-05T10:45:13",
+      "msg": "status -> awaiting-approval: sent to Sayuri for review"
+    }
+  ],
+  "updated": "2026-11-05T10:45:13"
+}

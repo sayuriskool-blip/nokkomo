@@ -1,0 +1,129 @@
+{
+  "pass": true,
+  "errors": [],
+  "warnings": [],
+  "facts": {
+    "checker_version": "1.0.0",
+    "checked_at": "2026-11-05T10:33:16+00:00",
+    "project": "/home/user/nokkomo/videos/noki-shorts/17-flight-home",
+    "video_path": "/home/user/nokkomo/videos/noki-shorts/17-flight-home/renders/17-flight-home.mp4",
+    "video": {
+      "path": "/home/user/nokkomo/videos/noki-shorts/17-flight-home/renders/17-flight-home.mp4",
+      "size_bytes": 7775527,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60.0,
+      "duration": 9.0,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "audio_streams": 1,
+      "audio_codec": "aac",
+      "audio_max_volume_db": -1.7
+    },
+    "composition_facts": {
+      "files": [
+        "index.html"
+      ],
+      "composition": {
+        "id": "main",
+        "width": 1080.0,
+        "height": 1920.0,
+        "duration": 9.0
+      },
+      "captions": [
+        {
+          "id": "cap1",
+          "start": 0.0,
+          "duration": 5.1,
+          "top": 240.0,
+          "text": "2 hours into the flight home for break:",
+          "file": "index.html"
+        },
+        {
+          "id": "cap2",
+          "start": 5.1,
+          "duration": 2.2,
+          "top": 240.0,
+          "text": "mouth: watered 💧",
+          "file": "index.html"
+        },
+        {
+          "id": "cap3",
+          "start": 7.3,
+          "duration": 1.7,
+          "top": 240.0,
+          "text": "now boarding: hydration.",
+          "file": "index.html"
+        }
+      ],
+      "poses": [
+        "grandpa-asleep",
+        "noki-dry-mouth",
+        "noki-front",
+        "noki-laugh",
+        "noki-parched",
+        "noki-surprised",
+        "noki-tired",
+        "noki-wave"
+      ],
+      "characters": [
+        "grandpa",
+        "noki"
+      ],
+      "bottle_flavors": [
+        "passionfruit"
+      ],
+      "end_tag": true,
+      "text_items": 7,
+      "visible_text": [
+        "2 hours into the flight home for break:",
+        "@nokkomomints · nokkomomints.com",
+        "FIZZ!",
+        "mouth: watered 💧",
+        "now boarding: hydration."
+      ],
+      "sleep_wording": false,
+      "handle_on_screen": true
+    },
+    "hyperframes": {
+      "ran": true,
+      "exit_code": 0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 6,
+      "sections": {
+        "lint": {
+          "errors": 0,
+          "warnings": 3
+        },
+        "runtime": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "layout": {
+          "errors": 0,
+          "warnings": 1
+        },
+        "motion": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "contrast": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "craft": {
+          "errors": 0,
+          "warnings": 2
+        },
+        "audio": {
+          "errors": 0,
+          "warnings": 0
+        }
+      },
+      "version": "0.9.15",
+      "report": "/home/user/nokkomo/videos/noki-shorts/17-flight-home/.hyperframes/artifacts/checks/c810d4f0-4e3f-4fd9-918f-b84a81df697c.json",
+      "error_findings": []
+    }
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "id": "2026-11-05-flight-home",
+  "created": "2026-11-05T10:19:39",
+  "mode": "approval",
+  "status": "awaiting-approval",
+  "title": "Flight home",
+  "idea": {
+    "title": "Flight home",
+    "slug": "flight-home",
+    "caption": "2 hours into the flight home for break:",
+    "beats": [
+      "0.0 Plane cabin, Noki in a window seat, the seatbelt sign DINGS and the air vent blasts at him (whoosh, shake)",
+      "Cabin air dries him out: tired → dry-mouth → parched, push-in on the face, the clouds outside the window turn into a desert with a blazing sun, sand blows in from the vent, tumbleweed rolls down the aisle; Grandpa asleep in the next seat the whole time (asleep pose fits: he is actually asleep)",
+      "Passion Fruit bottle from the seat pocket, a white mint flips into Noki's beak",
+      "FIZZ: window back to blue sky, Noki laughs; payoff hold"
+    ],
+    "who": "your friend flying home for break",
+    "flavor": "passionfruit",
+    "characters": [
+      "noki",
+      "grandpa"
+    ],
+    "wow_caption": "mouth: <span class=\"tl\">watered</span> 💧",
+    "payoff_caption": "now boarding: hydration.",
+    "music_mood": "lecture"
+  },
+  "project": "videos/noki-shorts/17-flight-home",
+  "video": "videos/noki-shorts/17-flight-home/renders/17-flight-home.mp4",
+  "check": {
+    "pass": true,
+    "errors": [],
+    "warnings": [],
+    "visual": "After one revision (rays moved behind the cast): caption clear, desert dry mouth reads (sun window, sand, cactus, cracks, tumbleweed), bottle reads NOKKOMO, Grandpa asleep pose fits (he is asleep)",
+    "facts": {
+      "checker_version": "1.0.0",
+      "checked_at": "2026-11-05T10:33:16+00:00",
+      "project": "/home/user/nokkomo/videos/noki-shorts/17-flight-home",
+      "video_path": "/home/user/nokkomo/videos/noki-shorts/17-flight-home/renders/17-flight-home.mp4",
+      "video": {
+        "path": "/home/user/nokkomo/videos/noki-shorts/17-flight-home/renders/17-flight-home.mp4",
+        "size_bytes": 7775527,
+        "width": 1080,
+        "height": 1920,
+        "fps": 60.0,
+        "duration": 9.0,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "audio_streams": 1,
+        "audio_codec": "aac",
+        "audio_max_volume_db": -1.7
+      },
+      "composition_facts": {
+        "files": [
+          "index.html"
+        ],
+        "composition": {
+          "id": "main",
+          "width": 1080.0,
+          "height": 1920.0,
+          "duration": 9.0
+        },
+        "captions": [
+          {
+            "id": "cap1",
+            "start": 0.0,
+            "duration": 5.1,
+            "top": 240.0,
+            "text": "2 hours into the flight home for break:",
+            "file": "index.html"
+          },
+          {
+            "id": "cap2",
+            "start": 5.1,
+            "duration": 2.2,
+            "top": 240.0,
+            "text": "mouth: watered 💧",
+            "file": "index.html"
+          },
+          {
+            "id": "cap3",
+            "start": 7.3,
+            "duration": 1.7,
+            "top": 240.0,
+            "text": "now boarding: hydration.",
+            "file": "index.html"
+          }
+        ],
+        "poses": [
+          "grandpa-asleep",
+          "noki-dry-mouth",
+          "noki-front",
+          "noki-laugh",
+          "noki-parched",
+          "noki-surprised",
+          "noki-tired",
+          "noki-wave"
+        ],
+        "characters": [
+          "grandpa",
+          "noki"
+        ],
+        "bottle_flavors": [
+          "passionfruit"
+        ],
+        "end_tag": true,
+        "text_items": 7,
+        "visible_text": [
+          "2 hours into the flight home for break:",
+          "@nokkomomints · nokkomomints.com",
+          "FIZZ!",
+          "mouth: watered 💧",
+          "now boarding: hydration."
+        ],
+        "sleep_wording": false,
+        "handle_on_screen": true
+      },
+      "hyperframes": {
+        "ran": true,
+        "exit_code": 0,
+        "ok": true,
+        "errors": 0,
+        "warnings": 6,
+        "sections": {
+          "lint": {
+            "errors": 0,
+            "warnings": 3
+          },
+          "runtime": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "layout": {
+            "errors": 0,
+            "warnings": 1
+          },
+          "motion": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "contrast": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "craft": {
+            "errors": 0,
+            "warnings": 2
+          },
+          "audio": {
+            "errors": 0,
+            "warnings": 0
+          }
+        },
+        "version": "0.9.15",
+        "report": "/home/user/nokkomo/videos/noki-shorts/17-flight-home/.hyperframes/artifacts/checks/c810d4f0-4e3f-4fd9-918f-b84a81df697c.json",
+        "error_findings": []
+      }
+    }
+  },
+  "revisions": [],
+  "doc": {
+    "plot": [
+      "Two hours into the flight home for break, Noki sits in the window seat beside a sleeping Grandpa when the seatbelt sign dings and his air vent blasts him at full power. The dry cabin air wears him down: sand blows out of the vent, the clouds outside turn into a desert under a blazing sun, the cabin goes sepia as dunes rise over the floor, dust puffs from his beak, a cactus sprouts on the armrest and a tumbleweed rolls past.",
+      "A Passion Fruit bottle pops out of the seat pocket and a white mint flips into his beak. FIZZ: the window snaps back to blue sky, the vent blows bubbles instead of sand, and Noki laughs while Grandpa sleeps through all of it. Payoff: \"now boarding: hydration.\""
+    ],
+    "rows": [
+      [
+        "0.0–0.1",
+        "Wide cabin shot; seatbelt sign lights up yellow with ding rings; slight punch-out zoom",
+        "2 hours into the flight home for break:",
+        "chime ding, music starts",
+        0.05
+      ],
+      [
+        "0.1–0.9",
+        "Vent blasts air streaks at Noki, camera shake, Noki surprised (flippers on cheeks); Grandpa asleep",
+        "2 hours into the flight home for break:",
+        "whoosh + bass hit, air hiss",
+        0.3
+      ],
+      [
+        "0.95–1.9",
+        "Noki droops to tired; sand grains start blowing out of the vent",
+        "2 hours into the flight home for break:",
+        "air hiss, Grandpa's soft snore",
+        1.5
+      ],
+      [
+        "1.9–2.3",
+        "Dry-mouth face; camera pushes in on Noki, window on the left",
+        "2 hours into the flight home for break:",
+        "desert wind",
+        2.2
+      ],
+      [
+        "2.0–2.6",
+        "Cabin turns sepia, sand rises, window clouds become desert with a blazing sun, dust puffs from his beak",
+        "2 hours into the flight home for break:",
+        "desert wind",
+        2.6
+      ],
+      [
+        "2.6–3.2",
+        "Cactus pops up on the window armrest; cracks appear in the dunes",
+        "2 hours into the flight home for break:",
+        "pop",
+        3.0
+      ],
+      [
+        "3.2–4.0",
+        "Parched face (> < eyes, tongue out); tumbleweed rolls past the seats",
+        "2 hours into the flight home for break:",
+        "whoosh",
+        3.6
+      ],
+      [
+        "4.0–4.45",
+        "Camera pulls back: whole cabin still a desert, Grandpa still asleep",
+        "2 hours into the flight home for break:",
+        "short whoosh",
+        4.3
+      ],
+      [
+        "4.45–5.05",
+        "Passion Fruit bottle pops out of the seat pocket with sparkles; white mint flips into Noki's beak",
+        "2 hours into the flight home for break:",
+        "pop, flip whoosh, pop",
+        4.9
+      ],
+      [
+        "5.1–6.0",
+        "FLASH: rays, fizz bubbles, FIZZ!; window back to blue sky, sand drains, Noki laughs and hops",
+        "mouth: watered 💧",
+        "fizz + sparkle",
+        5.5
+      ],
+      [
+        "6.0–7.3",
+        "Vent now blows bubbles; Grandpa snores on, still asleep",
+        "mouth: watered 💧",
+        "fizz tail, soft snore",
+        6.5
+      ],
+      [
+        "7.3–9.0",
+        "Noki waves; Nokkomo logo and handle end tag",
+        "now boarding: hydration. / @nokkomomints · nokkomomints.com",
+        "chime",
+        8.3
+      ]
+    ],
+    "music": "music-lecture.wav (9 s bed, volume 0.5, 0.4 s fade-out)",
+    "sfx": "chime (sign ding, end tag), whoosh + impact-bass (vent blast), wind x2 (cabin air, desert), snore.wav x2 (Grandpa), pop (cactus, bottle, mint), whoosh (tumbleweed), whoosh-short (pull-back, mint flip), fizz, sparkle",
+    "poses": "Noki: front -> surprised (0.15) -> tired (0.95) -> dry-mouth (1.9) -> parched (3.2) -> laugh (5.1) -> wave (7.3). Grandpa: asleep throughout (he really is asleep). No blowing-bubble pose for Noki."
+  },
+  "delivered": {
+    "folder_name": "11-05 flight home video"
+  },
+  "post": null,
+  "log": [
+    {
+      "at": "2026-11-05T10:19:39",
+      "msg": "created (approval mode)"
+    },
+    {
+      "at": "2026-11-05T10:19:39",
+      "msg": "status -> approved: Sayuri asked for six new non-Halloween videos (11-05); ideas chosen by Claude"
+    },
+    {
+      "at": "2026-11-05T10:19:39",
+      "msg": "status -> building"
+    },
+    {
+      "at": "2026-11-05T10:33:42",
+      "msg": "status -> checked: After one revision (rays moved behind the cast): caption clear, desert dry mouth reads (sun window, sand, cactus, cracks, tumbleweed), bottle reads NOKKOMO, Grandpa asleep pose fits (he is asleep)"
+    },
+    {
+      "at": "2026-11-05T10:33:42",
+      "msg": "Claude review fix: rays layer moved behind seats and cast (were striping Noki's face 5.1-7.2 s)"
+    },
+    {
+      "at": "2026-11-05T10:45:13",
+      "msg": "status -> awaiting-approval: sent to Sayuri for review"
+    }
+  ],
+  "updated": "2026-11-05T10:45:13"
+}

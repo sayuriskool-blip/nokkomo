@@ -1,0 +1,127 @@
+{
+  "pass": true,
+  "errors": [],
+  "warnings": [],
+  "facts": {
+    "checker_version": "1.0.0",
+    "checked_at": "2026-11-05T10:42:56+00:00",
+    "project": "/home/user/nokkomo/videos/noki-shorts/20-leaf-pile",
+    "video_path": "/home/user/nokkomo/videos/noki-shorts/20-leaf-pile/renders/20-leaf-pile-share.mp4",
+    "video": {
+      "path": "/home/user/nokkomo/videos/noki-shorts/20-leaf-pile/renders/20-leaf-pile-share.mp4",
+      "size_bytes": 5943401,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60.0,
+      "duration": 9.0,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "audio_streams": 1,
+      "audio_codec": "aac",
+      "audio_max_volume_db": -1.8
+    },
+    "composition_facts": {
+      "files": [
+        "index.html"
+      ],
+      "composition": {
+        "id": "main",
+        "width": 1080.0,
+        "height": 1920.0,
+        "duration": 9.0
+      },
+      "captions": [
+        {
+          "id": "cap1",
+          "start": 0.0,
+          "duration": 5.1,
+          "top": 236.0,
+          "text": "raking the crunchiest leaf pile of the fall:",
+          "file": "index.html"
+        },
+        {
+          "id": "cap2",
+          "start": 5.1,
+          "duration": 2.2,
+          "top": 240.0,
+          "text": "mouth: watered 💧",
+          "file": "index.html"
+        },
+        {
+          "id": "cap3",
+          "start": 7.3,
+          "duration": 1.7,
+          "top": 240.0,
+          "text": "worth every crunch.",
+          "file": "index.html"
+        }
+      ],
+      "poses": [
+        "grandma-laugh",
+        "grandma-side",
+        "noki-dry-mouth",
+        "noki-laugh",
+        "noki-parched",
+        "noki-side",
+        "noki-tired"
+      ],
+      "characters": [
+        "grandma",
+        "noki"
+      ],
+      "bottle_flavors": [
+        "watermelon"
+      ],
+      "end_tag": true,
+      "text_items": 14,
+      "visible_text": [
+        "@nokkomomints · nokkomomints.com",
+        "mouth: watered 💧",
+        "raking the crunchiest leaf pile of the fall:",
+        "worth every crunch."
+      ],
+      "sleep_wording": false,
+      "handle_on_screen": true
+    },
+    "hyperframes": {
+      "ran": true,
+      "exit_code": 0,
+      "ok": true,
+      "errors": 0,
+      "warnings": 5,
+      "sections": {
+        "lint": {
+          "errors": 0,
+          "warnings": 3
+        },
+        "runtime": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "layout": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "motion": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "contrast": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "craft": {
+          "errors": 0,
+          "warnings": 2
+        },
+        "audio": {
+          "errors": 0,
+          "warnings": 0
+        }
+      },
+      "version": "0.9.15",
+      "report": "/home/user/nokkomo/videos/noki-shorts/20-leaf-pile/.hyperframes/artifacts/checks/a19a50b3-b874-4209-b73d-42715cc07df8.json",
+      "error_findings": []
+    }
+  }
+}

@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Noki windy walk to class</title>
+    <link rel="stylesheet" href="assets/lib/noki.css" />
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/lib/noki.js"></script>
+    <style>
+      #bg { background: linear-gradient(180deg, #c3e1f1 0%, #a9d3ea 55%, #92c6e2 100%); }
+      .cloud { position: absolute; left: 0; top: 0; }
+      .cloud svg, .leaf svg, .tree svg, .weed svg, .puff svg, #cactus svg, #sun svg { width: 100%; height: 100%; display: block; overflow: visible; }
+      #far { left: -300px; top: 680px; width: 2400px; height: 520px; }
+      #ground { left: -500px; top: 1170px; width: 4200px; height: 1000px; }
+      .tree { position: absolute; width: 300px; height: 430px; }
+      #sign { position: absolute; width: 230px; height: 300px; }
+      .leaf { position: absolute; left: 0; top: 0; width: 64px; height: 44px; }
+      .streak { position: absolute; left: 0; top: 0; height: 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.85); }
+      .weed { position: absolute; left: 0; top: 0; }
+      .puff { position: absolute; left: 0; top: 0; width: 120px; height: 86px; }
+      #sandWrap { left: -700px; top: 1040px; width: 2500px; height: 1300px; }
+      #cracks { left: 230px; top: 1380px; width: 640px; height: 170px; }
+      #sun { left: 285px; top: 870px; width: 200px; height: 200px; }
+      #cactus { left: 742px; top: 980px; width: 78px; height: 106px; }
+      #shadow { position: absolute; left: 425px; top: 1446px; width: 200px; height: 30px; border-radius: 50%; background: rgba(40, 70, 40, 0.28); }
+      #cap1 { font-size: 92px; }
+      #cap3 { font-size: 96px; }
+      #fizz { left: 290px; top: 600px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+      <div id="scene" class="clip layer" data-start="0" data-duration="9" data-track-index="0">
+        <div id="bg" class="layer"><div id="dots"></div><div id="clouds" data-layout-allow-overflow></div></div>
+        <div id="shaker" class="layer" data-layout-allow-overflow>
+          <!-- #stage takes every camera move; the campus is drawn far wider than the frame so no edge ever shows -->
+          <div id="stage" class="layer" data-layout-allow-overflow>
+            <div id="world" class="layer" data-layout-allow-overflow>
+              <div id="farScroll" class="layer" data-layout-allow-overflow><svg id="far" class="abs" viewBox="0 0 2400 520" data-layout-allow-overflow data-layout-ignore></svg></div>
+              <div id="nearScroll" class="layer" data-layout-allow-overflow>
+                <svg id="ground" class="abs" viewBox="0 0 4200 1000" data-layout-allow-overflow data-layout-ignore></svg>
+                <div id="trees" data-layout-allow-overflow data-layout-allow-overlap></div>
+              </div>
+            </div>
+            <!-- the dry wind turns the campus path into a desert -->
+            <div id="desert" class="layer" data-layout-allow-overflow>
+              <div id="sun" class="abs" data-layout-allow-overflow></div>
+              <svg id="sandWrap" class="abs" viewBox="0 0 2500 1300" data-layout-allow-overflow data-layout-ignore>
+                <path d="M0 70 Q220 10 450 60 T900 50 T1350 40 T1800 70 T2500 40 L2500 1300 L0 1300 Z" fill="#e8c27a" stroke="#8a5a2b" stroke-width="7" stroke-linejoin="round"/>
+                <path d="M0 230 Q300 170 620 220 T1250 200 T1900 230 T2500 210 L2500 1300 L0 1300 Z" fill="#dcaa5e" stroke="#8a5a2b" stroke-width="6" stroke-linejoin="round"/>
+                <g fill="none" stroke="#c4914a" stroke-width="5" stroke-linecap="round"><path d="M200 130 q40 -14 80 0"/><path d="M1500 120 q40 -14 80 0"/><path d="M2000 300 q40 -14 80 0"/><path d="M600 320 q40 -14 80 0"/></g>
+              </svg>
+              <svg id="cracks" class="abs" viewBox="0 0 640 170" fill="none" stroke="#6b3f17" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" data-layout-ignore>
+                <path d="M20 40 L80 70 L60 120 L110 160 M80 70 L150 60"/><path d="M210 20 L240 75 L200 110 M240 75 L300 95"/>
+                <path d="M400 30 L380 80 L440 120 L420 165 M380 80 L330 100"/><path d="M560 20 L520 70 L590 110 L620 150 M520 70 L470 60"/>
+              </svg>
+              <div id="cactus" class="abs"></div>
+              <div id="weedBack" data-layout-allow-overflow></div>
+            </div>
+            <div id="windB" data-layout-allow-overflow data-layout-allow-overlap></div>
+            <div id="skyLeaves" data-layout-allow-overflow data-layout-allow-overlap></div>
+            <div id="fx" data-layout-allow-overflow></div>
+            <div id="shadow"></div>
+            <div id="cast" data-layout-allow-overflow data-layout-allow-overlap></div>
+            <div id="front" data-layout-allow-overflow data-layout-allow-overlap></div>
+            <div id="dust" data-layout-allow-overflow data-layout-allow-overlap></div>
+            <div id="bottles" data-layout-allow-overflow data-layout-allow-overlap></div>
+            <div id="trail" data-layout-allow-overflow data-layout-allow-overlap></div>
+            <div id="bubbles" data-layout-allow-overflow data-layout-allow-overlap></div>
+          </div>
+        </div>
+        <div id="flash" class="layer"></div>
+        <div id="fizz" class="word" data-layout-allow-occlusion>FIZZ!</div>
+      </div>
+
+      <div id="cap1" class="clip cap" data-start="0" data-duration="5.1" data-track-index="1">a penguin walking to<br>class in <span class="pk">30° wind:</span></div>
+      <div id="cap2" class="clip cap" data-start="5.1" data-duration="2.2" data-track-index="1">mouth: <span class="tl">watered</span> 💧</div>
+      <div id="cap3" class="clip cap" data-start="7.3" data-duration="1.7" data-track-index="1">cold? fine.<br>dry? <span class="tl">not today.</span></div>
+      <div id="endtag" class="clip layer" data-start="7.3" data-duration="1.7" data-track-index="2">
+        <img id="logo" src="assets/brand/nokkomo-logo.png" alt="Nokkomo, Mouth Watering Mints" />
+        <div id="handle">@nokkomomints · nokkomomints.com</div>
+      </div>
+
+      <audio id="a-music" src="assets/audio/music-gym.wav" data-start="0" data-duration="9" data-volume="0.45" data-fade-out="0.4" data-track-index="10"></audio>
+      <audio id="a-hit" src="assets/sfx/impact-bass-1.mp3" data-start="0" data-duration="1.2" data-volume="0.45" data-fade-out="0.4" data-track-index="11"></audio>
+      <audio id="a-gust0" src="assets/sfx/whoosh.mp3" data-start="0" data-duration="0.57" data-volume="0.55" data-track-index="12"></audio>
+      <audio id="a-wind1" src="assets/sfx/wind.mp3" data-start="0" data-duration="3.2" data-volume="0.5" data-fade-out="0.3" data-track-index="13"></audio>
+      <audio id="a-gust" src="assets/sfx/whoosh.mp3" data-start="2.0" data-duration="0.57" data-volume="0.6" data-track-index="14"></audio>
+      <audio id="a-hit2" src="assets/sfx/impact-bass-1.mp3" data-start="2.05" data-duration="1.0" data-volume="0.3" data-fade-out="0.4" data-track-index="15"></audio>
+      <audio id="a-wind2" src="assets/sfx/wind.mp3" data-start="2.9" data-duration="2.2" data-volume="0.45" data-fade-out="0.3" data-track-index="16"></audio>
+      <audio id="a-huff" src="assets/audio/huff.wav" data-start="2.75" data-duration="1.6" data-volume="0.55" data-track-index="17"></audio>
+      <audio id="a-cactus" src="assets/sfx/pop.mp3" data-start="3.0" data-duration="0.72" data-volume="0.3" data-track-index="18"></audio>
+      <audio id="a-weed1" src="assets/sfx/whoosh.mp3" data-start="3.0" data-duration="0.57" data-volume="0.4" data-track-index="19"></audio>
+      <audio id="a-weed2" src="assets/sfx/whoosh.mp3" data-start="3.55" data-duration="0.57" data-volume="0.35" data-track-index="20"></audio>
+      <audio id="a-bottle" src="assets/sfx/pop.mp3" data-start="4.42" data-duration="0.72" data-volume="0.5" data-track-index="21"></audio>
+      <audio id="a-flip" src="assets/sfx/whoosh-short.mp3" data-start="4.6" data-duration="0.57" data-volume="0.4" data-track-index="22"></audio>
+      <audio id="a-mint" src="assets/sfx/pop.mp3" data-start="5.0" data-duration="0.72" data-volume="0.6" data-track-index="23"></audio>
+      <audio id="a-fizz" src="assets/sfx/fizz.mp3" data-start="5.1" data-duration="2.1" data-volume="0.75" data-fade-out="0.5" data-track-index="24"></audio>
+      <audio id="a-twinkle" src="assets/sfx/sparkle.mp3" data-start="5.3" data-duration="1.0" data-volume="0.35" data-fade-out="0.3" data-track-index="25"></audio>
+      <audio id="a-wind3" src="assets/sfx/wind.mp3" data-start="6.4" data-duration="2.6" data-volume="0.3" data-fade-out="0.6" data-track-index="26"></audio>
+      <audio id="a-end" src="assets/sfx/chime.mp3" data-start="7.3" data-duration="1.7" data-volume="0.5" data-fade-out="0.5" data-track-index="27"></audio>
+    </div>
+
+    <script>
+      NK.seedRand(1805);
+      NK.dots("dots", 16);
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
+      const INK = "#0d0d0d";
+      const FOOT = 1460;
+
+      // ================= scenery: far campus buildings, then grass, the path and autumn trees (all flat, thick outline)
+      (function far() {
+        const win = (x, y, w = 34, h = 46) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#fdeec4" stroke="${INK}" stroke-width="5"/>`;
+        let s = "";
+        const brick = (x, w, h, roof) => {
+          const y = 500 - h;
+          let g = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#c9634a" stroke="${INK}" stroke-width="7"/>`;
+          if (roof) g += `<path d="M${x - 14} ${y} L${x + w / 2} ${y - 70} L${x + w + 14} ${y} Z" fill="#6a3b2c" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`;
+          for (let wx = x + 30; wx < x + w - 50; wx += 70) for (let wy = y + 34; wy < 470; wy += 86) g += win(wx, wy);
+          return g;
+        };
+        const hall = (x, w, h) => {
+          const y = 500 - h;
+          let g = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#efe3c8" stroke="${INK}" stroke-width="7"/>
+            <path d="M${x - 20} ${y} L${x + w / 2} ${y - 80} L${x + w + 20} ${y} Z" fill="#d7c7a4" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+            <rect x="${x - 10}" y="${y + 10}" width="${w + 20}" height="22" fill="#d7c7a4" stroke="${INK}" stroke-width="6"/>`;
+          for (let cx = x + 34; cx < x + w - 20; cx += 64) g += `<rect x="${cx}" y="${y + 32}" width="26" height="${h - 50}" fill="#fbf5e6" stroke="${INK}" stroke-width="5"/>`;
+          g += `<rect x="${x}" y="${480}" width="${w}" height="20" fill="#d7c7a4" stroke="${INK}" stroke-width="6"/>`;
+          return g;
+        };
+        s += brick(20, 330, 250, true) + hall(440, 420, 230) + brick(940, 260, 300, true) + brick(1270, 380, 220, false) + hall(1720, 360, 250) + brick(2140, 240, 270, true);
+        // little pines/bushes between buildings
+        [[380, 500], [905, 500], [1690, 500], [2110, 500]].forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y - 34}" r="36" fill="#5c9b4c" stroke="${INK}" stroke-width="6"/>`; });
+        document.getElementById("far").innerHTML = s;
+      })();
+
+      (function ground() {
+        // grass from y 1170, the path band 1395–1530 (stage coords; svg origin x -500, y 1170)
+        let s = `<rect x="0" y="0" width="4200" height="1000" fill="#9ccc6b"/>
+          <path d="M0 4 L4200 4" stroke="${INK}" stroke-width="7"/>
+          <rect x="0" y="225" width="4200" height="135" fill="#ece0c6"/>
+          <path d="M0 225 L4200 225 M0 360 L4200 360" stroke="${INK}" stroke-width="7"/>`;
+        for (let x = 40; x < 4200; x += 150) s += `<path d="M${x} 232 L${x - 18} 353" stroke="#c7b48f" stroke-width="5" stroke-linecap="round"/>`;
+        // fallen leaves and grass tufts on the lawn
+        const cols = ["#f08a2c", "#d9472b", "#f4c430"];
+        for (let i = 0; i < 70; i++) {
+          const x = NK.rand() * 4200, y = NK.rand() < 0.5 ? 40 + NK.rand() * 160 : 390 + NK.rand() * 520;
+          s += `<ellipse cx="${x}" cy="${y}" rx="13" ry="7" transform="rotate(${NK.rand() * 180} ${x} ${y})" fill="${cols[i % 3]}" stroke="${INK}" stroke-width="3"/>`;
+        }
+        for (let i = 0; i < 40; i++) {
+          const x = NK.rand() * 4200, y = NK.rand() < 0.5 ? 60 + NK.rand() * 140 : 420 + NK.rand() * 480;
+          s += `<path d="M${x - 12} ${y} q4 -16 6 -22 M${x} ${y} q0 -18 0 -26 M${x + 12} ${y} q-4 -16 -6 -22" fill="none" stroke="#5d9a45" stroke-width="5" stroke-linecap="round"/>`;
+        }
+        document.getElementById("ground").innerHTML = s;
+      })();
+
+      // autumn trees standing on the lawn behind the path; they bend away from the wind (to the left)
+      const TREE = (c1, c2) => `<svg viewBox="0 0 300 430">
+        <path d="M138 430 L142 270 Q150 250 158 270 L162 430 Z" fill="#8a5a2b" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M150 330 L110 290 M152 300 L196 262" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>
+        <g stroke="${INK}" stroke-width="7"><circle cx="90" cy="190" r="72" fill="${c1}"/><circle cx="210" cy="190" r="72" fill="${c1}"/><circle cx="150" cy="120" r="88" fill="${c2}"/><circle cx="150" cy="215" r="64" fill="${c2}"/></g>
+        <path d="M100 140 q20 -20 40 -6 M180 170 q20 -16 34 2" fill="none" stroke="#fff3c4" stroke-width="7" stroke-linecap="round" opacity="0.8"/></svg>`;
+      const trees = [];
+      [[-260, "#f08a2c", "#f4a340"], [260, "#d9472b", "#ef6a3c"], [800, "#f4c430", "#f7d660"], [1620, "#f08a2c", "#f4a340"], [2150, "#d9472b", "#ef6a3c"], [2650, "#f4c430", "#f7d660"], [3150, "#f08a2c", "#f4a340"], [3620, "#d9472b", "#ef6a3c"]]
+        .forEach(([x, c1, c2], i) => {
+          const t = NK.el("div", "tree", "trees", { left: `${x}px`, top: `${1290 - 430}px` }, TREE(c1, c2));
+          gsap.set(t, { transformOrigin: "50% 100%", rotation: -3 });
+          const sd = 0.45 + (i % 3) * 0.08, st0 = (i % 4) * 0.07;
+          tl.fromTo(t, { rotation: -2 }, { rotation: -7, duration: sd, yoyo: true, repeat: Math.floor((8.95 - st0) / sd) - 1, ease: "sine.inOut", immediateRender: false }, st0);
+          trees.push(t);
+        });
+      // signpost to class (Noki walks right, toward it)
+      const sign = NK.el("div", "", "trees", { left: "930px", top: `${1300 - 300}px` }, `<svg viewBox="0 0 230 300" width="230" height="300">
+        <rect x="104" y="80" width="22" height="220" fill="#8a5a2b" stroke="${INK}" stroke-width="6"/>
+        <path d="M14 30 L190 30 L222 70 L190 110 L14 110 Z" fill="#0d2b4f" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+        <text data-layout-allow-occlusion x="100" y="86" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="46" fill="#ffffff">CLASS</text></svg>`);
+      sign.id = "sign";
+      sign.setAttribute("data-layout-allow-occlusion", ""); // Noki walks in front of the sign as it scrolls past
+
+      // wind-blown clouds in the sky (screen space, behind everything)
+      const CLOUD = `<svg viewBox="0 0 220 110"><g fill="#ffffff" stroke="#7fb3d4" stroke-width="6"><circle cx="60" cy="68" r="38"/><circle cx="160" cy="68" r="38"/><circle cx="110" cy="48" r="46"/></g><rect x="60" y="62" width="100" height="44" fill="#fff"/><path d="M22 106 L198 106" stroke="#7fb3d4" stroke-width="6" stroke-linecap="round"/></svg>`;
+      [[1100, 560, 1.0], [1500, 700, 0.75], [1900, 600, 0.9], [2400, 760, 0.7], [700, 650, 0.8]].forEach(([x, y, s], i) => {
+        const c = NK.el("div", "cloud", "clouds", { width: `${220 * s}px`, height: `${110 * s}px` }, CLOUD);
+        gsap.set(c, { x, y });
+        tl.to(c, { x: x - 2600, duration: 9, ease: "none" }, 0);
+      });
+
+      // ================= cast (kit pose images only). Walking: the kit side pose, mirrored so he walks left -> right into the wind.
+      const nW = NK.place("cast", "noki", ["side"], { prefix: "nw", scale: 0.75, x: 512, foot: FOOT, mirror: true });
+      const nF = NK.place("cast", "noki", ["tired", "dry-mouth", "parched", "wave", "laugh"], { prefix: "nf", scale: 0.75, x: 540, foot: FOOT });
+      gsap.set(nF.box, { opacity: 0 });
+      const BEAK = [540, 1182];
+
+      // waddle-hop: a little forward-leaning hop, landing at t (lean = into the wind, to the right)
+      function waddle(box, t0, t1, step = 0.3, h = 20, lean = 7) {
+        for (let t = t0, k = 0; t < t1 - 0.05; t += step, k++) {
+          tl.to(box, { y: -h, rotation: lean + (k % 2 ? 4 : -2), duration: step / 2, ease: "power2.out" }, t);
+          tl.to(box, { y: 0, rotation: lean + (k % 2 ? -1 : 2), duration: step / 2, ease: "power2.in" }, t + step / 2);
+          tl.fromTo(box, { scaleX: 1.05, scaleY: 0.94 }, { scaleX: 1, scaleY: 1, duration: 0.12, ease: "back.out(3)", immediateRender: false }, t + step);
+          tl.to("#shadow", { scaleX: 0.8, duration: step / 2, ease: "power2.out" }, t);
+          tl.to("#shadow", { scaleX: 1, duration: step / 2, ease: "power2.in" }, t + step / 2);
+        }
+      }
+
+      // ================= the wind: autumn leaves and speed lines whipping right -> left
+      const LEAFC = [["#f08a2c", "#b85d14"], ["#d9472b", "#8f2414"], ["#f4c430", "#a07c10"], ["#e86a2a", "#9c3e10"]];
+      const LEAF = ([c, v]) => `<svg viewBox="0 0 64 44"><path d="M4 22 Q20 2 46 6 Q60 12 60 22 Q60 32 46 38 Q20 42 4 22 Z" fill="${c}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="M8 22 L54 22 M24 22 L34 12 M24 22 L34 32 M38 22 L46 14 M38 22 L46 30" stroke="${v}" stroke-width="3" stroke-linecap="round" fill="none"/></svg>`;
+      // linear pass that may have started before frame 0: GSAP shifts the whole timeline if anything sits at a
+      // negative time, so a pass already in flight at 0 starts at 0 from its interpolated mid-point instead
+      function lin(el, from, to, dur, t) {
+        let f = from, d = dur, at = t;
+        if (t < 0) {
+          const p = -t / dur;
+          f = Object.fromEntries(Object.entries(from).map(([k, v]) => [k, k in to ? v + (to[k] - v) * p : v]));
+          d = dur + t; at = 0;
+        }
+        tl.fromTo(el, f, { ...to, duration: d, ease: "none", immediateRender: false }, at);
+      }
+      const gust = (t) => (t >= 1.95 && t < 2.8 ? 2.0 : t >= 2.8 && t < 5.05 ? 1.35 : 1);
+      const skip = (t) => t > 5.0 && t < 6.35; // the fizz bubbles take over the wind for a moment
+      function leafPasses(parent, n, yMin, yMax, sizeMin, sizeMax, tEnd = 9) {
+        for (let i = 0; i < n; i++) {
+          const s = sizeMin + NK.rand() * (sizeMax - sizeMin);
+          const lf = NK.el("div", "leaf", parent, { width: `${64 * s}px`, height: `${44 * s}px` }, LEAF(LEAFC[i % 4]));
+          gsap.set(lf, { opacity: 0 });
+          let t = -NK.rand() * 1.2;
+          while (t < tEnd) {
+            const dur = (0.95 + NK.rand() * 0.4) / gust(Math.max(0, t));
+            const y0 = yMin + NK.rand() * (yMax - yMin), r0 = NK.rand() * 360, dy = (NK.rand() - 0.5) * 160;
+            if (!skip(t + dur * 0.5) && t + dur > 0.02 && t + dur < 9) {
+              lin(lf, { x: 1260, y: y0, rotation: r0, opacity: 1 }, { x: -260, y: y0 + dy, rotation: r0 - 720 }, dur, t);
+              tl.set(lf, { opacity: 0 }, Math.min(8.99, t + dur));
+            }
+            t += dur * (1.05 + NK.rand() * 0.5);
+          }
+        }
+      }
+      leafPasses("windB", 14, 900, 1360, 0.8, 1.2);
+      leafPasses("front", 5, 1330, 1500, 1.0, 1.3);
+      leafPasses("skyLeaves", 6, 600, 860, 0.7, 1.0, 7.3);
+      // swarms: the hook gust at 0, the huge gust at 2.0
+      function swarm(parent, t, n, yMin, yMax, sMin = 0.9, sMax = 1.5, dur = 0.5) {
+        for (let i = 0; i < n; i++) {
+          const s = sMin + NK.rand() * (sMax - sMin);
+          const lf = NK.el("div", "leaf", parent, { width: `${64 * s}px`, height: `${44 * s}px` }, LEAF(LEAFC[i % 4]));
+          gsap.set(lf, { opacity: 0 });
+          const t0 = t + (i % 8) * 0.03, y0 = yMin + NK.rand() * (yMax - yMin), r0 = NK.rand() * 360, x0 = 1200 + NK.rand() * 500;
+          lin(lf, { x: x0, y: y0, rotation: r0, opacity: 1 }, { x: x0 - 1700, y: y0 + (NK.rand() - 0.5) * 120, rotation: r0 - 900 }, dur, t0);
+          tl.set(lf, { opacity: 0 }, t0 + dur);
+        }
+      }
+      // frame 0: the swarm is already mid-flight
+      swarm("windB", -0.25, 18, 900, 1380, 1.0, 1.6, 0.75);
+      swarm("front", -0.2, 6, 1330, 1500, 1.2, 1.6, 0.75);
+      swarm("windB", 1.98, 26, 900, 1380, 1.0, 1.6, 0.55);
+      swarm("front", 2.0, 7, 1330, 1500, 1.2, 1.6, 0.55);
+      // speed lines
+      function streaks(t0, t1, n, yMin, yMax) {
+        for (let i = 0; i < n; i++) {
+          const w = 140 + NK.rand() * 160;
+          const st = NK.el("div", "streak", "windB", { width: `${w}px` });
+          gsap.set(st, { opacity: 0 });
+          let t = t0 + NK.rand() * 0.4;
+          while (t < t1) {
+            const dur = 0.42 / gust(t), y = yMin + NK.rand() * (yMax - yMin);
+            if (!skip(t) && t + dur < 9) {
+              lin(st, { x: 1200, y, opacity: 0.9 }, { x: -400 }, dur, t);
+              tl.set(st, { opacity: 0 }, t + dur);
+            }
+            t += dur + 0.15 + NK.rand() * 0.5;
+          }
+        }
+      }
+      streaks(-0.3, 9, 10, 900, 1420);
+
+      // ================= desert pieces
+      document.getElementById("sun").innerHTML = `<svg viewBox="0 0 200 200"><g stroke="#e0761a" stroke-width="12" stroke-linecap="round">${
+        Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2; return `<path d="M${100 + Math.cos(a) * 70} ${100 + Math.sin(a) * 70} L${100 + Math.cos(a) * 94} ${100 + Math.sin(a) * 94}"/>`; }).join("")
+      }</g><circle cx="100" cy="100" r="54" fill="#ffd23f" stroke="${INK}" stroke-width="7"/></svg>`;
+      document.getElementById("cactus").innerHTML = `<svg viewBox="0 0 60 82">
+        <g stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M22 78 L22 18 Q30 4 38 18 L38 78 Z" fill="#4caf50"/>
+          <path d="M22 50 L10 50 Q4 50 4 42 L4 30 Q9 24 14 30 L14 40 L22 40" fill="#4caf50"/>
+          <path d="M38 44 L50 44 Q56 44 56 36 L56 24 Q51 18 46 24 L46 34 L38 34" fill="#4caf50"/>
+        </g><circle cx="30" cy="10" r="6" fill="#ff4f9a" stroke="${INK}" stroke-width="3"/>
+        <path d="M30 30 L30 36 M30 52 L30 58" stroke="#2e7d32" stroke-width="3"/></svg>`;
+      const WEED = `<svg viewBox="0 0 230 230"><g fill="none" stroke="#8a5a2b" stroke-width="10" stroke-linecap="round">
+        <circle cx="115" cy="115" r="92"/><path d="M40 70 Q115 150 190 70"/><path d="M30 140 Q115 60 200 150"/><path d="M80 25 Q150 115 70 205"/><path d="M150 25 Q80 115 160 205"/></g></svg>`;
+      const weed1 = NK.el("div", "weed", "front", { width: "130px", height: "130px" }, WEED);
+      const weed2 = NK.el("div", "weed", "weedBack", { width: "170px", height: "170px" }, WEED);
+      const PUFF = `<svg viewBox="0 0 120 86"><g fill="#e6cb98" stroke="#8a6a3a" stroke-width="5"><circle cx="36" cy="50" r="28"/><circle cx="84" cy="50" r="28"/><circle cx="60" cy="34" r="30"/></g><circle cx="60" cy="52" r="20" fill="#e6cb98"/></svg>`;
+
+      // explicit neutral filter start: tweening from "none" makes GSAP pass through brightness(0) (a dark flash)
+      gsap.set(["#world", "#bg"], { filter: "sepia(0) saturate(1) brightness(1)" });
+      gsap.set("#sandWrap", { y: 900 });
+      gsap.set("#cracks", { opacity: 0, scaleX: 0.3, transformOrigin: "50% 50%" });
+      gsap.set("#sun", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" });
+      gsap.set("#cactus", { scale: 0, transformOrigin: "50% 100%" });
+      gsap.set([weed1, weed2], { opacity: 0 });
+      gsap.set("#fizz", { opacity: 0 });
+
+      // ================= bottle, mint, fizz
+      const BW = 104, BH = BW * 1.752, BX = 332, BB = 1238; // bottle centre x, bottom y (in his raised flipper)
+      const bottle = NK.bottle("bottles", "strawberry", BX - BW / 2, BB - BH, BW);
+      gsap.set(bottle, { opacity: 0, transformOrigin: "50% 100%" });
+      const mint = NK.mint("bottles");
+      const rays = NK.rays("fx", 540, 1150, "#ffffff", 0.34);
+
+      // ================= camera (#stage, origin 0 0): stage point (cx,cy) appears at screen (sx,sy)
+      const cam = (cx, cy, s, sx, sy) => ({ scale: s, x: sx - s * cx, y: sy - s * cy });
+      gsap.set("#stage", { transformOrigin: "0px 0px", ...cam(540, 1150, 1.5, 540, 1060) });
+
+      // ================= 0 – 2.05  HOOK: a gust of leaves is already whipping past; Noki waddles happily into it
+      NK.shake(tl, "#shaker", 0.0, 6, 14, 0.05);
+      // the high leaves only fly once the camera is wide (at the opening zoom they would reach the caption)
+      gsap.set("#skyLeaves", { opacity: 0 });
+      tl.to("#skyLeaves", { opacity: 1, duration: 0.25 }, 0.75);
+      tl.to("#stage", { ...cam(540, 1150, 1.0, 540, 1150), duration: 0.6, ease: "power3.inOut" }, 0.3);
+      gsap.set(nW.box, { y: -12, rotation: 9 });
+      tl.to(nW.box, { y: 0, rotation: 8, duration: 0.12, ease: "power2.in" }, 0);
+      waddle(nW.box, 0.12, 2.0);
+      // the campus scrolls past while he walks (near layer 1x, buildings 0.3x)
+      const V = 380;
+      tl.to("#nearScroll", { x: -V * 2.0, duration: 2.0, ease: "none" }, 0);
+      tl.to("#nearScroll", { x: -V * 2.0 - 70, duration: 0.3, ease: "power2.out" }, 2.0);
+      tl.to("#farScroll", { x: -0.3 * V * 2.0, duration: 2.0, ease: "none" }, 0);
+      tl.to("#farScroll", { x: -0.3 * (V * 2.0 + 70), duration: 0.3, ease: "power2.out" }, 2.0);
+
+      // ================= 2.05  a HUGE gust: he stops dead, turns to us; the cold is fine, the dry wind is not
+      tl.set(nW.box, { opacity: 0 }, 2.08);
+      tl.set(nF.box, { opacity: 1 }, 2.08);
+      NK.pose(tl, nF, "tired", 2.08);
+      tl.fromTo(nF.box, { rotation: -10, scaleX: 0.8, scaleY: 1.04 }, { rotation: -4, scaleX: 1, scaleY: 1, duration: 0.25, ease: "back.out(2.4)", immediateRender: false }, 2.08);
+      NK.shake(tl, "#shaker", 2.02, 8, 16, 0.05);
+      tl.to("#skyLeaves", { opacity: 0, duration: 0.2 }, 2.15);
+      // push in on the face so the tongue reads at phone size
+      const PUSH = cam(540, 1170, 1.8, 510, 1020);
+      tl.to("#stage", { ...PUSH, duration: 0.35, ease: "power3.out" }, 2.1);
+      // the far buildings sink behind the lawn while the camera is close, so nothing sits up in the caption band
+      tl.to("#far", { y: 170, duration: 0.35, ease: "power3.out" }, 2.1);
+      tl.to("#far", { y: 0, duration: 0.28, ease: "power3.inOut" }, 4.32);
+      // he leans back against the wind, flutters
+      NK.wiggle(tl, nF.box, 2.35, 10, 2, 0.1);
+
+      // 2.6 – 5.05 the mouth dries out: the campus turns into a desert
+      NK.pose(tl, nF, "dry-mouth", 2.7);
+      tl.fromTo(nF.box, { scaleY: 0.95 }, { scaleY: 1, duration: 0.16, ease: "back.out(3)", immediateRender: false }, 2.7);
+      NK.pose(tl, nF, "parched", 3.6);
+      tl.fromTo(nF.box, { scaleY: 0.94, scaleX: 1.04 }, { scaleY: 1, scaleX: 1, duration: 0.18, ease: "back.out(3)", immediateRender: false }, 3.6);
+      tl.to("#stage", { ...cam(540, 1170, 1.95, 510, 1020), duration: 0.7, ease: "sine.inOut" }, 3.6);
+      tl.to(["#world", "#bg"], { filter: "sepia(0.85) saturate(1.4) brightness(1.02)", duration: 0.6 }, 2.6);
+      tl.to("#sandWrap", { y: 0, duration: 1.0, ease: "power2.out" }, 2.65);
+      tl.to("#cracks", { opacity: 1, scaleX: 1, duration: 0.35, ease: "power3.out" }, 2.9);
+      tl.to("#sun", { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 2.75);
+      tl.to("#sun", { rotation: 40, duration: 2.2, ease: "none" }, 2.75);
+      tl.to("#cactus", { scale: 1.35, duration: 0.3, ease: "back.out(3)" }, 3.0);
+      NK.wiggle(tl, "#cactus", 3.3, 4, 8, 0.08);
+      // dust puffs blown out of his beak, carried off to the left by the wind
+      [2.8, 3.15, 3.5, 3.85, 4.2].forEach((t, i) => {
+        [0, 1].forEach((j) => {
+          const e = NK.el("div", "puff", "dust", { left: `${BEAK[0] - 150}px`, top: `${BEAK[1] + 50 - 43}px` });
+          e.innerHTML = PUFF;
+          gsap.set(e, { opacity: 0 });
+          const dx = -(110 + NK.rand() * 70) - j * 40, dy = 50 + NK.rand() * 40 + j * 30;
+          tl.fromTo(e, { x: 40, y: -10, scale: 0.3, opacity: 1 }, { x: dx, y: dy, scale: 1.2 + j * 0.2, duration: 0.6, ease: "power2.out", immediateRender: false }, t + j * 0.08);
+          tl.to(e, { opacity: 0, duration: 0.22 }, t + j * 0.08 + 0.42);
+        });
+      });
+      // tumbleweeds blown past with the leaves: one rolling low in front, one bouncing behind him
+      tl.set(weed1, { opacity: 1 }, 3.0);
+      tl.fromTo(weed1, { x: 960, y: 1330, rotation: 0 }, { x: -200, rotation: -1000, duration: 1.6, ease: "none", immediateRender: false }, 3.0);
+      tl.to(weed1, { y: 1270, duration: 0.1, yoyo: true, repeat: 15, ease: "sine.out" }, 3.0);
+      tl.set(weed1, { opacity: 0 }, 4.6);
+      tl.set(weed2, { opacity: 1 }, 3.55);
+      tl.fromTo(weed2, { x: 1000, y: 1080, rotation: 0 }, { x: -250, rotation: -900, duration: 1.4, ease: "none", immediateRender: false }, 3.55);
+      tl.to(weed2, { y: 1010, duration: 0.14, yoyo: true, repeat: 9, ease: "sine.out" }, 3.55);
+      tl.set(weed2, { opacity: 0 }, 4.95);
+
+      // ================= 4.4 – 5.05  pull back, strawberry bottle up in his flipper, a white mint flips into his beak
+      tl.to("#stage", { ...cam(540, 1150, 1.2, 540, 1080), duration: 0.28, ease: "power3.inOut" }, 4.32);
+      NK.pose(tl, nF, "wave", 4.42);
+      tl.to(nF.box, { rotation: -2, duration: 0.2 }, 4.42);
+      tl.fromTo(bottle, { opacity: 1, scale: 0.3, y: 70, rotation: -24 }, { scale: 1, y: 0, rotation: 0, duration: 0.2, ease: "back.out(2.2)", immediateRender: false }, 4.42);
+      tl.to(bottle, { rotation: -9, y: -8, duration: 0.05, ease: "sine.out" }, 4.6);
+      tl.to(bottle, { rotation: 0, y: 0, duration: 0.07 }, 4.65);
+      NK.mintArc(tl, mint, [BX, BB - BH + 8], [BEAK[0], BEAK[1] + 4], 4.62, 860, 0.42);
+      tl.fromTo(nF.box, { scaleY: 0.95, scaleX: 1.03 }, { scaleY: 1, scaleX: 1, duration: 0.16, ease: "back.out(3)", immediateRender: false }, 5.04);
+      // desert clears as the mint lands
+      tl.to(["#world", "#bg"], { filter: "sepia(0) saturate(1) brightness(1)", duration: 0.3 }, 5.02);
+      tl.to("#sandWrap", { y: 900, duration: 0.45, ease: "power2.in" }, 5.05);
+      tl.to("#cracks", { opacity: 0, duration: 0.2 }, 5.02);
+      tl.to("#sun", { opacity: 0, scale: 0.4, duration: 0.2 }, 5.02);
+      tl.to("#cactus", { scale: 0, duration: 0.12, ease: "power2.in" }, 5.02);
+
+      // ================= 5.1 WOW: FIZZ! the wind turns into a storm of fizz bubbles, Noki laughs
+      NK.flash(tl, "#flash", 5.1, 0.7);
+      NK.raysOn(tl, rays, 5.1, 2.0);
+      NK.pose(tl, nF, "laugh", 5.1);
+      tl.to(nF.box, { rotation: 0, duration: 0.2 }, 5.1);
+      tl.fromTo("#stage", { ...cam(540, 1150, 1.32, 540, 1100) }, { ...cam(540, 1150, 1.08, 540, 1130), duration: 0.6, ease: "power2.out", immediateRender: false }, 5.1);
+      NK.word(tl, "#fizz", 5.15, 1.3);
+      NK.hop(tl, nF, 5.3, 60, 2);
+      NK.wiggle(tl, nF.box, 5.9, 6, 4, 0.11);
+      // fizz bubbles burst out of the beak, then the wind carries them off to the left
+      for (let i = 0; i < 30; i++) {
+        // two thirds burst out to the left (downwind) and are blown away; the rest pop up-right and fade, so none drift back across his face
+        const left = i % 3 !== 0;
+        const a = left ? Math.PI * (0.55 + (i / 30) * 0.9) + NK.rand() * 0.2 : -Math.PI * (0.1 + NK.rand() * 0.35);
+        const d = (left ? 220 : 260) + NK.rand() * 200, r = 20 + NK.rand() * 36;
+        const b = NK.el("div", i % 3 === 1 ? "bubble pk" : "bubble", "bubbles", { left: `${BEAK[0] - r}px`, top: `${BEAK[1] - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+        gsap.set(b, { opacity: 0 });
+        const s = 5.11 + (i % 6) * 0.02, dx = Math.cos(a) * d, dy = Math.sin(a) * d * 0.7;
+        tl.fromTo(b, { opacity: 1, scale: 0.2, x: 0, y: 0 }, { scale: 1, x: dx, y: dy, duration: 0.35, ease: "power3.out", immediateRender: false }, s);
+        if (left) {
+          tl.to(b, { x: dx - 900 - NK.rand() * 400, y: dy - 60 - NK.rand() * 120, duration: 0.9 + NK.rand() * 0.3, ease: "power1.in" }, s + 0.35);
+          tl.to(b, { opacity: 0, duration: 0.2 }, s + 1.1);
+        } else {
+          tl.to(b, { y: dy - 160, duration: 0.5, ease: "sine.out" }, s + 0.35);
+          tl.to(b, { scale: 1.3, opacity: 0, duration: 0.12 }, s + 0.6 + (i % 5) * 0.06);
+        }
+      }
+      // the gusts are full of bubbles instead of leaves for a moment
+      for (let i = 0; i < 22; i++) {
+        const r = 16 + NK.rand() * 30;
+        const b = NK.el("div", i % 3 === 1 ? "bubble pk" : "bubble", "windB", { left: "0px", top: "0px", width: `${r * 2}px`, height: `${r * 2}px` });
+        gsap.set(b, { opacity: 0 });
+        let t = 5.2 + NK.rand() * 0.5;
+        while (t < 6.6) {
+          const dur = 0.8 + NK.rand() * 0.4, y0 = 900 + NK.rand() * 520;
+          tl.fromTo(b, { x: 1250, y: y0, opacity: 1 }, { x: -250, y: y0 - 80 - NK.rand() * 120, duration: dur, ease: "none", immediateRender: false }, t);
+          tl.set(b, { opacity: 0 }, t + dur);
+          t += dur + 0.1 + NK.rand() * 0.4;
+        }
+      }
+      // the bottle hops out of his flipper and rides along on its own fizz, bobbing beside him to the end
+      const FX = 250, FY = 1270; // floating bottle centre x, bottom y
+      tl.to(bottle, { x: FX - BX, y: FY - BB - 60, rotation: -12, duration: 0.3, ease: "power2.out" }, 5.12);
+      tl.to(bottle, { y: FY - BB, rotation: 0, duration: 0.35, ease: "sine.inOut" }, 5.42);
+      tl.to(bottle, { y: FY - BB - 26, rotation: 4, duration: 0.45, yoyo: true, repeat: 6, ease: "sine.inOut" }, 5.77);
+      for (let i = 0; i < 15; i++) {
+        const r = 8 + (i % 3) * 4, t = 5.5 + i * 0.2;
+        const b = NK.el("div", "bubble", "trail", { left: `${FX - r + ((i * 37) % 50) - 25}px`, top: `${FY - r + 6}px`, width: `${r * 2}px`, height: `${r * 2}px`, borderWidth: "4px" });
+        gsap.set(b, { opacity: 0 });
+        tl.fromTo(b, { opacity: 1, scale: 0.3, x: 0, y: 0 }, { scale: 1, x: -40, y: 70, duration: 0.6, ease: "power1.out", immediateRender: false }, t);
+        tl.to(b, { opacity: 0, duration: 0.15 }, t + 0.5);
+      }
+
+      // ================= 6.55 – 9  he turns back and keeps waddling into the wind, unbothered; payoff hold
+      tl.set(nF.box, { opacity: 0 }, 6.55);
+      tl.set(nW.box, { opacity: 1, rotation: 8, y: 0 }, 6.55);
+      tl.fromTo(nW.box, { scaleX: 0.8, scaleY: 1.04 }, { scaleX: 1, scaleY: 1, duration: 0.2, ease: "back.out(2.6)", immediateRender: false }, 6.55);
+      tl.to("#stage", { ...cam(540, 1150, 1.0, 540, 1150), duration: 0.6, ease: "sine.inOut" }, 6.5);
+      waddle(nW.box, 6.62, 8.8);
+      const X1 = -V * 2.0 - 70;
+      tl.to("#nearScroll", { x: X1 - V * 2.45, duration: 2.45, ease: "none" }, 6.55);
+      tl.to("#farScroll", { x: 0.3 * (X1 - V * 2.45), duration: 2.45, ease: "none" }, 6.55);
+      NK.endTag(tl, 7.35);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

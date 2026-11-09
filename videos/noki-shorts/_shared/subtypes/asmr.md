@@ -34,6 +34,9 @@ Rules that made the sound feel real:
 - **No two hits identical**: randomize freq, length and volume with `A.rr`.
 - **Mix:** the ASMR element leads. The fizz/plip climax sits only slightly above it; turn the plips down if they dominate.
 - Small extra touches earn their place: a dry crackle on the dry tongue, a shuffle crunch on the turn, a tock when the chain hits the bottle, quiet ticks as a glint runs along the finished pattern.
+- **Pan by on-screen x, camera included:** put the camera keyframes in `make-audio.mjs` (exported as `T.cam`, with the same `camAt` in `index.html`), so each sound is panned by where its object is on screen at that moment; the stereo then narrows naturally during a pull-back (`19-finals-flashcards`).
+- **Desert sounds get masked:** keep the long sand hiss/swish low (about 0.13–0.2) under the dust puffs (about 0.7), tumbleweed rustles and cracks (about 0.6), or you won't hear them.
+- **Paper and leaves from the primitives:** card slap = band-passed noise decay (~15 ms) + a high click + a low thump; page flick = an upward-sweeping band-pass noise burst; dry rustle = `crunch` with no squeak, high-passed at 1.4 kHz (`19-finals-flashcards`, `20-leaf-pile`).
 
 ## 3. Picture
 - Open close (about 2–2.4×) on the element already in motion, then pull back to reveal the scene and the characters. During the close hook, hide characters who would only show as slivers at the edges.
@@ -48,6 +51,11 @@ Rules that made the sound feel real:
 - **Pieces that pop out** (carving): put the score lines exactly over a dark hole, and give the flying piece a light "flesh side" so it reads as a solid chunk on a phone.
 - When a bottle stands beside a character, layer it above the cast and props so flippers and spoons never cover the label.
 - If `NK.mintArc` crosses an eye, write a custom arc that clears the face. Route bubbles so they don't cover faces or the bottle label.
+- **Close hook vs. caption band:** a 2×+ hook on something a tall character holds puts that character's head under the caption band. Before picking the hook zoom, work out where the caption band (screen y 220–470) lands on the stage at that zoom and focus point, and make sure no head top falls inside it (`20-leaf-pile` settled on about 1.8×).
+- **Keep characters out of shot until their whole head fits:** during the pull-back, hold them behind the desk/table and pop them up at the first moment the camera shows the whole head (compute it in `make-audio.mjs` and save it to `timing.js`, as `19-finals-flashcards` does). A half head at the frame edge fails review.
+- **Long captions vs. the push-in:** a caption that wraps to 4 lines pushes the band down to y≈520 and covers the hair strands during the dry-mouth close-up. Shrink it to 3 lines (about 82 px) and aim the push-in low enough that the hair stays below the caption.
+- **Night scenes turning to desert:** sepia on a dark room reads as muddy grey. Lay a warm desert-sky gradient (burnt orange → sand, about 0.9 opacity) behind the cast, and switch yellow caption highlights to white over it.
+- **Two characters working one object** (raking, sweeping): mirrored side poses facing each other read best. The prop pivots at the flipper tip, the body lunges a few px per stroke, and the character turns to a front pose for the dry-mouth beat (`20-leaf-pile`).
 
 ## 4. Building a batch (what worked)
 1. Shared work first, done by the main session: anything new in `_shared/` (sounds, poses, checker options), so builders never edit shared files.
@@ -104,4 +112,5 @@ Then the normal publish steps (`noki-publish`): storyboard doc, OneDrive + Not p
 - 2026-10-26: first ASMR batch (Mint dominoes, First snow, Grandma's mint jar): `asmr.mjs` sound kit, timing.js sync pattern, `--no-end-tag` checker option, side poses for Grandma and Grandpa.
 - 2026-10-29: Sayuri approved the batch ("the sounds are good", and the sound effects are well matched to the objects and actions), so it's saved as a subtype. The logo end tag stays ON unless she asks otherwise.
 - 2026-10-29: Halloween ASMR batch (Pumpkin carving, Glow stick sleepover, Cauldron soup), end tag ON. Added lessons on pausing the element before push-ins, brightening dark scenes, liquid-surface bubbles, popping pieces, bottle layering, custom sounds and measuring tips. Themed ASMR works: set `"theme"` in the idea (e.g. `"halloween"`) and give builders the palette plus a cute, never-scary note.
+- 2026-11-05: November ASMR pair (Finals flashcards, Leaf pile), end tag ON, built in a Linux cloud session. Added camera-aware panning, desert-sound levels, paper/leaf sounds, hook-zoom vs. caption band, hiding characters until fully in shot, long captions vs. push-ins, night-to-desert skies and two-character tool work. Not yet reviewed by Sayuri.
 - 2026-10-29: Sayuri: the dry mouth must read clearly. Desert imagery (as in 8am lecture / the gym) is now required on every dry-mouth beat, with matching ASMR sounds; the two ASMR batches showed only the tongue.
