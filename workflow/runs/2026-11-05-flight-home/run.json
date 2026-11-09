@@ -280,7 +280,11 @@
     {
       "at": "2026-11-05T10:45:13",
       "msg": "status -> awaiting-approval: sent to Sayuri for review"
+    },
+    {
+      "at": "2026-11-09T05:57:55",
+      "msg": "re-rendered on the laptop (the cloud render was never saved) and delivered to OneDrive Sayuri's work + Noki videos/Not posted yet. brand_check 1.1.0 (11-09 rules) flags caption_grid_crop (cap1 top 240) and loop_mismatch: revise both before posting"
     }
   ],
-  "updated": "2026-11-05T10:45:13"
+  "updated": "2026-11-09T05:57:55"
 }

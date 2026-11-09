@@ -6,6 +6,9 @@ export WF="$NOKKOMO/workflow"
 
 # HyperFrames CLI + Node (desktop: Pinokio's miniconda Node; laptop: a normal Node install on PATH also works)
 [ -d /c/pinokio/bin/miniconda ] && export PATH="/c/pinokio/bin/miniconda:$PATH"
+# laptop: Node from `winget install OpenJS.NodeJS.LTS --scope user` is a zip whose folder (with the global hyperframes) isn't on PATH
+_nodebin="$(ls -d /c/Users/*/AppData/Local/Microsoft/WinGet/Packages/OpenJS.NodeJS*/node-v*/ 2>/dev/null | head -1)"
+[ -n "$_nodebin" ] && ! command -v hyperframes >/dev/null && export PATH="${_nodebin%/}:$PATH"
 
 # ffmpeg/ffprobe: Pinokio's builds crash on the desktop, so prefer the winget Gyan.FFmpeg build
 _ffbin="$(ls -d /c/Users/*/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg*/ffmpeg-*/bin 2>/dev/null | head -1)"
