@@ -5,9 +5,15 @@ Why the Noki workflow works the way it does: every decision Sayuri made, with it
 **Keeping it current:** when Sayuri decides something new or changes an old rule, add a dated entry at the top (what changed and why), then update the current-state doc it affects so the docs never contradict each other. Don't stack "Update:" bullets in `CLAUDE.md`.
 
 ## Open questions
-- **Daily posting time:** not decided yet (`config.json` → `schedule.daily_time` is null); `noki-publish` asks Sayuri before the first scheduled batch.
+- **Daily posting time:** 18:30 Pacific is a placeholder set during setup (Sayuri didn't pick one); confirm it with her. Changing it means `config.json` → `schedule.daily_time` and the Make scenario's schedule.
 - **Collaborator after posting:** guides disagree on whether Instagram lets you invite a collaborator to a Reel that's already live. Sayuri can test it from her phone on the first scheduled one.
 - **Deadline:** Nokkomo's goal is now one Reel per day (2026-11-09). Earlier internship instructions asked for 3 videos a week, due Thursday 7 p.m.; confirm with Sayuri before building anything deadline-based.
+
+## 2026-11-09: daily posting through Make + a Cloudinary queue
+- **Decision (Sayuri):** automate one Reel a day for free, without browser control (each browser post cost about 90k Claude tokens) and without the collaborator (scheduled posts can't have one). She created free Make and Cloudinary accounts and connected Instagram; Claude built the rest.
+- **How:** `workflow/scripts/queue_cloudinary.py upload <run>` uploads an approved video with its caption and the next free date; Make's "Publish Daily Instagram Reels" reads the public `noki/queue.json` at 18:30 Pacific and posts the entry dated today. Details: `workflow/SETUP-make.md`. `config.json` → `schedule.method` is `"make"`; Instagram's own scheduler stays as the fallback.
+- **Why this shape:** Instagram's API only accepts a link to the video, so every automation tool needs one; OneDrive links often fail with Instagram, Cloudinary's work. Make reads a public queue file instead of Cloudinary's API, so it holds no Cloudinary key and no Cloudinary security setting had to change (loosening "Resource list" was considered and rejected). Make's time zones were changed from New York to Los Angeles to match the PC.
+- **Tested:** a past-dated test entry went through Fetch → Iterate and stopped at the date filter (nothing posted); all three waiting videos pass the fast-start and 48 kHz AAC checks. The first real post happens on the first queued video's date.
 
 ## 2026-11-09: posted videos live in Google Drive, OneDrive keeps only unposted ones
 - **Decision (Sayuri):** upload every finished video to the Noki kit's Google Drive folder ("Sayuri's work (drop your ideas and videos here)") as before, keep only unposted videos on OneDrive, and delete posted ones from OneDrive. **Why:** to save OneDrive space.

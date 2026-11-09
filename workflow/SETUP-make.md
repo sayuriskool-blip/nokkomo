@@ -1,49 +1,47 @@
 # One Reel a day with Make + Cloudinary (free, no Claude tokens per post)
 
-How it works: when a video is approved, Claude uploads it with its caption to a **Cloudinary** queue
-(`workflow/scripts/queue_cloudinary.py upload <run>`). Once a day a **Make.com** automation takes the
-oldest queued video, posts it to smokingpenguin23 as a Reel, and marks it posted. Instagram downloads the
-video straight from Cloudinary's link, so nothing big passes through Make and no OneDrive link is involved.
+**Status (2026-11-09): set up and active.** Make scenario "Publish Daily Instagram Reels" runs every day at
+18:30 America/Los_Angeles. A dry run (a past-dated test entry) fetched the queue and stopped at the date
+filter as planned; the first real post will be the first queued video's day.
 
-Why these two: Instagram's API only accepts a link to the video (every automation tool has this limit),
-OneDrive share links often fail with Instagram, and Cloudinary's links work. Free plans cover one Reel a day
-with room to spare: Make about 150 of 1,000 monthly credits, Cloudinary about 0.5 of 25 monthly credits
-(1 credit = 1 GB stored or downloaded; videos must be under 100 MB). Scheduled posts can't have a collaborator,
-so the caption starts with `@nokkomomints`. Research and trade-offs: `docs/decisions.md` (2026-11-09).
+## How it works
+1. A video passes the check and Sayuri approves it; `noki-publish` writes its hashtags (`post_caption`).
+2. Claude runs `"$WF_PY" workflow/scripts/queue_cloudinary.py upload <run>`. The script uploads the video to
+   Cloudinary (public_id `noki/<run id>`, tags `noki-queue,queued`, context `caption`, `run`, `post_date`),
+   gives it the next day without a post, and rewrites the public queue file
+   `https://res.cloudinary.com/qj8hm3nt/raw/upload/noki/queue.json` = `{"posts": [{date, time, run, video_url, caption}]}`.
+3. Every day at 18:30 Make downloads queue.json and posts the entry whose `date` is today as a Reel on
+   smokingpenguin23, with its caption (`@nokkomomints` + hashtags; scheduled posts have no collaborator).
+4. Next session, `queue_cloudinary.py sync` marks runs whose day has passed as `posted` (through
+   `mark_posted.sh`, which also removes the OneDrive copies once the Google Drive upload is verified) and
+   retags them `posted` in Cloudinary. Add each Reel's link from the profile to
+   run.json `post.permalink` and `workflow/ideas/history.md`.
 
-## What Sayuri does once (Claude can't create accounts, sign in or type keys into websites)
-1. **Cloudinary:** sign up free at cloudinary.com. In the console open **Settings → API Keys** (or the
-   Dashboard's "Product environment credentials") and copy the **API environment variable**: it starts with
-   `CLOUDINARY_URL=cloudinary://`.
-2. Paste that one line into `%USERPROFILE%\.nokkomo\cloudinary.env` and save. (Claude can open the file in
-   Notepad for you.) It stays on this PC, outside the repo. Then tell Claude, who runs
-   `python workflow/scripts/queue_cloudinary.py check`.
-3. **Make:** sign up free at make.com. Set **Profile → Time zone** to your local time zone.
-4. In Make, open **Connections → Add** and create:
-   - **Instagram for Business (Facebook login):** sign in with the Facebook account that manages the Page
-     **Nokkomo Mints Reels**, allow the permissions, and tick that Page. (If the Page needs Page Publishing
-     Authorization, finish that in Facebook first.)
-   - **Cloudinary:** cloud name, API key and API secret, from the same Cloudinary page as step 1.
-5. Leave Make signed in in Chrome and tell Claude "Make is ready".
+Why this design: Instagram's API only takes a link to the video (every automation tool has this limit);
+OneDrive links often fail, Cloudinary's work. Make needs no Cloudinary key and no Cloudinary setting was
+changed: it only reads queue.json, which is public like every uploaded file (Instagram needs the video link
+public anyway). Free plans: Make uses about 2–4 of its 1,000 monthly credits a day; Cloudinary about 0.5 of
+25 credits a month (videos must be under 100 MB). Research: `docs/decisions.md` (2026-11-09).
 
-## What Claude builds in Make (scenario "Noki daily Reel")
-1. **Schedule:** every day at `config.json` → `schedule.daily_time`.
-2. **Cloudinary → Make an API call** (or Search resources): `POST /resources/search` with
-   `{"expression": "tags=noki-queue AND tags=queued", "sort_by": [{"created_at": "asc"}], "max_results": 1, "with_field": ["context", "tags"]}`.
-   Filter after it: continue only when a resource came back (an empty queue does nothing).
-3. **Instagram for Business → Create a Reel Post:** Page Nokkomo Mints Reels; video URL = the resource's
-   `secure_url`; caption = its context `caption`; share to feed on.
-4. **Instagram for Business → Get a media** (or an API call `GET /{media id}?fields=permalink`) for the Reel's link.
-5. **Cloudinary → Make an API call:** update the resource (`POST /resources/video/upload/<public_id>`) with
-   `tags=noki-queue,posted` and context `run=<run>|caption=<caption>|permalink=<link>`, so it's never posted twice.
-6. Errors: leave Make's default error emails on. A failed day leaves the video `queued`, so it's retried the next day.
+## Accounts (created by Sayuri, 2026-11-09)
+- **Cloudinary**: cloud `qj8hm3nt`. Its key lives only in `%USERPROFILE%\.nokkomo\cloudinary.env`
+  (`CLOUDINARY_URL=cloudinary://<key>:<secret>@qj8hm3nt`), never in the repo. Test: `queue_cloudinary.py check`.
+- **Make** (zone us2, team 3399515, scenario 6963471): Instagram for Business connection through Sayuri's
+  Facebook, Page **Nokkomo Mints Reels (@smokingpenguin23)**. Time zones (web and scenarios) set to
+  America/Los_Angeles. Claude never types passwords or keys into these sites; sign-ins and the Facebook
+  authorization pop-up are Sayuri's.
 
-Test: queue one approved video, run the scenario once with **Run once**, check the Reel on the profile, then
-turn the schedule on.
+## The Make scenario "Publish Daily Instagram Reels"
+1. **Fetch Queue** (HTTP, Make a request): GET the queue.json URL above, parse response on. Schedule: daily 18:30.
+2. **Iterate Posts** (Iterator): the response's `posts` array.
+3. Filter **Publish today's posts**: `date` equals `formatDate(now; "YYYY-MM-DD")`.
+4. **Publish Reel** (Instagram for Business, Create a reel post): Page Nokkomo Mints Reels; Video URL = `video_url`;
+   Caption = `caption`; cover = first frame (what the profile grid shows); Share to feed = Yes.
 
-## Day to day (Claude)
-- After a video passes the check and Sayuri approves it: write its hashtags (`noki-publish`), then
-  `queue_cloudinary.py upload <run>`. The posting order is the upload order.
-- `queue_cloudinary.py list` shows what's queued; keep at least 7 for a full week.
-- `queue_cloudinary.py sync` marks runs Make has posted as `posted` (moves the video to `Noki videos/Posted/`
-  and saves the Reel's link); then update the run's row in `workflow/ideas/history.md`.
+## Day to day
+- `queue_cloudinary.py list`: the plan (date, run). Keep at least 7 queued for a full week.
+- Changing the time: change `config.json` → `schedule.daily_time` **and** the scenario's schedule in Make.
+- A failed day: Make emails the error; the entry stays in queue.json with a past date and is NOT retried
+  automatically. Re-queue it by hand (re-upload after deleting `noki/<run id>` in Cloudinary) or post it live.
+- Never post the same run twice: the script refuses runs that are `queued` or `posted`, and refuses a
+  public_id that already exists in Cloudinary.
