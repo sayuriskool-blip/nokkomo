@@ -22,8 +22,17 @@
     "auto": "idea -> video -> brand check -> post. Anything that fails the check is HELD (not posted) and reported.",
     "approval": "ideas -> Sayuri picks -> video -> Sayuri reviews / asks for changes -> revise -> post ONLY after she says to post."
   },
-  "cadence": "on demand: a batch runs only when Sayuri asks; nothing runs on a recurring schedule.",
-  "_cadence_note": "A finished video can still go up at a time Sayuri gives: a one-time scheduled task (fireAt) posts it on instagram.com at that moment (noki-publish, 'Timed posts'). Never a recurring (cron) task.",
+  "cadence": "on demand: a batch runs only when Sayuri asks; nothing runs on a recurring schedule. Its videos go out one per day (schedule).",
+  "_cadence_note": "Each video is scheduled once for its own day (noki-publish, 'Scheduling'). Never a recurring (cron) task.",
+
+  "schedule": {
+    "posts_per_day": 1,
+    "_posts_per_day_note": "Nokkomo's goal (2026-11-09): one Reel every day. A batch is spread one per day, never posted all at once, unless Sayuri says 'post now' or gives her own times. A full week needs 7 videos.",
+    "daily_time": null,
+    "_daily_time_note": "Local time of day for the daily post, e.g. \"18:30\". null = not decided yet: ask Sayuri before scheduling, then save her answer here (and a dated line in docs/decisions.md).",
+    "method": "instagram",
+    "_method_note": "instagram = the 'Schedule content' toggle on instagram.com's New reel screen (seen 2026-11-05; posts even when the PC is off). Not yet confirmed that a scheduled reel keeps the @nokkomomints collaborator invite: check on the first one, and switch to 'task' if it doesn't. task = one one-time Claude scheduled task per video (fires only while the Claude desktop app is open)."
+  },
 
   "ideas_per_round": 5,
   "default_length_seconds": 9,

@@ -5,7 +5,16 @@ Why the Noki workflow works the way it does: every decision Sayuri made, with it
 **Keeping it current:** when Sayuri decides something new or changes an old rule, add a dated entry at the top (what changed and why), then update the current-state doc it affects so the docs never contradict each other. Don't stack "Update:" bullets in `CLAUDE.md`.
 
 ## Open questions
-- **Deadline:** earlier internship instructions asked for 3 videos a week, due Thursday 7 p.m. Not confirmed as current; ask Sayuri before building anything deadline-based.
+- **Daily posting time:** not decided yet (`config.json` → `schedule.daily_time` is null); `noki-publish` asks Sayuri before the first scheduled batch.
+- **Instagram's scheduler and collaborators:** not yet confirmed that a reel scheduled with instagram.com's "Schedule content" toggle keeps the @nokkomomints invite. Check on the first one.
+- **Deadline:** Nokkomo's goal is now one Reel per day (2026-11-09). Earlier internship instructions asked for 3 videos a week, due Thursday 7 p.m.; confirm with Sayuri before building anything deadline-based.
+
+## 2026-11-09: Nokkomo's notes: one Reel a day, headline visible in the grid, seamless loop
+Nokkomo's feedback on the posted reels ("Great job"), which Sayuri shared as a screenshot:
+- **One post per day:** "get them scheduled out so that they post 1 per day", the goal for next week. Batches are no longer posted all at once: `noki-publish` spreads a batch one per day at `schedule.daily_time` (`config.json` → `schedule`). It uses the "Schedule content" toggle on instagram.com's New reel screen (seen while posting on 11-05; it posts even when the PC is off), falling back to one-time scheduled tasks if the collaborator invite doesn't survive. This replaces "posted right away unless she gives times" (2026-10-29) and the note there that instagram.com can't schedule. A full week needs 7 videos.
+- **Headline fully visible from the profile view:** the profile grid shows each Reel's cover (frame 0) as a centered 3:4 crop, only y 240–1680 of the 1080×1920 frame. Every caption so far sat at top 236–240, right on the cut, so the first line got clipped (seen on Leaf pile and Windy walk). The shared `.cap` moved to top 320 (`_shared/lib/noki.css`, for new projects); `brand_check.py` errors when caption 1 starts above y 300 (`caption_grid_crop`), and `noki-check` reviews a `grid.png` crop of the cover.
+- **Seamless loop:** "have the first frame and the last frame be the same so it loops seamlessly". Every video so far ended on the end tag (first-vs-last SSIM 0.66–0.81). The beat sheet now ends 8.5–9.0 s by returning to the exact frame-0 picture (`BRIEF.md`, "Profile grid and seamless loop"); `brand_check.py` compares the first and last frames of the MP4 (`loop_mismatch`: error below SSIM 0.95, warning below 0.98), and `noki-check` reviews a `loop.png` of the two.
+- Applies going forward; the reels already posted keep their old layout.
 
 ## 2026-11-05: every post gets hashtags
 - Sayuri asked for hashtags on the 11-05 posts, then made it the default: each Reel's caption is 10–15 hashtags that fit that video, starting with `#nokkomo #nokkomomints #mouthwateringmints #noki`. This replaces "no caption by default" (2026-10-24).

@@ -5,10 +5,12 @@ brand_check.py - automatic Nokkomo brand-rule gate for Noki short videos.
     python brand_check.py PROJECT_DIR --video RENDER.mp4 [--json OUT.json] [--skip-hyperframes]
 
 It checks three things and writes one report:
-  1. the rendered MP4 (ffprobe): 1080x1920, audio, 7-10 s, fps, size, codecs;
+  1. the rendered MP4 (ffprobe): 1080x1920, audio, 7-10 s, fps, size, codecs, and that the
+     last frame matches the first (SSIM) so the Reel loops seamlessly;
   2. the HyperFrames composition (PROJECT_DIR/index.html and any sub-compositions):
-     captions, bottle, logo + handle, banned / legal-line words in every visible text,
-     character poses, the old traced rig, the bottom fifth of the frame;
+     captions (caption 1 inside the profile-grid crop), bottle, logo + handle, banned /
+     legal-line words in every visible text, character poses, the old traced rig, the bottom
+     fifth of the frame;
   3. `hyperframes check PROJECT_DIR` (unless --skip-hyperframes).
 
 Errors block automatic posting (the video is held for a human); warnings are reported only.
@@ -35,7 +37,7 @@ import traceback
 from html.parser import HTMLParser
 from pathlib import Path
 
-CHECKER_VERSION = "1.0.0"
+CHECKER_VERSION = "1.1.0"
 
 # ---------------------------------------------------------------- environment
 NOKKOMO_ROOT = Path(__file__).resolve().parents[2]
@@ -48,6 +50,9 @@ WINGET_FFMPEG_GLOB = r"C:\Users\PC\AppData\Local\Microsoft\WinGet\Packages\Gyan.
 # ---------------------------------------------------------------- brand constants
 FRAME_W, FRAME_H = 1080, 1920
 BOTTOM_FIFTH_Y = FRAME_H * 4 // 5          # 1536: Instagram's buttons cover everything below
+GRID_CROP_TOP = (FRAME_H - FRAME_W * 4 // 3) // 2   # 240: the profile grid shows a centered 3:4 crop (y 240-1680)
+GRID_SAFE_TOP = 300                        # caption 1 (the cover / grid thumbnail) starts at or below this y
+LOOP_SSIM_PASS, LOOP_SSIM_FAIL = 0.98, 0.95  # first vs last frame: >= PASS loops seamlessly, < FAIL is an error
 DUR_MIN, DUR_MAX, DUR_TOL = 7.0, 10.0, 0.05
 MAX_BYTES = 100 * 1024 * 1024
 FLAVORS = ("strawberry", "lemon", "watermelon", "passionfruit")
@@ -1062,6 +1067,10 @@ def check_composition(project: Path, report: Report, dump_text: bool = False, en
             report.error("caption_not_at_start", f"no caption starts at data-start=\"0\" (first caption starts at {caps[0]['start']:g} s: \"{_excerpt(caps[0]['text'], 60)}\"); the caption must be on screen from the first frame")
         elif all(c["duration"] is not None and c["duration"] < 1.0 for c in at0):
             report.warn("caption_first_short", "the caption at 0 s is on screen for less than 1 s")
+        for c in at0:
+            if c["top"] is not None and c["top"] < GRID_SAFE_TOP:
+                report.error("caption_grid_crop", f"caption {c['id']} starts at top={c['top']:g}px; Instagram's profile grid crops the top "
+                             f"{GRID_CROP_TOP} px of the cover, so the headline gets cut off. Put it at top >= {GRID_SAFE_TOP}px (the shared .cap default is 320)")
         for c in caps:
             if not c["text"]:
                 report.warn("caption_empty", f"caption {c['id']} has no text")
@@ -1415,7 +1424,37 @@ def check_video(video: Path, report: Report) -> dict:
                         report.warn("audio_silent", f"the audio track looks silent (max volume {m.group(1)} dB)")
             except (subprocess.SubprocessError, OSError):
                 pass
+    _check_loop(video, report, facts)
     return facts
+
+
+def _check_loop(video: Path, report: Report, facts: dict) -> None:
+    """The Reel must loop seamlessly: its last frame matches its first (SSIM of frame 0 vs the final frame)."""
+    ffmpeg = _find_tool("ffmpeg")
+    if not ffmpeg:
+        report.warn("loop_unchecked", "ffmpeg not found; the first-vs-last frame loop check was skipped")
+        return
+    graph = ("[0:v]trim=end_frame=1,setpts=PTS-STARTPTS[first];"
+             "[1:v]reverse,trim=end_frame=1,setpts=PTS-STARTPTS[last];[first][last]ssim")
+    try:
+        p = subprocess.run([ffmpeg, "-hide_banner", "-nostats", "-i", str(video), "-sseof", "-0.1", "-i", str(video),
+                            "-filter_complex", graph, "-f", "null", "-"],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180)
+    except (subprocess.SubprocessError, OSError) as e:
+        report.warn("loop_unchecked", f"the first-vs-last frame loop check failed to run: {e}")
+        return
+    m = re.search(r"All:\s*([\d.]+)", p.stderr or "")
+    if not m:
+        report.warn("loop_unchecked", "could not read the first-vs-last frame SSIM from ffmpeg")
+        return
+    ssim = float(m.group(1))
+    facts["loop_ssim"] = round(ssim, 4)
+    msg = (f"the last frame doesn't match the first (SSIM {ssim:.3f}; a seamless loop needs >= {LOOP_SSIM_PASS:g}). "
+           "End by returning to the exact frame-0 state: same scene, camera, poses and caption 1 (BRIEF.md, 'Seamless loop')")
+    if ssim < LOOP_SSIM_FAIL:
+        report.error("loop_mismatch", msg)
+    elif ssim < LOOP_SSIM_PASS:
+        report.warn("loop_mismatch", msg)
 
 
 def _rate(s) -> float | None:

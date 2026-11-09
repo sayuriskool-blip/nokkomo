@@ -31,7 +31,9 @@ Nokkomo makes **Mouth Watering Mints**: fizzy, sugar-free mints for dry mouth.
 ## What makes a Noki post work (from the kit)
 - 7–10 seconds, 3–4 beats. Open on a moment everyone has lived. The action starts at second 0.
 - The caption is centered near the top and on screen from the first second.
+- The headline (caption 1) is fully visible from the profile view: the profile grid shows frame 0 cropped to a centered 3:4 (y 240–1680), so caption 1 sits at top 320, never above y 300 (Nokkomo, 11-09).
 - The mint is the fix inside the moment, never an ad. One absurd "wow" image in the middle, then a short hold on the payoff.
+- The first and last frames are the same, so the Reel loops seamlessly: the last 0.5 s returns to the exact frame-0 picture (Nokkomo, 11-09; `BRIEF.md`, "Profile grid and seamless loop").
 - The test: would someone send it to a friend saying "this is so us"?
 - Keep anything important away from the edges and out of the bottom fifth of the screen (Instagram's buttons cover it).
 - Brand-safe: no smoking, alcohol, vaping or anything mean. Most of the audience is students.
@@ -44,11 +46,11 @@ Sayuri's internship AI project; it runs from this folder in any fresh session. S
 - **Subtypes:** recipes in `videos/noki-shorts/_shared/subtypes/` (index: its `README.md`). When Sayuri names one ("ASMR video" → `asmr.md`), set the idea's `"style"` and follow that recipe. The logo end tag stays on unless she says otherwise.
 - **Engine:** HyperFrames + Noki kit images. Kling AI clips only in approval mode, always under the real bottle, captions and end tag.
 - **Posting:** Reels go on **smokingpenguin23**, the Nokkomo marketing account Sayuri owns (allowed: the kit's rule is about personal accounts), with **@nokkomomints always invited as collaborator** and a caption of 10–15 hashtags that fit the video (`config.json` → `instagram.hashtags`; rules in `noki-publish`). Claude posts on instagram.com with Claude in Chrome (`config.json` → `posting: "web"`; steps in `noki-publish`). Never post twice: check the profile before any retry. Never type passwords; a sign-in page means stop and tell Sayuri.
-- **When:** batches run on demand only, never on a recurring schedule. A post at a set time is a one-time scheduled task (`noki-publish`).
+- **When:** batches run on demand only, never on a recurring schedule. Their videos go out **one per day** at the daily time (`config.json` → `schedule`; steps in `noki-publish`), never all at once unless Sayuri says so.
 - **After every batch** (`noki-publish`): send all its videos in one `SendUserFile` call; finished videos wait in `Noki videos/Not posted yet/` until `workflow/scripts/mark_posted.sh` moves them to `Posted/`; commit, push and attach the videos to a GitHub release `batch-<MM-DD>`; write the batch's lessons into the subtype recipe or `BRIEF.md`.
 - **Records:** every video has `workflow/runs/<date>-<title>/run.json`. `workflow/ideas/history.md` lists everything made, with Sayuri's verdict and Instagram results; ideas lean on what worked.
 - **Docs:** describe the current state, point to selectors or comment text instead of line numbers, and keep durable rules in the repo (not only in Claude's memory), so a fresh clone has the full context.
-- Earlier internship instructions asked for 3 videos a week, due Thursday 7 p.m. Confirm the current requirement with Sayuri before building anything deadline-based.
+- Nokkomo's current goal (11-09): one Reel posted every day, so a week needs 7 videos. Earlier internship instructions asked for 3 videos a week, due Thursday 7 p.m.; confirm with Sayuri before building anything deadline-based.
 
 ## Brand facts
 - The logo reads **NOKKOMO — MOUTH WATERING MINTS** (not "Watering Mouth Mints").

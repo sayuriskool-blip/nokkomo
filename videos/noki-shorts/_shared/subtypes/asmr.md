@@ -10,6 +10,7 @@ A video subtype. When Sayuri asks for an **"ASMR video"** (or "satisfying", "ASM
 - The dry-mouth beat (kit dry-mouth faces + push-in) still happens, folded into the same moment: up all night, cold air, waking from a nap. It **must include desert imagery** (BRIEF.md: sepia + rising sand, dust puffs, a tiny cactus, a tumbleweed, cracked earth). The 10-26 and 10-29 batches only showed the tongue, and Sayuri asked for the desert look from the earlier shorts. Give the desert its own ASMR sounds that match what's on screen: a sand hiss as it rises (`A.swish`, low, long), soft dusty puffs, the dry tumbleweed rustle (a light `crunch`, no squeak) with each bounce, and a tiny crack as the ground splits.
 - The 5.1 s wow is the **fizz**: crackle plus bubbles that pop one by one on a rising pentatonic scale, sometimes transformed (bubbles → snowflakes).
 - The payoff hold is **the finished satisfying image**: a completed spiral of fallen mints, two matched footprint trails, a jar full exactly to the brim.
+- **Then it loops:** in the last 0.5 s the scene resets to the exact frame-0 picture (BRIEF.md, "Profile grid and seamless loop"), so the Reel repeats with no jump. The reset can be satisfying in itself (the jar tips empty, the leaves blow back into the air, the dominoes stand back up), with its own sound leading into the hook's first hit.
 - Idea JSON: `"style": "asmr"`, `"music_mood": "asmr"`, and `"end_tag": false` only if asked. Rotate flavors and characters as usual.
 
 ## 2. Sound: `_shared/tools/asmr.mjs`
@@ -51,9 +52,9 @@ Rules that made the sound feel real:
 - **Pieces that pop out** (carving): put the score lines exactly over a dark hole, and give the flying piece a light "flesh side" so it reads as a solid chunk on a phone.
 - When a bottle stands beside a character, layer it above the cast and props so flippers and spoons never cover the label.
 - If `NK.mintArc` crosses an eye, write a custom arc that clears the face. Route bubbles so they don't cover faces or the bottle label.
-- **Close hook vs. caption band:** a 2×+ hook on something a tall character holds puts that character's head under the caption band. Before picking the hook zoom, work out where the caption band (screen y 220–470) lands on the stage at that zoom and focus point, and make sure no head top falls inside it (`20-leaf-pile` settled on about 1.8×).
+- **Close hook vs. caption band:** a 2×+ hook on something a tall character holds puts that character's head under the caption band. Before picking the hook zoom, work out where the caption band (screen y 310–580 since 11-09; 220–470 before) lands on the stage at that zoom and focus point, and make sure no head top falls inside it (`20-leaf-pile` settled on about 1.8×).
 - **Keep characters out of shot until their whole head fits:** during the pull-back, hold them behind the desk/table and pop them up at the first moment the camera shows the whole head (compute it in `make-audio.mjs` and save it to `timing.js`, as `19-finals-flashcards` does). A half head at the frame edge fails review.
-- **Long captions vs. the push-in:** a caption that wraps to 4 lines pushes the band down to y≈520 and covers the hair strands during the dry-mouth close-up. Shrink it to 3 lines (about 82 px) and aim the push-in low enough that the hair stays below the caption.
+- **Long captions vs. the push-in:** a caption that wraps to 4 lines pushes the band down (to y≈600 with the caption at top 320) and covers the hair strands during the dry-mouth close-up. Shrink it to 3 lines (about 82 px) and aim the push-in low enough that the hair stays below the caption.
 - **Night scenes turning to desert:** sepia on a dark room reads as muddy grey. Lay a warm desert-sky gradient (burnt orange → sand, about 0.9 opacity) behind the cast, and switch yellow caption highlights to white over it.
 - **Two characters working one object** (raking, sweeping): mirrored side poses facing each other read best. The prop pivots at the flipper tip, the body lunges a few px per stroke, and the character turns to a front pose for the dry-mouth beat (`20-leaf-pile`).
 
@@ -80,7 +81,9 @@ _shared/tools/asmr.mjs (whole file); reference compositions <closest existing AS
 assets/lib/noki.js. End tag: <ON (NK.endTag) | OFF: no endTag, logo, @handle or website>.
 
 The idea (exact caption wording): <idea JSON>
-Captions: 1 from frame 0; wow at 5.1 as `mouth(s): <span class="tl">watered</span> 💧`; payoff at 7.3. 9 s, 1080×1920, 60 fps.
+Captions: 1 from frame 0 (fully drawn, top ≥ 300: the profile grid crops y 0–240); wow at 5.1 as `mouth(s): <span class="tl">watered</span> 💧`;
+payoff at 7.3. 8.5–9.0: loop back to the exact frame-0 picture (last frame = first frame; BRIEF "Profile grid and seamless
+loop"). 9 s, 1080×1920, 60 fps.
 
 Design notes (your judgment can improve these): <scene; the ASMR element and how it progresses with concrete numbers
 (event count, interval curve, freq range, pan); camera (tight hook → pull back → dry-mouth push-in); 4.6–5.05 mint;
@@ -90,8 +93,8 @@ Steps:
 1. tools/make-audio.mjs (imports ../../_shared/tools/asmr.mjs) → assets/audio/asmr.wav (9.0 s stereo) + assets/timing.js.
 2. Overwrite index.html; load assets/timing.js first; drive every visible hit from T; one <audio> for asmr.wav 0–9 s;
    deterministic only (NK.seedRand/NK.rand).
-3. hyperframes check . (0 errors); snapshot --at 0.2,0.6,1.5,3.0,4.3,4.9,5.5,6.5,8.3 (+ hit times); READ the contact
-   sheets and actually look; fix and iterate.
+3. hyperframes check . (0 errors); snapshot --at 0,0.2,0.6,1.5,3.0,4.3,4.9,5.5,6.5,8.3,8.98 (+ hit times); READ the
+   contact sheets and actually look (0 s and 8.98 s identical); fix and iterate.
 4. Render --fps 60 to renders/<N-slug>.mp4; ffprobe (1080×1920, 60 fps, 9.0 s, audio, report channels); -share.mp4
    if > 10 MB; pull 3–4 frames from the MP4 at hit moments to confirm picture matches the timing.
 5. brand_check.py <project> --video <mp4> [--no-end-tag]; fix every ERROR.
@@ -102,7 +105,7 @@ Report: render path, beat by beat, brand check result, how you verified sync, ju
 ## 5. Checks (all of them, every video)
 - **Sound kit sanity**, after changing `asmr.mjs`: render every generator, confirm no NaNs and non-zero RMS, and look at an ffmpeg spectrogram (`showspectrumpic`) to see that each sound sits in its band (tick resonance, the pour's rising sweep, fizz crackle 2–10 kHz).
 - **Builder self-checks:** HyperFrames check with 0 errors; contact sheets read and fixed; the WAV is measured at the scheduled hit times (energy about 3× background on-beat vs about 1.1× when shifted 30 ms; onsets within 1 ms in the MP4); the MP4 audio matches the WAV at 0 offset; frames pulled from the MP4 at hit moments (e.g. the last mint still falling one frame and seated the next, exactly on its chime).
-- **Main-session review:** `brand_check.py … [--no-end-tag] --json <run>/check.json`, plus a 12-frame strip from the actual MP4 and a full-size payoff frame (crop in on the bottle). Fail it if the caption is ever unreadable, a face is covered, the dry mouth doesn't read, the mints aren't plain white ovals, the label doesn't read NOKKOMO, or anything important sits in the bottom fifth.
+- **Main-session review:** `brand_check.py … [--no-end-tag] --json <run>/check.json`, plus a 12-frame strip from the actual MP4 and a full-size payoff frame (crop in on the bottle). Fail it if the caption is ever unreadable, a face is covered, the dry mouth doesn't read, the mints aren't plain white ovals, the label doesn't read NOKKOMO, anything important sits in the bottom fifth, caption 1 is cut off in the profile-grid crop, or the last frame doesn't match the first (`noki-check` step 2).
 - **Measuring tips:** keep a short, quiet hit at least 0.06 s clear of loud neighbours (or turn it up), or the energy test reads it as weak even when it's on time. WAVs pulled from an MP4 with ffmpeg carry a LIST chunk (`-map_metadata -1 -fflags +bitexact`, or parse the chunks); the workflow venv has no numpy, so measure with a small Node script.
 - **Not verifiable by Claude:** how it actually sounds. Levels are measured, not heard, so tell Sayuri to listen with headphones.
 
@@ -113,4 +116,5 @@ Then the normal publish steps (`noki-publish`): storyboard doc, OneDrive + Not p
 - 2026-10-29: Sayuri approved the batch ("the sounds are good", and the sound effects are well matched to the objects and actions), so it's saved as a subtype. The logo end tag stays ON unless she asks otherwise.
 - 2026-10-29: Halloween ASMR batch (Pumpkin carving, Glow stick sleepover, Cauldron soup), end tag ON. Added lessons on pausing the element before push-ins, brightening dark scenes, liquid-surface bubbles, popping pieces, bottle layering, custom sounds and measuring tips. Themed ASMR works: set `"theme"` in the idea (e.g. `"halloween"`) and give builders the palette plus a cute, never-scary note.
 - 2026-11-05: November ASMR pair (Finals flashcards, Leaf pile), end tag ON, built in a Linux cloud session. Added camera-aware panning, desert-sound levels, paper/leaf sounds, hook-zoom vs. caption band, hiding characters until fully in shot, long captions vs. push-ins, night-to-desert skies and two-character tool work. Not yet reviewed by Sayuri.
+- 2026-11-09: Nokkomo's notes on the posted reels: caption 1 must be fully visible in the profile grid (`.cap` moved to top 320; the grid crops y 0–240) and the last frame must equal the first so the Reel loops (the reset is part of the satisfaction). `brand_check.py` checks both.
 - 2026-10-29: Sayuri: the dry mouth must read clearly. Desert imagery (as in 8am lecture / the gym) is now required on every dry-mouth beat, with matching ASMR sounds; the two ASMR batches showed only the tongue.

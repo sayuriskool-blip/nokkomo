@@ -9,7 +9,8 @@ Open Claude Code in the `Nokkomo` folder (desktop app: pick the folder; or `clau
 |---|---|
 | `/noki-auto` or "make 2 videos automatically" (optionally "about finals week") | **Fully automatic:** ideas → videos → brand check → posted as Reels on smokingpenguin23 with @nokkomomints as collaborator. Anything failing the check is held, not posted. |
 | `/noki-approve` or "give me video ideas" | **Approval mode:** 5 ideas → you pick → video → you review / ask for changes → posts only when you say "post it". |
-| "post them at 4:30, 6:30 and midnight" | Each video goes up at its time (a one-time scheduled task; the Claude desktop app has to be open). |
+| (default after any batch) | Videos are scheduled **one per day** at the daily time (`config.json` → `schedule`), on Instagram's own scheduler when it keeps the collaborator. |
+| "post them now" / "post them at 4:30, 6:30 and midnight" | Posts right away, or each at its time (a one-time scheduled task; the Claude desktop app has to be open). |
 | "make an ASMR video" | A video subtype (recipes in `videos/noki-shorts/_shared/subtypes/`). |
 | "ideas only" | Just the ideas, in the kit's pitch format (good for texting Daniel). |
 | "change the caption on the gym video" | Revises a run and shows you the new render. |
