@@ -2,7 +2,7 @@
   "id": "2026-11-09-pie-lattice",
   "created": "2026-11-09T06:40:42",
   "mode": "approval",
-  "status": "awaiting-approval",
+  "status": "queued",
   "title": "Pie lattice",
   "idea": {
     "title": "Pie lattice",
@@ -289,7 +289,20 @@
     {
       "at": "2026-11-09T07:33:30",
       "msg": "Sayuri reviewed 11-09: one of her favorites (satisfying, makes the viewer watch longer to see the completion); keep as is. Posting is handled in another conversation."
+    },
+    {
+      "at": "2026-11-09T08:06:52",
+      "msg": "status -> queued: in the Cloudinary queue; Make posts it on 2026-11-11 at 10:00"
     }
   ],
-  "updated": "2026-11-09T07:33:30"
+  "updated": "2026-11-09T08:06:52",
+  "post_caption": "#nokkomo #nokkomomints #mouthwateringmints #noki #asmr #satisfying #oddlysatisfying #pie #holidaybaking #grandma #strawberry #sugarfree",
+  "queue": {
+    "service": "cloudinary",
+    "public_id": "noki/2026-11-09-pie-lattice",
+    "url": "https://res.cloudinary.com/qj8hm3nt/video/upload/v1794240410/noki/2026-11-09-pie-lattice.mp4",
+    "caption": "@nokkomomints #nokkomo #nokkomomints #mouthwateringmints #noki #asmr #satisfying #oddlysatisfying #pie #holidaybaking #grandma #strawberry #sugarfree",
+    "post_date": "2026-11-11",
+    "queued_at": "2026-11-09T16:06:50Z"
+  }
 }

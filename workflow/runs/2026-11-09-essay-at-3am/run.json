@@ -2,7 +2,7 @@
   "id": "2026-11-09-essay-at-3am",
   "created": "2026-11-09T06:40:43",
   "mode": "approval",
-  "status": "awaiting-approval",
+  "status": "queued",
   "title": "Essay at 3am",
   "idea": {
     "title": "Essay at 3am",
@@ -325,7 +325,20 @@
     {
       "at": "2026-11-09T07:33:30",
       "msg": "Sayuri reviewed 11-09: no notes on this one (her favorites were Packing for break, Bubble wrap and Pie lattice). Posting is handled in another conversation."
+    },
+    {
+      "at": "2026-11-09T08:06:56",
+      "msg": "status -> queued: in the Cloudinary queue; Make posts it on 2026-11-16 at 10:00"
     }
   ],
-  "updated": "2026-11-09T07:33:30"
+  "updated": "2026-11-09T08:06:56",
+  "post_caption": "#nokkomo #nokkomomints #mouthwateringmints #noki #asmr #satisfying #essay #allnighter #finalsweek #studygram #collegelife #watermelon #sugarfree",
+  "queue": {
+    "service": "cloudinary",
+    "public_id": "noki/2026-11-09-essay-at-3am",
+    "url": "https://res.cloudinary.com/qj8hm3nt/video/upload/v1794240413/noki/2026-11-09-essay-at-3am.mp4",
+    "caption": "@nokkomomints #nokkomo #nokkomomints #mouthwateringmints #noki #asmr #satisfying #essay #allnighter #finalsweek #studygram #collegelife #watermelon #sugarfree",
+    "post_date": "2026-11-16",
+    "queued_at": "2026-11-09T16:06:53Z"
+  }
 }

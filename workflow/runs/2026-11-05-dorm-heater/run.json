@@ -2,7 +2,7 @@
   "id": "2026-11-05-dorm-heater",
   "created": "2026-11-05T10:19:38",
   "mode": "approval",
-  "status": "awaiting-approval",
+  "status": "queued",
   "title": "Dorm heater",
   "idea": {
     "title": "Dorm heater",
@@ -289,7 +289,20 @@
     {
       "at": "2026-11-09T06:30:00",
       "msg": "video + storyboard doc in Google Drive (8516397 bytes, verified)"
+    },
+    {
+      "at": "2026-11-09T08:07:08",
+      "msg": "status -> queued: in the Cloudinary queue; Make posts it on 2026-11-23 at 10:00"
     }
   ],
-  "updated": "2026-11-09T06:14:51"
+  "updated": "2026-11-09T08:07:08",
+  "post_caption": "#nokkomo #nokkomomints #mouthwateringmints #noki #penguin #dormlife #collegelife #firstcoldnight #winter #relatable #watermelon #sugarfree",
+  "queue": {
+    "service": "cloudinary",
+    "public_id": "noki/2026-11-05-dorm-heater",
+    "url": "https://res.cloudinary.com/qj8hm3nt/video/upload/v1794240426/noki/2026-11-05-dorm-heater.mp4",
+    "caption": "@nokkomomints #nokkomo #nokkomomints #mouthwateringmints #noki #penguin #dormlife #collegelife #firstcoldnight #winter #relatable #watermelon #sugarfree",
+    "post_date": "2026-11-23",
+    "queued_at": "2026-11-09T16:07:06Z"
+  }
 }

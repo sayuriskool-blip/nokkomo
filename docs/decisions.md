@@ -5,9 +5,14 @@ Why the Noki workflow works the way it does: every decision Sayuri made, with it
 **Keeping it current:** when Sayuri decides something new or changes an old rule, add a dated entry at the top (what changed and why), then update the current-state doc it affects so the docs never contradict each other. Don't stack "Update:" bullets in `CLAUDE.md`.
 
 ## Open questions
-- **Daily posting time:** 18:30 Pacific is a placeholder set during setup (Sayuri didn't pick one); confirm it with her. Changing it means `config.json` → `schedule.daily_time` and the Make scenario's schedule.
+- **Week 3 videos:** Dorm heater, Flight home and Grandpa's Thanksgiving speech (made 11-05, never explicitly approved for posting) fill 11-23 to 11-25. Sayuri can swap them for new videos before then.
 - **Collaborator after posting:** guides disagree on whether Instagram lets you invite a collaborator to a Reel that's already live. Sayuri can test it from her phone on the first scheduled one.
-- **Deadline:** Nokkomo's goal is now one Reel per day (2026-11-09). Earlier internship instructions asked for 3 videos a week, due Thursday 7 p.m.; confirm with Sayuri before building anything deadline-based.
+
+## 2026-11-09 (later): minimum 3 Reels a week, Mon/Tue/Wed at 10 a.m., first three weeks queued
+- **Decision (Sayuri):** the requirement is at least three posts a week. Fill Monday, Tuesday and Wednesday at 10 a.m. first; extra videos go on the other days. Queue the next three weeks now; new videos made later go on the extra days.
+- **What changed:** `config.json` → `schedule.daily_time` 10:00, `minimum_days` Mon/Tue/Wed, `extra_days` Thu–Sun. `queue_cloudinary.py upload` fills the next free minimum day (`--extra` for Thu–Sun, `--date` for an exact day) and tags each video `post-<date>`. The Make scenario runs daily at 10:00 and looks up `post-<today>`, so each day's video is exact and a later video can't go out early (the earlier "oldest due first" lookup would have let a Mon/Tue/Wed video jump ahead of an extra-day one). This replaces the 18:30 placeholder time.
+- **Queued (all nine passed `brand_check.py`, loop SSIM 0.989–0.997):** 11-09 Packing for break, 11-10 Bubble wrap, 11-11 Pie lattice (Sayuri's favorites first), 11-16 Essay at 3am, 11-17 Grandpa's puzzle, 11-18 Grandma's scarf, 11-23 Dorm heater, 11-24 Flight home, 11-25 Grandpa's Thanksgiving speech (Thanksgiving week). Captions: `@nokkomomints` + 12–13 hashtags each.
+- **Mistake and rule:** a 1-second black test video, assumed too short for Instagram, was accepted by Make's Run once and went live as "TEST do not post" (8:03–8:09 a.m.); Sayuri chose to delete it and it was deleted. Rule now in `SETUP-make.md` ("Testing") and `noki-publish`: never test the scenario through Instagram, never tag a test file for a date.
 
 ## 2026-11-09 (later): Make reads the queue through a Cloudinary connection
 - **Decision (Sayuri):** she typed the Cloudinary key into a Make connection herself so the scenario could confirm posts. Make now takes the oldest `queued` video, posts it if its date is due, saves the Reel's link and re-tags it `posted`. Compared with the public queue file (entry below, now removed): posts are confirmed instead of assumed, links are recorded automatically, a failed day is retried the next day instead of skipped, and a posted video leaves the queue.

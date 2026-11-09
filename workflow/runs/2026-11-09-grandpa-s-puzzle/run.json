@@ -2,7 +2,7 @@
   "id": "2026-11-09-grandpa-s-puzzle",
   "created": "2026-11-09T06:40:45",
   "mode": "approval",
-  "status": "awaiting-approval",
+  "status": "queued",
   "title": "Grandpa's puzzle",
   "idea": {
     "title": "Grandpa's puzzle",
@@ -287,7 +287,20 @@
     {
       "at": "2026-11-09T07:33:30",
       "msg": "Sayuri reviewed 11-09: no notes on this one (her favorites were Packing for break, Bubble wrap and Pie lattice). Posting is handled in another conversation."
+    },
+    {
+      "at": "2026-11-09T08:06:59",
+      "msg": "status -> queued: in the Cloudinary queue; Make posts it on 2026-11-17 at 10:00"
     }
   ],
-  "updated": "2026-11-09T07:33:30"
+  "updated": "2026-11-09T08:06:59",
+  "post_caption": "#nokkomo #nokkomomints #mouthwateringmints #noki #asmr #satisfying #oddlysatisfying #puzzle #jigsawpuzzle #grandpa #familytime #lemon #sugarfree",
+  "queue": {
+    "service": "cloudinary",
+    "public_id": "noki/2026-11-09-grandpa-s-puzzle",
+    "url": "https://res.cloudinary.com/qj8hm3nt/video/upload/v1794240417/noki/2026-11-09-grandpa-s-puzzle.mp4",
+    "caption": "@nokkomomints #nokkomo #nokkomomints #mouthwateringmints #noki #asmr #satisfying #oddlysatisfying #puzzle #jigsawpuzzle #grandpa #familytime #lemon #sugarfree",
+    "post_date": "2026-11-17",
+    "queued_at": "2026-11-09T16:06:57Z"
+  }
 }

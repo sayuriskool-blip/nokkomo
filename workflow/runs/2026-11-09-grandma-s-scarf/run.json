@@ -2,7 +2,7 @@
   "id": "2026-11-09-grandma-s-scarf",
   "created": "2026-11-09T06:40:46",
   "mode": "approval",
-  "status": "awaiting-approval",
+  "status": "queued",
   "title": "Grandma's scarf",
   "idea": {
     "title": "Grandma's scarf",
@@ -288,7 +288,20 @@
     {
       "at": "2026-11-09T07:33:30",
       "msg": "Sayuri reviewed 11-09: no notes on this one (her favorites were Packing for break, Bubble wrap and Pie lattice). Posting is handled in another conversation."
+    },
+    {
+      "at": "2026-11-09T08:07:05",
+      "msg": "status -> queued: in the Cloudinary queue; Make posts it on 2026-11-18 at 10:00"
     }
   ],
-  "updated": "2026-11-09T07:33:30"
+  "updated": "2026-11-09T08:07:05",
+  "post_caption": "#nokkomo #nokkomomints #mouthwateringmints #noki #asmr #satisfying #knitting #scarf #grandma #winterbreak #cozy #strawberry #sugarfree",
+  "queue": {
+    "service": "cloudinary",
+    "public_id": "noki/2026-11-09-grandma-s-scarf",
+    "url": "https://res.cloudinary.com/qj8hm3nt/video/upload/v1794240421/noki/2026-11-09-grandma-s-scarf.mp4",
+    "caption": "@nokkomomints #nokkomo #nokkomomints #mouthwateringmints #noki #asmr #satisfying #knitting #scarf #grandma #winterbreak #cozy #strawberry #sugarfree",
+    "post_date": "2026-11-18",
+    "queued_at": "2026-11-09T16:07:01Z"
+  }
 }

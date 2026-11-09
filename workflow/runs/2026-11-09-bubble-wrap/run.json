@@ -2,7 +2,7 @@
   "id": "2026-11-09-bubble-wrap",
   "created": "2026-11-09T06:40:40",
   "mode": "approval",
-  "status": "awaiting-approval",
+  "status": "queued",
   "title": "Bubble wrap",
   "idea": {
     "title": "Bubble wrap",
@@ -292,7 +292,20 @@
     {
       "at": "2026-11-09T07:33:30",
       "msg": "Sayuri reviewed 11-09: one of her favorites (satisfying, makes the viewer watch longer to see the completion); keep as is. Posting is handled in another conversation."
+    },
+    {
+      "at": "2026-11-09T08:06:49",
+      "msg": "status -> queued: in the Cloudinary queue; Make posts it on 2026-11-10 at 10:00"
     }
   ],
-  "updated": "2026-11-09T07:33:30"
+  "updated": "2026-11-09T08:06:49",
+  "post_caption": "#nokkomo #nokkomomints #mouthwateringmints #noki #asmr #satisfying #oddlysatisfying #bubblewrap #carepackage #grandpa #lemon #sugarfree",
+  "queue": {
+    "service": "cloudinary",
+    "public_id": "noki/2026-11-09-bubble-wrap",
+    "url": "https://res.cloudinary.com/qj8hm3nt/video/upload/v1794240407/noki/2026-11-09-bubble-wrap.mp4",
+    "caption": "@nokkomomints #nokkomo #nokkomomints #mouthwateringmints #noki #asmr #satisfying #oddlysatisfying #bubblewrap #carepackage #grandpa #lemon #sugarfree",
+    "post_date": "2026-11-10",
+    "queued_at": "2026-11-09T16:06:47Z"
+  }
 }

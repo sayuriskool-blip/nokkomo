@@ -2,7 +2,7 @@
   "id": "2026-11-05-grandpa-s-thanksgiving-speech",
   "created": "2026-11-05T10:19:39",
   "mode": "approval",
-  "status": "awaiting-approval",
+  "status": "queued",
   "title": "Grandpa's Thanksgiving speech",
   "idea": {
     "title": "Grandpa's Thanksgiving speech",
@@ -305,7 +305,20 @@
     {
       "at": "2026-11-09T06:30:00",
       "msg": "video + storyboard doc in Google Drive (7049013 bytes, verified)"
+    },
+    {
+      "at": "2026-11-09T08:07:15",
+      "msg": "status -> queued: in the Cloudinary queue; Make posts it on 2026-11-25 at 10:00"
     }
   ],
-  "updated": "2026-11-09T06:15:32"
+  "updated": "2026-11-09T08:07:15",
+  "post_caption": "#nokkomo #nokkomomints #mouthwateringmints #noki #penguin #thanksgiving #familydinner #grandpa #grandma #relatable #lemon #sugarfree",
+  "queue": {
+    "service": "cloudinary",
+    "public_id": "noki/2026-11-05-grandpa-s-thanksgiving-speech",
+    "url": "https://res.cloudinary.com/qj8hm3nt/video/upload/v1794240433/noki/2026-11-05-grandpa-s-thanksgiving-speech.mp4",
+    "caption": "@nokkomomints #nokkomo #nokkomomints #mouthwateringmints #noki #penguin #thanksgiving #familydinner #grandpa #grandma #relatable #lemon #sugarfree",
+    "post_date": "2026-11-25",
+    "queued_at": "2026-11-09T16:07:13Z"
+  }
 }

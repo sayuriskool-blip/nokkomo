@@ -1,8 +1,10 @@
-"""Cloudinary posting queue for the Noki workflow: one Reel a day, posted by a Make.com scenario.
+"""Cloudinary posting queue for the Noki workflow: Reels posted on set days by a Make.com scenario.
 
   python queue_cloudinary.py check                    -> tests the Cloudinary credentials
-  python queue_cloudinary.py upload RUN [--dry-run]   -> puts the run's video + caption at the end of the queue
-  python queue_cloudinary.py list                     -> what's queued (posting order) and what's been posted
+  python queue_cloudinary.py upload RUN [--extra] [--date YYYY-MM-DD] [--dry-run]
+        -> queues the run's video + caption for the next free weekly-minimum day (config schedule.minimum_days,
+           Mon/Tue/Wed), or with --extra the next free other day (schedule.extra_days), or an exact --date
+  python queue_cloudinary.py list                     -> what's queued (by date) and what's been posted
   python queue_cloudinary.py sync                     -> marks runs Make has posted as `posted`, with their link
 
 RUN is a folder name in workflow/runs/ (or its path). Setup and the Make scenario: workflow/SETUP-make.md.
@@ -11,12 +13,13 @@ Credentials: CLOUDINARY_URL (cloudinary://<api_key>:<api_secret>@<cloud_name>) f
 `CLOUDINARY_URL=...` in %USERPROFILE%\\.nokkomo\\cloudinary.env (outside the repo; never commit it).
 
 How the queue looks in Cloudinary (the Make scenario relies on this):
-  - each video: resource_type video, public_id `noki/<run id>`, tags `noki-queue` + `queued`
+  - each video: resource_type video, public_id `noki/<run id>`, tags `noki-queue`, `queued`, `post-<YYYY-MM-DD>`
   - context `caption` = the Instagram caption (`@nokkomomints ` + the run's post_caption), `run` = the run id,
-    `post_date` = the day it goes up (YYYY-MM-DD): the next day without a queued post, in upload order
-  - every day at 18:30 Make lists tag `queued` (oldest upload first, 1 result); if its post_date is today or
-    earlier it posts the Reel, reads its permalink, and sets tags `noki-queue,posted` and context
-    `run|post_date|permalink|caption`. A failed post stays `queued` and is retried the next day.
+    `post_date` = the day it goes up (one video per day)
+  - every day at schedule.daily_time (10:00) Make lists tag `post-<today>`; if a video has it, Make posts the Reel,
+    reads its permalink, and sets tags `noki-queue,posted` and context `run|post_date|permalink|caption` (the date
+    tag goes away, so a second run that day finds nothing). A failed day keeps its tags: `list` flags it as
+    overdue; re-date it (delete it in Cloudinary, upload again with --date) or post it live.
   - `sync` (run by Claude) reads the `posted` ones back into their runs (mark_posted.sh with the permalink).
 Standard library only (Python 3.9+).
 """
@@ -152,13 +155,25 @@ def daily_time():
     return datetime.time(h, m)
 
 
-def next_post_date(queued):
-    """The first day on or after the earliest possible one that has no queued post yet."""
+DAY_NAMES = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+
+
+def slot_days(kind):
+    """Weekdays (0=Mon) for a slot kind: 'min' = the weekly minimum, 'extra' = the other days."""
+    s = config().get("schedule") or {}
+    names = (s.get("minimum_days") if kind == "min" else s.get("extra_days")) or (
+        ["mon", "tue", "wed"] if kind == "min" else ["thu", "fri", "sat", "sun"])
+    return {DAY_NAMES.index(n.lower()[:3]) for n in names}
+
+
+def next_post_date(queued, kind="min"):
+    """The first free day of that kind, today included until 20 minutes before the posting time."""
     now = datetime.datetime.now()
-    day = now.date() if now.time() < (datetime.datetime.combine(now.date(), daily_time())
-                                      - datetime.timedelta(minutes=30)).time() else now.date() + datetime.timedelta(days=1)
+    cutoff = datetime.datetime.combine(now.date(), daily_time()) - datetime.timedelta(minutes=20)
+    day = now.date() if now < cutoff else now.date() + datetime.timedelta(days=1)
     taken = {ctx(r).get("post_date") for r in queued}
-    while day.isoformat() in taken:
+    days = slot_days(kind)
+    while day.weekday() not in days or day.isoformat() in taken:
         day += datetime.timedelta(days=1)
     return day.isoformat()
 
@@ -217,7 +232,7 @@ def cmd_check():
     print(f"{len(q)} video(s) queued")
 
 
-def cmd_upload(ref, dry_run=False):
+def cmd_upload(ref, dry_run=False, kind="min", date=None):
     p = run_dir(ref)
     run = load(p)
     if run.get("status") in ("posted", "queued", "scheduled"):
@@ -234,10 +249,16 @@ def cmd_upload(ref, dry_run=False):
     caption = build_caption(run)
     c = None if dry_run else creds()
     queued = search(c, f"tags={QUEUE_TAG} AND tags={QUEUED}") if c else []
-    post_date = next_post_date(queued)
+    if date:
+        datetime.date.fromisoformat(date)
+        if date in {ctx(r).get("post_date") for r in queued}:
+            sys.exit(f"{date} already has a queued video; pick another --date")
+        post_date = date
+    else:
+        post_date = next_post_date(queued, kind)
     params = {
         "public_id": f"noki/{run['id']}",
-        "tags": f"{QUEUE_TAG},{QUEUED}",
+        "tags": f"{QUEUE_TAG},{QUEUED},post-{post_date}",
         "context": f"caption={ctx_escape(caption)}|run={ctx_escape(run['id'])}|post_date={post_date}",
         "overwrite": "false",
         "timestamp": str(int(time.time())),
@@ -265,14 +286,20 @@ def cmd_upload(ref, dry_run=False):
 def cmd_list():
     c = creds()
     today = datetime.date.today().isoformat()
-    q = by_tag(c, QUEUED)
-    print("Queued (Make posts the oldest due one each day at "
-          f"{daily_time():%H:%M}):" if q else "Queue is empty.")
+    q = sorted(by_tag(c, QUEUED), key=lambda r: ctx(r).get("post_date", ""))
+    print(f"Queued (Make posts each one on its day at {daily_time():%H:%M}):" if q else "Queue is empty.")
+    mins = slot_days("min")
     for res in q:
         cx = ctx(res)
         day = cx.get("post_date", "????-??-??")
-        late = "  <- overdue, Make retries it next run" if day < today else ""
-        print(f"  {day}  {cx.get('run', res.get('public_id'))}  ({(res.get('bytes') or 0) / 1048576:.1f} MB){late}")
+        try:
+            d = datetime.date.fromisoformat(day)
+            label = f"{d:%a}" + (" (minimum)" if d.weekday() in mins else " (extra)")
+        except ValueError:
+            label = "?"
+        late = "  <- OVERDUE: not posted on its day; re-date it" if day < today else ""
+        print(f"  {day} {label:<14} {cx.get('run', res.get('public_id'))}  "
+              f"({(res.get('bytes') or 0) / 1048576:.1f} MB){late}")
     done = by_tag(c, POSTED)
     if done:
         print("Posted by Make:")
@@ -310,7 +337,8 @@ def main(argv):
     if cmd == "check":
         cmd_check()
     elif cmd == "upload" and rest:
-        cmd_upload(rest[0], dry_run="--dry-run" in rest)
+        date = rest[rest.index("--date") + 1] if "--date" in rest else None
+        cmd_upload(rest[0], dry_run="--dry-run" in rest, kind="extra" if "--extra" in rest else "min", date=date)
     elif cmd == "list":
         cmd_list()
     elif cmd == "sync":

@@ -27,11 +27,15 @@
 
   "schedule": {
     "posts_per_day": 1,
-    "_posts_per_day_note": "Nokkomo's goal (2026-11-09): one Reel every day. A batch is spread one per day, never posted all at once, unless Sayuri says 'post now' or gives her own times. A full week needs 7 videos.",
-    "daily_time": "18:30",
-    "_daily_time_note": "Local (Pacific) time of the daily post. Set 2026-11-09 as a placeholder Sayuri can change: if it changes, also change the Make scenario's schedule (Make -> Scenarios -> 'Publish Daily Instagram Reels' -> 'Daily at ...').",
+    "_posts_per_day_note": "At most one Reel a day, never a batch at once unless Sayuri says 'post now' or gives her own times.",
+    "minimum_days": ["mon", "tue", "wed"],
+    "_minimum_days_note": "Sayuri, 2026-11-09: the requirement is at least 3 posts a week, so Monday, Tuesday and Wednesday are filled first (queue_cloudinary.py upload, default). Nokkomo's stretch goal is one a day.",
+    "extra_days": ["thu", "fri", "sat", "sun"],
+    "_extra_days_note": "Extra videos beyond the minimum go on these days (queue_cloudinary.py upload --extra).",
+    "daily_time": "10:00",
+    "_daily_time_note": "Local (Pacific) posting time, every day (Sayuri, 2026-11-09: 10 a.m.). If it changes, also change the Make scenario's schedule (Make -> Scenarios -> 'Publish Daily Instagram Reels' -> 'Daily at ...').",
     "method": "make",
-    "_method_note": "make (current, 2026-11-09) = queue_cloudinary.py upload puts the video + caption in the Cloudinary queue with its post_date; the Make scenario 'Publish Daily Instagram Reels' (Make org timezone America/Los_Angeles) posts the oldest queued video that's due at daily_time, saves its link and re-tags it 'posted' (failed days retry). Free, no Claude tokens per post, works with the PC off. Setup and details: workflow/SETUP-make.md. instagram = Instagram's own free scheduler: the 'Schedule content' toggle on instagram.com's New reel screen (up to 75 days ahead, 25 a day, no monthly cap, posts even when the PC is off). It can't add a collaborator, so the caption mentions @nokkomomints instead. task = one one-time Claude scheduled task per video that shares it live on instagram.com WITH the collaborator (fires only while the Claude desktop app is open); use it only when Sayuri wants the collaborator on a post."
+    "_method_note": "make (current, 2026-11-09) = queue_cloudinary.py upload puts the video + caption in the Cloudinary queue with its post_date; the Make scenario 'Publish Daily Instagram Reels' (Make org timezone America/Los_Angeles) posts the video tagged post-<today> at daily_time, saves its link and re-tags it 'posted'. Free, no Claude tokens per post, works with the PC off. Setup and details: workflow/SETUP-make.md. instagram = Instagram's own free scheduler: the 'Schedule content' toggle on instagram.com's New reel screen (up to 75 days ahead, 25 a day, no monthly cap, posts even when the PC is off). It can't add a collaborator, so the caption mentions @nokkomomints instead. task = one one-time Claude scheduled task per video that shares it live on instagram.com WITH the collaborator (fires only while the Claude desktop app is open); use it only when Sayuri wants the collaborator on a post."
   },
 
   "ideas_per_round": 5,
