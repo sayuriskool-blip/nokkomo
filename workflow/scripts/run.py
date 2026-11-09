@@ -10,7 +10,8 @@ holding its idea, status, project, render, brand check, revisions, delivery and 
   python run.py next-project             -> next free noki-shorts project name number (e.g. 10)
 
 RUN may be a folder path or just the folder name inside workflow/runs/.
-Statuses: idea, approved, building, rendered, checked, held, revising, awaiting-approval, posted, failed
+Statuses: idea, approved, building, rendered, checked, held, revising, awaiting-approval,
+queued (waiting in the Cloudinary posting queue), scheduled (on Instagram's or a task's schedule), posted, failed
 """
 import json, os, re, sys, datetime
 from pathlib import Path
@@ -25,7 +26,8 @@ for _s in (sys.stdout, sys.stderr):
 WF = Path(__file__).resolve().parents[1]
 RUNS = WF / "runs"
 SHORTS = WF.parent / "videos" / "noki-shorts"
-STATUSES = {"idea", "approved", "building", "rendered", "checked", "held", "revising", "awaiting-approval", "posted", "failed"}
+STATUSES = {"idea", "approved", "building", "rendered", "checked", "held", "revising", "awaiting-approval",
+            "queued", "scheduled", "posted", "failed"}
 
 
 def now():
