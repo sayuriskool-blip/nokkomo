@@ -250,7 +250,11 @@
   },
   "delivered": {
     "folder_name": "10-29 pumpkin carving video",
-    "onedrive": "C:/Users/PC/OneDrive/Nokkomo/brand/noki-kit/Sayuri_s work (drop your ideas and videos here)/10-29 pumpkin carving video"
+    "onedrive": "C:/Users/PC/OneDrive/Nokkomo/brand/noki-kit/Sayuri_s work (drop your ideas and videos here)/10-29 pumpkin carving video",
+    "drive_folder_id": "1zCxiSylwcAJdjVxsDf74n9HQjnBol_rb",
+    "drive_url": "https://drive.google.com/drive/folders/1zCxiSylwcAJdjVxsDf74n9HQjnBol_rb",
+    "drive_file_id": "15-BNaDlbaTzYTk2tFQssQAtnKKt-W_Hs",
+    "drive_size": 8942953
   },
   "post": {
     "manual": true,
@@ -284,6 +288,10 @@
     {
       "at": "2026-10-29T16:33:08",
       "msg": "status -> posted: posted from phone: https://www.instagram.com/smokingpenguin23/reel/DfGMd9WASOf/"
+    },
+    {
+      "at": "2026-11-09T06:30:00",
+      "msg": "video + storyboard doc in Google Drive (8942953 bytes, verified); OneDrive copies deleted (posted videos live in Drive only, Sayuri 11-09)"
     }
   ],
   "updated": "2026-10-29T16:33:08"

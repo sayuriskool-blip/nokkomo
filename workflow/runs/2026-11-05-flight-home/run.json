@@ -253,7 +253,11 @@
     "poses": "Noki: front -> surprised (0.15) -> tired (0.95) -> dry-mouth (1.9) -> parched (3.2) -> laugh (5.1) -> wave (7.3). Grandpa: asleep throughout (he really is asleep). No blowing-bubble pose for Noki."
   },
   "delivered": {
-    "folder_name": "11-05 flight home video"
+    "folder_name": "11-05 flight home video",
+    "drive_folder_id": "1CMwia-ynQyNIgrOg4hBO6hQYD1D_qiPP",
+    "drive_url": "https://drive.google.com/drive/folders/1CMwia-ynQyNIgrOg4hBO6hQYD1D_qiPP",
+    "drive_file_id": "1J376xjim_jTpISUCa9ok-WUxsx1COZf2",
+    "drive_size": 8091148
   },
   "post": null,
   "log": [
@@ -284,7 +288,15 @@
     {
       "at": "2026-11-09T05:57:55",
       "msg": "re-rendered on the laptop (the cloud render was never saved) and delivered to OneDrive Sayuri's work + Noki videos/Not posted yet. brand_check 1.1.0 (11-09 rules) flags caption_grid_crop (cap1 top 240) and loop_mismatch: revise both before posting"
+    },
+    {
+      "at": "2026-11-09T06:14:24",
+      "msg": "fixed for the 11-09 rules: caption 1 at top 320 (shared .cap), logo at top 580; payoff hold ends 8.5, then NK.loopBack(8.5, 0.42) returns to the frame-0 picture with caption 1 back (cap1b) and a whoosh; clouds drift ends 8.5, Noki wiggle and Grandpa breathing end by 8.5. Re-rendered; brand_check 1.1.0 PASS, loop SSIM 0.9953"
+    },
+    {
+      "at": "2026-11-09T06:30:00",
+      "msg": "video + storyboard doc in Google Drive (8091148 bytes, verified)"
     }
   ],
-  "updated": "2026-11-09T05:57:55"
+  "updated": "2026-11-09T06:14:24"
 }

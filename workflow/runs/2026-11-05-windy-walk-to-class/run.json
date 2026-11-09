@@ -250,7 +250,11 @@
     "poses": "noki-side (mirrored, waddle-hops) 0–2.08 → noki-tired 2.08 → noki-dry-mouth 2.7 → noki-parched 3.6 → noki-wave (holding the bottle) 4.42 → noki-laugh 5.1 → noki-side (mirrored, waddling) 6.55–9.0"
   },
   "delivered": {
-    "folder_name": "11-05 windy walk to class video"
+    "folder_name": "11-05 windy walk to class video",
+    "drive_folder_id": "1foPUlA-pjDSv2FF1Bj5T2r_x_A7d3RUb",
+    "drive_url": "https://drive.google.com/drive/folders/1foPUlA-pjDSv2FF1Bj5T2r_x_A7d3RUb",
+    "drive_file_id": "1FDL9768lq6XX4lb8lbwpJjgWkVvsAYNs",
+    "drive_size": 6707493
   },
   "post": {
     "manual": true,
@@ -289,6 +293,10 @@
     {
       "at": "2026-11-05T22:03:34",
       "msg": "status -> posted: posted on Instagram: https://www.instagram.com/smokingpenguin23/reel/DfY6mxZgb9e/ (hashtag caption, collaborator nokkomomints invited)"
+    },
+    {
+      "at": "2026-11-09T06:30:00",
+      "msg": "video + storyboard doc in Google Drive (6707493 bytes, verified); OneDrive copies deleted (posted videos live in Drive only, Sayuri 11-09)"
     }
   ],
   "updated": "2026-11-05T22:03:34",

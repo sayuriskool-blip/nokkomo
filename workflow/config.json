@@ -53,10 +53,12 @@
     "drive_parent_folder_id": "1malvDBtRTnEV-YabzYoitN7Fb5LUzRhI",
     "_drive_note": "Google Drive 'Sayuri's work (drop your ideas and videos here)' in the shared Noki kit. Folder naming: 'MM-DD <title> video', containing the video and '<folder> - storyboard and plot.docx'.",
     "drive_account": "sschey@usc.edu",
-    "_drive_account_note": "Uploads go through Chrome, which must be signed in to this Google account. It isn't (since 2026-10-26), so noki-publish checks first and skips the Drive step without creating empty folders. OneDrive, the SendUserFile download and the GitHub release still deliver every video.",
+    "_drive_account_note": "Every finished video and its storyboard doc go to Drive (noki-publish step 3). Uploads go through Claude in Chrome, signed in to this account as Google account /u/2/ (https://drive.google.com/drive/u/2/folders/<id>). A sign-in page means stop and tell Sayuri; never sign in for her.",
     "storyboard_doc": true,
     "videos_folder": "Noki videos",
-    "_videos_folder_note": "Every finished video is also copied to '<videos_folder>/Not posted yet/'; mark_posted.sh moves it to '<videos_folder>/Posted/' once it is on Instagram."
+    "_videos_folder_note": "OneDrive keeps only unposted videos: every finished video is copied to '<videos_folder>/Not posted yet/' (and the Sayuri's work folder). Posted Reels live in Google Drive only.",
+    "delete_posted_from_onedrive": true,
+    "_delete_posted_note": "Sayuri, 2026-11-09, to save OneDrive space: once a Reel is posted AND its video is confirmed in Drive (run.json delivered.drive_size = local size), mark_posted.sh deletes every OneDrive copy (Not posted yet/, the Sayuri's work folder video, the project render)."
   },
 
   "posting": "web",

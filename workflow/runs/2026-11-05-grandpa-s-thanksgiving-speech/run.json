@@ -31,15 +31,14 @@
     "pass": true,
     "errors": [],
     "warnings": [],
-    "visual": "After one revision (bubble no longer under the caption during the push-in, sparkles off faces): caption clear, desert dry mouth reads, bottle reads NOKKOMO, nothing in the bottom fifth",
     "facts": {
-      "checker_version": "1.0.0",
-      "checked_at": "2026-11-05T10:32:18+00:00",
-      "project": "/home/user/nokkomo/videos/noki-shorts/16-grandpas-thanksgiving-speech",
-      "video_path": "/home/user/nokkomo/videos/noki-shorts/16-grandpas-thanksgiving-speech/renders/16-grandpas-thanksgiving-speech.mp4",
+      "checker_version": "1.1.0",
+      "checked_at": "2026-11-09T06:14:57-08:00",
+      "project": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\16-grandpas-thanksgiving-speech",
+      "video_path": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\16-grandpas-thanksgiving-speech\\renders\\16-grandpas-thanksgiving-speech.mp4",
       "video": {
-        "path": "/home/user/nokkomo/videos/noki-shorts/16-grandpas-thanksgiving-speech/renders/16-grandpas-thanksgiving-speech.mp4",
-        "size_bytes": 6821377,
+        "path": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\16-grandpas-thanksgiving-speech\\renders\\16-grandpas-thanksgiving-speech.mp4",
+        "size_bytes": 7049013,
         "width": 1080,
         "height": 1920,
         "fps": 60.0,
@@ -48,7 +47,8 @@
         "pix_fmt": "yuv420p",
         "audio_streams": 1,
         "audio_codec": "aac",
-        "audio_max_volume_db": -3.0
+        "audio_max_volume_db": -1.5,
+        "loop_ssim": 0.9946
       },
       "composition_facts": {
         "files": [
@@ -65,7 +65,7 @@
             "id": "cap1",
             "start": 0.0,
             "duration": 5.1,
-            "top": 240.0,
+            "top": 320.0,
             "text": "grandpa's thanksgiving speech, minute 40:",
             "file": "index.html"
           },
@@ -73,7 +73,7 @@
             "id": "cap2",
             "start": 5.1,
             "duration": 2.2,
-            "top": 240.0,
+            "top": 320.0,
             "text": "mouth: watered 💧",
             "file": "index.html"
           },
@@ -81,8 +81,16 @@
             "id": "cap3",
             "start": 7.3,
             "duration": 1.7,
-            "top": 240.0,
+            "top": 320.0,
             "text": "...and that was chapter 1.",
+            "file": "index.html"
+          },
+          {
+            "id": "cap1b",
+            "start": 8.6,
+            "duration": 0.4,
+            "top": 320.0,
+            "text": "grandpa's thanksgiving speech, minute 40:",
             "file": "index.html"
           }
         ],
@@ -107,7 +115,7 @@
           "lemon"
         ],
         "end_tag": true,
-        "text_items": 9,
+        "text_items": 10,
         "visible_text": [
           "...and that was chapter 1.",
           "@nokkomomints · nokkomomints.com",
@@ -148,17 +156,14 @@
           "craft": {
             "errors": 0,
             "warnings": 2
-          },
-          "audio": {
-            "errors": 0,
-            "warnings": 0
           }
         },
-        "version": "0.9.15",
-        "report": "/home/user/nokkomo/videos/noki-shorts/16-grandpas-thanksgiving-speech/.hyperframes/artifacts/checks/3aa87f9d-9514-4ed0-bd28-de2968f1cd37.json",
+        "version": "0.8.185",
+        "report": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\16-grandpas-thanksgiving-speech\\.hyperframes\\artifacts\\checks\\7f9d23e3-d1a9-4e58-a67b-112e8bd566b1.json",
         "error_findings": []
       }
-    }
+    },
+    "visual": "11-09 revision: caption 1 at top 320 (whole headline inside the grid crop), logo below the payoff caption, last 0.5 s loops back to the frame-0 picture (bubble resets hidden, pops in small; clock spins forward to 12); strip/grid/loop/payoff reviewed"
   },
   "revisions": [],
   "doc": {
@@ -257,7 +262,11 @@
     "poses": "Grandpa: front (0–2.35) → dry-mouth (2.35–5.1) → laugh (5.1–9). Grandma: neutral (0–1.1) → skeptical (1.1–4.28) → front (4.28, slides the bottle) → laugh (5.3–9). Noki: front (0–1.5) → tired (1.5–5.4) → laugh (5.4–9). No asleep or blowing-bubble poses."
   },
   "delivered": {
-    "folder_name": "11-05 grandpa's thanksgiving speech video"
+    "folder_name": "11-05 grandpa's thanksgiving speech video",
+    "drive_folder_id": "1rsXOz-TJnBGQKBNIrns01UnQxVRewUgJ",
+    "drive_url": "https://drive.google.com/drive/folders/1rsXOz-TJnBGQKBNIrns01UnQxVRewUgJ",
+    "drive_file_id": "1JYvw4uzdsekMzObZCkJWCXEue4n4nYMh",
+    "drive_size": 7049013
   },
   "post": null,
   "log": [
@@ -288,7 +297,15 @@
     {
       "at": "2026-11-09T05:57:55",
       "msg": "re-rendered on the laptop (the cloud render was never saved) and delivered to OneDrive Sayuri's work + Noki videos/Not posted yet. brand_check 1.1.0 (11-09 rules) flags caption_grid_crop (cap1 top 240) and loop_mismatch: revise both before posting"
+    },
+    {
+      "at": "2026-11-09T06:15:32",
+      "msg": "11-09 rules fix: shared .cap top 320 + logo top 580 (lib copied from _shared), payoff wiggles end by 8.5, NK.loopBack 8.5-8.92 (talk bubble/scribbles reset while hidden and pop back in small at 8.76, #hMin spins forward to 1440), cap1b = caption 1 for the last 0.4 s, whoosh at 8.5. Re-rendered: brand_check 1.1.0 PASS, loop SSIM 0.9946"
+    },
+    {
+      "at": "2026-11-09T06:30:00",
+      "msg": "video + storyboard doc in Google Drive (7049013 bytes, verified)"
     }
   ],
-  "updated": "2026-11-09T05:57:55"
+  "updated": "2026-11-09T06:15:32"
 }

@@ -47,7 +47,7 @@ Sayuri's internship AI project; it runs from this folder in any fresh session. S
 - **Engine:** HyperFrames + Noki kit images. Kling AI clips only in approval mode, always under the real bottle, captions and end tag.
 - **Posting:** Reels go on **smokingpenguin23**, the Nokkomo marketing account Sayuri owns (allowed: the kit's rule is about personal accounts), tagging @nokkomomints: invited as collaborator when a Reel is shared live; scheduled Reels (the default) can't have a collaborator, so their caption starts with `@nokkomomints`. The caption is 10–15 hashtags that fit the video (`config.json` → `instagram.hashtags`; rules in `noki-publish`). Claude posts on instagram.com with Claude in Chrome (`config.json` → `posting: "web"`; steps in `noki-publish`). Never post twice: check the profile before any retry. Never type passwords; a sign-in page means stop and tell Sayuri.
 - **When:** batches run on demand only, never on a recurring schedule. Their videos go out **one per day** at the daily time, scheduled on Instagram's own free scheduler (`config.json` → `schedule`; steps in `noki-publish`), never all at once unless Sayuri says so.
-- **After every batch** (`noki-publish`): send all its videos in one `SendUserFile` call; finished videos wait in `Noki videos/Not posted yet/` until `workflow/scripts/mark_posted.sh` moves them to `Posted/`; commit, push and attach the videos to a GitHub release `batch-<MM-DD>`; write the batch's lessons into the subtype recipe or `BRIEF.md`.
+- **After every batch** (`noki-publish`): send all its videos in one `SendUserFile` call; upload each finished video + storyboard doc to the Noki kit's Google Drive folder (Chrome, sschey@usc.edu); OneDrive keeps only unposted videos (`Noki videos/Not posted yet/`): once a Reel is posted and confirmed in Drive, `workflow/scripts/mark_posted.sh` deletes its OneDrive copies; commit, push and attach the videos to a GitHub release `batch-<MM-DD>`; write the batch's lessons into the subtype recipe or `BRIEF.md`.
 - **Records:** every video has `workflow/runs/<date>-<title>/run.json`. `workflow/ideas/history.md` lists everything made, with Sayuri's verdict and Instagram results; ideas lean on what worked.
 - **Docs:** describe the current state, point to selectors or comment text instead of line numbers, and keep durable rules in the repo (not only in Claude's memory), so a fresh clone has the full context.
 - Nokkomo's current goal (11-09): one Reel posted every day, so a week needs 7 videos. Earlier internship instructions asked for 3 videos a week, due Thursday 7 p.m.; confirm with Sayuri before building anything deadline-based.
@@ -72,7 +72,7 @@ brand/         noki-kit/ (Noki kit + "Sayuri_s work" delivery folder) · brand-k
 videos/        noki-shorts/ (the 9 s series; _shared/ = engine + BRIEF.md + subtypes/) · one-offs/ · ai-experiments/ (old, not for new work)
 workflow/      the automation: config, scripts, runs, ideas history, setup guides (+ .claude/skills/noki-*)
 docs/          decisions.md (decision history) and other Nokkomo documents
-Noki videos/   PC only, git-ignored: Posted/ and Not posted yet/
+Noki videos/   git-ignored: Not posted yet/ only (posted Reels live in Google Drive)
 uploaded vids/ PC only, git-ignored: raw phone footage
 ```
 - `videos/noki-shorts/_shared/`: `lib/noki.js` (the `NK` helper library) and `noki.css`, upscaled poses in `chars/`, music and effects in `audio/`, `tools/new-video.sh` to scaffold a short, and `BRIEF.md`, the build brief every short follows.

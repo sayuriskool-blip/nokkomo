@@ -155,5 +155,50 @@ window.NK = (() => {
     tl.fromTo("#handle", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, immediateRender: false }, t + 0.15);
   }
 
-  return { META, rand, seedRand, $, el, place, pose, hop, wiggle, shake, bottle, mint, mintArc, sparkles, sparkleIn, bubbles, burst, rays, raysOn, flash, dots, word, say, endTag };
+  // Seamless loop (BRIEF.md "Profile grid and seamless loop"). Call last, once the whole timeline is built:
+  // from t, everything the timeline animates tweens back to its frame-0 value (pose images swap at `swap`),
+  // so the last frame equals the first. Frame-0 values are read from the timeline itself, so they can't drift.
+  // Tweens still running after t override it: end wiggles/hops by t. `skip` = selectors you return by hand
+  // (e.g. a clock hand that should spin forward to 1440 instead of rewinding to 0).
+  // Captions are clips: fade the payoff caption out yourself and add a copy of caption 1 as a clip at the end.
+  function loopBack(tl, t, dur = 0.42, { skip = [], swap = t + dur * 0.5, ease = "power3.inOut" } = {}) {
+    const KEYS = ["x", "y", "xPercent", "yPercent", "scaleX", "scaleY", "rotation", "opacity", "filter", "backgroundColor", "strokeDashoffset"];
+    const IDENT = { sepia: 0, grayscale: 0, invert: 0, blur: "0px", saturate: 1, brightness: 1, contrast: 1, "hue-rotate": "0deg" };
+    const skipped = new Set(skip.flatMap((s) => (typeof s === "string" ? [...document.querySelectorAll(s)] : [s])));
+    const anim = new Map();
+    tl.getChildren(true, true, false).forEach((tw) => {
+      const v = tw.vars;
+      tw.targets().forEach((e) => {
+        if (!(e instanceof Element) || skipped.has(e)) return;
+        const a = anim.get(e) || { keys: new Set(), attrs: new Set(), origin: false, filter: null };
+        Object.keys(v).forEach((k) => {
+          if (k === "scale") { a.keys.add("scaleX"); a.keys.add("scaleY"); }
+          else if (KEYS.includes(k)) a.keys.add(k);
+          else if (k === "attr") Object.keys(v.attr).forEach((n) => a.attrs.add(n));
+          else if (k === "transformOrigin") a.origin = true;
+          if (k === "filter") a.filter = v.filter;
+        });
+        anim.set(e, a);
+      });
+    });
+    tl.totalTime(0.001, true); tl.totalTime(0, true); // render the frame-0 state, then read it
+    const start = [...anim].map(([e, a]) => {
+      const s = {};
+      a.keys.forEach((k) => (s[k] = gsap.getProperty(e, k)));
+      // "none" can't be tweened to; use the same filter functions at their identity values
+      if (a.keys.has("filter") && (!s.filter || s.filter === "none") && a.filter) s.filter = a.filter.replace(/([a-z-]+)\([^)]*\)/g, (m, f) => `${f}(${IDENT[f] ?? 0})`);
+      const at = {};
+      a.attrs.forEach((n) => (at[n] = e.getAttribute(n)));
+      return { e, s, at, origin: a.origin ? gsap.getProperty(e, "transformOrigin") : null };
+    });
+    start.forEach(({ e, s, at, origin }) => {
+      if (e.classList.contains("pose")) { tl.set(e, { opacity: s.opacity }, swap); return; }
+      if (origin) tl.set(e, { transformOrigin: origin }, t);
+      const to = { ...s, duration: dur, ease };
+      if (Object.keys(at).length) to.attr = at;
+      tl.to(e, to, t);
+    });
+  }
+
+  return { META, rand, seedRand, $, el, place, pose, hop, wiggle, shake, bottle, mint, mintArc, sparkles, sparkleIn, bubbles, burst, rays, raysOn, flash, dots, word, say, endTag, loopBack };
 })();

@@ -18,8 +18,9 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .abs { position: absolute; }
 .pose { position: absolute; display: block; }
 
-/* captions: centered near the top, navy with a white outline (dark scenes use .cap.dark) */
-.cap { position: absolute; left: 50px; width: 980px; top: 240px; text-align: center; font-family: var(--font-display);
+/* captions: centered near the top, navy with a white outline (dark scenes use .cap.dark).
+   top 320: Instagram's profile grid shows the cover as a centered 3:4 crop (y 240-1680), so caption 1 must start at y >= 300 */
+.cap { position: absolute; left: 50px; width: 980px; top: 320px; text-align: center; font-family: var(--font-display);
   font-size: 100px; line-height: 1.0; color: var(--navy); letter-spacing: 0.01em;
   text-shadow: 6px 0 0 #fff, -6px 0 0 #fff, 0 6px 0 #fff, 0 -6px 0 #fff, 4px 4px 0 #fff, -4px 4px 0 #fff, 4px -4px 0 #fff, -4px -4px 0 #fff, 0 14px 0 rgba(13,43,79,0.25); }
 .cap .pk { color: var(--pink); }
@@ -52,7 +53,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
 .dot.dk { background: rgba(40, 110, 170, 0.16); }
 #flash { background: #fff; opacity: 0; }
 
-/* end tag: real logo + handle, kept above the bottom fifth */
-#logo { position: absolute; left: 420px; top: 480px; width: 240px; height: 240px; opacity: 0; }
+/* end tag: real logo + handle, kept above the bottom fifth; the logo starts below the caption band (y 310-580) so a 2-line payoff caption at top 320 stays clear */
+#logo { position: absolute; left: 420px; top: 580px; width: 240px; height: 240px; opacity: 0; }
 #handle { position: absolute; left: 215px; top: 1466px; width: 650px; padding: 10px 0; border-radius: 60px; background: var(--navy); color: #fff;
   text-align: center; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 36px; opacity: 0; }

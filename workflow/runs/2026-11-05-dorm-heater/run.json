@@ -250,7 +250,11 @@
     "poses": "noki-surprised (0–1.25, startled by the bang) → noki-tired (1.25) → noki-dry-mouth (2.3) → noki-parched (3.6) → noki-laugh (5.1 to end)"
   },
   "delivered": {
-    "folder_name": "11-05 dorm heater video"
+    "folder_name": "11-05 dorm heater video",
+    "drive_folder_id": "1d9aISLfdpUCg12mmd_Wol_B5sjht3W1q",
+    "drive_url": "https://drive.google.com/drive/folders/1d9aISLfdpUCg12mmd_Wol_B5sjht3W1q",
+    "drive_file_id": "1w8dWeBB7Rh8z2tLOfFHzmwUR2JyNjyzi",
+    "drive_size": 8516397
   },
   "post": null,
   "log": [
@@ -277,7 +281,15 @@
     {
       "at": "2026-11-09T05:57:55",
       "msg": "re-rendered on the laptop (the cloud render was never saved) and delivered to OneDrive Sayuri's work + Noki videos/Not posted yet. brand_check 1.1.0 (11-09 rules) flags caption_grid_crop (cap1 top 240) and loop_mismatch: revise both before posting"
+    },
+    {
+      "at": "2026-11-09T06:14:51",
+      "msg": "fixed for the 11-09 rules: caption 1 at top 320 (shared noki.css), end-tag logo at top 580 (clears the 2-line payoff caption), noki wiggle ends by 8.5, NK.loopBack 8.5-8.92 swings the camera back to the clanking radiator (end tag + caption 3 fade out in 0.15 s, caption 1 returns as cap1b at 8.6, whoosh at 8.5). Re-rendered; brand_check 1.1.0 PASS, loop SSIM 0.9972; strip/payoff/grid/loop reviewed"
+    },
+    {
+      "at": "2026-11-09T06:30:00",
+      "msg": "video + storyboard doc in Google Drive (8516397 bytes, verified)"
     }
   ],
-  "updated": "2026-11-09T05:57:55"
+  "updated": "2026-11-09T06:14:51"
 }

@@ -251,7 +251,11 @@
   },
   "delivered": {
     "folder_name": "10-29 cauldron soup video",
-    "onedrive": "C:/Users/PC/OneDrive/Nokkomo/brand/noki-kit/Sayuri_s work (drop your ideas and videos here)/10-29 cauldron soup video"
+    "onedrive": "C:/Users/PC/OneDrive/Nokkomo/brand/noki-kit/Sayuri_s work (drop your ideas and videos here)/10-29 cauldron soup video",
+    "drive_folder_id": "1SbQy0iiBa51ClkcdpeuTy1jQBWJWsJio",
+    "drive_url": "https://drive.google.com/drive/folders/1SbQy0iiBa51ClkcdpeuTy1jQBWJWsJio",
+    "drive_file_id": "11T2qarbEOj2bktK17pGlwnlYBB8-Rl-9",
+    "drive_size": 6621923
   },
   "post": {
     "manual": true,
@@ -285,6 +289,10 @@
     {
       "at": "2026-11-02T17:42:37",
       "msg": "status -> posted: posted from phone: https://www.instagram.com/smokingpenguin23/reel/DfG4q1EgMH3/"
+    },
+    {
+      "at": "2026-11-09T06:30:00",
+      "msg": "video + storyboard doc in Google Drive (6621923 bytes, verified); OneDrive copies deleted (posted videos live in Drive only, Sayuri 11-09)"
     }
   ],
   "updated": "2026-11-02T17:42:37"

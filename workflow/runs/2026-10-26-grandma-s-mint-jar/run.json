@@ -250,7 +250,10 @@
   "delivered": {
     "folder_name": "10-26 grandmas mint jar video",
     "onedrive": "C:/Users/PC/OneDrive/Nokkomo/brand/noki-kit/Sayuri_s work (drop your ideas and videos here)/10-26 grandmas mint jar video",
-    "drive_folder_id": "12KBxysoK8uJKJ4jX0FAotmxVXKulx1Gq"
+    "drive_folder_id": "12KBxysoK8uJKJ4jX0FAotmxVXKulx1Gq",
+    "drive_url": "https://drive.google.com/drive/folders/12KBxysoK8uJKJ4jX0FAotmxVXKulx1Gq",
+    "drive_file_id": "1WHEYatBVGDbCCRqJpkctX0xMEFBp80dt",
+    "drive_size": 9047554
   },
   "post": {
     "manual": true,
@@ -286,6 +289,10 @@
     {
       "at": "2026-11-05T21:42:37",
       "msg": "status -> posted: posted on Instagram: https://www.instagram.com/smokingpenguin23/reel/DfY4QfVAbEK/ (with hashtags, collaborator nokkomomints invited)"
+    },
+    {
+      "at": "2026-11-09T06:30:00",
+      "msg": "video + storyboard doc in Google Drive (9047554 bytes, verified); OneDrive copies deleted (posted videos live in Drive only, Sayuri 11-09)"
     }
   ],
   "updated": "2026-11-05T21:42:37"

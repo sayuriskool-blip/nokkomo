@@ -3,13 +3,13 @@
   "errors": [],
   "warnings": [],
   "facts": {
-    "checker_version": "1.0.0",
-    "checked_at": "2026-11-05T10:33:16+00:00",
-    "project": "/home/user/nokkomo/videos/noki-shorts/17-flight-home",
-    "video_path": "/home/user/nokkomo/videos/noki-shorts/17-flight-home/renders/17-flight-home.mp4",
+    "checker_version": "1.1.0",
+    "checked_at": "2026-11-09T06:13:10-08:00",
+    "project": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\17-flight-home",
+    "video_path": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\17-flight-home\\renders\\17-flight-home.mp4",
     "video": {
-      "path": "/home/user/nokkomo/videos/noki-shorts/17-flight-home/renders/17-flight-home.mp4",
-      "size_bytes": 7775527,
+      "path": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\17-flight-home\\renders\\17-flight-home.mp4",
+      "size_bytes": 8091148,
       "width": 1080,
       "height": 1920,
       "fps": 60.0,
@@ -18,7 +18,8 @@
       "pix_fmt": "yuv420p",
       "audio_streams": 1,
       "audio_codec": "aac",
-      "audio_max_volume_db": -1.7
+      "audio_max_volume_db": -1.7,
+      "loop_ssim": 0.9953
     },
     "composition_facts": {
       "files": [
@@ -35,7 +36,7 @@
           "id": "cap1",
           "start": 0.0,
           "duration": 5.1,
-          "top": 240.0,
+          "top": 320.0,
           "text": "2 hours into the flight home for break:",
           "file": "index.html"
         },
@@ -43,7 +44,7 @@
           "id": "cap2",
           "start": 5.1,
           "duration": 2.2,
-          "top": 240.0,
+          "top": 320.0,
           "text": "mouth: watered 💧",
           "file": "index.html"
         },
@@ -51,8 +52,16 @@
           "id": "cap3",
           "start": 7.3,
           "duration": 1.7,
-          "top": 240.0,
+          "top": 320.0,
           "text": "now boarding: hydration.",
+          "file": "index.html"
+        },
+        {
+          "id": "cap1b",
+          "start": 8.6,
+          "duration": 0.4,
+          "top": 320.0,
+          "text": "2 hours into the flight home for break:",
           "file": "index.html"
         }
       ],
@@ -74,7 +83,7 @@
         "passionfruit"
       ],
       "end_tag": true,
-      "text_items": 7,
+      "text_items": 8,
       "visible_text": [
         "2 hours into the flight home for break:",
         "@nokkomomints · nokkomomints.com",
@@ -90,7 +99,7 @@
       "exit_code": 0,
       "ok": true,
       "errors": 0,
-      "warnings": 6,
+      "warnings": 5,
       "sections": {
         "lint": {
           "errors": 0,
@@ -114,15 +123,11 @@
         },
         "craft": {
           "errors": 0,
-          "warnings": 2
-        },
-        "audio": {
-          "errors": 0,
-          "warnings": 0
+          "warnings": 1
         }
       },
-      "version": "0.9.15",
-      "report": "/home/user/nokkomo/videos/noki-shorts/17-flight-home/.hyperframes/artifacts/checks/c810d4f0-4e3f-4fd9-918f-b84a81df697c.json",
+      "version": "0.8.185",
+      "report": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\17-flight-home\\.hyperframes\\artifacts\\checks\\f97d085c-54ca-4db8-9d2e-6b338aa98b90.json",
       "error_findings": []
     }
   }

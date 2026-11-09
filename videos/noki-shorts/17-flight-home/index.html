@@ -31,7 +31,7 @@
       .vb { position: absolute; left: 0; top: 0; border-radius: 50%; border: 5px solid rgba(255,255,255,0.95);
         background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.9) 0 12%, rgba(94,242,209,0.2) 13% 100%); }
       .vb.pk { background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.9) 0 12%, rgba(255,79,154,0.22) 13% 100%); }
-      #cap1 { font-size: 86px; }
+      #cap1, #cap1b { font-size: 86px; }
     </style>
   </head>
   <body>
@@ -216,6 +216,8 @@
         <img id="logo" src="assets/brand/nokkomo-logo.png" alt="Nokkomo, Mouth Watering Mints" />
         <div id="handle">@nokkomomints · nokkomomints.com</div>
       </div>
+      <!-- loop: caption 1 comes back for the last frames, so the last frame equals the first -->
+      <div id="cap1b" class="clip cap" data-start="8.6" data-duration="0.4" data-track-index="3">2 hours into the<br>flight home <span class="pk">for break:</span></div>
 
       <audio id="a-music" src="assets/audio/music-lecture.wav" data-start="0" data-duration="9" data-volume="0.5" data-fade-out="0.4" data-track-index="10"></audio>
       <audio id="a-ding" src="assets/sfx/chime.mp3" data-start="0" data-duration="1.0" data-volume="0.6" data-fade-out="0.4" data-track-index="11"></audio>
@@ -234,6 +236,7 @@
       <audio id="a-twinkle" src="assets/sfx/sparkle.mp3" data-start="5.3" data-duration="1.0" data-volume="0.35" data-fade-out="0.3" data-track-index="22"></audio>
       <audio id="a-snore2" src="assets/audio/snore.wav" data-start="6.0" data-duration="2.4" data-volume="0.3" data-fade-out="0.4" data-track-index="15"></audio>
       <audio id="a-end" src="assets/sfx/chime.mp3" data-start="7.3" data-duration="1.7" data-volume="0.5" data-fade-out="0.5" data-track-index="23"></audio>
+      <audio id="a-loop" src="assets/sfx/whoosh-short.mp3" data-start="8.5" data-duration="0.45" data-volume="0.35" data-track-index="24"></audio>
     </div>
 
     <script>
@@ -304,8 +307,8 @@
 
       const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
 
-      // clouds drift past the window the whole time; Grandpa breathes in his sleep
-      tl.fromTo("#clouds", { x: 60 }, { x: -170, duration: 9, ease: "none" }, 0);
+      // clouds drift past the window until the loop-back; Grandpa breathes in his sleep
+      tl.fromTo("#clouds", { x: 60 }, { x: -157.2, duration: 8.5, ease: "none" }, 0);
       for (let i = 0; i < 6; i++) tl.to(gp.box, { scaleY: i % 2 ? 1 : 1.025, duration: 0.75, ease: "sine.inOut" }, i * 0.75);
 
       // 0 – 0.9  HOOK: seatbelt sign DINGS, the vent blasts Noki
@@ -407,11 +410,17 @@
         tl.to(b, { opacity: 0, scale: 1.2, duration: 0.25 }, t + 0.75);
       });
 
-      // 7.3 – 9  payoff hold
+      // 7.3 – 8.5  payoff hold
       NK.pose(tl, noki, "wave", 7.3);
       NK.endTag(tl, 7.35);
-      NK.wiggle(tl, noki.box, 7.5, 6, 3, 0.2);
-      for (let i = 0; i < 4; i++) tl.to(gp.box, { scaleY: i % 2 ? 1 : 1.025, duration: 0.8, ease: "sine.inOut" }, 5.6 + i * 0.8);
+      NK.wiggle(tl, noki.box, 7.5, 4, 3, 0.2);   // done by 8.5
+      for (let i = 0; i < 4; i++) tl.to(gp.box, { scaleY: i % 2 ? 1 : 1.025, duration: 0.7, ease: "sine.inOut" }, 5.6 + i * 0.7); // back at 1 by 8.4
+
+      // 8.5 – 9  LOOP BACK: the camera eases back in and the cabin returns to the exact frame-0 picture
+      NK.loopBack(tl, 8.5, 0.42);
+      gsap.set("#cap1b", { opacity: 0 });
+      tl.to("#cap3", { opacity: 0, duration: 0.15 }, 8.5);
+      tl.to("#cap1b", { opacity: 1, duration: 0.2 }, 8.65);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;

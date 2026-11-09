@@ -3,13 +3,13 @@
   "errors": [],
   "warnings": [],
   "facts": {
-    "checker_version": "1.0.0",
-    "checked_at": "2026-11-05T10:32:18+00:00",
-    "project": "/home/user/nokkomo/videos/noki-shorts/16-grandpas-thanksgiving-speech",
-    "video_path": "/home/user/nokkomo/videos/noki-shorts/16-grandpas-thanksgiving-speech/renders/16-grandpas-thanksgiving-speech.mp4",
+    "checker_version": "1.1.0",
+    "checked_at": "2026-11-09T06:14:57-08:00",
+    "project": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\16-grandpas-thanksgiving-speech",
+    "video_path": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\16-grandpas-thanksgiving-speech\\renders\\16-grandpas-thanksgiving-speech.mp4",
     "video": {
-      "path": "/home/user/nokkomo/videos/noki-shorts/16-grandpas-thanksgiving-speech/renders/16-grandpas-thanksgiving-speech.mp4",
-      "size_bytes": 6821377,
+      "path": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\16-grandpas-thanksgiving-speech\\renders\\16-grandpas-thanksgiving-speech.mp4",
+      "size_bytes": 7049013,
       "width": 1080,
       "height": 1920,
       "fps": 60.0,
@@ -18,7 +18,8 @@
       "pix_fmt": "yuv420p",
       "audio_streams": 1,
       "audio_codec": "aac",
-      "audio_max_volume_db": -3.0
+      "audio_max_volume_db": -1.5,
+      "loop_ssim": 0.9946
     },
     "composition_facts": {
       "files": [
@@ -35,7 +36,7 @@
           "id": "cap1",
           "start": 0.0,
           "duration": 5.1,
-          "top": 240.0,
+          "top": 320.0,
           "text": "grandpa's thanksgiving speech, minute 40:",
           "file": "index.html"
         },
@@ -43,7 +44,7 @@
           "id": "cap2",
           "start": 5.1,
           "duration": 2.2,
-          "top": 240.0,
+          "top": 320.0,
           "text": "mouth: watered 💧",
           "file": "index.html"
         },
@@ -51,8 +52,16 @@
           "id": "cap3",
           "start": 7.3,
           "duration": 1.7,
-          "top": 240.0,
+          "top": 320.0,
           "text": "...and that was chapter 1.",
+          "file": "index.html"
+        },
+        {
+          "id": "cap1b",
+          "start": 8.6,
+          "duration": 0.4,
+          "top": 320.0,
+          "text": "grandpa's thanksgiving speech, minute 40:",
           "file": "index.html"
         }
       ],
@@ -77,7 +86,7 @@
         "lemon"
       ],
       "end_tag": true,
-      "text_items": 9,
+      "text_items": 10,
       "visible_text": [
         "...and that was chapter 1.",
         "@nokkomomints · nokkomomints.com",
@@ -118,14 +127,10 @@
         "craft": {
           "errors": 0,
           "warnings": 2
-        },
-        "audio": {
-          "errors": 0,
-          "warnings": 0
         }
       },
-      "version": "0.9.15",
-      "report": "/home/user/nokkomo/videos/noki-shorts/16-grandpas-thanksgiving-speech/.hyperframes/artifacts/checks/3aa87f9d-9514-4ed0-bd28-de2968f1cd37.json",
+      "version": "0.8.185",
+      "report": "C:\\Users\\siris\\OneDrive\\Nokkomo\\videos\\noki-shorts\\16-grandpas-thanksgiving-speech\\.hyperframes\\artifacts\\checks\\7f9d23e3-d1a9-4e58-a67b-112e8bd566b1.json",
       "error_findings": []
     }
   }

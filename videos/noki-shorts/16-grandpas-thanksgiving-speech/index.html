@@ -28,7 +28,7 @@
       .fb { position: absolute; left: 0; top: 0; border-radius: 50%; border: 5px solid rgba(255, 255, 255, 0.95); }
       #cactus { left: 664px; top: 1236px; width: 72px; height: 100px; }
       #weed { left: 0; top: 0; width: 120px; height: 120px; }
-      #cap1 { font-size: 80px; left: 30px; width: 1020px; }
+      #cap1, #cap1b { font-size: 80px; left: 30px; width: 1020px; }
     </style>
   </head>
   <body>
@@ -108,6 +108,8 @@
         <img id="logo" src="assets/brand/nokkomo-logo.png" alt="Nokkomo, Mouth Watering Mints" />
         <div id="handle">@nokkomomints · nokkomomints.com</div>
       </div>
+      <!-- loop: caption 1 comes back for the last frames, so the last frame equals the first -->
+      <div id="cap1b" class="clip cap" data-start="8.6" data-duration="0.4" data-track-index="3">grandpa's thanksgiving<br>speech, <span class="pk">minute 40:</span></div>
 
       <audio id="a-music" src="assets/audio/music-grandma.wav" data-start="0" data-duration="9" data-volume="0.5" data-fade-out="0.4" data-track-index="10"></audio>
       <audio id="a-slam" src="assets/sfx/impact-bass-1.mp3" data-start="0" data-duration="1.0" data-volume="0.55" data-fade-out="0.3" data-track-index="11"></audio>
@@ -134,6 +136,7 @@
       <audio id="a-twinkle" src="assets/sfx/sparkle.mp3" data-start="5.3" data-duration="1.0" data-volume="0.35" data-fade-out="0.3" data-track-index="32"></audio>
       <audio id="a-clap" src="assets/audio/clap.wav" data-start="5.6" data-duration="1.6" data-volume="0.4" data-fade-out="0.4" data-track-index="33"></audio>
       <audio id="a-end" src="assets/sfx/chime.mp3" data-start="7.3" data-duration="1.7" data-volume="0.5" data-fade-out="0.5" data-track-index="34"></audio>
+      <audio id="a-loop" src="assets/sfx/whoosh-short.mp3" data-start="8.5" data-duration="0.45" data-volume="0.35" data-track-index="35"></audio>
     </div>
 
     <script>
@@ -359,14 +362,28 @@
       NK.hop(tl, noki, 5.5, 55, 2);
       tl.to("#hMin", { rotation: 1080, duration: 0.6, ease: "back.out(1.4)" }, 5.1); // the clock jolts back to the top
 
-      // 7.3 – 9  payoff hold: everyone still laughing, the clock starts ticking again (chapter 2 is coming)
+      // 7.3 – 8.5  payoff hold: everyone still laughing, the clock starts ticking again (chapter 2 is coming)
       NK.endTag(tl, 7.35);
       NK.sparkleIn(tl, sparksEnd, 7.35, 0.6);
       tl.to(bottle, { y: -36, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.out" }, 7.45);
-      tl.to("#hMin", { rotation: 1170, duration: 1.4, ease: "none" }, 7.5);
-      NK.wiggle(tl, gpa.box, 7.6, 6, 4, 0.2);
-      NK.wiggle(tl, gma.box, 7.7, 5, 3, 0.2);
-      NK.wiggle(tl, noki.box, 7.65, 5, 3, 0.2);
+      tl.to("#hMin", { rotation: 1170, duration: 1.0, ease: "none" }, 7.5);
+      NK.wiggle(tl, gpa.box, 7.6, 4, 4, 0.18);    // all done by 8.5
+      NK.wiggle(tl, gma.box, 7.7, 4, 3, 0.16);
+      NK.wiggle(tl, noki.box, 7.65, 4, 3, 0.17);
+
+      // 8.5 – 9  LOOP BACK: the table swings back to the opening, the exact frame-0 picture (bubble slamming in)
+      NK.loopBack(tl, 8.5, 0.42, { skip: ["#hMin", "#talk", "#scrib", "#scrib path", "#tcrack"] });
+      tl.to("#hMin", { rotation: 1440, duration: 0.42, ease: "power3.inOut" }, 8.5); // spins forward to 12 o'clock (= frame 0)
+      // the talk bubble resets while it's still hidden, then pops back in small (its frame-0 state) at the very end
+      tl.set("#talk", { y: 0, rotation: -8, scale: 0.2, filter: "sepia(0) saturate(1)" }, 8.5);
+      tl.set("#tcrack", { opacity: 0 }, 8.5);
+      tl.set("#scrib", { y: 0 }, 8.5);
+      tl.set(rows.slice(0, NROWS - 1), { strokeDashoffset: 1 }, 8.5);
+      tl.set(rows[NROWS - 1], { opacity: 0 }, 8.5);
+      tl.to("#talk", { opacity: 1, duration: 0.15 }, 8.76);
+      gsap.set("#cap1b", { opacity: 0 });
+      tl.to("#cap3", { opacity: 0, duration: 0.15 }, 8.5);
+      tl.to("#cap1b", { opacity: 1, duration: 0.2 }, 8.65);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;

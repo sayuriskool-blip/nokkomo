@@ -9,6 +9,15 @@ Why the Noki workflow works the way it does: every decision Sayuri made, with it
 - **Collaborator after posting:** guides disagree on whether Instagram lets you invite a collaborator to a Reel that's already live. Sayuri can test it from her phone on the first scheduled one.
 - **Deadline:** Nokkomo's goal is now one Reel per day (2026-11-09). Earlier internship instructions asked for 3 videos a week, due Thursday 7 p.m.; confirm with Sayuri before building anything deadline-based.
 
+## 2026-11-09: posted videos live in Google Drive, OneDrive keeps only unposted ones
+- **Decision (Sayuri):** upload every finished video to the Noki kit's Google Drive folder ("Sayuri's work (drop your ideas and videos here)") as before, keep only unposted videos on OneDrive, and delete posted ones from OneDrive. **Why:** to save OneDrive space.
+- Chrome is signed in to `sschey@usc.edu` again (Google account `/u/2/`), so the Drive step from 10-26 works: the 19 posted Reels (10-22 to 11-05) are in Drive with their storyboard docs, sizes checked, and their 53 OneDrive copies (`Noki videos/Posted/`, the Sayuri's work folders, identical project renders) were deleted, freeing 409 MB. Older draft renders, `ai-experiments/` and `uploaded vids/` stay.
+- **What changed:** `noki-publish` step 3 uploads every video (method: a hidden file input that dispatches a drop on the file list) and records `delivered.drive_folder_id` / `drive_file_id` / `drive_size`; `mark_posted.sh` deletes a posted video's OneDrive copies only when `drive_size` matches; `deliver.sh` no longer uses `Posted/`; `config.json` → `delivery.delete_posted_from_onedrive`.
+
+## 2026-11-09: NK.loopBack and the end-tag logo at top 580
+- The seamless loop ("Nokkomo's notes" entry below) now has a helper: `NK.loopBack(tl, t, dur)` in `_shared/lib/noki.js` reads every animated element's frame-0 value from the timeline itself and tweens back to it from `t`, so the ending can't drift from the opening. Used first to fix Dorm heater, Grandpa's Thanksgiving speech and Flight home (loop SSIM 0.995–0.997). How to use it: `BRIEF.md` → "Profile grid and seamless loop".
+- The shared `#logo` moved from top 480 to 580: with captions at top 320, a two-line payoff caption ran under the logo (`hyperframes check`: `text_occluded`).
+
 ## 2026-11-09 (later): free, unlimited scheduling on Instagram itself; collaborator set aside
 - **Decision (Sayuri):** stop trying to automate the collaborator for now; what matters is free scheduling with no cap on videos.
 - **Instagram's own scheduler** is free and has no limit that matters (up to 75 days ahead, 25 posts a day, posts even when the PC is off), and Claude can use it on instagram.com ("Schedule content" on the New reel screen). `schedule.method` is `"instagram"`. Scheduled posts can't have a collaborator, so the caption starts with an `@nokkomomints` mention (the brand kit asks to tag @nokkomomints) followed by the hashtags. Live shares still invite the collaborator, and `method: "task"` remains for when Sayuri wants a scheduled post with the collab.

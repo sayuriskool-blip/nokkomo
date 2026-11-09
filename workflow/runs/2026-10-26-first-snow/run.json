@@ -253,7 +253,10 @@
   "delivered": {
     "folder_name": "10-26 first snow video",
     "onedrive": "C:/Users/PC/OneDrive/Nokkomo/brand/noki-kit/Sayuri_s work (drop your ideas and videos here)/10-26 first snow video",
-    "drive_folder_id": "1UiB-fNUHdZBU_udvnNGP8YjKi-ZhhmxC"
+    "drive_folder_id": "1UiB-fNUHdZBU_udvnNGP8YjKi-ZhhmxC",
+    "drive_url": "https://drive.google.com/drive/folders/1UiB-fNUHdZBU_udvnNGP8YjKi-ZhhmxC",
+    "drive_file_id": "1vE1p7aQnaP2DcFigVGV4glNptimCZ5bQ",
+    "drive_size": 8252441
   },
   "post": {
     "manual": true,
@@ -289,6 +292,10 @@
     {
       "at": "2026-11-05T21:38:45",
       "msg": "status -> posted: posted on Instagram: https://www.instagram.com/smokingpenguin23/reel/DfY3wTuA9XI/ (with hashtags, collaborator nokkomomints)"
+    },
+    {
+      "at": "2026-11-09T06:30:00",
+      "msg": "video + storyboard doc in Google Drive (8252441 bytes, verified); OneDrive copies deleted (posted videos live in Drive only, Sayuri 11-09)"
     }
   ],
   "updated": "2026-11-05T21:38:45"

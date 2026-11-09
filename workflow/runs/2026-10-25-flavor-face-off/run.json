@@ -150,7 +150,11 @@
     "format": "vertical 1080×1920 · 60 fps · 9.0 s · with music and sound effects"
   },
   "delivered": {
-    "folder_name": "10-25 flavor face-off video"
+    "folder_name": "10-25 flavor face-off video",
+    "drive_folder_id": "1pFZHJWrcGUxc8SDpKHOGW_z5OC9w_QX9",
+    "drive_url": "https://drive.google.com/drive/folders/1pFZHJWrcGUxc8SDpKHOGW_z5OC9w_QX9",
+    "drive_file_id": "1m5OuARNdS6ggqX4doK3OdNI76FKAqy-i",
+    "drive_size": 8885403
   },
   "post": {
     "manual": true,
@@ -194,6 +198,10 @@
     {
       "at": "2026-11-05T21:44:10",
       "msg": "status -> posted: posted on Instagram: https://www.instagram.com/smokingpenguin23/reel/DfY4TX_gpHw/ (with hashtags, collaborator nokkomomints invited)"
+    },
+    {
+      "at": "2026-11-09T06:30:00",
+      "msg": "video + storyboard doc in Google Drive (8885403 bytes, verified); OneDrive copies deleted (posted videos live in Drive only, Sayuri 11-09)"
     }
   ],
   "updated": "2026-11-05T21:44:10"

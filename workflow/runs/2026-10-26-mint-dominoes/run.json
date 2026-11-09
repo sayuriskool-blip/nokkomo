@@ -247,7 +247,10 @@
   "delivered": {
     "folder_name": "10-26 mint dominoes video",
     "onedrive": "C:/Users/PC/OneDrive/Nokkomo/brand/noki-kit/Sayuri_s work (drop your ideas and videos here)/10-26 mint dominoes video",
-    "drive_folder_id": "1j8lC8KjFxtYXjFgUbMIVLnH-EFsc0Nf2"
+    "drive_folder_id": "1j8lC8KjFxtYXjFgUbMIVLnH-EFsc0Nf2",
+    "drive_url": "https://drive.google.com/drive/folders/1j8lC8KjFxtYXjFgUbMIVLnH-EFsc0Nf2",
+    "drive_file_id": "1TZmQKeLjaspcsHgc84hLn47noyVYLg6k",
+    "drive_size": 5496309
   },
   "post": {
     "manual": true,
@@ -285,6 +288,10 @@
     {
       "at": "2026-11-02T17:42:38",
       "msg": "status -> posted: posted from phone: https://www.instagram.com/smokingpenguin23/reel/DfF6kB3gLxm/"
+    },
+    {
+      "at": "2026-11-09T06:30:00",
+      "msg": "video + storyboard doc in Google Drive (5496309 bytes, verified); OneDrive copies deleted (posted videos live in Drive only, Sayuri 11-09)"
     }
   ],
   "updated": "2026-11-02T17:42:38"

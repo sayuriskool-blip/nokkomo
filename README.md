@@ -21,5 +21,5 @@ Everything for Nokkomo **Mouth Watering Mints** content: the Noki character and 
 | 📁 `.claude/skills/` | The Claude skills that run the workflow (`noki-auto`, `noki-approve`, …) |
 
 ## Not in the repo
-- **MP4 videos** (too big to commit): finished ones are in Releases; on the PC they're in `Noki videos/Posted/` and `Noki videos/Not posted yet/`.
+- **MP4 videos** (too big to commit): finished ones are in Releases and in the Noki kit's Google Drive folder; OneDrive keeps only unposted ones, in `Noki videos/Not posted yet/`.
 - **Raw phone footage** (`uploaded vids/`) and **credentials**: PC only.

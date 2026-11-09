@@ -26,7 +26,7 @@ From your phone: start the session on a PC with Remote Control on (Claude app �
 - `workflow/ideas/history.md`: everything already made (so ideas don't repeat), with Sayuri's verdict and Instagram results.
 - `videos/noki-shorts/<N>-<slug>/`: the HyperFrames project and renders for each video. `videos/noki-shorts/_shared/` is the engine (kit poses, NK library, music, `BRIEF.md`); `_shared/subtypes/` holds the subtype recipes (ASMR, …).
 - `.claude/skills/noki-*`: the workflow steps Claude follows (`noki-auto`, `noki-approve`, `noki-ideas`, `noki-make`, `noki-check`, `noki-publish`).
-- Finished videos + storyboard docs land in `Noki kit…/Sayuri_s work…/<MM-DD title video>/` on OneDrive (and the matching Google Drive folder when Chrome can reach it), and the videos in `Noki videos/Not posted yet/` until they're posted (then `Posted/`).
+- Finished videos + storyboard docs land in `Noki kit…/Sayuri_s work…/<MM-DD title video>/` on OneDrive and in the matching folder of the Noki kit's Google Drive (uploaded through Chrome), and the videos in `Noki videos/Not posted yet/`. Once a Reel is posted and confirmed in Drive, `mark_posted.sh` deletes its OneDrive copies: posted Reels live in Google Drive only, to save OneDrive space.
 
 ## First-time setup on a PC
 1. In Git Bash: `bash workflow/scripts/bootstrap.sh` (makes the Python venv + Node deps in `%USERPROFILE%\.nokkomo\workflow-deps`, then prints what's present).

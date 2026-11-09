@@ -251,7 +251,11 @@
   },
   "delivered": {
     "folder_name": "10-29 glow stick sleepover video",
-    "onedrive": "C:/Users/PC/OneDrive/Nokkomo/brand/noki-kit/Sayuri_s work (drop your ideas and videos here)/10-29 glow stick sleepover video"
+    "onedrive": "C:/Users/PC/OneDrive/Nokkomo/brand/noki-kit/Sayuri_s work (drop your ideas and videos here)/10-29 glow stick sleepover video",
+    "drive_folder_id": "1Wx4L8kz1rIR8qcYRX5FhjAboG9oBpnrW",
+    "drive_url": "https://drive.google.com/drive/folders/1Wx4L8kz1rIR8qcYRX5FhjAboG9oBpnrW",
+    "drive_file_id": "1lx69R6vOqSwbF7enEa9i6lG6OFfdEB3n",
+    "drive_size": 9728296
   },
   "post": {
     "manual": true,
@@ -285,6 +289,10 @@
     {
       "at": "2026-10-30T03:21:23",
       "msg": "status -> posted: posted from phone: https://www.instagram.com/smokingpenguin23/reel/DfHWqyUgsqD/"
+    },
+    {
+      "at": "2026-11-09T06:30:00",
+      "msg": "video + storyboard doc in Google Drive (9728296 bytes, verified); OneDrive copies deleted (posted videos live in Drive only, Sayuri 11-09)"
     }
   ],
   "updated": "2026-10-30T03:21:23"

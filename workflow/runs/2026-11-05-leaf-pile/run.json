@@ -252,7 +252,11 @@
     "poses": "Grandma: side (mirrored, raking) → laugh at 6.8 s. Noki: side (raking) → tired 3.1 → dry-mouth 3.55 → parched 3.95 → laugh 5.1 (cannonball and hold). No blowing-bubble pose."
   },
   "delivered": {
-    "folder_name": "11-05 leaf pile video"
+    "folder_name": "11-05 leaf pile video",
+    "drive_folder_id": "1ez84EdzgvMzFASJk42ORswm75D2RgoYm",
+    "drive_url": "https://drive.google.com/drive/folders/1ez84EdzgvMzFASJk42ORswm75D2RgoYm",
+    "drive_file_id": "1u_npSHT0HicBt4aiyoXeukLsVzgt4eY0",
+    "drive_size": 5943401
   },
   "post": {
     "manual": true,
@@ -287,6 +291,10 @@
     {
       "at": "2026-11-05T22:03:40",
       "msg": "status -> posted: posted on Instagram: https://www.instagram.com/smokingpenguin23/reel/DfY6m5CgZ8C/ (hashtag caption, collaborator nokkomomints invited)"
+    },
+    {
+      "at": "2026-11-09T06:30:00",
+      "msg": "video + storyboard doc in Google Drive (5943401 bytes, verified); OneDrive copies deleted (posted videos live in Drive only, Sayuri 11-09)"
     }
   ],
   "updated": "2026-11-05T22:03:40",

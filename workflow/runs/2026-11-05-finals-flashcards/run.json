@@ -249,7 +249,11 @@
     "poses": "Noki only: front (pops up 1.98) → tired (2.45) → dry-mouth (3.0) → parched (3.8) → laugh (5.1 to end). No blowing-bubble pose."
   },
   "delivered": {
-    "folder_name": "11-05 finals flashcards video"
+    "folder_name": "11-05 finals flashcards video",
+    "drive_folder_id": "116YV8K7gaxeMhumG1lek05oNzkBnV6lN",
+    "drive_url": "https://drive.google.com/drive/folders/116YV8K7gaxeMhumG1lek05oNzkBnV6lN",
+    "drive_file_id": "10_iUMpMVM3HB3RyDOttCA62eXZpWEmYw",
+    "drive_size": 7441096
   },
   "post": {
     "manual": true,
@@ -288,6 +292,10 @@
     {
       "at": "2026-11-05T22:02:54",
       "msg": "status -> posted: posted on Instagram: https://www.instagram.com/smokingpenguin23/reel/DfY6lRdgdTI/ (hashtag caption, collaborator nokkomomints invited)"
+    },
+    {
+      "at": "2026-11-09T06:30:00",
+      "msg": "video + storyboard doc in Google Drive (7441096 bytes, verified); OneDrive copies deleted (posted videos live in Drive only, Sayuri 11-09)"
     }
   ],
   "updated": "2026-11-05T22:02:54",
