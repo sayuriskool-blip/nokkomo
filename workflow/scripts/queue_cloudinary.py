@@ -2,9 +2,8 @@
 
   python queue_cloudinary.py check                    -> tests the Cloudinary credentials
   python queue_cloudinary.py upload RUN [--dry-run]   -> puts the run's video + caption at the end of the queue
-  python queue_cloudinary.py list                     -> what's queued, by posting date
-  python queue_cloudinary.py index                    -> rewrites the public queue file Make reads
-  python queue_cloudinary.py sync                     -> marks runs whose posting day has passed as `posted`
+  python queue_cloudinary.py list                     -> what's queued (posting order) and what's been posted
+  python queue_cloudinary.py sync                     -> marks runs Make has posted as `posted`, with their link
 
 RUN is a folder name in workflow/runs/ (or its path). Setup and the Make scenario: workflow/SETUP-make.md.
 
@@ -15,12 +14,10 @@ How the queue looks in Cloudinary (the Make scenario relies on this):
   - each video: resource_type video, public_id `noki/<run id>`, tags `noki-queue` + `queued`
   - context `caption` = the Instagram caption (`@nokkomomints ` + the run's post_caption), `run` = the run id,
     `post_date` = the day it goes up (YYYY-MM-DD): the next day without a queued post, in upload order
-  - Make needs no Cloudinary key and no account setting changes: every upload/sync rewrites a small public file,
-    https://res.cloudinary.com/<cloud>/raw/upload/noki/queue.json = {"posts": [{"date", "time", "run",
-    "video_url", "caption"}, ...]} for everything still queued. Each day Make downloads it and posts the entry
-    whose date is today. (Uploaded files are public links by default; Instagram needs that for the video anyway.)
-  - `sync` (run by Claude) marks runs whose post_date has passed as posted, swaps their `queued` tag for `posted`
-    and rewrites queue.json; the Reel's link is filled in later from the profile.
+  - every day at 18:30 Make lists tag `queued` (oldest upload first, 1 result); if its post_date is today or
+    earlier it posts the Reel, reads its permalink, and sets tags `noki-queue,posted` and context
+    `run|post_date|permalink|caption`. A failed post stays `queued` and is retried the next day.
+  - `sync` (run by Claude) reads the `posted` ones back into their runs (mark_posted.sh with the permalink).
 Standard library only (Python 3.9+).
 """
 import base64, datetime, hashlib, json, os, re, shutil, subprocess, sys, time, urllib.error, urllib.request, uuid
@@ -95,29 +92,16 @@ def multipart(fields, file_field, file_name, data, content_type="video/mp4"):
     return b"".join(out), f"multipart/form-data; boundary={boundary}"
 
 
-INDEX_ID = "noki/queue.json"
-
-
-def index_url(c):
-    return f"https://res.cloudinary.com/{c['cloud']}/raw/upload/{INDEX_ID}"
-
-
-def write_index(c):
-    """Rewrites the public queue file Make reads: everything still queued, by date."""
-    posts = []
-    for res in search(c, f"tags={QUEUE_TAG} AND tags={QUEUED}"):
-        cx = ctx(res)
-        if cx.get("post_date"):
-            posts.append({"date": cx["post_date"], "time": f"{daily_time():%H:%M}", "run": cx.get("run"),
-                          "video_url": res.get("secure_url"), "caption": cx.get("caption", "")})
-    posts.sort(key=lambda p: p["date"])
-    data = json.dumps({"updated": datetime.datetime.now().isoformat(timespec="seconds"), "posts": posts},
-                      indent=2, ensure_ascii=False).encode("utf-8")
-    params = {"public_id": INDEX_ID, "overwrite": "true", "invalidate": "true", "timestamp": str(int(time.time()))}
-    fields = dict(params, api_key=c["key"], signature=sign(params, c["secret"]))
-    body, ctype = multipart(fields, "file", "queue.json", data, "application/json")
-    request("POST", api(c, "raw/upload"), c, body, {"Content-Type": ctype}, auth=False)
-    return posts
+def by_tag(c, tag):
+    """Videos with this tag, oldest upload first, with context (the same call Make's scenario makes)."""
+    out, cursor = [], None
+    while True:
+        qs = "context=true&tags=true&direction=asc&max_results=500" + (f"&next_cursor={cursor}" if cursor else "")
+        r = request("GET", api(c, f"resources/video/tags/{tag}") + "?" + qs, c)
+        out += r.get("resources", [])
+        cursor = r.get("next_cursor")
+        if not cursor:
+            return [x for x in out if QUEUE_TAG in (x.get("tags") or [])]
 
 
 def ctx_escape(v):
@@ -275,62 +259,47 @@ def cmd_upload(ref, dry_run=False):
              "post_date": post_date, "queued_at": r.get("created_at")}
     run_py("set", str(p), "queue", json.dumps(queue, ensure_ascii=False))
     run_py("status", str(p), "queued", f"in the Cloudinary queue; Make posts it on {post_date} at {daily_time():%H:%M}")
-    time.sleep(3)  # the search index lags the upload by a moment
-    n = len(write_index(c))
-    print(f"queued for {post_date} at {daily_time():%H:%M}: {url}\nqueue file ({n} queued): {index_url(c)}")
+    print(f"queued for {post_date} at {daily_time():%H:%M}: {url}")
 
 
 def cmd_list():
     c = creds()
-    q = search(c, f"tags={QUEUE_TAG} AND tags={QUEUED}")
-    if not q:
-        print("queue is empty")
-    for res in sorted(q, key=lambda r: ctx(r).get("post_date", "")):
+    today = datetime.date.today().isoformat()
+    q = by_tag(c, QUEUED)
+    print("Queued (Make posts the oldest due one each day at "
+          f"{daily_time():%H:%M}):" if q else "Queue is empty.")
+    for res in q:
         cx = ctx(res)
-        print(f"{cx.get('post_date', '????-??-??')} {daily_time():%H:%M}  {cx.get('run', res.get('public_id'))}  "
-              f"({(res.get('bytes') or 0) / 1048576:.1f} MB)")
-    print(f"Make reads: {index_url(c)}")
-
-
-def cmd_index():
-    c = creds()
-    posts = write_index(c)
-    print(f"queue file rewritten ({len(posts)} queued): {index_url(c)}")
+        day = cx.get("post_date", "????-??-??")
+        late = "  <- overdue, Make retries it next run" if day < today else ""
+        print(f"  {day}  {cx.get('run', res.get('public_id'))}  ({(res.get('bytes') or 0) / 1048576:.1f} MB){late}")
+    done = by_tag(c, POSTED)
+    if done:
+        print("Posted by Make:")
+        for res in done[-10:]:
+            cx = ctx(res)
+            print(f"  {cx.get('post_date', '?')}  {cx.get('run')}  {cx.get('permalink', '')}")
 
 
 def cmd_sync():
-    """Runs whose post_date has passed (and whose posting time is over an hour ago) count as posted."""
+    """Reads the Reels Make has confirmed (tag `posted`, context `permalink`) back into their runs."""
     c = creds()
-    now = datetime.datetime.now()
     changed = 0
-    for res in search(c, f"tags={QUEUE_TAG} AND tags={QUEUED}"):
+    for res in by_tag(c, POSTED):
         cx = ctx(res)
-        rid, day = cx.get("run"), cx.get("post_date")
-        if not rid or not day:
+        rid, day, link = cx.get("run"), cx.get("post_date", ""), cx.get("permalink", "")
+        p = RUNS / (rid or "")
+        if not rid or not (p / "run.json").is_file():
             continue
-        due = datetime.datetime.combine(datetime.date.fromisoformat(day), daily_time()) + datetime.timedelta(hours=1)
-        if now < due:
+        if load(p).get("status") == "posted":
             continue
-        request("POST", api(c, f"resources/video/upload/{res['public_id']}"), c,
-                f"tags={QUEUE_TAG},{POSTED}".encode(), {"Content-Type": "application/x-www-form-urlencoded"})
-        p = RUNS / rid
-        if not (p / "run.json").is_file():
-            continue
-        run = load(p)
-        if run.get("status") == "posted":
-            continue
-        # mark_posted.sh sets status/post and removes the OneDrive copies once the Drive upload is verified
+        # mark_posted.sh sets status + post and removes the OneDrive copies once the Drive upload is verified
         bash = shutil.which("bash") or r"C:\Program Files\Git\bin\bash.exe"
-        subprocess.run([bash, str(WF / "scripts" / "mark_posted.sh"), str(p), ""], check=True)
-        run_py("set", str(p), "post", json.dumps({"method": "make", "post_date": day, "permalink": ""}))
-        run_py("log", str(p), f"posted by Make from the Cloudinary queue on {day} (check the profile; add the link)")
-        print(f"posted on {day}: {rid}")
+        subprocess.run([bash, str(WF / "scripts" / "mark_posted.sh"), str(p), link], check=True)
+        run_py("set", str(p), "post", json.dumps({"method": "make", "post_date": day, "permalink": link}))
+        print(f"posted {day}: {rid} {link}")
         changed += 1
-    if changed:
-        time.sleep(3)
-        write_index(c)
-    print(f"{changed} run(s) marked posted. Check them on the profile, add each Reel's link to run.json 'post.permalink' "
-          f"and to its row in workflow/ideas/history.md")
+    print(f"{changed} run(s) marked posted. Add each link to its row in workflow/ideas/history.md.")
 
 
 def main(argv):
@@ -344,8 +313,6 @@ def main(argv):
         cmd_upload(rest[0], dry_run="--dry-run" in rest)
     elif cmd == "list":
         cmd_list()
-    elif cmd == "index":
-        cmd_index()
     elif cmd == "sync":
         cmd_sync()
     else:

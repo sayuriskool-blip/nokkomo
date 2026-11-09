@@ -9,6 +9,11 @@ Why the Noki workflow works the way it does: every decision Sayuri made, with it
 - **Collaborator after posting:** guides disagree on whether Instagram lets you invite a collaborator to a Reel that's already live. Sayuri can test it from her phone on the first scheduled one.
 - **Deadline:** Nokkomo's goal is now one Reel per day (2026-11-09). Earlier internship instructions asked for 3 videos a week, due Thursday 7 p.m.; confirm with Sayuri before building anything deadline-based.
 
+## 2026-11-09 (later): Make reads the queue through a Cloudinary connection
+- **Decision (Sayuri):** she typed the Cloudinary key into a Make connection herself so the scenario could confirm posts. Make now takes the oldest `queued` video, posts it if its date is due, saves the Reel's link and re-tags it `posted`. Compared with the public queue file (entry below, now removed): posts are confirmed instead of assumed, links are recorded automatically, a failed day is retried the next day instead of skipped, and a posted video leaves the queue.
+- **Found while building:** Make's Cloudinary "Make an API Call" sends a JSON body as a quoted string, which Cloudinary ignores (the search returned all 66 assets), so the scenario uses query strings only (`GET /resources/video/tags/queued`, `POST /resources/video/upload/<id>?tags=…&context=…`). Instagram's "Create a reel post" module reports success even when Instagram rejects the media (`status_code: ERROR`); the next step then fails, so nothing is marked posted.
+- **Tested:** a past-dated test image (not a video) went search → filter → Instagram, which refused it (error 2207082); the profile still had 26 posts and the test item was deleted. Details: `workflow/SETUP-make.md`.
+
 ## 2026-11-09: ASMR openings run longer; review of the completion-hook batch
 - **Sayuri's review:** she particularly likes Packing for break, Bubble wrap and Pie lattice "for how they are satisfying and make the viewer want to watch longer to see the completion". Keep all six as they are.
 - **Decision:** future ASMR videos make the opening satisfying sequence a bit longer (about 0–3.3 s instead of 0–2.2 s), with a tighter dry-mouth beat, so the 9 s beat sheet still holds. Recorded in `subtypes/asmr.md` ("Longer opening") and the ASMR line of `BRIEF.md`'s beat sheet.
