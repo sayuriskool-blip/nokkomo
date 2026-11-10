@@ -26,7 +26,7 @@ From your phone: start the session on a PC with Remote Control on (Claude app �
 - `workflow/ideas/history.md`: everything already made (so ideas don't repeat), with Sayuri's verdict and Instagram results.
 - `videos/noki-shorts/<N>-<slug>/`: the HyperFrames project and renders for each video. `videos/noki-shorts/_shared/` is the engine (kit poses, NK library, music, `BRIEF.md`); `_shared/subtypes/` holds the subtype recipes (ASMR, …).
 - `.claude/skills/noki-*`: the workflow steps Claude follows (`noki-auto`, `noki-approve`, `noki-ideas`, `noki-make`, `noki-check`, `noki-publish`).
-- Finished videos + storyboard docs land in `Noki kit…/Sayuri_s work…/<MM-DD title video>/` on OneDrive and in the matching folder of the Noki kit's Google Drive (uploaded through Chrome), and the videos in `Noki videos/Not posted yet/`. Once a Reel is posted and confirmed in Drive, `mark_posted.sh` deletes its OneDrive copies: posted Reels live in Google Drive only, to save OneDrive space.
+- Finished videos (plus storyboard docs, when `delivery.storyboard_doc` is on; off since 11-09) land in `Noki kit…/Sayuri_s work…/<MM-DD title video>/` on OneDrive and in the matching folder of the Noki kit's Google Drive (uploaded through Chrome), and the videos in `Noki videos/Not posted yet/`. Once a Reel is posted and confirmed in Drive, `mark_posted.sh` deletes its OneDrive copies: posted Reels live in Google Drive only, to save OneDrive space.
 
 ## First-time setup on a PC
 1. In Git Bash: `bash workflow/scripts/bootstrap.sh` (makes the Python venv + Node deps in `%USERPROFILE%\.nokkomo\workflow-deps`, then prints what's present).
@@ -40,6 +40,6 @@ From your phone: start the session on a PC with Remote Control on (Claude app �
 - **How ideas use them** (`noki-ideas`): moments, characters, flavors and styles with a good verdict or above-average views get new variations (a different moment of the same kind); what she disliked or what underperformed is avoided. A moment is still never repeated.
 
 ## Status (2026-11-02)
-- Working: HyperFrames engine + Noki kit poses (14 noki-shorts plus the one-offs), parallel builds with subagents, the ASMR subtype, storyboard docs, OneDrive delivery, the brand checker, posting on instagram.com with @nokkomomints as collaborator, and timed posts through one-time scheduled tasks.
+- Working: HyperFrames engine + Noki kit poses (14 noki-shorts plus the one-offs), parallel builds with subagents, the ASMR subtype, storyboard docs (switched off 11-09, `delivery.storyboard_doc`), OneDrive delivery, the brand checker, posting on instagram.com with @nokkomomints as collaborator, and timed posts through one-time scheduled tasks.
 - Blocked: Google Drive uploads (Chrome isn't signed in to `sschey@usc.edu`; the step skips itself). Meta API posting (`ig_publish.py`, tested offline with mocked tests, never live) because Meta developer registration failed.
 - Not yet tested live: Kling AI clips (connected; not used yet), Wan 2.2 local (installed in Pinokio, one test clip on Oct 15; not automated).

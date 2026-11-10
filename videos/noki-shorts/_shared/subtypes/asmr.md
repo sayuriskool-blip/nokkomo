@@ -100,7 +100,7 @@ Steps:
 4. Render --fps 60 to renders/<N-slug>.mp4; ffprobe (1080×1920, 60 fps, 9.0 s, audio, report channels); -share.mp4
    if > 10 MB; pull 3–4 frames from the MP4 at hit moments to confirm picture matches the timing.
 5. brand_check.py <project> --video <mp4> [--no-end-tag]; fix every ERROR.
-6. run.py set <run-id> doc '<plot, 12 rows, music, sfx, poses>'.  7. Delete frames/.
+6. Only if config.json → delivery.storyboard_doc is true (off since 11-09): run.py set <run-id> doc '<plot, 12 rows, music, sfx, poses>'. Always: run.py set <run-id> video "<render path>".  7. Delete frames/.
 Report: render path, beat by beat, brand check result, how you verified sync, judgment calls, anything not right.
 ```
 
@@ -111,7 +111,7 @@ Report: render path, beat by beat, brand check result, how you verified sync, ju
 - **Measuring tips:** keep a short, quiet hit at least 0.06 s clear of loud neighbours (or turn it up), or the energy test reads it as weak even when it's on time. WAVs pulled from an MP4 with ffmpeg carry a LIST chunk (`-map_metadata -1 -fflags +bitexact`, or parse the chunks); the workflow venv has no numpy, so measure with a small Node script.
 - **Not verifiable by Claude:** how it actually sounds. Levels are measured, not heard, so tell Sayuri to listen with headphones.
 
-Then the normal publish steps (`noki-publish`): storyboard doc, OneDrive + Not posted yet, Google Drive (every finished video; posted ones then leave OneDrive), posting on instagram.com, all videos in one SendUserFile call, GitHub commit and release, and last, the batch's lessons added to this file (the right section + a Change log line + "Last updated" in `README.md`).
+Then the normal publish steps (`noki-publish`): storyboard doc (only when turned on), OneDrive + Not posted yet, Google Drive (every finished video; posted ones then leave OneDrive), posting on instagram.com, all videos in one SendUserFile call, GitHub commit and release, and last, the batch's lessons added to this file (the right section + a Change log line + "Last updated" in `README.md`).
 
 ## Change log
 - 2026-11-09: Sayuri's review: Packing for break, Bubble wrap and Pie lattice are her favorites (satisfying; the viewer keeps watching to see the completion). Future ASMR videos make the opening sequence longer (about 0–3.3 s) with a tighter dry-mouth beat. Posting of this batch happens in another conversation.

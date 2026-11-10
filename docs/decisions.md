@@ -8,6 +8,10 @@ Why the Noki workflow works the way it does: every decision Sayuri made, with it
 - **Week 3 videos:** Dorm heater, Flight home and Grandpa's Thanksgiving speech (made 11-05, never explicitly approved for posting) fill 11-23 to 11-25. Sayuri can swap them for new videos before then.
 - **Collaborator after posting:** guides disagree on whether Instagram lets you invite a collaborator to a Reel that's already live. Sayuri can test it from her phone on the first scheduled one.
 
+## 2026-11-09 (later): no storyboard docs
+- **Decision (Sayuri):** skip the storyboard doc ("<folder> - storyboard and plot.docx") for future videos, to save tokens and time ahead of a large batch. The doc itself is made by a local script, but each builder spent tokens writing the 12-row `doc` plan for it, and every video needed an extra Drive upload.
+- **What changed:** `config.json` → `delivery.storyboard_doc` is `false`. `noki-make` step 8 and the ASMR builder template skip the run.json `doc` field, `noki-publish` skips step 1, and only the video goes to OneDrive and Drive. Videos made before this keep their docs. Set it back to `true` to bring the docs back.
+
 ## 2026-11-09 (later): minimum 3 Reels a week, Mon/Tue/Wed at 10 a.m., first three weeks queued
 - **Decision (Sayuri):** the requirement is at least three posts a week. Fill Monday, Tuesday and Wednesday at 10 a.m. first; extra videos go on the other days. Queue the next three weeks now; new videos made later go on the extra days.
 - **What changed:** `config.json` → `schedule.daily_time` 10:00, `minimum_days` Mon/Tue/Wed, `extra_days` Thu–Sun. `queue_cloudinary.py upload` fills the next free minimum day (`--extra` for Thu–Sun, `--date` for an exact day) and tags each video `post-<date>`. The Make scenario runs daily at 10:00 and looks up `post-<today>`, so each day's video is exact and a later video can't go out early (the earlier "oldest due first" lookup would have let a Mon/Tue/Wed video jump ahead of an extra-day one). This replaces the 18:30 placeholder time.
