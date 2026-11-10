@@ -71,6 +71,7 @@ This folder is the private GitHub repo `sayuriskool-blip/nokkomo`; keep this lay
 brand/         noki-kit/ (Noki kit + "Sayuri_s work" delivery folder) · brand-kit/ (logo, photos, brief)
 videos/        noki-shorts/ (the 9 s series; _shared/ = engine + BRIEF.md + subtypes/) · one-offs/ · ai-experiments/ (old, not for new work)
 workflow/      the automation: config, scripts, runs, ideas history, setup guides (+ .claude/skills/noki-*)
+templates/     ideas for reusable video templates (not built or used yet; Sayuri will develop them)
 docs/          decisions.md (decision history) and other Nokkomo documents
 Noki videos/   git-ignored: Not posted yet/ only (posted Reels live in Google Drive)
 uploaded vids/ PC only, git-ignored: raw phone footage

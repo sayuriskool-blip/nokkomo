@@ -16,6 +16,7 @@ Everything for Nokkomo **Mouth Watering Mints** content: the Noki character and 
 | &nbsp;&nbsp;↳ [`one-offs/`](videos/one-offs) | Standalone ads: trick-or-treat, cotton mouth, the first Nokkomo ad |
 | &nbsp;&nbsp;↳ [`ai-experiments/`](videos/ai-experiments) | Early AI / old-penguin experiments (not used for new work) |
 | 📁 [`workflow/`](workflow) | The automation: idea → video → brand check → deliver → post. Start at [`workflow/README.md`](workflow/README.md) |
+| 📁 [`templates/`](templates) | Ideas for reusable video templates (not built yet): a shared frame plus a pattern library, or a shared frame plus a custom sequence |
 | 📁 [`docs/`](docs) | [`decisions.md`](docs/decisions.md) (every workflow decision, dated, with the reason) and other Nokkomo documents |
 | 📄 [`CLAUDE.md`](CLAUDE.md) | The brand, character and workflow rules every video follows (current state only) |
 | 📁 `.claude/skills/` | The Claude skills that run the workflow (`noki-auto`, `noki-approve`, …) |
