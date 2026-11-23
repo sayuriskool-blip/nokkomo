@@ -65,6 +65,14 @@ Sayuri's internship AI project; it runs from this folder in any fresh session. S
 - No THC: Nokkomo is federally legal and contains none.
 - Say the name out loud in videos that have voiceover.
 
+## Local Video Studio
+- `studio/` is the computer-only dashboard. Launch with `studio/Start Studio.cmd` (Windows) or `studio/Start Studio.command` (macOS); setup and verification are in `studio/README.md`.
+- The UI and worker run on localhost. Generation and rendering use this computer, the official Codex or Claude Code signed into the user's own account, and pinned HyperFrames tools.
+- `studio/.state/` and `.tools/` are private local data and are never committed. Do not read or include connector secrets in prompts, logs, commits, or artifacts.
+- Dashboard generation jobs create and check videos only. Their prompts intentionally stop before noki-publish; the app owns subsequent review, queueing, and archive actions. Do not run posting/delivery/commit steps from a generation or edit job.
+- The dashboard imports workflow run records. Its read-only queue refresh never invokes mark_posted.sh or removes local media.
+- The University portal is pending its platform and authorization; published-link export is available in the meantime.
+
 ## Folders
 This folder is the private GitHub repo `sayuriskool-blip/nokkomo`; keep this layout (details in `README.md`):
 ```
@@ -81,3 +89,4 @@ uploaded vids/ PC only, git-ignored: raw phone footage
 ## Rendering HyperFrames videos on this PC
 - `source workflow/scripts/env.sh` (Git Bash) puts the right tools on PATH: the HyperFrames CLI under Pinokio's miniconda Node (`C:\pinokio\bin\miniconda`) and the winget ffmpeg (Gyan.FFmpeg). Pinokio's own ffmpeg builds crash on this PC.
 - Render at `--fps 60`. Headless Chrome is cached in `C:\Users\PC\.cache\hyperframes\chrome\`; set `HYPERFRAMES_BROWSER_PATH` to it if the CLI can't find it.
+

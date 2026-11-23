@@ -4,6 +4,10 @@ Everything for Nokkomo **Mouth Watering Mints** content: the Noki character and 
 
 **Looking for the finished videos?** They're under **[Releases](../../releases)**, one per batch (e.g. "10-22 batch"), ready to download.
 
+## Computer-only dashboard
+
+Open **[Video Studio](studio/README.md)** for the local webpage that creates, edits, uploads, and schedules videos. On Windows, open `studio/Start Studio.cmd`; on macOS open `studio/Start Studio.command`. Connect your own coding-agent account and the shared publishing services in Computer setup.
+
 ## What's where
 
 | Folder | What's in it |
@@ -24,3 +28,4 @@ Everything for Nokkomo **Mouth Watering Mints** content: the Noki character and 
 ## Not in the repo
 - **MP4 videos** (too big to commit): finished ones are in Releases and in the Noki kit's Google Drive folder; OneDrive keeps only unposted ones, in `Noki videos/Not posted yet/`.
 - **Raw phone footage** (`uploaded vids/`) and **credentials**: PC only.
+

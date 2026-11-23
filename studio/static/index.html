@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="studio-token" content="__STUDIO_TOKEN__">
+  <meta name="description" content="Your local Nokkomo video workspace. Create, edit, upload and schedule in one place.">
+  <title>Nokkomo Video Studio</title>
+  <link rel="icon" href="/assets/logo.png"><link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside id="sidebar" aria-label="Main navigation"></aside>
+  <main id="main"><header id="topbar"></header><div id="content" aria-live="polite"><div class="loading-page"><img src="/assets/logo.png" alt="Nokkomo"><p>Opening your workspace…</p></div></div></main>
+  <dialog id="dialog"><div id="dialog-content"></div></dialog>
+  <div id="toasts" role="status" aria-live="polite"></div>
+  <input type="file" id="upload-input" accept="video/mp4,.mp4" multiple hidden>
+  <input type="file" id="drive-client-input" accept="application/json,.json" hidden>
+  <noscript>This local dashboard needs JavaScript enabled.</noscript>
+</body>
+</html>

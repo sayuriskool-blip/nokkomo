@@ -4,6 +4,14 @@ Why the Noki workflow works the way it does: every decision Sayuri made, with it
 
 **Keeping it current:** when Sayuri decides something new or changes an old rule, add a dated entry at the top (what changed and why), then update the current-state doc it affects so the docs never contradict each other. Don't stack "Update:" bullets in `CLAUDE.md`.
 
+## 2026-11-23: computer-only Video Studio dashboard
+- **Decision (Sayuri):** turn the reviewed dashboard design into a working local application. Keep the accepted layout, run video generation and rendering on the computer only, connect ChatGPT through Codex or Claude Code using each user's own account, allow finished video uploads, and support targeted edits.
+- **Implementation:** `studio/` contains a localhost Python server, browser UI, persistent stockpile and jobs, setup/account flows, pinned HyperFrames rendering and element editing, FFmpeg clip adjustments, version restoration, Cloudinary queue controls, and Google Drive archive upload. One-time local tool setup replaces cloud rendering costs.
+- **Workflow:** review and automatic modes remain available. Revisions invalidate review. Uploaded videos use technical media validation, not the Noki-specific content checker. The app independently runs automated checks after generation and requires the agent's recorded visual inspection before automatic queueing.
+- **Publishing:** retain Make + Cloudinary and the existing weekly cadence. Refresh records remote results without deleting local media. Queue mutations check dates, duplicates, review state, and publication proximity. Uncertain upload results require reconciliation. Generated render revisions and queue outcomes are reflected in their original run records.
+- **Portal:** automatic submission is pending the portal platform, week definition, and authorized access. The local dashboard can export real published links; it does not pretend to submit to an unknown portal.
+- **Validation:** offline tests exercise media editing/restoration, SDK targeting, API boundaries, and queue behavior without sending posts. Native account sign-in and actual cloud writes require the owner's accounts on their computer.
+
 ## Open questions
 - **Week 3 videos:** Dorm heater, Flight home and Grandpa's Thanksgiving speech (made 11-05, never explicitly approved for posting) fill 11-23 to 11-25. Sayuri can swap them for new videos before then.
 - **Collaborator after posting:** guides disagree on whether Instagram lets you invite a collaborator to a Reel that's already live. Sayuri can test it from her phone on the first scheduled one.
@@ -109,3 +117,4 @@ Nokkomo's feedback on the posted reels ("Great job"), which Sayuri shared as a s
 ## Before the workflow (videos dated 2026-10-22)
 - Trick-or-treat, Cotton mouth and noki-shorts `1-8am-lecture` … `7-the-gym` were built in HyperFrames from the kit's pose images and real bottle PNGs.
 - Sayuri OK'd making extra dry-mouth faces in Claude (`noki-tired`, `noki-dry-mouth`, `noki-parched`, Grandma's and Grandpa's), as face-only edits of the kit's own poses drawn by `videos/noki-shorts/_shared/tools/make-expressions.py`; the exact date wasn't recorded.
+

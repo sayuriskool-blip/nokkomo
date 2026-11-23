@@ -1475,7 +1475,13 @@ def check_hyperframes(project: Path, report: Report, timeout: int) -> dict:
     extra = [str(MINICONDA)] + _ffmpeg_bin_dirs()[:1]
     env["PATH"] = os.pathsep.join(extra + [env.get("PATH", "")])
     node, mjs = MINICONDA / "node.exe", MINICONDA / "node_modules" / "hyperframes" / "bin" / "hyperframes.mjs"
-    if node.is_file() and mjs.is_file():
+    studio_cli = Path(env.get("NOKKOMO_HYPERFRAMES_CLI", ""))
+    studio_node = shutil.which("node", path=env["PATH"])
+    if studio_cli.is_file() and studio_node:
+        # Studio supplies a pinned CLI; invoking Node also works on Windows,
+        # where a .cmd launcher cannot run directly without a shell.
+        cmd = [studio_node, str(studio_cli)]
+    elif node.is_file() and mjs.is_file():
         cmd = [str(node), str(mjs)]
     else:
         exe = shutil.which("hyperframes", path=env["PATH"])
@@ -1622,3 +1628,4 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

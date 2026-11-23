@@ -1,0 +1,10 @@
+{
+  "name": "nokkomo-video-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Computer-only video dashboard for the Nokkomo workflow",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "python3 server.py", "dev": "python3 server.py --no-open", "test": "python3 -m unittest discover -s tests -v" },
+  "dependencies": { "hyperframes": "0.8.185", "@hyperframes/sdk": "0.8.185", "@ffmpeg-installer/ffmpeg": "1.1.0", "@ffprobe-installer/ffprobe": "2.1.2" }
+}
