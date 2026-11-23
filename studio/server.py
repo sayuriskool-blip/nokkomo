@@ -23,7 +23,7 @@ class Handler(BaseHTTPRequestHandler):
     protocol_version='HTTP/1.1'
     server_version='NokkomoStudio/1.0'
     def log_message(self, fmt,*args):
-        if not self.path.startswith(('/api/state','/api/jobs','/api/setup')):super().log_message(fmt,*args)
+        if not self.path.startswith(('/api/state','/api/jobs','/api/setup','/oauth/')):super().log_message(fmt,*args)
     @property
     def studio(self):return self.server.studio
     def send(self,data,status=200,type='application/json; charset=utf-8',headers=None):
@@ -44,9 +44,13 @@ class Handler(BaseHTTPRequestHandler):
         if origin and origin not in {self.server.base,f'http://localhost:{self.server.server_port}'}:raise AppError('Request came from another website.',403)
         if mutation and not secrets.compare_digest(self.headers.get('X-Studio-Token',''),self.server.token):raise AppError('Reload Studio before making changes.',403)
     def body(self):
-        size=int(self.headers.get('Content-Length','0'))
-        if size>1024*1024:raise AppError('Request is too large.',413)
-        try:return json.loads(self.rfile.read(size) or b'{}')
+        try:size=int(self.headers.get('Content-Length','0'))
+        except ValueError:raise AppError('Invalid request length.')
+        if not 0<=size<=1024*1024:raise AppError('Request is too large.',413)
+        try:
+            value=json.loads(self.rfile.read(size) or b'{}')
+            if not isinstance(value,dict):raise AppError('Request must contain a JSON object.')
+            return value
         except ValueError:raise AppError('Request must contain valid JSON.')
     def do_HEAD(self):self.do_GET()
     def do_GET(self):
@@ -63,7 +67,7 @@ class Handler(BaseHTTPRequestHandler):
         path=urllib.parse.urlparse(self.path).path;query=urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
         if path=='/api/state':
             s=self.studio;prefs=s.settings.copy();v=[s.public_video(x) for x in s.videos()]
-            return self.send({'videos':v,'jobs':s.jobs(),'settings':prefs,'cloud_sync':s.get_setting('cloud_sync'), 'connections':{'cloudinary':self.cloud_configured(),'drive':bool(s.secrets().get('drive_tokens'))},'portal':{'connected':False,'reason':'The portal platform and authorized access are still needed.'}})
+            return self.send({'videos':v,'jobs':s.jobs(),'settings':prefs,'cloud_sync':s.get_setting('cloud_sync'),'connection_check':s.get_setting('connection_check'), 'connections':{'cloudinary':self.cloud_configured(),'drive':bool(s.secrets().get('drive_tokens'))},'portal':{'connected':False,'reason':'The portal platform and authorized access are still needed.'}})
         if path=='/api/setup':return self.send(self.studio.status())
         if path=='/api/elements':return self.send(self.studio.elements(query.get('id',[''])[0]))
         if path=='/api/export':
@@ -119,21 +123,28 @@ class Handler(BaseHTTPRequestHandler):
         path=urllib.parse.urlparse(self.path).path;s=self.studio
         if path=='/api/upload':return self.upload()
         data=self.body()
+        protected=('/api/settings','/api/videos/update','/api/videos/restore','/api/videos/copy','/api/cloudinary/connect','/api/drive/client')
+        if path in protected:
+            with s.mutation_lock:return self.action(path,data)
+        return self.action(path,data)
+    def action(self,path,data):
+        s=self.studio
         if path=='/api/settings':
             updates={k:data[k] for k in ('provider','mode','daily_time','timezone','make_url','make_ready','drive_parent','mention') if k in data}
             if 'provider' in updates and updates['provider'] not in ('codex','claude'):raise AppError('Choose an agent.')
             if 'mode' in updates and updates['mode'] not in ('review','automatic'):raise AppError('Choose a valid workflow mode.')
             if 'daily_time' in updates and not re.fullmatch(r'([01]\d|2[0-3]):[0-5]\d',updates['daily_time']):raise AppError('Enter a valid daily time.')
-            if any(k in updates and updates[k]!=s.settings[k] for k in ('daily_time','timezone')):updates['make_ready']=False
+            if any(k in updates and updates[k]!=s.settings[k] for k in ('daily_time','timezone','make_url')):updates['make_ready']=False
             if 'make_url' in updates and not re.match(r'^https://(?:[a-z0-9-]+\.)?make\.com/',updates['make_url']):raise AppError('Enter an HTTPS Make scenario link.')
             if 'workspace' in data:
+                if any(j['status'] in ('running','queued','waiting') and j['kind']!='auth' for j in s.jobs()):raise AppError('Wait for current jobs to finish before changing the workspace.')
                 workspace=Path(data['workspace']).expanduser().resolve()
                 if not (workspace/'workflow/config.json').is_file() or not (workspace/'CLAUDE.md').is_file():raise AppError('Choose the Nokkomo folder containing CLAUDE.md and workflow/config.json.')
                 updates['workspace']=str(workspace)
             old=dict(s.settings);s.settings.update(updates)
             try:cloud.timezone(s)
             except Exception:s.settings=old;raise
-            s.preferences_save();s.import_runs();return self.send({'saved':True,'settings':s.settings})
+            s.preferences_save();s.set_setting('connection_check',None);s.import_runs();return self.send({'saved':True,'settings':s.settings})
         if path=='/api/choose-folder':
             try:
                 import tkinter as tk
@@ -173,20 +184,32 @@ class Handler(BaseHTTPRequestHandler):
                 dest=source.with_name(source.name+'-copy-'+copy['id']);shutil.copytree(source,dest,ignore=shutil.ignore_patterns('node_modules','renders','.git','.hyperframes'));copy['project']=str(dest)
             s.save_video(copy);return self.send(s.public_video(copy))
         if path=='/api/cloudinary/connect':
-            url=str(data.get('url','')).strip();old=s.secrets().get('cloudinary_url');s.save_secrets({'cloudinary_url':url})
-            try:cloud.cloud_request(s,'GET','ping')
-            except Exception:s.save_secrets({'cloudinary_url':old});raise
+            url=str(data.get('url','')).strip();candidate=cloud.parse_cloud_url(url)
+            cloud.cloud_request(s,'GET','ping',credentials=candidate)
+            try:old=cloud.cloud_credentials(s)
+            except AppError:old=None
+            s.save_secrets({'cloudinary_url':url});s.set_setting('connection_check',None)
+            if old!=candidate:
+                s.settings['make_ready']=False;s.preferences_save();s.set_setting('cloud_sync',None)
+                for v in s.videos():
+                    if v.get('cloud_id'):v['remote_verified']=False;s.save_video(v)
             return self.send({'connected':True})
+        if path=='/api/connections/check':return self.send(s.start_job('sync','Check service connections',lambda jid:cloud.check_connections(s,jid)),202)
         if path=='/api/cloudinary/sync':return self.send(s.start_job('sync','Refresh Cloudinary queue',lambda jid:cloud.sync_cloud(s,jid)),202)
         if path=='/api/schedule':return self.send(s.start_job('queue','Schedule video',lambda jid:cloud.queue_video(s,data['id'],data.get('date') or None,data.get('kind','minimum'),jid),data['id']),202)
         if path=='/api/reschedule':return self.send(s.start_job('queue','Change posting date',lambda jid:cloud.change_queue(s,data['id'],data.get('date')),data['id']),202)
         if path=='/api/unschedule':return self.send(s.start_job('queue','Remove from queue',lambda jid:cloud.change_queue(s,data['id'],cancel=True),data['id']),202)
         if path=='/api/drive/client':
-            client=data.get('client',{});client=client.get('installed',client)
+            client=data.get('client',{})
+            if not isinstance(client,dict) or 'web' in client:raise AppError('Use a Google Desktop OAuth client JSON file, not a Web client.')
+            client=client.get('installed',client)
             if not client.get('client_id') or not str(client['client_id']).endswith('.apps.googleusercontent.com'):raise AppError('Use a Google Desktop OAuth client JSON file.')
-            s.save_secrets({'drive_client':{k:client[k] for k in ('client_id','client_secret') if k in client}});return self.send({'saved':True})
+            candidate={k:client[k] for k in ('client_id','client_secret') if k in client}
+            if candidate!=s.secrets().get('drive_client'):
+                s.save_secrets({'drive_client':candidate,'drive_tokens':None});s.set_setting('drive_oauth',None);s.set_setting('connection_check',None)
+            return self.send({'saved':True})
         if path=='/api/drive/connect':return self.send(cloud.drive_begin(s,self.server.base))
-        if path=='/api/drive/archive':return self.send(s.start_job('archive','Archive video to Drive',lambda jid:cloud.archive(s,data['id']),data['id']),202)
+        if path=='/api/drive/archive':return self.send(s.start_job('archive','Archive video to Drive',lambda jid:cloud.archive(s,data['id'],jid),data['id']),202)
         raise AppError('Action not found.',404)
     def upload(self):
         size=int(self.headers.get('Content-Length','0'))

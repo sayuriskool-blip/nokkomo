@@ -76,6 +76,7 @@ class QueueTests(Base):
     def setUp(self):
         super().setUp();self.studio.settings['make_ready']=True
         (self.studio.data/'uploads/test.mp4').write_bytes(b'mocked video')
+        media=patch.object(cloud,'publish_media',side_effect=lambda studio,v:Path(v['path']));media.start();self.addCleanup(media.stop)
     def at(self,value):return dt.datetime.fromisoformat(value).astimezone(cloud.timezone(self.studio))
     def test_minimum_slots_and_today_cutoff(self):
         t=self.at('2026-11-23T09:39:00-08:00')
@@ -98,15 +99,15 @@ class QueueTests(Base):
                 network.assert_not_called()
     def test_cancel_removes_date_tags_and_preserves_context(self):
         res={'public_id':'noki/a','tags':['noki-queue','queued','post-2026-12-01','custom'],'context':{'custom':{'caption':'hello','run':'a','post_date':'2026-12-01','extra':'keep'}}}
-        with patch.object(cloud,'cloud_request',return_value={}) as call:
+        with patch.object(cloud,'cloud_signed',return_value={}) as call,patch.object(cloud,'cloud_get',return_value=res):
             cloud.cloud_update(self.studio,res,cancel=True)
-            fields=call.call_args.args[3]
-            self.assertEqual(fields['tags'],'noki-queue,custom');self.assertNotIn('post_date',fields['context']);self.assertIn('extra=keep',fields['context'])
+            tags=call.call_args_list[0].args[2];fields=call.call_args_list[1].args[2]
+            self.assertEqual(tags['command'],'replace');self.assertEqual(tags['tag'],'noki-queue,custom');self.assertIn('post_date=',fields['context']);self.assertIn('extra=keep',fields['context'])
     def test_reschedule_preserves_unrelated_tags(self):
         res={'public_id':'noki/a','tags':['noki-queue','queued','post-2026-12-01','favorite'],'context':{'custom':{'caption':'hello','run':'a','post_date':'2026-12-01'}}}
-        with patch.object(cloud,'cloud_request',return_value={}) as call:
+        with patch.object(cloud,'cloud_signed',return_value={}) as call,patch.object(cloud,'cloud_get',return_value=res):
             cloud.cloud_update(self.studio,res,'2026-12-02')
-            fields=call.call_args.args[3];self.assertIn('favorite',fields['tags']);self.assertNotIn('post-2026-12-01',fields['tags']);self.assertIn('post-2026-12-02',fields['tags'])
+            fields=call.call_args.args[2];self.assertIn('favorite',fields['tag']);self.assertNotIn('post-2026-12-01',fields['tag']);self.assertIn('post-2026-12-02',fields['tag'])
     def test_refresh_is_read_only_and_records_published_link(self):
         self.record(status='queued',cloud_id='noki/test-video')
         posted={'public_id':'noki/test-video','tags':['noki-queue','posted'],'secure_url':'https://res.cloudinary.com/a.mp4','context':{'custom':{'run':'test-video','permalink':'https://www.instagram.com/reel/test/'}}}
@@ -131,7 +132,8 @@ class QueueTests(Base):
         import hashlib
         v=self.record();digest=hashlib.sha256(Path(v['path']).read_bytes()).hexdigest()[:12];public='noki/test-video-'+digest
         remote={'public_id':public,'secure_url':'https://res.cloudinary.com/test.mp4','tags':['noki-queue'],'context':{'custom':{'run':v['id'],'caption':'old'}}}
-        with patch.object(cloud,'probe',return_value={'codec':'h264'}),patch.object(cloud,'cloud_list',return_value=[]),patch.object(cloud,'cloud_get',return_value=remote),patch.object(cloud,'cloud_update',return_value={**remote,'tags':['noki-queue','queued','post-2099-12-01'],'context':{'custom':{'run':v['id'],'post_date':'2099-12-01'}}}) as update,patch.object(cloud,'upload_cloud') as upload:
+        updated={**remote,'tags':['noki-queue','queued','post-2099-12-01'],'context':{'custom':{'run':v['id'],'post_date':'2099-12-01','caption':'@nokkomomints A test caption'}}}
+        with patch.object(cloud,'cloud_list',return_value=[]),patch.object(cloud,'cloud_get',side_effect=[remote,updated]),patch.object(cloud,'cloud_update',return_value=updated) as update,patch.object(cloud,'upload_cloud') as upload:
             cloud.queue_video(self.studio,v['id'],'2099-12-01');upload.assert_not_called();update.assert_called_once()
         self.assertEqual(self.studio.video(v['id'])['status'],'queued')
     def test_editing_video_cannot_be_queued(self):
@@ -177,5 +179,28 @@ class HttpTests(Base):
         with self.request('/api/videos/copy',{'id':'test-video'},{'X-Studio-Token':self.server.token}) as r:copy=json.load(r)
         copied=self.studio.video(copy['id'])
         self.assertEqual(Path(copied['project']).parent,project.parent);self.assertFalse(copied['approved'])
+    def test_non_object_json_is_rejected(self):
+        for value in ([],None,'bad'):
+            req=urllib.request.Request(self.url+'/api/settings',data=json.dumps(value).encode(),headers={'X-Studio-Token':self.server.token})
+            with self.assertRaises(urllib.error.HTTPError) as error:urllib.request.urlopen(req)
+            self.assertEqual(error.exception.code,400)
+    def test_make_scenario_change_requires_new_confirmation(self):
+        self.studio.settings['make_ready']=True
+        with self.request('/api/settings',{'make_url':'https://us2.make.com/3399515/scenarios/123/edit','make_ready':True},{'X-Studio-Token':self.server.token}):pass
+        self.assertFalse(self.studio.settings['make_ready'])
+    def test_cloud_connection_tests_candidate_before_saving(self):
+        self.studio.save_secrets({'cloudinary_url':'cloudinary://old:old@previous'})
+        with patch.object(cloud,'cloud_request',side_effect=AppError('Rejected')):
+            with self.assertRaises(urllib.error.HTTPError):self.request('/api/cloudinary/connect',{'url':'cloudinary://new:new@candidate'},{'X-Studio-Token':self.server.token})
+        self.assertEqual(cloud.cloud_credentials(self.studio)['cloud'],'previous')
+        with patch.dict(os.environ,{'CLOUDINARY_URL':'cloudinary://environment:environment@environment'}),patch.object(cloud,'cloud_request',return_value={'status':'ok'}) as request:
+            with self.request('/api/cloudinary/connect',{'url':'cloudinary://new:new@candidate'},{'X-Studio-Token':self.server.token}):pass
+            self.assertEqual(request.call_args.kwargs['credentials']['cloud'],'candidate')
+            self.assertEqual(cloud.cloud_credentials(self.studio)['cloud'],'candidate')
+    def test_new_google_client_clears_old_account_and_web_client_is_rejected(self):
+        self.studio.save_secrets({'drive_client':{'client_id':'old.apps.googleusercontent.com'},'drive_tokens':{'access_token':'old-account'}})
+        with self.request('/api/drive/client',{'client':{'installed':{'client_id':'new.apps.googleusercontent.com'}}},{'X-Studio-Token':self.server.token}):pass
+        self.assertFalse(self.studio.secrets()['drive_tokens'])
+        with self.assertRaises(urllib.error.HTTPError):self.request('/api/drive/client',{'client':{'web':{'client_id':'new.apps.googleusercontent.com'}}},{'X-Studio-Token':self.server.token})
 
 if __name__=='__main__':unittest.main()

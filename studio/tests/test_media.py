@@ -33,6 +33,14 @@ class MediaTests(unittest.TestCase):
             self.assertTrue(v['local_available']);self.assertFalse(v['approved']);self.assertEqual(v['width'],320)
             with urllib.request.urlopen(server.base+v['poster_url']) as response:self.assertEqual(response.headers['Content-Type'],'image/jpeg')
         finally:server.shutdown();server.server_close();thread.join()
+    def test_invalid_upload_leaves_no_video_record_or_partial_file(self):
+        server=Server(('127.0.0.1',0),self.studio);thread=threading.Thread(target=lambda:server.serve_forever(poll_interval=.01),daemon=True);thread.start()
+        try:
+            req=urllib.request.Request(server.base+'/api/upload',data=b'not a video',headers={'X-Studio-Token':server.token,'X-Filename':'fake.mp4'})
+            with self.assertRaises(urllib.error.HTTPError) as error:urllib.request.urlopen(req)
+            self.assertEqual(error.exception.code,400);self.assertEqual(self.studio.videos(),[])
+            self.assertFalse(any(p.is_dir() for p in (self.studio.data/'uploads').iterdir()))
+        finally:server.shutdown();server.server_close();thread.join()
     @unittest.skipUnless((APP/'node_modules/@hyperframes/sdk').exists(),'Install npm dependencies to test the element editor')
     def test_sdk_targets_one_element_and_preserves_other_content(self):
         project=self.workspace/'project';project.mkdir();file=project/'index.html'

@@ -43,11 +43,21 @@ The existing Make scenario must already connect the desired Instagram and Cloudi
 
 Queue refresh is read-only. It deliberately does not run `queue_cloudinary.py sync` / `mark_posted.sh`, which can delete local copies. Removal from the queue removes all dated posting tags as well as `queued`, so Make no longer selects the asset. Changes close to publication time are blocked because Make might already be processing the post. A timeout during upload is recorded as an uncertain result; refresh before retrying.
 
+Scheduling and date changes are confirmed by reading the saved Cloudinary asset back. Date changes explicitly replace posting tags, rather than adding a new date alongside an old one. A posting slot occupied outside Studio also blocks scheduling. Captions are limited to **1,024 characters including the account mention**, because the existing Make workflow reads the caption from Cloudinary contextual metadata. MP4s are checked against the Reels media requirements and remuxed locally for fast start without changing their picture or audio content.
+
 The first available Monday/Tuesday/Wednesday slots are filled first; Thursday-Sunday are available as extras. One video per day. Today is available only at least 20 minutes before the posting time. Dates use `America/Los_Angeles`, including DST, independent of the computer's own timezone.
 
 ## Google Drive archive
 
 Create a Google Cloud project, enable Drive API, and create a **Desktop app OAuth client**. If its consent screen is in Testing, add your own Google account as a test user. Choose that client JSON in Computer setup, connect Google Drive, and enter the destination folder ID from the shared Noki kit's URL. The OAuth callback uses the local app's port. Drive access is requested so the app can save into an existing shared folder. Uploading an archive never removes local copies.
+
+The app checks destination permissions, supports shared drives, uploads in resumable chunks, and verifies the stored size and checksum. Retrying an interrupted upload resumes its saved session; archiving a changed render creates a new archive instead of mistaking equal file sizes for identical content. Google authorization uses PKCE and single-use state.
+
+## Verify connected services
+
+In **Computer setup**, click **Run connection checks**. This makes real read-only requests using your configured accounts: Cloudinary authentication and queue reads, plus Google Drive authentication and destination permissions. The report persists in the dashboard and labels missing or failed connections explicitly. It does not upload a test video or trigger a post. A Make scenario link and its confirmation checkbox cannot prove that its connections, enabled schedule, or latest run are healthy; inspect those in Make's History before relying on unattended publishing.
+
+See [TESTING.md](TESTING.md) for the recorded verification results and remaining live-account checks. Automated contract tests use loopback service emulators; they do not prove that your production accounts are connected.
 
 ## University portal
 

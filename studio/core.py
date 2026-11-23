@@ -70,7 +70,12 @@ def probe(path):
     if not video: raise AppError('The file has no video track.')
     duration = float(data.get('format',{}).get('duration') or video.get('duration') or 0)
     if duration <= 0: raise AppError('Video duration could not be determined.')
-    return {'duration':round(duration,3),'width':video['width'],'height':video['height'],'codec':video.get('codec_name'), 'audio':any(s.get('codec_type')=='audio' for s in streams), 'bytes':Path(path).stat().st_size}
+    audio=next((s for s in streams if s.get('codec_type')=='audio'),{})
+    rate=video.get('avg_frame_rate') or video.get('r_frame_rate') or '0'
+    try:
+        a,b=(rate.split('/')+['1'])[:2];fps=float(a)/float(b) if float(b) else 0
+    except (ValueError,TypeError):fps=0
+    return {'duration':round(duration,3),'width':video['width'],'height':video['height'],'codec':video.get('codec_name'),'fps':fps,'pixel_format':video.get('pix_fmt'),'field_order':video.get('field_order'),'video_bitrate':int(video.get('bit_rate') or 0),'audio':bool(audio),'audio_codec':audio.get('codec_name'),'audio_rate':int(audio.get('sample_rate') or 0),'audio_channels':int(audio.get('channels') or 0),'bytes':Path(path).stat().st_size}
 
 class Studio:
     def __init__(self, data_dir=None, workspace=None):
@@ -86,6 +91,7 @@ class Studio:
         if workspace: self.settings['workspace'] = str(Path(workspace).resolve())
         self.preferences_save()
         self.processes = {}; self.cancelled = set(); self.mutex = threading.Lock(); self.queue_lock = threading.Lock()
+        self.mutation_lock=threading.RLock();self.secrets_lock=threading.RLock()
         for j in self.jobs():
             if j['status'] in ('running','waiting','queued'): self.job_update(j['id'], status='interrupted', error='The app stopped before this job finished. Check the output before retrying.')
         self.import_runs()
@@ -101,8 +107,9 @@ class Studio:
     def preferences_save(self): self.set_setting('preferences',self.settings)
     def secrets(self): return read_json(self.data/'connections.json')
     def save_secrets(self, updates):
-        secret={**self.secrets(),**updates}; write_json(self.data/'connections.json',secret)
-        with contextlib.suppress(OSError): (self.data/'connections.json').chmod(0o600)
+        with self.secrets_lock:
+            secret={**self.secrets(),**updates}; write_json(self.data/'connections.json',secret)
+            with contextlib.suppress(OSError): (self.data/'connections.json').chmod(0o600)
     def path(self,value,required=False):
         p=Path(value)
         if not p.is_absolute(): p=self.workspace/p
@@ -132,6 +139,7 @@ class Studio:
             q=r.get('queue') or {}
             r['queue']={**q,'service':'cloudinary','public_id':v['cloud_id'],'url':v.get('remote_url'),'post_date':v.get('scheduled_date'),'queued_at':q.get('queued_at') or now()}
         if status=='posted' and v.get('permalink'):r['post']={**(r.get('post') or {}),'permalink':v['permalink']}
+        if v.get('drive_file_id'):r['delivered']={**(r.get('delivered') or {}),'drive_file_id':v['drive_file_id'],'drive_size':v.get('drive_size'),'drive_url':v.get('drive_url')}
         write_json(file,r)
     def video(self,id):
         with self.db() as db: r=db.execute('SELECT data FROM videos WHERE id=?',(id,)).fetchone()
@@ -203,7 +211,7 @@ class Studio:
         with self.db() as db: db.execute('INSERT INTO jobs VALUES(?,?)',(j['id'],json.dumps(j)))
         def execute():
             try:
-                with self.queue_lock if kind not in ('auth','sync') else contextlib.nullcontext():
+                with self.queue_lock if kind!='auth' else contextlib.nullcontext():
                     if j['id'] in self.cancelled: raise AppError('Cancelled.')
                     self.job_update(j['id'],status='running')
                     result=fn(j['id']) or {}
@@ -358,8 +366,10 @@ class Studio:
             from integrations import cloud_credentials
             cloud_credentials(self)
             if not self.settings.get('make_ready'):raise AppError('Complete publishing setup before using Automatic mode.')
-        count=int(opts.get('count',1))
+        try:count=int(opts.get('count',1))
+        except (TypeError,ValueError):raise AppError('Choose a valid video count.')
         if count<1 or count>6:raise AppError('Generate between 1 and 6 videos at a time.')
+        known_ids={v['id'] for v in self.videos()}
         def build(jid):
             folder=self.workspace/'workflow/runs'/('studio-'+jid);folder.mkdir(parents=True,exist_ok=True)
             manifest=folder/'studio-result.json'
@@ -367,9 +377,12 @@ class Studio:
             events=self.agent_run(jid,provider,prompt)
             paths=read_json(manifest,[])
             if not isinstance(paths,list) or not paths:raise AppError('The agent did not produce the batch manifest. The project and job log are retained for inspection.')
+            if len(paths)!=count or len(set(map(str,paths)))!=count:raise AppError('The generated batch is incomplete or contains duplicate runs. Its files and job log are retained.')
             ids=[]
             for runpath in paths:
                 path=self.path(runpath,True);r=read_json(path)
+                if path.name!='run.json' or not path.is_relative_to(self.workspace/'workflow/runs'):raise AppError('The batch manifest points outside the workflow run records.')
+                if not isinstance(r.get('id'),str) or not re.fullmatch(r'[A-Za-z0-9_.-]{1,180}',r['id']) or r['id'] in known_ids or r['id'] in ids:raise AppError('A generated run has an invalid or existing video ID. Existing videos were not replaced.')
                 if not r.get('project') or not r.get('video'):raise AppError('A generated run is missing its project or rendered video.')
                 rendered=self.path(r['video'],True);meta=probe(rendered)
                 if meta['width']!=1080 or meta['height']!=1920:raise AppError('The generated render is not 1080x1920. Inspect the job before retrying.')
@@ -449,8 +462,9 @@ class Studio:
             v=self.video(id);self.ensure_editable(v);self.snapshot(v,'Before clip adjustment');v.update(approved=False,approval_required=True,status='revising');self.save_video(v);target=self.data/'renders'/f'{id}-{uid()}.mp4'
             args=command('ffmpeg','-y','-v','error','-ss',str(start),'-i',str(self.path(v['path'],True)),'-t',str(end-start))
             if opts.get('crop')=='portrait':args+=['-vf','crop=ih*9/16:ih,scale=1080:1920'] if v['width']/v['height']>=9/16 else ['-vf','scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920']
-            if v.get('audio'):args+=['-af',f'volume={volume}']
-            args+=['-c:v','libx264','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart',str(target)]
+            else:args+=['-vf',"scale='min(1920,iw)':-2"]
+            if v.get('audio'):args+=['-af',f'volume={volume}','-ar','48000','-ac','2']
+            args+=['-r','30','-c:v','libx264','-maxrate','25M','-bufsize','50M','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-movflags','+faststart','-use_editlist','0',str(target)]
             try:self.execute(jid,args,self.workspace,timeout=1800)
             except Exception:v.update(status='held',approved=False);self.save_video(v);self.persist_run(v);raise
             v.update(probe(target),path=str(target),approved=False,approval_required=True,status='ready',check={'pass':True,'technical':True})

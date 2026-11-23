@@ -4,6 +4,12 @@ Why the Noki workflow works the way it does: every decision Sayuri made, with it
 
 **Keeping it current:** when Sayuri decides something new or changes an old rule, add a dated entry at the top (what changed and why), then update the current-state doc it affects so the docs never contradict each other. Don't stack "Update:" bullets in `CLAUDE.md`.
 
+## 2026-11-23: integration audit and failure recovery
+- **Request (Sayuri):** test the application for bugs, especially scheduling, uploads, and interactions with other services.
+- **Changes:** confirm queue mutations with Cloudinary readbacks; explicitly replace posting tags; reconcile uncertain/missing outcomes; enforce media/caption preflight; detect occupied dates and competing writes. Drive uses checksums, shared-folder permissions, PKCE, and persistent resumable uploads. Connection replacement and queue/detail mutations share appropriate locks.
+- **Evidence:** 80 automated tests pass, including a real local HTTP dashboard workflow backed by service emulators. Browser checks verify explicit per-service status reporting. Full results and live-account limitations are in `studio/TESTING.md`.
+- **Remaining:** production Cloudinary/Drive/Make checks need configured accounts. Codex login status works here, but execution is blocked by this environment's read-only state directory. Claude Code is not installed here. No test content was published.
+
 ## 2026-11-23: computer-only Video Studio dashboard
 - **Decision (Sayuri):** turn the reviewed dashboard design into a working local application. Keep the accepted layout, run video generation and rendering on the computer only, connect ChatGPT through Codex or Claude Code using each user's own account, allow finished video uploads, and support targeted edits.
 - **Implementation:** `studio/` contains a localhost Python server, browser UI, persistent stockpile and jobs, setup/account flows, pinned HyperFrames rendering and element editing, FFmpeg clip adjustments, version restoration, Cloudinary queue controls, and Google Drive archive upload. One-time local tool setup replaces cloud rendering costs.
