@@ -1,0 +1,215 @@
+# ======================= VIDEO 4: LAST BUS (goes after noki.pipe) =======================
+# Street runs along Y. Noki shouts at y=0 facing -Y; the bus drives to -Y; ring(T) is the one distance everything obeys.
+t0 = 0
+n = 240
+w_ = 540
+spp_ = 16
+sh_ = 0
+dbg_ = 0
+st_ = 0                                          # 1 = stills of the times in _tl
+_tl = [0, 0.9, 1.6, 2.5, 2.78, 4.1, 4.8, 5.95]
+render(size=(w_, w_*16/9), spp=spp_, frames=n, fps=24, bounces=6, ground=false, tonemap=agx, exposure=0.45, bloom=0.22, shutter=sh_)
+_F = _tl[frame % len(_tl)] if st_ else t0 + t          # film time. T = story time: the shout is seen twice (6.25 to 6.46 from the front, then again from behind), shot 4 runs 7.6 % faster to pay for it, and frame 239 is story time 10 = frame 0
+T = _F if _F < 6.45 else 6.25 + (_F - 6.45833)*1.0759 if _F < 8.87 else 8.875 + (_F - 8.875)*1.03846
+_A = "C:/Users/PC/Nokkomo-3D/4-last-bus/assets/"
+_s = 1 if _F < 1.10 else 2 if _F < 2.05 else 3 if _F < 6.45 else 4 if _F < 8.87 else 5
+def cl(x) = clamp(x, 0, 1)
+def ss(x) = ease(clamp(x, 0, 1))
+def many(m, pts, nm) = [inst(m, at=pts, name=nm)] if len(pts) > 0 else []
+def manys(m, pts, sc, nm) = [inst(m, at=pts, scale=sc, name=nm)] if len(pts) > 0 else []
+def mk(m, c, r=0.6) = mat(m, color=c, roughness=r, wear=0, vary=0)
+def glow(m, c, e) = mat(m, color=(0.02,0.02,0.02), emissive=c, emission=e, roughness=0.5, wear=0, vary=0)
+
+# ---------------- the one clock of the shout: distance of the shock front from Noki's beak
+_t6 = 6.02
+def ring(x) = 0 if x < _t6 else 5*(x-_t6) + 2.2*(x-_t6)**2
+def tring(d) = _t6 + (-5 + sqrt(25 + 8.8*abs(d)))/4.4
+_d = ring(T)
+
+# ---------------- Noki's run, skid, and where the bus is
+_sw_ = 9.64                                         # behind the gust everything changes at this one moment
+_u = T - 10 if T >= _sw_ else min(T, 8)              # run time; the end of the film is the run-up to its first frame
+def yrun(u) = 1.358 - 0.69643*u
+def yn(u) = yrun(u) if u < 1.72 else 0.16*(1 - cl((u-1.72)/0.46))**2
+_ph = 3.0*min(_u, 1.9) + 0.15
+_yN = yn(_u) if (T < 8.85 or T >= _sw_) else yn(-0.4)
+def gap(u) = 0.66 + 0.30*u + 0.30*u*u
+_yW = yrun(-0.4) - gap(-0.4) - 0.12 if _s == 5 and T < _sw_ else yn(_u) - gap(_u)              # the rear window (shots 1 and 5)
+_yB = -0.95 - 1.5*(T-1.1) - 0.7*(T-1.1)**2 if _s == 2 else keys(T, [(6.25,-13.0),(7.9,-16.75,"linear"),(8.12,-17.0,"out")], ease="linear")   # rear of the bus (shots 2 and 4)
+
+# ---------------- acting. w = how much of the run cycle is on
+_w = keys(T, [(1.70,1),(1.86,0),(9.635,0),(9.6401,1)])
+def mx(a, b) = [lerp(a[i], b[i], _w) for i in range(len(a))]
+_joy = 1 if T > 8.8 and T < _sw_ else 0
+_hop = 0.042*sin(pi*cl((T-8.93)/0.30))**0.8 + 0.034*sin(pi*cl((T-9.33)/0.20))
+_tr = sin(T*2*pi*11)
+_shk = (0.010*_tr if T > 5.86 and T < 6.02 else 0) + (0.012*_tr if T > 2.68 and T < 2.95 else 0) + (0.016*_tr if T > 6.08 and T < 7.2 else 0)
+_sq = keys(T, [(1.72,1),(1.86,0.89,"out"),(2.05,0.96),(2.16,1.0),(2.30,0.84),(2.50,1.09),(2.60,1.08),(2.66,1.15,"out"),(2.76,1.06),(2.95,1.05),(3.28,0.95),(3.34,0.88),(3.42,0.98),(3.6,0.95),(4.28,0.95),(4.40,0.89),(4.58,1.05),(4.72,0.98),(4.94,1.0),(5.07,1.07),(5.14,0.87,"out"),(5.24,1.06),(5.36,1.0),(5.46,0.95),(5.84,1.00),(5.93,0.90),(6.01,0.88),(6.07,1.18,"out"),(6.2,1.10),(6.8,1.08),
+  (8.8,0.84),(8.93,0.86),(9.0,1.15),(9.15,1.04),(9.22,1.06),(9.27,0.82,"out"),(9.34,0.95),(9.40,1.08),(9.52,1.0),(9.56,0.88,"out"),(9.62,1.0)])
+_sz = keys(T, [(5.44,1),(5.84,1.23),(6.02,1.25),(6.10,1.0,"out")])
+_lnf = keys(T, [(1.70,14),(1.86,-15,"out"),(2.05,-10),(2.22,2),(2.50,-13),(2.60,-13),(2.67,12,"out"),(2.95,9),(3.3,4),(3.6,4),(4.3,2),(4.6,-5),(4.9,-3),(5.06,-7),(5.14,5,"out"),(5.36,0),(5.84,-12),(6.02,-14),(6.08,14,"out"),(6.3,11),(7.2,9),(8.8,0),(9.6,8)])
+_bnf = keys(T, [(1.72,0),(2.2,4),(2.5,-8),(2.6,-8),(2.67,5,"out"),(3.0,5),(3.4,8),(4.2,8),(4.6,0),(5.14,0),(5.84,-7),(6.02,-8),(6.08,6,"out"),(8.8,0)])
+_nod = keys(T, [(1.72,-4),(1.88,9,"out"),(2.1,0),(2.28,6),(2.5,-15),(2.6,-13),(2.67,-9,"out"),(2.92,-7),(3.12,12),(3.26,11),(3.34,15),(3.5,4),(4.15,3),(4.4,5),(4.62,1),(4.85,2),(5.04,-15),(5.13,-6,"out"),(5.2,3),(5.36,-3),(5.84,-15),(6.02,-9),(6.08,-13,"out"),(8.8,4),(9.0,-12),(9.25,4),(9.4,-9),(9.6,-4)])
+_tlt = keys(T, [(1.72,0),(3.3,0),(3.6,7),(4.15,8),(4.4,-3),(4.7,-6),(5.1,0),(8.9,0),(9.1,8),(9.4,-8),(9.6,0)])
+_trn = keys(T, [(1.72,0),(4.08,0),(4.30,24),(4.44,26),(4.62,15),(4.92,14),(5.08,8),(5.2,0)])
+_wu = keys(T, [(1.70,40),(1.84,104,"out"),(2.06,88),(2.24,40),(2.5,58),(2.6,60),(2.68,74,"out"),(2.95,66),(3.3,18),(3.5,14),(4.25,16),(5.14,16),(5.2,70,"out"),(5.36,42),(5.84,64),(6.02,72),(6.08,108,"out"),(6.3,98),(7.2,92),(8.8,30),(8.93,24),(9.04,145,"out"),(9.24,118),(9.3,84),(9.42,140),(9.56,90),(9.62,70)])
+_wf = keys(T, [(1.70,0),(1.84,14),(2.2,0),(2.5,-36),(2.6,-40),(2.68,-22,"out"),(3.2,8),(5.1,8),(5.36,0),(5.84,-30),(6.02,-42),(6.08,-30,"out"),(7.2,-24),(8.8,0)])
+_flp = 14*sin(T*2*pi*7) if _joy and T > 9.02 and T < 9.55 else 0
+_grab = keys(T, [(4.26,0),(4.42,-1),(4.62,1.08),(4.72,0.97),(4.80,1),(5.34,1),(5.46,-0.8),(5.54,0)])            # left flipper: -1 behind the back, 1 presents the bottle
+_wl0 = (lerp(_wu, 34, -_grab), lerp(_wf, -62, -_grab), -8) if _grab < 0 else (lerp(_wu, 70, _grab), lerp(_wf, 52, _grab), lerp(-8, 0, _grab))
+_dip = keys(T, [(4.70,0),(4.86,0),(4.90,-9,"out"),(5.0,2),(5.1,0)])
+_gp = keys(T, [(1.70,0.45),(1.86,0.55),(2.1,0.25),(2.24,0.12),(2.34,0.55),(2.50,0.5),(2.58,0.06),(2.65,1.12,"out"),(2.95,1.02),(3.28,0.42),(3.33,0.35),(3.37,0.8,"out"),(3.5,0.6),(4.3,0.55),(4.7,0.5),(4.9,0.55),(5.02,1.05),(5.09,1.05),(5.13,0,"out"),(5.42,0),(5.50,0.36),(5.80,0.32),(5.86,0,"out"),(6.01,0),(6.06,1.2,"out"),(7.2,1.1),(8.85,0.3),(9.0,0.75),(9.5,0.7),(9.62,0.4)])
+_bw = keys(T, [(2.2,1),(2.36,0.96),(2.52,0.96),(2.6,1),(2.66,1.1),(3.3,1),(5.42,1),(5.5,0.96),(5.8,0.96),(5.88,0.96),(6.01,0.98),(6.06,1.14,"out")])
+_tg = keys(T, [(3.40,0),(3.48,1.12,"out"),(3.6,1),(4.80,1),(5.0,0.1)])
+_lid = keys(T, [(0.52,0.13),(0.57,1),(0.60,1),(0.68,0.13),(1.70,0.13),(1.86,0),(2.0,0),(2.28,0.1),(2.36,0.85),(2.52,0.85),(2.60,0),(3.06,0),(3.12,1),(3.18,1),(3.27,0.25),(3.40,0.50),(4.1,0.55),(4.16,0.95),(4.24,0.12),(5.02,0.05),(5.1,0.3),(5.13,1,"out"),(5.18,1),(5.24,0,"out"),(5.62,0),(5.84,0.34),(6.0,0.38)]) if T < 8 else keys(T, [(9.62,0),(9.70,0.13)])
+_ltl = 15 if T < 1.75 or T > _sw_ else keys(T, [(2.6,0),(3.3,4),(3.45,9),(4.15,9),(4.24,3),(5.1,0),(5.6,0),(5.84,-13),(6.02,-15)])
+_wd = keys(T, [(1.70,1.06),(1.86,1.12),(2.2,1),(2.6,1.05),(2.68,1.10),(3.1,1.04),(3.3,1),(4.18,1),(4.28,1.10),(4.8,1.04),(5.2,1),(5.26,1.16,"out"),(5.6,1.06),(6,1),(9.6,1.06)])
+_eym = 2 if T >= 6.02 and T < 8 else 1 if T > 8.8 and T < _sw_ else 0
+_gz = (keys(T, [(4.10,0),(4.2,0.95),(4.6,0.8),(4.88,0.5),(5.06,0),(5.14,0)]), keys(T, [(1.72,0.15),(2.9,0.2),(3.08,-0.9),(3.4,-0.4),(4.15,-0.2),(4.9,0.3),(5.02,0.8),(5.2,0.3),(5.8,0.1)]))
+_hrf = keys(T, [(1.70,-10),(1.90,24,"out"),(2.1,-8),(2.28,10),(2.50,16),(2.6,12),(2.70,-24,"out"),(2.85,-8),(3.2,10),(3.6,16),(4.3,14),(4.6,-12),(4.8,6),(5.06,14),(5.15,-20,"out"),(5.28,12),(5.4,0),(5.86,16),(6.02,14),(6.1,-26,"out"),(6.3,-14),(8.8,0),(8.95,10),(9.05,-20),(9.25,14),(9.3,-16),(9.45,10),(9.6,-6)])
+_hrs = keys(T, [(1.8,0),(3.4,0),(3.7,8),(4.2,8),(4.4,-14),(4.7,6),(5,0)])
+_wav = 112 + 24*sin(2*pi*(_ph*1.0 + 0.1))                       # the flipper that waves for the bus
+_K = [(0, _yN, _hop if _s == 5 else 0), 0, 0, 0]
+_lean = mx((_lnf, 0, 0), wlean(_ph, 13, (26 if _s == 2 else 15)))
+_bend = mx((_bnf, 0, 0), ((8 if _s == 2 else 0), 0, 0))
+_hd0 = mx((_nod, _tlt, _trn), whead(_ph, 11, (-13 if _s == 2 else -7)))
+_head = (_hd0[0], _hd0[1]*0.25 - 21, _hd0[2] - 40) if _s == 2 else _hd0
+_xB = 0.58 if _s == 2 else 0
+_yaw = -26 if _s == 2 else 0
+_wingl = mx((_wl0[0] + _flp + _dip, _wl0[1], _wl0[2]), wwing_l(_ph, 78, 26)) if _s != 2 else mx((lerp(96, 112, cl((T-1.70)/0.14)), -62, 0), (104 + 20*cos(4*pi*(_ph-0.12)), -62, 0))
+_vv = [(14,0),(34,0),(24,35),(24,-35)][frame % 4] if st_ and dbg_ else (34,0)      # near flipper of shot 2: forward, twist
+_fw2 = _vv[0]
+_tw2 = _vv[1]
+_wingr = mx((_wu + _flp, _wf, -8), (_wav, 14, -66)) if _s != 2 else mx((lerp(62, 66, cl((T-1.70)/0.14)), _fw2, _tw2), (72 + 26*cos(4*pi*(_ph-0.12)), _fw2, _tw2))
+_tipl = lerp(-0.4*_flp - 0.8*_dip, 12*cos(2*pi*(_ph-0.6)), _w)
+_tipr = lerp(-0.4*_flp, (14*sin(2*pi*(_ph - 0.02)) if _s != 2 else -20*sin(4*pi*(_ph - 0.12))), _w)
+_sq1 = lerp(_sq, wsquash(_ph, 0.045), _w) + _shk
+_gape = lerp(_gp, 0.52 + 0.26*sin(2*pi*(2*_ph)), _w)
+_pit = -25*cl(_hop/0.05)
+_on = 1 if _s != 4 or T < 7.0 else 0                  # behind the camera after that
+_pt = (0, _yN, _hop if _s == 5 else 0)
+def pt(k) = noki_pt(k, at=_pt, squash=_sq1, size=_sz, lean=_lean, bend=_bend, head=_head, wing_l=_wingl, wing_r=_wingr, tip_l=_tipl, tip_r=_tipr, gape=_gape, tongue=_tg)
+_blow = ss((T-6.03)/0.05)*(1 - 0.85*ss((T-6.30)/0.55))*(1 if _s == 3 else 0.35) if (_s == 3 or _s == 4) and T > 6.03 else 0        # the shout blows fur and hair back
+_lie = (0.10*_blow*sin(T*53), 0.95*_blow, -1 + 1.25*_blow)
+_lift = 0.42 - 0.16*_blow + 0.05*_blow*sin(T*67)
+me = noki(at=_pt, yaw=_yaw, squash=_sq1, size=_sz, lean=_lean, bend=_bend, head=_head, wing_l=_wingl, wing_r=_wingr, tip_l=_tipl, tip_r=_tipr,
+  foot_l=mx((0.004*0, 0, 0, _pit), wfoot_l(_ph, 0.13, 0.036)), foot_r=mx((0, 0, 0, _pit), wfoot_r(_ph, 0.13, 0.036)),
+  gape=_gape, beakw=lerp(_bw, 1, _w), tongue=_tg, dry=(1 if T > 2.68 and T < 5.13 else 0), gaze=(_gz[0], _gz[1]), wide=_wd, lid=_lid, lidtilt=_ltl, eyes=_eym, hair=mx((_hrf*(0.45 if _s == 2 else 1) - _blow*(6 + 9*sin(T*61)), _hrs + _blow*7*sin(T*47)), (whair(_ph, 14) if _s != 2 else (9 + 7*sin(4*pi*_ph), 5*cos(2*pi*_ph))))) if _on else []
+# cheeks full of air
+_ck = keys(T, [(5.60,0),(5.86,1.06),(5.92,0.96),(6.01,1.0),(6.05,0,"out")])
+_W = [_pt[0],_pt[1],_pt[2],0,0,0,0,_sq1,_sz]
+cheeks = [_i(join([load(_A + "cheek.obj") | scale(0.036*_ck, 0.030*_ck, 0.031*_ck) | rot(0,0,q*33) | move(q*0.054, -0.071, 0.172) for q in (-1,1)]) | bind(_pose(_lean,_bend,_head,_wingl,_wingr,0,0,_gape,0,(0,0)), "skull") | _put(_W) | smooth(80) | mat(color=(1,1,1), texture=_A + "cheek.png", roughness=0.9, wear=0, vary=0) | fur(length=0.0095, density=5*furd, thick=0.00022/max(0.4,furd)**0.7, lift=0.45, clump=0.3, jitter=0.45), "noki", "cheeks")] if _ck > 0.08 else []
+
+# ---------------- bottle and mint (shot 3): out from behind the back, lid pops, the mint jumps into the beak
+_tl0 = pt("tip_l") if _s == 3 else (0,0,0)
+_bot = (_tl0[0] + 0.010, _tl0[1] - 0.020, _tl0[2] + 0.004)
+_opn = keys(T, [(4.80,0),(4.88,118,"out"),(4.96,104),(5.04,110)])
+btl = bottle("watermelon", at=_bot, yaw=keys(T,[(4.44,-150),(4.64,14),(4.74,4)]), tilt=(keys(T,[(4.5,0),(4.62,-10),(4.74,3),(4.84,0),(5.34,0),(5.44,20)]), keys(T,[(4.44,30),(4.62,-9),(4.74,4),(4.84,0)])), size=0.186, open=_opn) if T > 4.44 and T < 5.46 else []
+_mk = cl((T-4.86)/0.25)
+_mo = pt("mouth") if T > 4.8 and T < 5.2 else (0,0,0)
+_ma = (_bot[0], _bot[1], _bot[2] + 0.153)
+mnt = mint(at=(lerp(_ma[0],_mo[0],_mk), lerp(_ma[1],_mo[1],_mk) - 0.05*sin(pi*_mk), lerp(_ma[2],_mo[2],_mk) + 0.078*sin(pi*_mk**0.9)), turn=(70 + 420*_mk, 20, 30*_mk), size=0.038) if T > 4.82 and T < 5.12 else []
+
+# ---------------- desert clock (shot 3) and colours of the air
+_dz = keys(T, [(2.75,0),(3.9,1),(5.2,1),(5.9,0.9),(6.02,0.9),(6.25,0.55),(7.4,0)]) if T < 8 else 0
+_snowy = 1 if _s <= 2 or T >= _sw_ else 0
+
+# ---------------- the street: houses, windows, lamps, strings of bulbs, trees, cars
+_fr = -1 if _s == 2 or _s == 4 else 1                                     # which half of the street this shot sees
+_ylo = (max(-26, -26) if _fr < 0 else 0.4)
+_yhi = (3.2 if _fr < 0 else 14)
+_cy = keys(T, [(6.25,3.2),(6.76,2.6),(6.90,1.4),(7.05,-0.2),(7.25,-2.6),(7.5,-5.9),(7.7,-8.9),(7.9,-11.4),(8.2,-12.6)], ease="linear") if _s == 4 else _yhi        # nothing is built behind the chasing camera
+_hs = [(i, q, 0.9 + 1.62*i + 0.3*q) for i in range(-17, 9) for q in (-1,1) if 0.9 + 1.62*i > _ylo - 1.2 and 0.9 + 1.62*i < _cy + 0.8 and not (_s == 2 and q > 0 and i == -1)]
+def fl(i, q) = 2 + (1 if rand(i*2 + (q+1)/2, seed=5) > 0.45 else 0)
+def hh(i, q) = 0.72 + 0.58*(fl(i,q) - 1) + 0.10*rand(i*2 + (q+1)/2, seed=6)
+def hx(i, q) = 1.50 + 0.10*rand(i*2 + (q+1)/2, seed=8)
+def hc(i, q) = int(5*rand(i*2 + (q+1)/2, seed=9)) % 5
+def ht(i, q) = 1 if rand(i*2 + (q+1)/2, seed=11) > 0.5 else 0             # 1 = gable to the street
+def side(m, q, x, y, z=0) = m | rot(0, 0, (180 if q > 0 else 0)) | move(q*x, y, z)
+_cols = [(0.62,0.24,0.20), (0.20,0.42,0.46), (0.80,0.60,0.34), (0.72,0.42,0.40), (0.36,0.44,0.56)]
+walls = [inst(mat(join([side(box(1.1, 1.53, hh(i,q), at=(-0.55,0,hh(i,q)/2)), q, hx(i,q), y) for (i,q,y) in _hs if hc(i,q) == c] + [side(extrude2d([(-0.76,0),(0.76,0),(0,0.62)], -1.08, -0.01) | rot(90,0,90), q, hx(i,q), y, hh(i,q)) for (i,q,y) in _hs if hc(i,q) == c and ht(i,q)]), "brick", color=_cols[c], color2=[0.62*v + 0.22 for v in _cols[c]], shader="brick", scale=15, bump=0.6, roughness=0.85, wear=0, vary=0), at=[(0,0,0)], name="wall" + str(c)) for c in range(5) if len([1 for (i,q,y) in _hs if hc(i,q) == c]) > 0]
+_rfA = extrude2d([(0.13,-0.03),(0.13,0.02),(-0.5,0.52),(-1.15,0.02),(-1.15,-0.03)], -0.79, 0.79) | rot(90,0,0)
+_rfB = extrude2d([(-0.84,-0.04),(-0.84,0.0),(0,0.70),(0.84,0.0),(0.84,-0.04),(0,0.63)], -1.1, 0.07) | rot(90,0,90)
+roofs = join([side((_rfB if ht(i,q) else _rfA), q, hx(i,q), y, hh(i,q)) for (i,q,y) in _hs] + [side(box(0.16,0.2,0.5, at=(-0.62, 0.35, hh(i,q) + 0.45)), q, hx(i,q), y) for (i,q,y) in _hs]) | mk((0.17,0.15,0.20), 0.7)
+trims = join([side(box(0.06, 1.56, 0.045, at=(0.0,0,0.72)), q, hx(i,q), y) for (i,q,y) in _hs] + [side(box(0.06, 1.56, 0.05, at=(0.0,0,hh(i,q)-0.03)), q, hx(i,q), y) for (i,q,y) in _hs]) | mk((0.86,0.82,0.76), 0.6)
+def clean(y) = 1 if (_s == 4 and _d > abs(y)) or (_s == 5 and T < _sw_) else 0                        # the ring has passed here
+_snc = [(i,q,y) for (i,q,y) in _hs if not clean(y)]
+_snA = extrude2d([(0.17,-0.02),(0.18,0.05),(0.14,0.09),(-0.42,0.58),(-0.5,0.61),(-0.58,0.58),(-1.17,0.08),(-1.17,0.0),(-0.5,0.53)], -0.80, 0.80) | rot(90,0,0)
+_snB = extrude2d([(-0.88,-0.03),(-0.89,0.05),(-0.84,0.10),(-0.06,0.765),(0.06,0.765),(0.84,0.10),(0.89,0.05),(0.88,-0.03),(0,0.71)], -1.1, 0.10) | rot(90,0,90)
+snowmat_ = 1
+def snw(m) = mat(m, color=(0.88,0.91,0.96), roughness=0.75, subsurface=0.25, sss_radius=0.02, wear=0, vary=0)
+roofsnow = many(join([side((_snB if ht(i,q) else _snA), q, hx(i,q), y, hh(i,q)) for (i,q,y) in _snc] + [side(sphere(0.12, segs=14, rings=8) | scale(0.9,1.1,0.55), q, hx(i,q) + 0.62, y - q*0.35, hh(i,q) + 0.72) for (i,q,y) in _snc]) | smooth(50) | snw(), [(0,0,0)], "roofsnow") if len(_snc) > 0 else []
+# windows: (x, y, z, w, h, picture)
+_win = [(q*hx(i,q), y + c*0.47, 1.02 + 0.58*f, 0.23, 0.33, int(4*rand(i*31 + c*7 + f*3 + q, seed=12)) % 4) for (i,q,y) in _hs for f in range(fl(i,q)-1) for c in (-1,0,1)] + [(q*hx(i,q), y + c*0.47, 0.40, 0.33, 0.36, int(4*rand(i*17 + c*5 + q, seed=13)) % 4) for (i,q,y) in _hs for c in (-1,0,1) if c != int(3*rand(i*2+q, seed=14)) - 1]
+_dor = [(q*hx(i,q), y + 0.47*(int(3*rand(i*2+q, seed=14)) - 1), 0) for (i,q,y) in _hs]
+def toff(y, k) = 3.10 + (0.07*abs(y) if abs(y) < 13 else 0.5) + 0.25*rand(k, seed=15)
+def lit(y, k) = (0 if T > toff(y,k) and T < tring(y) else 2 if T > 6 and T < 8.8 and T - tring(y) < 0.13 else 1) if _s == 3 else (2 if T - tring(y) < 0.13 else 1) if _s == 4 and _d > abs(y) else 0 if _s == 4 else 1
+_wst = [lit(_win[k][1], k) for k in range(len(_win))]
+_pane = load(_A + "pane.obj")
+panes = [m for v in range(4) for (st,e) in [(1,1.5),(2,5)] for m in manys(_pane | mat(color=(0.02,0.02,0.02), texture=_A + "win" + str(v) + ".png", emissive=(1,1,1), emission=e, roughness=0.3, wear=0, vary=0), [(p[0],p[1],p[2]) for (p,z) in zip(_win,_wst) if p[5] == v and z == st], [(0.062,p[3],p[4]) for (p,z) in zip(_win,_wst) if p[5] == v and z == st], "pane" + str(v) + "_" + str(st))]
+panes0 = manys(_pane | mat(color=(0.05,0.06,0.09), roughness=0.12, wear=0, vary=0), [(p[0],p[1],p[2]) for (p,z) in zip(_win,_wst) if z == 0], [(0.062,p[3],p[4]) for (p,z) in zip(_win,_wst) if z == 0], "pane_off")
+frames_ = manys(box(1,1,1) | mk((0.88,0.85,0.80), 0.55), [(p[0],p[1],p[2]) for p in _win], [(0.05,p[3]+0.06,p[4]+0.06) for p in _win], "wframe")
+mulls = manys(join(box(0.075,0.016,1), box(0.075,1,0.012), box(0.13,1.5,0.045, at=(0,0,-0.6))) | mk((0.88,0.85,0.80), 0.55), [(p[0],p[1],p[2]) for p in _win], [(1,p[3]+0.01,p[4]) for p in _win], "mull")
+sillsn = manys(sphere(1, segs=12, rings=6) | snw(), [(p[0]*0.985,p[1],p[2]-0.6*p[4]+0.02) for p in _win if not clean(p[1])], [(0.075,p[3]*0.72,0.028) for p in _win if not clean(p[1])], "sillsnow")
+doors = many(join(box(0.07,0.30,0.60, at=(0,0,0.32)), box(0.05,0.36,0.66, at=(0,0,0.34))) | mk((0.30,0.13,0.10), 0.5), _dor, "door") + many(sphere(0.028, segs=12, rings=8) | glow((1,0.75,0.4), 5), [(p[0]*0.955,p[1],0.74) for p in _dor if lit(p[1], 3)], "doorlamp")
+# lamp posts, they sway when the front passes
+_lp = [(k, (1 if k % 2 == 0 else -1), 1.9 + 2.3*k) for k in range(-13, 6) if 1.9 + 2.3*k > _ylo - 1 and 1.9 + 2.3*k < _cy + 0.5]
+def sway(y) = 13*exp(-2.4*(T-tring(y)))*sin(12*(T-tring(y))) if _s == 4 and _d > abs(y) else 1.2*sin(2.2*T + y) if _s == 3 and T > 3 else 0
+def lamp(q, a, y) = rot(join(tube(spline([(0,0,0),(0,0,0.7),(0,0,1.25),(-q*0.07,0,1.40),(-q*0.2,0,1.43),(-q*0.30,0,1.36)], 5), [0.020 - 0.0004*i for i in range(26)], segs=8), cyl(0.045,0.16,z0=0,segs=12), cone(0.075,0.02,0.05,segs=14) | move(-q*0.30,0,1.345)), -a, 0, 0) | move(q*1.06, y, 0)
+lamps = join([lamp(q, sway(y), y) for (k,q,y) in _lp]) | mat(color=(0.10,0.13,0.15), roughness=0.4, metallic=0.4, wear=0, vary=0) | smooth(40)
+def lpt(q, y, z) = (q*0.76, y + z*sin(radians(sway(y))), z*cos(radians(sway(y))))
+def lon(y, k) = lit(y, k + 200)
+lampg = [m for (st,e,c) in [(0,0.05,(0.8,0.8,0.9)),(1,7,(1,0.72,0.36)),(2,16,(1,0.85,0.6))] for m in many(sphere(0.052, segs=16, rings=12) | glow(c, e), [lpt(q,y,1.29) for (k,q,y) in _lp if lon(y,k) == st], "lampglobe" + str(st))]
+_bl = [(k,q,y,j) for (k,q,y) in _lp for j in range(1,14) if y > _ylo + 1]
+def bp(q, y, j) = (q*(1.0 - 2.0*j/14), y - 2.3*j/14, 1.42 - 0.24*sin(pi*j/14) + 0.01*sin(T*3 + j + y))
+bulbs = [m for (st,e,c) in [(0,0.03,(0.5,0.5,0.6)),(1,6,(1,0.70,0.32)),(2,16,(1,0.86,0.6))] for m in many(icosphere(0.015,2) | glow(c, e), [bp(q,y,j) for (k,q,y,j) in _bl if lon(bp(q,y,j)[1], j) == st], "bulb" + str(st))]
+wires = join([tube([bp(q,y,j) for j in range(0,15)], 0.0028, segs=4) for (k,q,y) in _lp if y > _ylo + 1]) | mk((0.05,0.06,0.07), 0.6)
+# trees and parked cars
+_tre = [(q, y) for (q,y) in [(1,3.9),(-1,6.4),(1,8.6),(-1,10.6),(-1,-2.7),(1,-4.4),(-1,-7.4),(1,-9.2),(-1,-12.2),(1,-13.8),(1,-18.5),(-1,-21),(1,-22.5)] if y > _ylo - 1 and y < _cy + 0.4]
+def tsw(y) = 16*exp(-2.2*(T-tring(y)))*sin(10*(T-tring(y))) if _s == 4 and _d > abs(y) else 0
+trees = many(join([join([cone(0.30 - 0.075*k, 0.04, 0.42, segs=18) | move(0,0,0.40 + 0.235*k) for k in range(4)] + [cyl(0.035,0.25,z0=0,segs=8)]) | deform(noise, amount=0.03, scale=9, seed=2) | rot(-tsw(y),0,0) | move(q*1.28, y, 0) for (q,y) in _tre]) | mk((0.07,0.24,0.17), 0.8), [(0,0,0)], "tree") if len(_tre) > 0 else []
+_trs = [(q,y) for (q,y) in _tre if not clean(y)]
+treesnow = many(join([join([cone(0.27 - 0.07*k, 0.03, 0.30, segs=18) | move(0,0,0.475 + 0.235*k) for k in range(4)]) | deform(noise, amount=0.05, scale=8, seed=4) | move(q*1.28, y, 0) for (q,y) in _trs]) | smooth(70) | snw(), [(0,0,0)], "treesnow") if len(_trs) > 0 else []
+_car = [(q,y,c) for (q,y,c) in [(-1,3.3,0),(1,5.6,1),(-1,8.7,2),(1,11,3),(1,-2.2,1),(-1,-5.0,2),(1,-7.0,0),(-1,-9.6,3),(1,-11.4,2),(1,-15.8,3),(-1,-20.5,0)] if y > _ylo - 1 and y < _cy + 0.6 and not (_s == 2 and q > 0 and y > -3)]
+_cb = join(box(0.36,0.92,0.17, at=(0,0,0.165)) | bevel(vertical,0.09,segs=4) | bevel(horizontal,0.05,segs=3), box(0.32,0.50,0.17, at=(0,0.03,0.315)) | bevel(vertical,0.09,segs=4) | bevel(top_rim,0.06,segs=3))
+_cc = [(0.70,0.18,0.16),(0.16,0.42,0.44),(0.85,0.80,0.70),(0.24,0.30,0.52)]
+cars = [m for c in range(4) for m in many(_cb | smooth(40) | mat(color=_cc[c], roughness=0.25, clearcoat=0.6, wear=0, vary=0), [(q*0.76,y,0) for (q,y,k) in _car if k == c], "car" + str(c))]
+carg = many(join(box(0.325,0.42,0.10, at=(0,0.03,0.325)), cyl(0.075,0.37,axis=x,segs=20) | move(0,0.28,0.075), cyl(0.075,0.37,axis=x,segs=20) | move(0,-0.28,0.075)) | mat(color=(0.04,0.05,0.06), roughness=0.2, wear=0, vary=0), [(q*0.76,y,0) for (q,y,k) in _car], "carglass")
+carsnow = many(join(sphere(1,segs=20,rings=12) | scale(0.17,0.27,0.07) | move(0,0.03,0.40), sphere(1,segs=20,rings=12) | scale(0.16,0.14,0.04) | move(0,-0.33,0.25), sphere(1,segs=20,rings=12) | scale(0.15,0.10,0.04) | move(0,0.38,0.25)) | deform(noise,amount=0.03,scale=8) | smooth(70) | snw(), [(q*0.76,y,0) for (q,y,k) in _car if not clean(y)], "carsnow")
+# the clock tower at each end
+_ty = -27.2 if _fr < 0 else 15.2
+_tl_ = lit(_ty, 500)
+tower = join(box(1.5,1.2,3.4, at=(0,_ty,1.7)), box(1.62,1.32,0.12, at=(0,_ty,2.6)), box(1.62,1.32,0.12, at=(0,_ty,3.42)), cone(1.12,0.02,1.3,segs=4) | rot(0,0,45) | move(0,_ty,4.1), box(4.6,1.0,1.3, at=(0,_ty - 0.2*_fr*-1,0.65))) | mk((0.52,0.36,0.33), 0.8)
+clock = cyl(0.44,0.1,axis=y,segs=40) | move(0,_ty - 0.62*_fr,3.02) | glow((1,0.88,0.62), (0.2 if _tl_ == 0 else 2.2 if _tl_ == 1 else 6))
+hands = join(box(0.03,0.02,0.30, at=(0,0,0.13)), box(0.03,0.02,0.22) | move(0,0,0.09) | rot(0,-62,0)) | move(0,_ty - 0.69*_fr,3.02) | mk((0.1,0.08,0.08))
+
+# ---------------- ground: wet road, kerbs, snow, cracked earth, dunes
+_wet = 1 if _s >= 4 else 0
+road = box(1.9, 52, 0.1, at=(0,-6,-0.054)) | mat(color=(0.045,0.05,0.062), roughness=(0.14 if _wet else 0.5), rough_var=0.5, shader="noise", color2=(0.07,0.075,0.09), scale=14, bump=0.10, wear=0, vary=0)
+walks = join(box(0.75, 52, 0.12, at=(1.325,-6,-0.03)), box(0.75, 52, 0.12, at=(-1.325,-6,-0.03))) | mat(color=(0.34,0.33,0.35), roughness=(0.22 if _wet else 0.6), shader="checker", color2=(0.29,0.28,0.31), scale=4, wear=0, vary=0)
+def nz(x, y, s) = noise(x, y, 0, seed=s)
+def bank(ax, x, y) = 0.11*exp(-((ax-0.99)/0.10)**2)*(0.35 + 1.2*nz(x*2, y*1.8, 5)) + (0.045 + 0.02*nz(x*3,y*3,6) if ax > 0.99 else 0) + 0.10*ss((ax-1.30)/0.2)*nz(x,y*1.3,7)
+def hsnow(ax, x, y) = 0.0025 + (0 if ax > 0.21 and ax < 0.335 else 1)*0.0065*nz(x*7,y*7,4) + 0.026*ss((ax-0.35)/0.10)*(0.6+0.8*nz(x*4,y*2.5,3)) + bank(ax,x,y)
+_mr = 1.15*cl((T-2.74)/0.62) + 2.4*cl((T-3.0)/0.9)**2 if _s == 3 else 0           # radius of the dry patch: it creeps out from the feet
+def melt(x, y) = 0 if _mr <= 0 else 0.42*max(0, _mr - sqrt(x*x + (y+0.03)**2) - 0.42*(nz(x*3.1,y*3.1,51)-0.5) - 0.17*(nz(x*9,y*9,52)-0.5) - 0.06*(nz(x*22,y*22,53)-0.5))
+def ridge(x, y) = (0.5 + 0.5*sin(2.3*y + 1.3*x + 5*nz(x*0.7, y*0.45, 21)))**1.5
+def hdune(ax, x, y, g) = -0.05 + g*(0.05 + 0.40*ss((ax-0.30)/0.85)*(0.30 + ridge(x,y)) + 0.20*ss((abs(y)-0.75)/1.6)*ridge(x+2,y*0.9) + 0.010*sin(24*(y + 0.6*x + 0.7*nz(x,y,22))))
+def fe(x, y) = ss((abs(y) - _d - 0.03)/0.75 - 1.15*(nz(x*5.5, y*5.5, 61) - 0.42) - 0.45*(nz(x*17, y*17, 62) - 0.5)) if _s == 4 else 1      # the front eats the ground: ragged, no wall
+def wave(ax, y, x) = 0.10*nz(x*13, y*13, 63)*sin(pi*cl((abs(y) - _d)/0.85))**2*(0.55 + 0.9*nz(x*3.5, y*2.5 + T*3, 31)) if _s == 4 else 0
+_xs = [-1.52, -1.4, -1.28, -1.17, -1.09, -1.03, -0.98, -0.93, -0.87, -0.78, -0.66, -0.54, -0.44, -0.37, -0.34, -0.33, -0.275, -0.215, -0.205, -0.14, -0.07, 0, 0.07, 0.14, 0.205, 0.215, 0.275, 0.33, 0.34, 0.37, 0.44, 0.54, 0.66, 0.78, 0.87, 0.93, 0.98, 1.03, 1.09, 1.17, 1.28, 1.4, 1.52]
+_ys = [v for v in ([-1.8 + 0.075*i for i in range(70)] + [3.45 + 0.22*i for i in range(52)] if _fr > 0 else [2.6 - 0.09*i for i in range(46)] + [-1.54 - 0.16*i for i in range(160)])]
+_x4 = [-1.52 + 0.0507*i for i in range(61)]
+_y4 = [-_d - 0.045*i for i in range(34)] + [v for v in _ys if v < -_d - 1.55] if _s == 4 else _ys
+_fine = 1 if _s == 3 and T > 2.7 and T < 4.3 else 0
+_xsn = [-1.52,-1.36,-1.22,-1.11,-1.03,-0.97] + [-0.93 + 0.02447*i for i in range(77)] + [0.97,1.03,1.11,1.22,1.36,1.52] if _fine else _x4 if _s == 4 and T < 8.0 else _xs
+_ysn = [-1.8 + 0.1*i for i in range(4)] + [-1.4 + 0.022*i for i in range(60)] + [-0.08 + 0.04*i for i in range(48)] + [1.9 + 0.17*i for i in range(68)] if _fine else _y4
+def snz(ax, x, y) = hsnow(ax,x,y)*(fe(x,y) if _s == 4 else 1) - (0.03*(1-fe(x,y)) if _s == 4 else 0) - melt(x,y) - (0.4*(1 - ss((abs(y)-7.5)/3)) if _s == 4 else 0) + wave(ax,y,x)
+_yss = [y for y in _ysn if _s != 4 or y < -_d + 0.05] if not (_s == 5 and T < _sw_) else []
+_snowon = 1 if len(_yss) > 2 and not (_s == 3 and T > 5.0) else 0
+snowg = [inst(sheet(rows=[[(x, y, snz(abs(x),x,y)) for x in _xsn] for y in _yss], t=0.004) | smooth(80) | mat(color=(0.86,0.90,0.96), roughness=0.7, subsurface=0.2, sss_radius=0.02, shader="noise", color2=(0.80,0.85,0.94), scale=40, bump=0.25, wear=0, vary=0), at=[(0,0,0)], name="snowground")] if _snowon else []
+_g = ss((T-2.9)/1.35) if _s == 3 else 1
+_yds = [y for y in _y4 if y > -12.5] if _s == 4 else [y for y in _ys]
+_duneon = 1 if (_s == 3 and T > 2.88) or (_s == 4 and len(_yds) > 2) else 0
+def dng(y) = ss((T - 2.88 - 0.07*abs(y))/1.25)*(1 - 0.75*ss((T - 6.05 - 0.05*abs(y))/0.35)) if _s == 3 else 1 - 0.9*ss((abs(y)-8.5)/3.5)
+dunes = [inst(sheet(rows=[[(x, y, hdune(abs(x),x,y,dng(y)*(0.62*fe(x,y) if _s == 4 else 1)) + wave(abs(x),y,x) + (0.035*(nz(x*15,y*15,64)-0.5) - 0.3*(1-dng(y)) - 0.05*(1-fe(x,y)) if _s == 4 else 0)) for x in _xsn] for y in _yds], t=0.004) | smooth(80) | mat(color=(0.86,0.60,0.34), roughness=0.9, shader="noise", color2=(0.78,0.52,0.28), scale=50, bump=0.3, wear=0, vary=0), at=[(0,0,0)], name="dunes")] if _duneon else []
+crack = [inst(box(1.88,5.2,0.02, at=(0,0.8,-0.0105)) | mat(color=(1,1,1), texture=_A + "crack.png", bump_tex=_A + "crack_h.png", bump=6, tscale=0.42, roughness=0.9, wear=0, vary=0), at=[(0,0,0)], name="crack")] if _s == 3 and T > 2.7 else []

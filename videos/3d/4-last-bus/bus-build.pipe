@@ -1,0 +1,11 @@
+# The bus, baked once: rear at y=0, drives to -Y, door on its -x side. 0.70 wide, 2.1 long, roof at 0.98.  LO=yellow part, HI=cream part
+which = "lo"
+_out = box(0.70, 2.1, 0.86, at=(0,-1.05,0.55)) | bevel(vertical, 0.13, segs=5) | bevel(horizontal, 0.10, segs=5)
+_in = box(0.63, 2.03, 0.70, at=(0,-1.05,0.555)) | bevel(vertical, 0.10, segs=4)
+_side = [-0.24, -0.56, -1.30, -1.62]
+def _win(w, h, t) = extrude2d(rect2d(w, h, r=0.05, segs=5), -t/2, t/2) | rot(90,0,0)            # hole through y
+_holes = join([_win(0.27, 0.27, 1.2) | rot(0,0,90) | move(0, y, 0.70) for y in _side] + [_win(0.27, 0.27, 0.4) | rot(0,0,90) | move(0.35, -0.93, 0.70), _win(0.48, 0.25, 0.3) | move(0,0,0.68), _win(0.56, 0.33, 0.4) | move(0,-2.1,0.67)])
+_door = extrude2d(rect2d(0.38, 0.62, r=0.05, segs=5), -0.2, 0.2) | rot(90,0,90) | move(-0.35, -0.93, 0.50)
+_arch = cyl(0.185, 0.5, axis=x, segs=28)
+_shell = _out | cut(_in) | cut(_holes) | cut(_door) | cut(_arch, at=[(-0.35,-0.42,0.155),(0.35,-0.42,0.155),(-0.35,-1.66,0.155),(0.35,-1.66,0.155)])
+bus = (_shell | bisect((0,0,1), 0.52)) if which == "lo" else (_shell | bisect((0,0,-1), -0.52))

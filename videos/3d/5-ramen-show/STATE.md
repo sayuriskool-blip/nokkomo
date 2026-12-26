@@ -1,0 +1,11 @@
+# Video 5, ramen-show: state
+- Pipeline: `anim.py` (poses, camera, object states; run with `../noki-3d-looks/src/.venv/Scripts/python.exe anim.py`) -> `data.pipe`; `gen_set.py [static|crack|wave|tiles|foam]` -> `mesh/`, `tex/` (only when the set changes); `props.pipe`, `scene.pipe`.
+- Look at poses quickly: `bash work/g.sh "0,34,59" work/x.jpg 8 540 230` (graded strip, caption band marked).
+- Render: `bash r.sh FIRST COUNT [width] [spp]` -> `work/shots/pose_####.png` (one frame per pose, 120 in all, doubled in the film). Detached: `nohup bash r.sh 52 12 540 32 > work/r.log 2>&1 &`.
+- Film: `bash make.sh` (sound, grade, caption, MP4, contact sheet; `make.sh nosound` keeps `mix.wav`). Sound: `events.py` -> `events.json`, `voices.mjs`, `make-audio.mjs`.
+- Done: all lead notes, reframing under the caption, sound, PLAN.md, 1080x1920 test frame (`work/full.png`).
+- Round 2 done (notes of the lead: bubbles, noodles, longer dry beat, egg, hair). Re-rendered: poses 1 to 63, 74 to 77, 101 to 110. Round 1 is kept in `work/r1/` (frames, film, scripts).
+- `jitter.json` freezes the hand jitter: a changed pose no longer moves the others. `python work/diff.py OLD/data.pipe data.pipe` lists the poses that changed; `bash work/hair.sh` prints how high the hair tips stand in every pose.
+- Try a film without touching the published one: `O=work/cand bash make.sh` writes `work/cand-preview.mp4` and `-sheet.png`; copy them to `../previews/5-ramen-show-*` when checked.
+- Frozen on purpose: `END` camera in `anim.py` (wave and hero shot hang on it), C0 (loop frame).
+- Nothing is running. Next step is the owner's answer to the preview.

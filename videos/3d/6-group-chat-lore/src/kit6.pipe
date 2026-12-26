@@ -1,0 +1,25 @@
+# ============ helpers of video 6: flat comic props. Every one takes X = panel transform (see _out) ============
+def I(m, nm) = inst(m, at=[(0,0,0)], name=nm)
+def G(m, c, o, i, l, nm, X=0) = I(_out(m, X) | ink(c, o, i, l), nm)
+def pulse(x, a, b) = clamp((x-a)/(b-a), 0, 1)
+def back(x, k=1.70158) = 1 + (k+1)*(x-1)**3 + k*(x-1)**2                      # ease-out with overshoot, x 0..1
+def pop(x, a, d=0.22) = 0.001 if x <= a else back(clamp((x-a)/d,0,1), 2.4)   # a thing pops up at time a
+def yz(m) = m | rot(90,0,0)                                                    # a flat 2D shape (x,y) + thickness z -> stands in XZ, thickness towards -Y
+def star2(n, r, q, ph=0) = [((r if i % 2 == 0 else r*q)*sin(pi*i/n + ph), (r if i % 2 == 0 else r*q)*cos(pi*i/n + ph)) for i in range(2*n)]
+def ell2(a, b, n=40) = [(a*cos(2*pi*i/n), b*sin(2*pi*i/n)) for i in range(n)]
+_yel = (1.0, 0.80, 0.16)
+_wht = (1,1,1)
+_blk = (0.06,0.06,0.075)
+# cookie: r = radius, bite 0..1 how many bites, faces -Y
+def cookie(at=(0,0,0), r=0.03, bite=0, turn=0, o=24, l=1, nm="ck", X=0, yaw=0) = [
+  G(yz(extrude2d((circle2d(1, segs=36) if bite == 0 else circle2d(1, segs=36) | cut2d(circle2d(0.36, at=(0.72,0.62), segs=16)) | cut2d(circle2d(0.33, at=(0.98,0.12), segs=16)) | cut2d(circle2d(0.30, at=(0.25,0.95), segs=16))), 0, 0.34)) | rot(0,turn,0) | rot(0,0,yaw) | scale(r) | move(at[0],at[1],at[2]), (0.86,0.57,0.27), o, 1, l, nm+"b", X),
+  G(join([yz(extrude2d(circle2d(q, segs=12), 0.30, 0.42)) | move(x,0,z) for (x,z,q) in [(-0.45,0.30,0.17),(0.05,0.12,0.15),(-0.18,-0.42,0.18),(0.42,-0.36,0.15),(-0.66,-0.18,0.12),(0.0,0.55,0.11)]]) | rot(0,turn,0) | rot(0,0,yaw) | scale(r) | move(at[0],at[1],at[2]), (0.33,0.17,0.10), o, 2, l*0.7, nm+"c", X)]
+# the little duck, about 1 high at size 1; faces -Y at yaw 0. look = head turn
+def duck(at=(0,0,0), size=0.08, yaw=0, look=0, nod=0, squash=1, o=26, l=1, nm="dk", X=0, wide=1, open=0) = [
+  G(join([sphere(0.34, segs=28, rings=18) | scale(1,1.25,0.82) | move(0,0.05,0.30), cone(0.16,0.02,0.24) | rot(-62,0,0) | move(0,0.46,0.44)]) | scale(1,1,squash) | rot(0,0,yaw) | scale(size) | move(at[0],at[1],at[2]), _yel, o, 1, l, nm+"b", X),
+  G(join([sphere(0.17, segs=18, rings=12) | scale(0.38,1.05,0.70) | move(s*0.33,0.10,0.34) for s in (-1,1)]) | scale(1,1,squash) | rot(0,0,yaw) | scale(size) | move(at[0],at[1],at[2]), (0.98,0.70,0.10), o, 2, l, nm+"w", X),
+  G(sphere(0.27, segs=28, rings=18) | rot(nod,0,look) | move(0,-0.10,0.74*squash) | rot(0,0,yaw) | scale(size) | move(at[0],at[1],at[2]), _yel, o, 3, l, nm+"h", X),
+  G(join([sphere(0.13, segs=18, rings=10) | scale(1.05,1.0,0.32) | move(0,-0.30,-0.045+0.02*open), sphere(0.11, segs=18, rings=10) | scale(1.0,0.9,0.28) | rot(16*open,0,0) | move(0,-0.28,-0.085-0.05*open)]) | rot(nod,0,look) | move(0,-0.10,0.74*squash) | rot(0,0,yaw) | scale(size) | move(at[0],at[1],at[2]), (0.97,0.45,0.10), o, 4, l, nm+"k", X),
+  G(join([sphere(0.052*wide, segs=16, rings=10) | move(s*0.115,-0.225,0.075) for s in (-1,1)]) | rot(nod,0,look) | move(0,-0.10,0.74*squash) | rot(0,0,yaw) | scale(size) | move(at[0],at[1],at[2]), _blk, o, 5, 0, nm+"e", X),
+  G(join([sphere(0.018*wide, segs=10, rings=6) | move(s*0.115+0.014,-0.272,0.095) for s in (-1,1)]) | rot(nod,0,look) | move(0,-0.10,0.74*squash) | rot(0,0,yaw) | scale(size) | move(at[0],at[1],at[2]), _wht, o, 6, 0, nm+"s", X)]
+def mixt(a, b, k) = [lerp(a[i], b[i], k) for i in range(len(a))]

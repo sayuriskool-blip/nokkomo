@@ -1,0 +1,15 @@
+flavour = "lemon"
+az = 0
+tm = "aces"
+open = 0
+_K = "C:/Users/PC/Nokkomo-3D/shared/"
+def white(m) = mat(m, "plastic", color=(0.95,0.955,0.96), roughness=0.25)
+b_body = load(_K + "bottle-body-" + flavour + ".obj") | mat("plastic", texture=_K + "label-" + flavour + ".png", roughness=0.3)
+b_inner = load(_K + "bottle-inner.obj") | white()
+b_collar = load(_K + "bottle-collar.obj") | white()
+b_lid = load(_K + "bottle-lid.obj") | rot(-open,0,0,origin=(0,0.2474,0.8137)) | white()
+light("area", at=(-2.2,-1.6,2.0), look=(0,0,0.5), power=140, size=1.2)
+light("area", at=(2.2,-0.8,1.0), look=(0,0,0.5), power=60, size=1.0)
+light("area", at=(0.5,-3.4,3.0), look=(0,0,0.5), power=90, size=1.6)
+camera((4.6*sin(radians(az)),-4.6*cos(radians(az)),0.72), (0,0,0.5), fov=16)
+render(size=(540,720), spp=96, tonemap=tm)

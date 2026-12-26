@@ -1,0 +1,12 @@
+w_ = 540
+spp_ = 48
+n = 1
+t0 = 0
+T = t0 + t
+render(size=(w_, w_*(5/4)), spp=spp_, frames=n, fps=24, bounces=(6 if pass_ == "light" else 1), ground=false, tonemap=none, exposure=0, bloom=0, denoise=(pass_ == "light"))
+floor = plane(3,3) | ink((0.62,0.80,0.90), 0, 1, 0)
+_on = 1 if pass_ == "light" else 0
+light("area", at=(-0.75, -0.95, 0.95), look=(0, 0, 0.17), size=0.55, power=20*_on+0.0001, color=(1, 0.94, 0.86))
+light("area", at=(0.95, -0.75, 0.45), look=(0, 0, 0.17), size=0.8, power=3*_on+0.0001, color=(0.90, 0.95, 1))
+world(color=(0.86, 0.91, 0.96), strength=0.25*_on)
+camera((0.16, -1.42, 0.30), (0.0, 0, 0.182), fov=18.5)

@@ -1,0 +1,334 @@
+# THE MINT WORKS (Strawberry). One unbroken take: the camera really goes through the opening of the real bottle.
+# Units: the bottle is 40 high (S), base on z=0, opening radius 6.1 at z 32.4. Inside it is the red cupola (z 0..31);
+# below the table (z < 0) it opens into the great hall, radius 26, down to z -106. Everything is driven by T.
+t0 = 0
+n = 240
+spp_ = 24
+w_ = 540
+sh_ = 0                      # motion blur: 0.5 for the final film, 0 in previews
+hd = 0.008                   # haze density in the reveal
+hi = 0                       # 1: full-resolution bottle and label
+render(size=(w_, w_*16/9), spp=spp_, frames=n, fps=24, tonemap="aces", ground=false, exposure=0, bounces=6, round=0.06, shutter=sh_)
+T = t0 + t
+_K = "C:/Users/PC/Nokkomo-3D/shared/"
+_D = "C:/Users/PC/Nokkomo-3D/2-the-mint-works/"
+S = 40
+ext = T < 1.62 or T > 8.1    # bottle, table and studio are loaded
+ins = T > 0.5 and T < 9.5    # the factory is loaded
+
+# ---------------------------------------------------------------- the clock: 120 bpm, a hit every 0.5 s
+def fr(x) = x - floor(x)
+def sm(x) = ease(clamp(x,0,1),"smooth")
+b = T*2                                                        # beats
+M = 0.2*b + 0.8*(floor(b) + sm((fr(b)-0.25)/0.6))              # machine clock: steps between the hits, never stops dead
+f_ = fr(b)
+HJ = 4                                                         # the hero sits in seat 4 and is pressed at 4.0 s
+I = floor(T) + sm((fr(T)-(0.32 if T < 4 else 0.66))/(0.30 if T < 4 else 0.26))      # press table: one seat per second
+ram = keys(fr(T), [(0,0),(0.10,0,"linear"),(0.32,0.86,"smooth"),(0.70,0.90),(0.86,1.0),(1,0,"in")])   # 0 on the mint, 1 wound up
+def cd(a) = cos(radians(a))
+def sd(a) = sin(radians(a))
+def mx(a,bb) = a if a > bb else bb
+def ring(k,r,z,a0=0) = [(r*cd(a0+360*i/k), r*sd(a0+360*i/k), z) for i in range(k)]
+
+# ---------------------------------------------------------------- materials
+def white(m) = mat(m, "plastic", color=(0.95,0.955,0.96), roughness=0.25)
+def brass(m) = mat(m, "brass", color=(0.95,0.74,0.38), roughness=0.24, vary=0, wear=0, rough_var=0)
+def darkbrass(m) = mat(m, "brass", color=(0.42,0.27,0.12), roughness=0.42, vary=0, wear=0, rough_var=0)
+def red(m) = mat(m, "enamel", color=(0.80,0.035,0.085), roughness=0.22, clearcoat=0.8, vary=0)
+def rose(m) = mat(m, "enamel", color=(0.90,0.22,0.24), roughness=0.3, clearcoat=0.5, vary=0)
+def cream(m) = mat(m, "enamel", color=(0.93,0.84,0.68), roughness=0.3, clearcoat=0.5, vary=0)
+def teal(m) = mat(m, "enamel", color=(0.0,0.26,0.31), roughness=0.38, clearcoat=0.4, vary=0)
+def night(m) = mat(m, "enamel", color=(0.0,0.135,0.17), roughness=0.34, clearcoat=0.6, vary=0)
+def steel_(m) = mat(m, "steel", color=(0.72,0.77,0.80), roughness=0.22, vary=0, wear=0, rough_var=0)
+def bulb(m,e=9) = mat(m, "neon", emissive=(1,0.70,0.34), emission=e)
+def pane(m,a=0.2) = mat(m, "pane", color=(0.94,0.98,1,a), roughness=0.05)
+def mintmat(m,e=0.12) = mat(m, "ceramic", color=(0.965,0.97,0.975), roughness=0.35, wear=0, vary=0, emissive=(0.94,0.97,1), emission=e)
+def mint_shape(s=48) = revolve([(0,-0.19),(0.09,-0.188),(0.18,-0.182),(0.26,-0.171),(0.33,-0.155),(0.39,-0.136),(0.44,-0.115),(0.485,-0.09),(0.5,-0.075),(0.5,0.075),(0.485,0.09),(0.44,0.115),(0.39,0.136),(0.33,0.155),(0.26,0.171),(0.18,0.182),(0.09,0.188),(0,0.19)],segs=s) | scale(1,0.7,1) | smooth(50)
+ML = 2.4                                                       # mint length inside the works
+
+# ---------------------------------------------------------------- 1. the real bottle, table, studio
+open = keys(T, [(0,0),(0.46,0),(0.5,4,"in"),(0.60,72,"linear"),(0.72,147,"out"),(0.9,138),(9.25,138),(9.5,0,"in")])
+rat = sin(T*2*pi*11)*sm(T/0.05)*sm((0.42-T)/0.1)               # tiny rattle before the flip
+def seat(m) = m | scale(S) | rot(0.7*rat,1.3*rat,0) | move(0.12*rat,0,0.10*abs(rat))
+b_body = (seat(load(_D + "body-open.obj" if hi else _D + "body-open-lo.obj")) | mat("plastic", texture=_K + ("label-strawberry.png" if hi else "lo/label-strawberry.png"), roughness=0.3)) if ext else []
+b_collar = (seat(load(_K + ("" if hi else "lo/") + "bottle-collar.obj")) | white()) if ext else []
+b_lid = (seat(load(_K + ("" if hi else "lo/") + "bottle-lid.obj") | rot(-open,0,0,origin=(0,0.2474,0.8137))) | white()) if ext else []
+table = (pipe(150,7.7,2,segs=96) | move(0,0,-1.0) | mat("walnut", color=(0.30,0.15,0.09), roughness=0.38)) if ext else []
+
+# ---------------------------------------------------------------- 2. gears that really mesh
+MO = 0.8                                                       # module of all horizontal gears
+def mph(pa,th,za,zb) = th + 180 - 180/zb - (pa - th)*za/zb     # phase of a gear at direction th from its driver
+def body(z,m,h,ns,rim) = join(gear(z,m,h,bore=m*z/2-1.25*m-rim), [box(m*z/2-1.25*m-rim*0.6, 0.11*m*z/2+0.35*m, h*0.55, at=((m*z/2-1.25*m-rim*0.6)/2,0,0)) | rot(0,0,360*k/ns+7) for k in range(ns)], cyl(0.17*m*z/2+0.4*m, h*1.35, segs=24), cyl(0.09*m*z/2+0.2*m, h*2.2, segs=16))
+def trim(z,m,h) = join(torus(m*z/2-1.25*m-0.45*m, 0.17*m, segs=96, rings=10, at=(0,0,h/2)), torus(0.17*m*z/2+0.4*m, 0.16*m, segs=48, rings=8, at=(0,0,h*0.67)))
+_g30 = (body(30,MO,1.5,6,1.0) | smooth(28)) if ins else 0
+_g20 = (body(20,MO,1.5,5,0.8) | smooth(28)) if ins else 0
+_g16 = (body(16,MO,1.5,4,0.7) | smooth(28)) if ins else 0
+_t30 = trim(30,MO,1.5) if ins else 0
+_t20 = trim(20,MO,1.5) if ins else 0
+_t16 = trim(16,MO,1.5) if ins else 0
+def gz(z) = _g30 if z == 30 else _g20 if z == 20 else _g16
+def tz(z) = _t30 if z == 30 else _t20 if z == 20 else _t16
+# a train: every gear is placed and phased from the one before it -> [x, y, phase, teeth, height]
+def tr(x,y,ph,z,h,zs,ths,m,i=0) = [[x,y,ph,z,h]] + (tr(x+m*(z+zs[i])/2*cd(ths[i]), y+m*(z+zs[i])/2*sd(ths[i]), mph(ph,ths[i],z,zs[i]), zs[i], h, zs, ths, m, i+1) if i < len(zs) else [])
+_st = 2*degrees(asin(7.2/23))
+def ringtr(h,a0,k,dr) = tr(23*cd(a0), 23*sd(a0), dr*36*M, 20, h, [16 if i%2 == 0 else 20 for i in range(k-1)], [a0+_st*i+90+_st/2 for i in range(k-1)], MO)
+# five floors, each lighter than the one above: near = dark frame, far = cream in the haze. The middle stays open.
+G1 = (tr(-16.8,-1,24*M,30,-25,[20],[78],MO) + tr(17.0,-4,-24*M,30,-25,[16],[100],MO)) if ins else []
+G2 = (tr(-18.4,9,-24*M,30,-34,[16],[-78],MO) + tr(18.6,5,24*M,30,-34,[20],[-84],MO)) if ins else []
+G3 = (ringtr(-44.5,152,3,1) + ringtr(-44.5,-46,3,-1)) if ins else []
+G4 = (ringtr(-62,54,3,-1) + ringtr(-62,234,3,1)) if ins else []
+G5 = (ringtr(-79,146,3,1) + ringtr(-79,-38,3,-1)) if ins else []
+def put(p,g) = p | rot(0,0,g[2]) | move(g[0],g[1],g[4])
+def gs(L,k) = [put(gz(L[i][3]),L[i]) for i in range(len(L)) if i%2 == k]
+def ts(L,k) = [put(tz(L[i][3]),L[i]) for i in range(len(L)) if i%2 == k] | smooth(60)
+g1a = (gs(G1,0) | night()) if ins else []
+g1b = (gs(G1,1) | darkbrass()) if ins else []
+g1t = ((ts(G1,0) + ts(G1,1)) | brass()) if ins else []
+g2a = (gs(G2,0) | red()) if ins else []
+g2b = (gs(G2,1) | brass()) if ins else []
+g2t = (ts(G2,0) | brass()) if ins else []
+g3a = (gs(G3,0) | brass()) if ins else []
+g3b = (gs(G3,1) | cream()) if ins else []
+g3t = (ts(G3,1) | brass()) if ins else []
+g4a = (gs(G4,0) | cream()) if ins else []
+g4b = (gs(G4,1) | rose()) if ins else []
+g4t = ((ts(G4,0) + ts(G4,1)) | brass()) if ins else []
+g5a = (gs(G5,0) | brass()) if ins else []
+g5b = (gs(G5,1) | cream()) if ins else []
+# wall gears (axis towards the camera), a chain running down the far wall
+_w28 = body(28,1,1.6,6,1.2) if ins else 0
+_w24 = body(24,1,1.6,6,1.1) if ins else 0
+_w16 = body(16,1,1.6,5,0.9) if ins else 0
+def wz(z) = _w28 if z == 28 else _w24 if z == 24 else _w16
+W = tr(-6,-27,25.7*M,28,0,[16,24,16,28],[-35,-140,-30,-145],1) if ins else []
+def putw(p,g) = p | rot(0,0,g[2]) | rot(90,0,0) | move(g[0],23.2,g[1])
+w_brass = ([putw(wz(W[i][3]),W[i]) for i in (0,2,4)] | teal()) if ins else []
+w_red = ([putw(wz(W[i][3]),W[i]) for i in (1,3)] | night()) if ins else []
+
+# ---------------------------------------------------------------- 3. the hall
+_cup = [(6.2,31.2),(8.4,28.5),(9.3,24),(9.4,8),(8.6,3),(7.3,0),(7.3,-1.4),(7.6,-1.4),(7.6,0),(8.9,2.8),(9.65,8),(9.6,24.4),(8.7,29),(6.5,31.6),(6.2,31.2)]
+_dome = [(7.3,-1.4),(7.3,-2),(9,-4),(14,-6.5),(20,-9.5),(24.5,-13),(26,-18),(26,-190),(27,-190),(27,-18),(25.4,-12.4),(20.4,-8.5),(14.4,-5.4),(9.6,-3.0),(7.6,-1.4),(7.3,-1.4)]
+cupola = (revolve(_cup, segs=72) | smooth(40) | red()) if ins else []
+hall = (revolve(_dome, segs=72) | smooth(40) | teal()) if ins else []
+deep = (cyl(26.5,1,segs=48,at=(0,0,-190)) | mat("deepglow", emissive=(1,0.62,0.40), emission=2.2)) if ins else []
+FL = [-20,-37,-53,-70,-88,-106,-125,-145,-166]
+gallery = ([pipe(26.4,20.6,0.9,segs=96,at=(0,0,z)) for z in FL] | teal()) if ins else []
+# the balcony fronts: one broad band per floor, dark at the top, cream at the bottom
+def fas(z) = pipe(20.75,20.2,2.0,segs=96,at=(0,0,z-0.2)) | smooth(40)
+fas1 = (fas(FL[0]) | night()) if ins else []
+fas2 = (fas(FL[1]) | red()) if ins else []
+fas3 = (fas(FL[2]) | brass()) if ins else []
+fas4 = ([fas(FL[i]) for i in range(3,9)] | cream()) if ins else []
+g_edge = ([torus(20.45,0.26,segs=96,rings=10,at=(0,0,FL[i]+q)) for i in range(5) for q in (0.85,-1.25)] + [torus(20.8,0.13,segs=96,rings=8,at=(0,0,FL[i]+3.0)) for i in range(4)] + [torus(9.2,0.35,segs=64,rings=10,at=(0,0,z)) for z in (24,8)] + [torus(7.3,0.5,segs=64,rings=12,at=(0,0,-1)), torus(14,0.4,segs=72,rings=10,at=(0,0,-6.3)), torus(24.3,0.5,segs=96,rings=10,at=(0,0,-13))] | smooth(60) | brass()) if ins else []
+posts = ([cyl(0.42,160,segs=16,at=p) for p in ring(10,21.2,-94,18)] + [cyl(0.09,2.4,segs=6,at=p) for i in range(4) for p in ring(40,20.8,FL[i]+1.8)] | brass()) if ins else []
+ribs = ([box(0.9,1.5,166,at=(25.7,0,-100)) | rot(0,0,18+360*i/20) for i in range(20)] | darkbrass()) if ins else []
+lamps = ([sphere(0.42,segs=10,rings=6,at=p) for z in FL for p in ring(20,19.95,z-0.2,9)] + [sphere(0.24,segs=10,rings=6,at=p) for z in (26,5) for p in ring(12,8.6,z,15)] | bulb(10)) if ins else []
+windows = ([box(0.3,2.4,6.0,at=(25.75,0,z+8)) | rot(0,0,360*i/20) for z in (-37,-53,-70,-88,-106,-125,-145) for i in range(20)] | bulb(1.3)) if ins else []
+# cupola gears, inside the real bottle
+_c12 = body(16,0.42,1.0,4,0.5) if ins else 0
+cup = ([_c12 | rot(0,0,s*60*M+h) | move(s*6.4,1.2,h) for s in (-1,1) for h in (19,)] + [_c12 | rot(0,0,-s*60*M) | move(s*6.2,-0.8,11) for s in (-1,1)] | brass()) if ins else []
+
+# ---------------------------------------------------------------- 4. pistons, all on the beat, neighbours in opposite phase
+def pis(k) = keys(fr(b*0.5 + 0.5*(k%2)), [(0,0),(0.14,1,"out"),(0.45,1),(1,0)])*3.6
+PS = [(17.6*cd(a),17.6*sd(a),z,k) for (a,z,k) in ((256,-53,0),(270,-53,1),(284,-53,0),(166,-70,0),(180,-70,1),(194,-70,0),(14,-70,1),(0,-70,0),(-14,-70,1),(70,-88,0),(90,-88,1),(110,-88,0),(256,-88,1),(270,-88,0),(284,-88,1))] if ins else []
+p_base = ([cyl(1.35,4.6,segs=32,at=(p[0],p[1],p[2]+2.3)) for p in PS] | rose()) if ins else []
+p_band = ([cyl(1.55,0.5,segs=32,at=(p[0],p[1],p[2]+q)) for p in PS for q in (0.3,4.6)] + [cyl(1.45,1.1,segs=32,at=(p[0],p[1],p[2]+6.2+pis(p[3]))) for p in PS] | brass()) if ins else []
+p_rod = ([cyl(0.55,5,segs=12,at=(p[0],p[1],p[2]+3.6+pis(p[3]))) for p in PS] | steel_()) if ins else []
+
+TX = 2.8                                                       # the launch tube
+TY = 2.6
+# ---------------------------------------------------------------- 5. the press: a gear for a table, 12 seats, one heavy hit per second
+PX = 0
+PY = 17.5
+PZ = -48.4                                                     # top of the table
+_tab = (join(gear(24,MO,1.2) | smooth(28), cyl(8.2,0.5,segs=96,at=(0,0,-0.7)))) if ins else 0
+p_table = (_tab | rot(0,0,30*I+3) | move(PX,PY,PZ-0.65) | brass()) if ins else []
+p_top = (cyl(8.55,0.14,segs=128,at=(PX,PY,PZ-0.04)) | red()) if ins else []
+def st(j) = -90 + 30*(I - j)                                   # angle of seat j; seat j is under the ram at T = j
+SE = [j for j in range(-6,20) if I-j < 6 and I-j >= -6] if ins else []
+seats = ([torus(1.42,0.12,segs=64,rings=10,at=(PX+7.2*cd(st(j)),PY+7.2*sd(st(j)),PZ+0.05)) for j in SE] | smooth(60) | brass()) if ins else []
+rz = PZ + 0.9 + 3.6*ram
+def sq(j) = clamp((rz-PZ)/1.96,0.46,1) if j == floor(T)+1 and fr(T) > 0.6 else 1     # the ball gives way under the falling ram
+blanks = ([icosphere(0.98,4) | scale(1+0.22*(1-sq(j)),1+0.05*(1-sq(j)),sq(j)) | move(PX+7.2*cd(st(j)),PY+7.2*sd(st(j)),PZ+0.98*sq(j)) for j in SE if T < j] | mintmat(0.12)) if ins and T < 7.5 else []
+_m0 = mint_shape() | scale(ML)
+p_die = (join(cyl(1.5,1.1,segs=64,at=(0,0,0.55)), cyl(1.0,1.0,segs=48,at=(0,0,1.6)), cyl(0.7,7,segs=40,at=(0,0,5))) | bevel(horizontal,0.06) | move(0,10.3,rz) | smooth(30) | steel_()) if ins else []
+p_collar = (join(torus(1.52,0.14,segs=72,rings=12,at=(0,0,0.95)), cyl(1.25,0.4,segs=48,at=(0,0,2.2))) | move(0,10.3,rz) | smooth(60) | brass()) if ins else []
+p_house = (join(cyl(2.5,5.2,segs=72,at=(0,10.3,-38.6)), box(2.6,8,2.6,at=(0,14,-37.6))) | smooth(30) | red()) if ins else []
+p_col = (cyl(2.3,17,segs=64,at=(0,17.5,-41)) | smooth(30) | night()) if ins else []
+p_brs = (join(torus(2.5,0.3,segs=72,rings=12,at=(0,10.3,-41.1)), torus(2.5,0.3,segs=72,rings=12,at=(0,10.3,-36.1)), sphere(2.3,segs=48,rings=24,at=(0,10.3,-36.1)), torus(2.35,0.25,segs=64,rings=10,at=(0,17.5,-47)), torus(2.35,0.2,segs=64,rings=10,at=(0,17.5,-42)), sphere(2.3,segs=48,rings=24,at=(0,17.5,-32.6))) | smooth(60) | brass()) if ins else []
+p_drum = (cyl(6.8,3.6,segs=72,at=(PX,PY,-51.2)) | night()) if ins else []
+pinions = ([_g16 | rot(0,0,mph(30*I+3,a,24,16)) | move(PX+16*cd(a),PY+16*sd(a),PZ-0.65) for a in (205,38)] | cream()) if ins else []
+# powder and a soft ring of air thrown out by each hit
+dq = fr(T)
+def dr_(i) = 1.2+0.5*rand(i,seed=8)+dq*(3+12*rand(i,seed=3))*(1-dq)
+dust = ([icosphere(0.03+0.055*rand(i,seed=6),1) | move(dr_(i)*cd(6.4*i+9*rand(i)), 10.3+dr_(i)*sd(6.4*i+9*rand(i)), PZ+0.12+dq*7*rand(i,seed=5)-20*dq*dq*rand(i,seed=5)) for i in range(56)] | mintmat(0.3)) if ins and T > 1.6 and T < 6 and dq < 0.33 and dq > 0.02 else []
+puff = (torus(1.5+8.5*dq*(1-dq),0.5*(1-dq/0.34),segs=96,rings=14) | scale(1,1,0.45) | move(0,10.3,PZ+0.2) | smooth(60) | mat("puff", color=(1,1,1,0.17*(1-dq/0.34)), roughness=1, emissive=(1,1,1), emission=0.2)) if ins and T > 1.6 and T < 6 and dq > 0.001 and dq < 0.33 else []
+
+# ---------------------------------------------------------------- 6. the spiral glass rail
+A0 = 72.3
+A1 = -160
+def hz(s) = -47.2 - 28.5*s**1.22
+def hel(s) = ((11.9-1.1*s)*cd(A0+(A1-A0)*s), (11.9-1.1*s)*sd(A0+(A1-A0)*s), hz(s))
+RP = [hel(i/28) for i in range(29)] + [(-10.2,0.6,-76.9),(-8.0,4.2,-77.7),(-4.4,5.6,-78.4),(-1.2,4.4,-78.9)]
+RT0 = 4.75
+RT1 = 6.25
+def ru(tt) = clamp((tt-RT0)/(RT1-RT0),0,1)**1.25               # where the mint is on the rail
+_rl = spline(RP,4)
+def pr(k) = [(1.25*sin(radians(-60+12*i))*k, 1.05-1.05*cos(radians(-60+12*i))*k) for i in range(11)]
+rail = (sweep(pr(1.0) + [(pr(1.1)[10-i][0], pr(1.1)[10-i][1]) for i in range(11)], _rl) | smooth(50) | mat("pane", color=(0.92,0.97,1,0.12), roughness=0.05)) if ins else []
+def off(p,q,s) = (p[0]+s*(q[1]-p[1])/sqrt((q[0]-p[0])**2+(q[1]-p[1])**2), p[1]-s*(q[0]-p[0])/sqrt((q[0]-p[0])**2+(q[1]-p[1])**2), p[2]+0.52)
+edges = ([tube([off(_rl[i],_rl[i+1],s) for i in range(len(_rl)-1)],0.09,segs=10) for s in (-1.13,1.13)] | smooth(60) | brass()) if ins else []
+# brass joints stand exactly where the mint is on every 16th note, so the ticks fall on the beat
+JT = [RT0+0.125*k for k in range(1,12)]
+def fp(u) = follow(RP,u)
+joints = ([arc_tube((0,0,1.1),1.27,1.27,start=207,end=333,r=0.11,segs=28) | follow(RP,ru(x)) for x in JT] | smooth(60) | brass()) if ins else []
+
+TZ = -65                                                       # its muzzle
+wet = sm((T-6.42)/0.12)*sm((7.60-T)/0.12)
+hot = 1-sm((T-5.4)/0.6)                                        # the boiler burns brighter while it is far away in the haze                      # 1 while the camera is in the fizz
+# ---------------------------------------------------------------- 8. the hero mint
+def lz(tt) = -92 + 119*clamp((tt-7.5)/0.82,0,1)**1.3 if tt < 8.32 else keys(tt,[(8.32,27),(8.42,40,"linear")])
+def tubexy(z) = keys(z, [(TZ+3,(TX,TY)),(10,(0,0.8)),(40,(0,1))])
+def hop(u) = (3.63*u, 10.3+1.04*u, lerp(PZ+0.46,-46.65,u)+4*2.3*u*(1-u))       # the ejector tosses it onto the rail
+def hero_at(tt) = (0,10.3,PZ+0.46) if tt < 4.5 else (hop((tt-4.5)/0.25) if tt < RT0 else (
+  (fp(ru(tt))[0][0],fp(ru(tt))[0][1],fp(ru(tt))[0][2]+0.55) if tt < 6.25 else (
+  keys(tt,[(6.25,(-1.2,4.4,-78.35)),(6.5,(-1.7,1.0,-85.4),"linear")]) if tt < 6.5 else (
+  keys(tt,[(6.5,(-1.7,1.0,-85.4)),(6.75,(-1.1,0.4,-91.2),"out"),(7.1,(-0.5,0.4,-92.4)),(7.4,(TX,TY,-93.6)),(7.5,(TX,TY,-92),"in")]) if tt < 7.5 else (
+  (tubexy(lz(tt))[0],tubexy(lz(tt))[1],lz(tt)) if tt < 8.42 else
+  keys(tt,[(8.42,(0,1,40)),(8.88,(0,-1,57),"out"),(9.30,(0,0,30),"in"),(9.6,(0,0,30))]))))))
+HP = hero_at(T)
+def early(j) = T + (HJ-j) + 0.28                               # the mints before the hero: tossed 0.28 s sooner after their hit
+ovals = ([_m0 | move(hero_at(early(j) if T >= j+0.22 else 4)[0],hero_at(early(j) if T >= j+0.22 else 4)[1],hero_at(early(j) if T >= j+0.22 else 4)[2]) for j in range(-2,HJ) if T >= j and early(j) < 6.4 and T < HJ+0.3] | mintmat(0.12)) if ins else []
+hs = keys(T,[(8.30,ML),(8.62,6.2),(12,6.2)])                   # it grows to its real size as it leaves the works
+_hm = mint_shape(64) | scale(hs)
+def h1() = _hm | rot(360*clamp((T-4.5)/0.25,0,1),0,0)
+def h2() = _hm | rot(20+200*(T-6.25),0,-40)
+def h3() = _hm | rot(60+110*(T-6.5),25*sin(6*T),-40+50*(T-6.5))
+def h4() = _hm | rot(0,90,0) | rot(0,0,360*(T-7.5))
+def h5() = _hm | rot(-60+360*(T-8.42)/0.88,0,18*sin(4*T))
+def h_free() = h1() if T < RT0 else (h2() if T < 6.5 else (h3() if T < 7.5 else (h4() if T < 8.35 else h5())))
+def h_rail() = _hm | rot(0,0,90) | follow(RP,ru(T)) | move(0,0,0.55)
+_h = h_rail() if T >= RT0 and T < 6.25 else (h_free() | move(HP[0],HP[1],HP[2]))
+# in the launch tube and the red shaft the lamps and walls are warm: a cool skin and a cool glow bring the mint back to pure white
+_lt = sm((T-7.44)/0.08)*sm((8.42-T)/0.10)                      # 1 in the tube and the shaft
+_wt = 0.5*_lt + (1-_lt)*0.55*wet
+_wb = (0.15+0.75*sm((T-6.50)/0.08)*sm((6.73-T)/0.09))*wet*(1-_lt)   # under the fizz: extra blue-green glow, against the red the fizz lays over it (most at the surface)
+_eb = 0.14+0.22*wet+0.55*_lt+0.16*sm((T-8.4)/0.1)
+hero = (_h | mat("ceramic", color=lerp((0.965,0.97,0.975),(0.42,0.62,0.70),_wt), roughness=0.35, wear=0, vary=0, emissive=((lerp(0.94,0.84,_wt)**2.2*_eb/(_eb+_wb))**(1/2.2), ((0.97**2.2*_eb+0.95*_wb)/(_eb+_wb))**(1/2.2), 1), emission=_eb+_wb)) if T >= 4 and T < 9.42 else []
+
+# ---------------------------------------------------------------- 9. camera: one curve through time-stamped keys, no stops
+def chase(tt,da,dr,dz,lead) = [tt] + cam_on(ru(tt),da,dr,dz) + aim_on(clamp(ru(tt)+lead,0,1))
+def cam_on(u,da,dr,dz) = [ (sqrt(fp(u)[0][0]**2+fp(u)[0][1]**2)-dr)*cd(degrees(atan2(fp(u)[0][1],fp(u)[0][0]))+da), (sqrt(fp(u)[0][0]**2+fp(u)[0][1]**2)-dr)*sd(degrees(atan2(fp(u)[0][1],fp(u)[0][0]))+da), fp(u)[0][2]+dz ]
+def aim_on(u) = [fp(u)[0][0]*0.98,fp(u)[0][1]*0.98,fp(u)[0][2]+1.0]
+#   time   camera x, y, z          looks at x, y, z        fov
+C = ([[0,    0,-142,34,             0,0,25.4,               35.4],
+     [0.5,  0,-141,34.4,           0,0,25.5,               35.4],
+     [0.78, 0,-104,56,             0,0,31.5,               38],
+     [1.02, 0,-46,76,              0,0,30,                 46],
+     [1.2,  0,-12,58,              0,0.5,20,               58],
+     [1.34, 0,-2.6,33,             0,0.4,-10,              70],
+     [1.5,  0,-2.4,7,              0,1,-50,                76],
+     [1.7,  0,-4.6,-5,             0,3,-50,                79],
+     [2.4,  0,-8.2,-13.5,          0,6,-52,                75],
+     [2.85, 0,-6.8,-30,            0,10,-51,               64],
+     [3.3,  0,-3.8,-41.4,          0,10.3,-47.4,           50],
+     [3.95, 0,-2.2,-43.0,          0,10.3,-47.2,           43],
+     [4.45, 0.2,-1.0,-42.6,        0.4,10.4,-47.2,         41],
+     [4.75, 0.6,0.4,-40.6,         3.4,11.2,-46.4,         44]] +
+  [chase(x,52,8.2,10.0,0.006) + [44] for x in (5.0,5.2,5.4,5.6,5.8,6.0)] +
+  [[6.28, -5.0,-4.2,-73.5,        -1.3,3.2,-80,          58],
+     [6.5,  -3.2,-4.6,-79.5,        -0.9,1.2,-86.6,        60],
+     [6.75, -1.6,-5.4,-87.5,        -0.7,0.6,-91.4,        56],
+     [7.1,  -1.6,-5.6,-92.5,        -0.2,0.6,-92.2,        54],
+     [7.36, 1.6,-3.2,-97.0,        3.2,2.4,-92,            58],
+     [7.5,  TX,TY-1.0,-98.6,       TX,TY,-88,              56],
+     [7.6,  TX,TY-0.8,-91.5,       TX,TY,-80,              60],
+     [7.7,  TX,TY-0.7,-82,         TX,TY,-70,              64],
+     [7.8,  TX,TY-0.7,-69,         TX,TY,-56,              68],
+     [7.9,  2.6,1.2,-54.5,         3.2,2.8,-40,            70],
+     [8.0,  1.4,-0.8,-37.5,          2.4,2.2,-22,            70],
+     [8.1,  0.6,-2.0,-20.5,          1.4,1.6,-2,             70],
+     [8.2,  0.2,-2.4,-2.5,           0.7,1.4,16,             70],
+     [8.32, 0,-2.4,19,             0.2,1.6,38,             70],
+     [8.46, 0,-2.4,32,              0,2.5,54,              68],
+     [8.66, 0,-28,56,               0,0,57,                56],
+     [8.95, 0,-88,57,               0,0,48,                42],
+     [9.25, 0,-134,38,              0,0,29,                36],
+     [9.45, 0,-142,34,              0,0,25.4,              35.4],
+     [10.5, 0,-142,34,              0,0,25.4,              35.4]])
+def dq_(K,i,c) = (K[i+1][c]-K[i][c])/(K[i+1][0]-K[i][0])
+def slope(K,i,c) = 0 if i == 0 or i >= len(K)-2 else (dq_(K,i-1,c)*(K[i+1][0]-K[i][0]) + dq_(K,i,c)*(K[i][0]-K[i-1][0]))/(K[i+1][0]-K[i-1][0])
+si = max([0] + [k for k in range(len(C)-1) if C[k][0] <= T])
+sh = C[si+1][0]-C[si][0]
+sx = (T-C[si][0])/sh
+def H(c) = (2*sx**3-3*sx**2+1)*C[si][c] + (sx**3-2*sx**2+sx)*sh*slope(C,si,c) + (3*sx**2-2*sx**3)*C[si+1][c] + (sx**3-sx**2)*sh*slope(C,si+1,c)
+kick = (0.16*exp(-9*dq) if T > 2.9 and T < 4.6 else 0)*sin(dq*62)         # the press shakes the floor
+CP = (H(1),H(2),H(3)+kick)
+def tl_(i) = lz(T-0.0045*i-0.02)
+trail = ([icosphere(0.04+0.09*rand(i,seed=42),2) | move(tubexy(tl_(i))[0]+(0.7+0.07*i)*(rand(i,seed=43)-0.5),tubexy(tl_(i))[1]+(0.7+0.07*i)*(rand(i,seed=44)-0.5),tl_(i)) for i in range(20) if T-0.0045*i > 7.54 and tl_(i) > CP[2]+4] | mintmat(0.5)) if T > 7.55 and T < 8.3 else []
+# out of the mouth like a cork: a handful of fizz drops fly with it and fall away
+pq = T-8.37
+def pv(i) = (1.0+2.2*rand(i,seed=70)+pq*(3+17*rand(i,seed=72)))
+spray = ([icosphere((0.07+0.17*rand(i,seed=71)**2)*clamp((0.62-pq)/0.25,0,1),2) | move(pv(i)*cd(137.5*i),0.6+pv(i)*sd(137.5*i),33+3*rand(i,seed=74)+pq*(26+58*rand(i,seed=73))-62*pq*pq) for i in range(44)] | mat("drops2", color=(1,0.86,0.88), roughness=0.1, emissive=(1,0.6,0.64), emission=0.2, vary=0, wear=0)) if pq > 0 and pq < 0.6 else []
+CA = (H(4),H(5),H(6)+kick)
+HD = sqrt((HP[0]-CP[0])**2+(HP[1]-CP[1])**2+(HP[2]-CP[2])**2)
+ap = 0.22*sm((T-2.9)/0.4)*sm((7.5-T)/0.2)*(1-0.4*wet)                      # shallow focus on the hero in the close stations, all sharp in the wide ones
+camera(CP, CA, fov=H(7), aperture=ap, focus=HD)
+
+# ---------------------------------------------------------------- 7. fizz boiler and launch tube
+_bp = [(3.5,-104),(8.6,-101.5),(11.2,-96),(11.4,-91),(9.6,-85.5),(7.0,-82.3),(6.6,-80)]
+boiler = (revolve(_bp + [(_bp[6-i][0]+0.25,_bp[6-i][1]) for i in range(7)] + [_bp[0]], segs=96) | smooth(50) | pane(0.14)) if ins else []
+b_rings = ([torus(6.7,0.45,segs=96,rings=14,at=(0,0,-80)), torus(11.6,0.38,segs=128,rings=12,at=(0,0,-91)), torus(10.6,0.3,segs=128,rings=12,at=(0,0,-97.6)), torus(8.8,0.5,segs=96,rings=12,at=(0,0,-101.5))] + [tube([(q[0]*1.03*cd(a),q[0]*1.03*sd(a),q[1]) for q in _bp],0.26,segs=14) for a in range(18,360,60)] | smooth(60) | brass()) if ins else []
+b_arms = ([box(10,0.7,0.9,at=(15.8,0,-91)) | rot(0,0,18+60*i) for i in range(6)] | brass()) if ins else []
+# the fizz: bright and pink over the burners, deep strawberry at the top
+def fzr(z) = keys(z,[(-103.6,3.3),(-101.2,8.3),(-96,10.9),(-91,11.1),(-85.4,9.3)],ease="linear")
+FZ = [-103.6+18.2*i/20 for i in range(21)]
+def fzb(i) = revolve([(fzr(FZ[i]),FZ[i]),(fzr(FZ[i+1]),FZ[i+1]),(fzr(FZ[i+1])+0.08,FZ[i+1]),(fzr(FZ[i])+0.08,FZ[i]),(fzr(FZ[i]),FZ[i])],segs=64) | smooth(60) | mat("fz", color=(lerp((0.95,0.20,0.18),(0.45,0.01,0.05),i/19)[0],lerp((0.95,0.20,0.18),(0.45,0.01,0.05),i/19)[1],lerp((0.95,0.20,0.18),(0.45,0.01,0.05),i/19)[2],0.42-0.2*wet), roughness=0.4, emissive=lerp((1,0.24,0.20),(0.62,0.0,0.07),i/19), emission=lerp(2.0-1.2*wet,0.8-0.77*wet,i/19)*(1+0.3*hot))
+fizz = [fzb(i) for i in range(20)] if ins else []
+froth = (cyl(9.2,0.1,segs=72,at=(0,0,-85.4)) | cut(cyl(1.95,2,segs=48,at=(TX,TY,-85.4))) | mat("froth", color=(0.85,0.08,0.10,0.6-0.45*wet), roughness=0.5, emissive=lerp((1,0.10,0.10),(1,0.44,0.15),hot), emission=1.2+7.5*hot-1.1*wet)) if ins else []
+foam = ([icosphere(0.12+0.28*rand(i,seed=51),2) | move((6.2+2.7*sqrt(rand(i,seed=52)))*cd(137.5*i),(6.2+2.7*sqrt(rand(i,seed=52)))*sd(137.5*i),-85.32) for i in range(90)] | mat("foam", color=(1,0.86,0.87), roughness=0.3, emissive=(1,0.6,0.6), emission=0.25, vary=0)) if ins and T > 5.4 and T < 7.7 else []
+sq_ = T-6.5
+splash = ([torus(1.0+k*0.9+9*sq_*(1-0.7*sq_),0.07*(1-sq_/0.4),segs=72,rings=8,at=(-1.7,1.0,-85.3)) for k in (0,1)] + [icosphere(0.08+0.14*rand(i,seed=61),2) | move(-1.7+(0.9+5*sq_*(0.4+rand(i,seed=62)))*cd(17*i),1.0+(0.9+5*sq_*(0.4+rand(i,seed=62)))*sd(17*i),-85.3+sq_*(9+9*rand(i,seed=63))-26*sq_*sq_) for i in range(22)] | mat("drops", color=(1,0.62,0.66), roughness=0.15, emissive=(1,0.35,0.38), emission=0.3, vary=0)) if ins and sq_ > 0 and sq_ < 0.38 else []
+bm_ = 1-sm((T-2.45)/0.45)
+beam = ([cone(5.9-1.3*k,8.6-1.9*k,34-5*k,segs=72) | cut(cone(5.8-1.3*k,8.5-1.9*k,34.4-5*k,segs=72)) | move(0,0,-79+17-2.5*k) for k in range(4)] | smooth(60) | mat("beam", color=(1,0.66,0.36,0.022*bm_), roughness=1, emissive=(1,0.56,0.26), emission=3.2, vary=0)) if ins and bm_ > 0.02 else []
+burn = ([cyl(0.55,0.4,segs=24,at=(5.6*cd(30*i),5.6*sd(30*i),-101.6)) for i in range(12)] + [cyl(0.55,0.4,segs=24,at=(2.6*cd(60*i+15),2.6*sd(60*i+15),-102.6)) for i in range(6)] | mat("burner", emissive=(1,0.86,0.72), emission=7)) if ins else []
+b_pan = (cyl(8.2,0.5,segs=72,at=(0,0,-103)) | mat("pan", color=(0.95,0.45,0.40), roughness=0.5, emissive=(1,0.40,0.30), emission=1.3)) if ins else []
+# bubbles rise in strings from the burners, small and slow at the bottom, bigger as they climb; none in the camera's own path
+BC = [q for q in [(9.2*sqrt(rand(i,seed=21))*cd(137.5*i),9.2*sqrt(rand(i,seed=21))*sd(137.5*i),i) for i in range(44)] if (q[0]+1.3)**2+(q[1]+5)**2 > 6 and (q[0]-TX)**2+(q[1]-TY)**2 > 7 and (q[0]-1.8)**2+(q[1]+3)**2 > 5] if ins else []
+def bh(q,k) = fr(k/9 + rand(q[2],seed=22) + T*(0.42+0.2*rand(q[2],seed=23)))
+def bb_(q,k) = (0.13+0.30*bh(q,k)*(0.4+rand(q[2]*9+k,seed=24)), (q[0]+0.35*sin(7*bh(q,k)+q[2])+0.5*(rand(q[2]*9+k,seed=25)-0.5), q[1]+0.35*cos(6*bh(q,k)+q[2]), -101.8+16.2*bh(q,k)))
+def nl(p) = clamp((sqrt((p[0]-CP[0])**2+(p[1]-CP[1])**2+(p[2]-CP[2])**2)-2.2)/5,0.05,1)
+BL = [bb_(q,k) for q in BC for k in range(9)] if ins and T > 5.8 and T < 7.9 else []
+bub = ([sphere(p[0]*nl(p[1]),segs=24,rings=14,at=p[1]) for p in BL if p[0] > 0.24 and sqrt(p[1][0]**2+p[1][1]**2) < fzr(p[1][2])-0.6] | smooth(60) | mat("glass", color=(1,0.97,0.97), ior=1.14, roughness=0, vary=0, wear=0)) if ins else []
+bubs = ([icosphere(p[0]*0.6*nl(p[1]),1) | move(p[1][0],p[1][1],p[1][2]) for p in BL if p[0] <= 0.24 and sqrt(p[1][0]**2+p[1][1]**2) < fzr(p[1][2])-0.6] | smooth(70) | mat("fizzlet", color=(1,0.93,0.93), roughness=0.3, emissive=(1,0.80,0.78), emission=0.35, vary=0)) if ins else []
+# the launch tube is a short glass cannon with a brass muzzle; above it the shaft is free
+ltube = (pipe(2.15,1.8,26,segs=72,at=(TX,TY,-78)) | smooth(40) | mat("barrel", color=(0.0,0.15,0.19), roughness=0.5, vary=0, wear=0)) if ins else []
+l_rings = ([torus(2.2,0.2,segs=64,rings=12,at=(TX,TY,z)) for z in (-85.5,-75.5,-70.5)] + [torus(2.05,0.36,segs=72,rings=16,at=(TX,TY,TZ)), torus(2.1,0.36,segs=72,rings=16,at=(TX,TY,-91))] | smooth(60) | brass()) if ins else []
+l_lamp = ([torus(1.80,0.09,segs=64,rings=8,at=(TX,TY,z)) for z in (-88.5,-85,-81.5,-78,-74.5,-71,-67.5)] | mat("ringlight", emissive=(1,0.74,0.46), emission=3)) if ins and T > 7 else []
+# four glass pipes on the wall with fizz climbing them
+RS = [(18.6*cd(a),18.6*sd(a),a) for a in (128,52,218,-38)] if ins else []
+risers = ([cyl(0.95,88,segs=24,at=(p[0],p[1],-60)) for p in RS] | smooth(40) | pane(0.14)) if ins else []
+r_core = ([cyl(0.62,88,segs=16,at=(p[0],p[1],-60)) for p in RS] | smooth(40) | mat("core", color=(1,0.30,0.34), emissive=(1,0.26,0.32), emission=1.1)) if ins else []
+r_bub = ([icosphere(0.13+0.15*rand(k,seed=31),1) | move(p[0]-0.6*cd(p[2])+0.5*(rand(k,seed=32)-0.5),p[1]-0.6*sd(p[2])+0.5*(rand(k,seed=33)-0.5),-104+88*fr(k/60+T*0.09)) for p in RS for k in range(60)] | smooth(70) | mat("fizzlet2", color=(1,0.93,0.93), roughness=0.3, emissive=(1,0.86,0.84), emission=0.7, vary=0)) if ins else []
+
+# ---------------------------------------------------------------- 10. light and air
+day = 1 if ext else 0.0
+light("area", at=(-88,-70,84), look=(0,0,22), power=230000*day, size=48, color=(1,0.95,0.88))
+light("area", at=(92,-30,46), look=(0,0,22), power=110000*day, size=36, color=(0.86,0.95,1))
+light("area", at=(30,70,70), look=(0,0,25), power=120000*day, size=30, color=(1,0.80,0.62))
+bee = 1 if ins else 0
+light("area", at=(0,-1,-4.5), look=(0,3,-40), power=8000*bee, size=9, color=(1,0.95,0.86))
+light("area", at=(-4,-11,-19), look=(3,14,-46), power=5200*bee, size=5, color=(1,0.90,0.74))
+light("area", at=(4,-10,-38), look=(-2,14,-60), power=4600*bee, size=5, color=(1,0.86,0.66))
+light("area", at=(-3,-4,-58), look=(4,10,-80), power=5000*bee, size=5, color=(1,0.84,0.64))
+light("area", at=(0,0,-84.5), look=(0,0,-60), power=6500*bee*(1-0.9*wet), size=9, color=(1,0.42,0.32))
+light("area", at=(0,0,-108), look=(0,0,-150), power=9000*bee, size=9, color=(1,0.72,0.50))
+light("area", at=(0,-2,14), look=(0,-1,32), power=6000*bee, size=4, color=(1,0.92,0.80))
+hk = (1 if T > 3.0 and T < 8.4 else 0)*(1.0 if T < 7.42 else 1.6)
+HL = lerp((HP[0]-4.2,HP[1]-1.6,HP[2]+3.6),(HP[0]*0.55+CP[0]*0.45-1.5,HP[1]*0.55+CP[1]*0.45,HP[2]*0.55+CP[2]*0.45+4),sm((T-4.5)/0.4)) if T < 7.42 else (CP[0]-0.6,CP[1]-0.6,CP[2]-1.0)      # from the side at the press, so the dome shows; then travelling with the mint
+light("area", at=HL, look=HP, power=900*hk if T < 7.42 else 0, size=2.0, color=(1,1,1))
+light("point", at=HL, power=700*hk if T >= 7.42 else 0, radius=0.7, color=(1,1,1))
+air = sm((T-1.14)/0.22)*sm((8.43-T)/0.09)
+haze = keys(T,[(1.2,hd),(2.5,hd),(3.3,0.003),(4.6,0.003),(5.2,0.005),(6.3,0.005),(6.55,0.016),(7.5,0.014),(7.66,0.005),(7.85,0.005),(8.5,0.004)])
+world(top=(0.05,0.24,0.27), horizon=(0.12,0.44,0.46), bottom=(0.11,0.41,0.43), strength=1.0,
+  fog=air*haze, fog_color=lerp(lerp((0.32,0.58,0.61),(0.36,0.006,0.06),wet),(0.05,0.24,0.27),sm((T-8.12)/0.30)))   # the haze ends in the studio's own dark teal, so the sky does not jump

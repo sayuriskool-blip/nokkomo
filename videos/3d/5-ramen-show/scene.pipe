@@ -1,0 +1,119 @@
+# ======================= video 5: me narrating my 1am ramen like a cooking show =======================
+t0 = 0
+n = 240
+w_ = 540
+spp_ = 16
+st_ = 0                                                    # 1: stills at the poses of _sl
+_sl = [0, 5, 12, 19, 24, 34, 37, 48]
+b_ = 6                                                     # ray bounces
+p0_ = 0                                                    # st_=2: one frame per pose, from pose p0_
+fr_ = _sl[frame % len(_sl)]*2 if st_ == 1 else (p0_ + frame)*2 if st_ == 2 else floor((t0 + t)*24 + 0.01)      # film frame 0..239: the camera runs on these
+p_ = floor(fr_/2)                                          # pose 0..119: everything made of clay runs on these
+T = fr_/24
+wb_ = 0 if p_ > 117 else floor(p_/2) % 3
+kd = O_k[p_]                                               # 0 kitchen light .. 1 desert light
+render(size=(w_, w_*16/9), spp=spp_, frames=n, fps=24, bounces=b_, ground=false, tonemap=agx, exposure=lerp(0.42, 0.10, kd))
+sh_ = 1 if p_ < 11 else 2 if p_ < 20 else 3 if p_ < 29 else 4 if p_ < 39 else 5 if p_ < 52 else 6 if p_ < 64 else 7 if p_ < 76 else 8 if p_ < 102 else 9
+_on = O_on[p_]
+
+# --- Noki
+me = noki(at=N_at[p_], yaw=N_yaw[p_], roll=N_roll[p_], pitch=N_pitch[p_], squash=N_sq[p_], lean=N_lean[p_], bend=N_bend[p_], head=N_head[p_], wing_l=N_wl[p_], wing_r=N_wr[p_], tip_l=N_tl[p_], tip_r=N_tr[p_], foot_l=N_fl[p_], foot_r=N_fr[p_],
+  gape=N_gape[p_], beakw=N_bw[p_], tongue=N_tong[p_], dry=N_dry[p_], gaze=N_gaze[p_], wide=N_wide[p_], lid=N_lid[p_], lidtilt=N_lidt[p_], low=N_low[p_], eyes=N_eyes[p_], hair=N_hair[p_])
+def pt(part) = noki_pt(part, at=N_at[p_], yaw=N_yaw[p_], roll=N_roll[p_], pitch=N_pitch[p_], squash=N_sq[p_], lean=N_lean[p_], bend=N_bend[p_], head=N_head[p_], wing_l=N_wl[p_], wing_r=N_wr[p_], tip_l=N_tl[p_], tip_r=N_tr[p_], gape=N_gape[p_], tongue=N_tong[p_])
+
+# --- the ground, the wall and the wave
+_ps = str(p_)
+def wt(m, name, r=0.55, bt=0, b=2) = mat(m, "clay", color=(1,1,1), texture=_TX + name + ".png", bump_tex=_TX + bt + ".png", bump=b, roughness=r, sheen=0.12, subsurface=0.12, sss_radius=0.003, dirt=0.08, vary=0, wear=0)
+gnd = ([nm_(tx(load(_ME + "kit.obj") | smooth(70), "kit", 0.42), "g_kit")] if sh_ < 5 or sh_ == 9 else [nm_(tx(load(_ME + "crk_" + _ps + ".obj") | smooth(55), "crk_" + _ps, 0.62), "g_crk")] if sh_ == 5 else [nm_(tx(load(_ME + "des.obj") | smooth(55), "des", 0.75), "g_des")] if sh_ < 8 else
+  [nm_(tx(load(_ME + "kit_" + _ps + ".obj") | smooth(70), "kit", 0.42), "g_kit"), nm_(tx(load(_ME + "des_" + _ps + ".obj") | smooth(55), "des", 0.75), "g_des"), nm_(wt(load(_ME + "wav_" + _ps + ".obj") | smooth(80), "wave", 0.36, "wave_b", 2.6), "g_wav"), nm_(tx(load(_ME + "foam_" + _ps + ".obj") | smooth(80), "pal", 0.42), "g_foam")])
+sky = [nm_(tx(load(_ME + "sky.obj") | smooth(60), "sky", 0.7), "sky")] if sh_ >= 5 and sh_ < 9 else [nm_(box(2.2, 0.02, 1.5) | move(0, 0.445, 0.7) | mat(color=rgb(26,34,70), roughness=0.8), "back")]
+til = [nm_(wt(load(_ME + ("til" if sh_ < 5 or sh_ == 9 else "til_" + _ps) + ".obj") | smooth(40), "tiles", 0.34, "tiles_b", 2.5), "til")] if sh_ < 6 or sh_ > 7 else []
+
+# --- things on the counter
+def _v3(q) = (q[0], q[1], 0)
+_po = O_pot[p_]
+_cu = O_cup[p_]
+_bo = O_bowl[p_]
+_bt = O_btl[p_]
+_macro = sh_ > 1 and sh_ < 5
+stv = ([plate_(_po[0], (POT_[0], POT_[1], _po[2]), 0), pot_(_po[0], (POT_[0], POT_[1], _po[2] + 0.046*_po[0]), 0, p_ % 7, "pot")] if _po[0] > 0.05 else [])
+stv2 = [q for l in stv for q in l]
+cup = cup_(_cu[0], (CUP_[0], CUP_[1], _cu[2]), 24, (0, _cu[1])) if _cu[0] > 0.05 and _macro == 0 else []
+_sandy = _bo[3] if len(_bo) > 3 else 0
+bwl = bowl_(_bo[0], (BOWL_[0], BOWL_[1], _bo[2]), 0, (_bo[1]*0.5, _bo[1]), (SANDC if _sandy else RED), (rgb(238, 200, 140) if _sandy else CREAMC), "bowl", (0.8 if _sandy else 0.24)) if _bo[0] > 0.05 and _macro == 0 and sh_ != 7 else []
+fil = ramen_(_bo[0], (BOWL_[0], BOWL_[1], _bo[2]), 0, O_ups[p_], "rm") if _bo[0] > 0.05 and _macro == 0 else []
+gra = grass_((BOWL_[0], BOWL_[1], _bo[2]), max(0.1, O_grass[p_]), (0.42 if sh_ == 5 or sh_ == 6 else 0.8), STRAW, (_bo[1]*0.5, _bo[1])) if O_grass[p_] > 0.05 and sh_ != 7 else []
+btl = bottle("lemon", at=(_bt[4], _bt[5], _bt[2]), yaw=-9, tilt=(0, _bt[1]), size=0.19*_bt[0]**0.5, open=_bt[3]) if _bt[0] > 0.3 and _macro == 0 else []
+msa = mesa_((_bt[4], _bt[5], _bt[6] - 0.050), 1) if _bt[6] > 0.004 else []
+_bk = O_brick[p_]
+brk = brick_((BOWL_[0], BOWL_[1], _bk[0] + 0.030), (_bk[1], 0, _bk[2]), _bk[3]) if _bk[0] < 5 else []
+_mi = O_mint[p_]
+mnt = wmint_((_mi[0], _mi[1], _mi[2]), (_mi[3], _mi[4], 0), 0.044) if _mi[2] < 5 else []
+cac = cactus_(O_cac[p_][0], (CAC_[0], CAC_[1], 0.045), 12, (0, O_cac[p_][1]), 1.25) if O_cac[p_][0] > 0.05 else []
+bca = bcactus_(O_bca[p_][0], (BCA_[0], BCA_[1], 0.03), 0, 1.15) if O_bca[p_][0] > 0.05 else []
+_tw_ = O_tw[p_]
+twd = tumble_((_tw_[0], _tw_[1], _tw_[2]), _tw_[3], 1, 1.1) if _tw_[2] < 5 else []
+dst = dust_(O_dust[p_], (rgb(255, 232, 190) if sh_ == 6 else SANDC))
+_bl = O_bub[p_]
+bub = [nm_(gl(join([sphere(q[3], segs=18, rings=12) | move(q[0], q[1], q[2]) for q in _bl]), (rgb(206, 238, 244) if sh_ == 7 else rgb(252, 252, 246)), 0.12, 0.5), "bub"), nm_(cl(join([sphere(q[3]*0.24, segs=10, rings=8) | move(q[0] - q[3]*0.42, q[1] - q[3]*0.80, q[2] + q[3]*0.48) for q in _bl]), (1,1,1), 0.4, 0), "bubh")] if len(_bl) > 0 else []
+lmp = lamp_((0.175 + O_lamp[p_][1]*0.004, 0.14, 0.615 + O_lamp[p_][0]), O_lamp[p_][1], _on) if O_lamp[p_][0] < 5 else []
+clk = (clock_(0.235, 0.36 + O_clk[p_][2], O_clk[p_][0], O_clk[p_][1]) if O_clk[p_][0] > 0.05 else []) if _macro == 0 or sh_ == 4 else []
+_wk = O_win[p_]
+win = window_(_wk[0], "win", _wk[1]) if _wk[0] > 0.05 else []
+# steam: scrolls of clay, a new one every third pose
+_sq = p_ // 3
+def _stm(x, y, z, k, l, r, d=1) = [(x + d*0.018*((p_ % 3) + 3*j)/3 + 0.012*(rand(_sq - j, seed=k) - 0.5), y, z + 0.030*((p_ % 3) + 3*j), l*(0.62 + 0.38*min(1, ((p_ % 3) + 3*j)/2)), d*(1 if (_sq - j) % 2 else -1), 0.7*(p_ % 3) + j, r*[0.62, 0.9, 1, 0.86, 0.62, 0.34][(p_ % 3) + 3*j], 14*rand(_sq - j, seed=k + 1) - 7) for j in range(2)]
+_hs = O_ups[p_][0] if sh_ > 7 and p_ < 112 else 0
+stm = (steam_(_stm(POT_[0] - 0.01, POT_[1], 0.165, 3, 0.10, 0.0135, -1)) if _po[0] > 0.9 and p_ < 45 or (sh_ > 7 and p_ > 92) else []) + (steam_(_stm(-0.150, BOWL_[1] + 0.05, 0.165, 7, 0.085, 0.0120, -1) + _stm(0.142, BOWL_[1] + 0.05, 0.222, 11, 0.075, 0.0110, 1), "steam2") if _hs > 0.9 and p_ > 98 else [])
+
+# --- shot 2: noodles between two flippers
+_cy = (p_ - 11) % 3                                        # 0 full stretch, 1 slap, 2 fold
+_nn = [8, 9, 10, 10][(p_ - 11)//3] if sh_ == 2 else 8
+_tL = pt("tip_l") if sh_ == 2 else (0.2,0,0.1)
+_tR = pt("tip_r") if sh_ == 2 else (-0.2,0,0.1)
+def _un(a) = [(a[0]/l, a[1]/l, a[2]/l) for l in [sqrt(a[0]*a[0] + a[1]*a[1] + a[2]*a[2])]][0]
+_dL = _un((_tL[0] - 0.088, _tL[1] + 0.008, _tL[2] - 0.130))
+_dR = _un((_tR[0] + 0.088, _tR[1] + 0.008, _tR[2] - 0.130))
+def _hold(t, d, i, m) = [(t[0] - d[0]*a, t[1] - d[1]*a, t[2] - d[2]*a) for a in [0.012 + 0.034*i/(m - 1)]][0]             # every strand has its own place on the flipper, the tip stays free
+def _low(i, m) = lerp(0.112, 0.022, i/(m - 1)) + 0.0045*sin(i*2.3 + p_) if _cy == 0 else lerp(0.118, 0.026, i/(m - 1)) + 0.0045*sin(i*2.7 + p_)
+def _sl(i, m, A, B, u) = [(lerp(A[0], B[0], u)*(1 + 0.10*q), lerp(A[1], B[1], u)*(1 - q) + q*(-0.120 - 0.0125*i) + 0.004*sin(u*17 + i*1.3)*q, max(0.0042, lerp(A[2] + 0.004, 0.0042, min(1, 1.9*q)) + (0.010*abs(sin(u*9.4 + i*0.9 + p_)) if q > 0.75 and i % 3 == 0 else 0))) for q in [1 - abs(2*u - 1)**1.7]][0]        # the slap: strands spread flat on the counter towards the lens
+def _cu(i, m, A, B, u) = _sl(i, m, A, B, u) if _cy == 1 else [(lerp(A[0], B[0], u) + 0.006*sin(i*2.9)*q, lerp(A[1], B[1], u)*(1 - q) + q*min(-0.112 - 0.0035*(i % 3), 0.5*(A[1] + B[1]) - 0.018) - 0.018*(1 - q), max(0.012, lerp(A[2], B[2], u) - _low(i, m)*q)) for q in [1 - abs(2*u - 1)**(2.0 if _cy == 0 else 2.6)]][0]
+def _strand(i, m) = [tube(resample(spline([(A[0] - 0.003, A[1] + 0.022, max(0.008, A[2] - 0.026 - 0.030*rand(i, seed=4 + p_))), (A[0], A[1] + 0.021, A[2] + 0.004), (A[0], A[1] + 0.004, A[2] + 0.0195), (A[0] + 0.001, A[1] - 0.017, A[2] + 0.008)] + [_cu(i, m, A, B, u) for u in [0.08, 0.18, 0.32, 0.5, 0.68, 0.82, 0.92]]
+   + [(B[0] - 0.001, B[1] - 0.017, B[2] + 0.008), (B[0], B[1] + 0.004, B[2] + 0.0195), (B[0], B[1] + 0.021, B[2] + 0.004), (B[0] + 0.003, B[1] + 0.022, max(0.008, B[2] - 0.026 - 0.030*rand(i, seed=9 + p_)))], 6), 84), 0.0031, segs=9, cap=round) for (A, B) in [(_hold(_tR, _dR, i, m), _hold(_tL, _dL, i, m))]][0]
+hnk = [nm_(gl(join([_strand(i, _nn) for i in range(_nn) if i % 2 == g]) | smooth(80), (rgb(255, 224, 138) if g else rgb(248, 198, 92)), 0.30, 0.4), "hank" + str(g)) for g in (0, 1)] if sh_ == 2 else []
+
+# --- shots 3 and 4: the board, the hopping knife, the scallions, the egg
+UP = 0.036                                                 # a thick chopping block lifts the food out of the bottom fifth
+def nu_(m, name) = inst(m, at=[(0,0,UP)], name=name)
+brd = [nm_(cl(den(box(0.300, 0.150, 0.016 + UP, z0=0) | bevel(vertical, 0.02, segs=5) | bevel(top_rim, 0.004, segs=2), 0.0012) | move(0.0, -0.165, 0), rgb(226, 164, 98), 0.5, 2.5), "brd")] if sh_ == 3 or sh_ == 4 else []
+_ck = (p_ - 20)//2                                         # chops so far
+_cd = (p_ - 20) % 2                                        # 1: knife down
+_cn = _ck + _cd
+_kx = 0.050 - 0.030*_ck - (0.0 if _cd else 0.0)
+_kz = 0.010 if _cd else 0.066
+def _stalk(j) = tube([(-0.170, -0.150 - 0.021*j, 0.0255), (-0.05, -0.152 - 0.020*j, 0.0265), (0.050 - 0.030*_cn, -0.154 - 0.020*j, 0.0265)], [0.0098, 0.0095, 0.0092], segs=18, cap=flat)
+sca = ([nu_(cl(join([_stalk(j) for j in range(3)]) | smooth(50), rgb(96, 186, 66), 0.36, 1), "stalk"), nu_(cl(join([tube([(-0.171, -0.150 - 0.021*j, 0.0255), (-0.115, -0.151 - 0.0205*j, 0.0262)], 0.0106, segs=18, cap=round) for j in range(3)]) | smooth(50), rgb(246, 250, 226), 0.36, 1), "white")]
+  + [nu_(cl(join([ring_(0.0098, 0.0095) | rot((rand(i, seed=8) - 0.5)*(150 if a < 1 else 70 if a < 2 else 26) + (0 if a > 1 else 60), (rand(i, seed=9) - 0.5)*(120 if a < 1 else 50), 0) | move(0.050 - 0.030*c + 0.010 + 0.014*(k % 3) + (rand(i, seed=5))*0.016*min(2, a + 1), -0.150 - 0.021*(k//3) + (rand(i, seed=6) - 0.5)*0.024, [0.030, 0.062, 0.024][min(2, a)]*(0.8 + 0.5*rand(i, seed=7)) + (0.004*(k % 3) if a > 1 else 0)) for c in range(_cn) for a in [p_ - 21 - 2*c] for k in range(9) for i in [c*9 + k] if i % 2 == g]), GRN if g else GRNL, 0.4, 0.8), "rg" + str(g)) for g in (0, 1)]) if sh_ == 3 and _cn > 0 else [nu_(cl(join([_stalk(j) for j in range(3)]) | smooth(50), rgb(96, 186, 66), 0.36, 1), "stalk")] if sh_ == 3 else []
+def _kput(m) = (m | scale(1.15, 1.15, (1.25 if _cd else 1.15)) | rot((0 if _cd else -13), 0, -52 + (0 if _cd else (5 if _ck % 2 else -5))) | move(_kx, -0.170, _kz)) if p_ < 28 else (m | scale(1.15) | rot(-16, 0, -52) | rot(0, -24, 0) | move(_kx - 0.01, -0.165, 0.060))
+kni = [nu_(mat(den(extrude2d([(-0.062,0.004),(-0.058,0),(0.052,0),(0.060,0.010),(0.060,0.050),(0.054,0.054),(-0.062,0.054)], -0.0018, 0.0018) | bevel(all, 0.0010, segs=1), 0.0006, 30) | rot(90, 0, 90) | _kput(), "clay", color=rgb(142, 164, 196), roughness=0.28, clearcoat=0.5, bump_tex=_TX + "thumb1.png", tscale=0.16, bump=1.2, wear=0, vary=0), "blade"), nu_(cl(tube([(0,0.056,0.040),(0,0.085,0.041),(0,0.118,0.044),(0,0.142,0.041)], [0.0085,0.0105,0.0095,0.0115], segs=16, cap=round) | _kput(), RED, 0.4), "hnd")] if sh_ == 3 else []
+EG_ = 1.2
+_eo = p_ - 34                                              # poses since the chop
+def _ep(s) = (s*[0.0, 0.0, 0.037, 0.043, 0.041, 0.041][max(0, min(5, _eo + 1))]*EG_/1.18, -0.165, UP + 0.016 + [0.040, 0.033, 0.033, 0.030, 0.032, 0.032][max(0, min(5, _eo + 1))]*EG_, [0, 0, -18, -46, -40, -40][max(0, min(5, _eo + 1))], 0, s*[90, 90, 38, 20, 24, 24][max(0, min(5, _eo + 1))], [1, 0.86, 1.06, 0.95, 1.02, 1][max(0, min(5, _eo + 1))], EG_)
+_shl = rgb(232, 172, 126) if _eo < 1 else rgb(255, 250, 240)      # brown shell until the chop, then the clean white halves
+eg1 = eggh_(_ep(1), "ea", rgb(255, 172, 20), _shl) if sh_ == 4 else []
+eg2 = eggh_(_ep(-1), "eb", rgb(255, 172, 20), _shl) if sh_ == 4 else []
+chp = dust_([(0.05*cos(1.9*i)*(0.7 + rand(i)), -0.165 + 0.03*sin(1.9*i), UP + 0.03 + 0.07*rand(i, seed=2)*(1 + 0.4*_eo), 0.0052*(0.5 + rand(i, seed=3))) for i in range(9)], (rgb(232, 172, 126) if _eo < 1 else rgb(255, 250, 238)), "chips") if sh_ == 4 and _eo >= 0 and _eo < 2 else []
+
+# --- shot 9: chef's kiss star, the slurped noodle
+_be = pt("beak")
+star = [nm_(mat(join([extrude2d([(q*cos(radians(45*i + 22*s)), q*sin(radians(45*i + 22*s))) for i in range(8) for q in [(0.030 if i % 2 == 0 else 0.011)*z]], -0.004, 0.004) | bevel(all, 0.0015, segs=2) | rot(90, 0, 0) | move(_be[0] + x - 0.060, _be[1] - 0.02, _be[2] + y) for (x, y, z, s) in ([(-0.045, 0.02, 0.8, 0)] if p_ == 108 else [(-0.115, 0.075, 1.15, 1), (-0.075, 0.125, 0.6, 0)] if p_ == 109 else [(-0.165, 0.120, 0.75, 0), (-0.105, 0.175, 0.45, 1)])]), "clay", color=YEL, emissive=(1,0.8,0.2), emission=0.35, roughness=0.45, wear=0, vary=0), "star")] if p_ >= 108 and p_ <= 110 else []
+slp = [nm_(gl(join([nood([(BOWL_[0] + 0.030*sin(i*2.4), BOWL_[1] + 0.02*cos(i*2.4), 0.085), (BOWL_[0] + 0.022*sin(i*2.4 + p_), BOWL_[1] + 0.03, 0.5*(0.085 + _be[2])), (_be[0] + 0.005*sin(i*2.4), _be[1] - 0.004, _be[2] - 0.022), (_be[0] + 0.003*sin(i*2.4), _be[1] + 0.02, _be[2] - 0.010)], 0.0056) for i in range([4, 5, 2][p_ - 112])]) | smooth(80), NOOD, 0.24, 0.6), "slurp")] if p_ >= 112 and p_ <= 114 else []
+
+# --- light: a lamp at one in the morning <-> a hot clay sun
+light("area", at=(0.42, -0.85, 0.98), look=(0, -0.03, 0.14), size=0.50, power=lerp(15*(0.45 + 0.55*min(1, _on)), 5, kd) , color=lerp((1, 0.84, 0.62), (1, 0.92, 0.80), kd))
+light("area", at=(-1.00, -0.80, 0.42), look=(0, 0, 0.17), size=0.8, power=lerp(4.6, 7, kd), color=lerp((0.62, 0.76, 1), (0.92, 0.95, 1), kd))
+light("area", at=(-0.56, 0.13, 1.08), look=(0, -0.05, 0.16), size=0.40, power=lerp(14, 10, kd), color=lerp((0.56, 0.72, 1), (1, 0.80, 0.52), kd))
+light("point", at=(0.175, 0.14, 0.600), power=0.02 + 5.0*_on*(1 - kd), color=(1, 0.74, 0.42), radius=0.035)
+light("area", at=(0.95, -0.55, 0.92), look=(0, 0, 0.10), size=0.28, power=0.02 + 27*kd, color=(1, 0.88, 0.70))
+world(color=lerp((0.42, 0.52, 0.86), (1, 0.93, 0.86), kd), strength=lerp(0.17, 0.27, kd))
+camera(C_pos[fr_], C_look[fr_], fov=C_fov[fr_], aperture=C_ap[fr_])

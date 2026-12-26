@@ -1,0 +1,105 @@
+# ======================= video 5 props: everything is clay =======================
+_D5 = "C:/Users/PC/Nokkomo-3D/5-ramen-show/"
+_TX = _D5 + "tex/"
+_ME = _D5 + "mesh/"
+wb_ = 0                                                     # wobble variant 0..2: another set of thumbprints and dents every second pose
+def rgb(r, g, b) = (r/255, g/255, b/255)
+def cl(m, c, r=0.6, b=2.2) = mat(m, "clay", color=c, roughness=r, sheen=0.12, subsurface=0.15, sss_radius=0.003, bump_tex=_TX + "thumb" + str(wb_) + ".png", tscale=0.16, bump=b, dirt=0.12, vary=0, wear=0)
+def gl(m, c, r=0.16, b=0.8) = mat(m, "clay", color=c, roughness=r, clearcoat=0.8, subsurface=0.25, sss_radius=0.004, bump_tex=_TX + "thumb" + str(wb_) + ".png", tscale=0.16, bump=b, vary=0, wear=0)
+def tx(m, name, r=0.62, b=0) = mat(m, "clay", color=(1,1,1), texture=_TX + name + ".png", roughness=r, sheen=0.12, subsurface=0.12, sss_radius=0.003, dirt=0.10, vary=0, wear=0)
+def den(m, a=0.0014, s=22, k=0) = m | deform(noise, amount=a, scale=s, seed=3 + k + wb_, octaves=2)       # hand-pressed: slightly different in every variant
+def nm_(m, name) = inst(m, at=[(0,0,0)], name=name)
+def vol(m, h, at=(0,0,0), rz=0, tip=(0,0)) = m | scale(1/sqrt(h), 1/sqrt(h), h) | rot(tip[0], tip[1], rz) | move(at[0], at[1], at[2])     # squash that keeps the volume
+RED = rgb(206, 52, 44)
+CREAMC = rgb(250, 238, 212)
+YEL = rgb(255, 206, 52)
+NOOD = rgb(252, 214, 118)
+GRN = rgb(92, 182, 62)
+GRNL = rgb(178, 222, 104)
+STRAW = rgb(214, 176, 104)
+SANDC = rgb(222, 160, 92)
+
+# --- bowl, 0.25 wide, 0.1 high, base on z=0
+_bw_o = revolve([(0,0.006),(0.044,0.006),(0.046,0),(0.056,0),(0.057,0.012),(0.078,0.024),(0.102,0.046),(0.117,0.072),(0.1235,0.098),(0.1185,0.098),(0.112,0.074),(0.097,0.0495),(0.074,0.0305),(0.0,0.0215)], segs=56) | smooth(60)
+_bw_i = revolve([(0,0.029),(0.069,0.0372),(0.0915,0.0555),(0.1062,0.0780),(0.1135,0.1030),(0.1200,0.1070),(0.1255,0.1030),(0.1255,0.0960),(0.1200,0.0985),(0.1150,0.0950),(0.109,0.074),(0.094,0.0505),(0.071,0.0325),(0,0.0235)], segs=56) | smooth(60)
+def bowl_(h=1, at=(0,0,0), rz=0, tip=(0,0), co=RED, ci=CREAMC, nm="bowl", go=0.28) = [
+  nm_(gl(den(_bw_o, 0.0016) | vol(h, at, rz, tip), co, go, 1.6), nm + "_o"), nm_(cl(den(_bw_i, 0.0016) | vol(h, at, rz, tip), ci, 0.4, 1.4), nm + "_i"),
+  nm_(cl(join([den(cyl(0.0085, 0.006, axis=x, segs=14) | bevel(all, 0.0022, segs=2), 0.0008, 60, i % 3) | rot(0, 38, 0) | move(0.1115, 0, 0.063) | rot(0, 0, i*24) for i in range(15)]) | vol(h, at, rz, tip), ci, 0.5, 1), nm + "_d")]
+# --- one thick noodle through points
+def nood(pts, r=0.0052, sg=8) = tube(resample(spline(pts, 6), len(pts)*5), r, segs=sg, cap=round)
+_nA = join([nood([(-0.100 + 0.012*abs(o), -0.030 + 0.0118*o, 0.066), (-0.066, -0.034 + 0.0122*o + 0.004*sin(o*2.1), 0.088), (-0.020, -0.030 + 0.0126*o + 0.006*sin(o), 0.099 - 0.0006*o*o), (0.030, -0.034 + 0.0122*o - 0.004*sin(o*1.7), 0.095 - 0.0006*o*o), (0.072, -0.044 + 0.011*o, 0.083), (0.098 - 0.01*abs(o), -0.052 + 0.010*o, 0.064)]) for o in range(-3, 8)])
+_nB = join([nood([((0.016 + 0.0062*k)*cos(radians(a + 37*k))*1.25 - 0.022, (0.016 + 0.0062*k)*sin(radians(a + 37*k)) - 0.012, 0.122 - 0.0028*k + 0.006*sin(radians(a*2 + 50*k)) - (0.012 if a > 300 else 0)) for a in range(0, 361, 45)]) for k in range(7)])
+_nC = join([nood([(0.040 + 0.010*k, 0.020 - 0.004*k, 0.112 - 0.003*k), (0.066 + 0.008*k, -0.016, 0.108 - 0.004*k), (0.062 + 0.008*k, -0.056, 0.090 - 0.003*k), (0.040 + 0.008*k, -0.086, 0.066)]) for k in range(4)])
+_egg = sphere(1, segs=36, rings=26) | scale(0.030, 0.030, 0.040)
+def egg_half(flip=1) = [_egg | bisect((0, flip, 0), 0), sphere(1, segs=30, rings=20) | scale(0.0178, 0.0085, 0.0185) | move(0, -flip*0.0008, -0.004)]
+def eggh_(put, nm, yolk=rgb(255, 172, 20), shell=rgb(255, 250, 240)) = [
+  nm_(cl(den(sphere(1, segs=40, rings=28) | scale(0.030, 0.030, 0.040) | bisect((0,-1,0), 0), 0.0008, 30) | put_(put), shell, 0.35, 0.8), nm + "_w"),
+  nm_(gl(sphere(1, segs=32, rings=22) | scale(0.0185, 0.0095, 0.0195) | move(0, -0.0012, -0.004) | put_(put), yolk, 0.10, 0.4), nm + "_y"),
+  nm_(gl(sphere(1, segs=24, rings=16) | scale(0.0105, 0.0095, 0.0115) | move(0, -0.0026, -0.005) | put_(put), rgb(255, 140, 10), 0.08, 0.3), nm + "_z")]
+def put_(m, P) = m | scale(P[7]/sqrt(P[6]), P[7]/sqrt(P[6]), P[7]*P[6]) | rot(P[3], P[4], P[5]) | move(P[0], P[1], P[2])        # (x,y,z, rx,ry,rz, squash, size)
+def ring_(r=0.0075, h=0.007) = join(pipe(r, r*0.62, h, segs=18) | bevel(all, 0.0007, segs=1), torus(r*0.36, 0.0009, segs=14, rings=6))
+_naru = join([cyl(0.0225, 0.008, segs=40)] + [cyl(0.0052, 0.008, segs=12) | move(0.0212*cos(radians(30*i)), 0.0212*sin(radians(30*i)), 0) for i in range(12)])
+_naruS = tube([((0.0025 + 0.0125*k/40)*cos(k*0.33), (0.0025 + 0.0125*k/40)*sin(k*0.33), 0.0042) for k in range(41)], 0.0021, segs=8, cap=round)
+_lemR = revolve([(0.0215,-0.0035),(0.026,-0.003),(0.0275,0),(0.026,0.003),(0.0215,0.0035),(0.0215,-0.0035)], segs=36) | smooth(50)
+_lemP = cyl(0.0222, 0.0058, segs=36)
+_lemS = join([extrude2d([(0.0024,0.0009),(0.0185,0.0068),(0.0205,0.0036),(0.0207,0),(0.0205,-0.0036),(0.0185,-0.0068),(0.0024,-0.0009)], -0.0036, 0.0036) | bevel(all, 0.0009, segs=2) | rot(0, 0, 45*i) for i in range(8)])
+def _egq(P, at, h, rz, up) = (at[0] + (P[0]*cos(radians(rz)) - P[1]*sin(radians(rz)))/sqrt(h), at[1] + (P[0]*sin(radians(rz)) + P[1]*cos(radians(rz)))/sqrt(h), at[2] + P[2]*h*(0.6 + 0.4*up), P[3], P[4], P[5] + rz, 0.4 + 0.6*up, P[7])
+def _up(m, u) = m | scale(1, 1, u) | move(0, 0, 0.075*(1 - u))
+def ramen_(h=1, at=(0,0,0), rz=0, U=[1,1,1,1,1,1,1,1,1], nm="rm") = (([          # the filling. U: broth, noodles, nest, egg, egg, scallions, naruto, nori, lemon. 0 none, 1 in place, more = overshoot
+  nm_(gl(cyl(0.1085, 0.012, segs=56) | den(0.0010, 30) | move(0, 0, 0.0735 - 0.03*(1 - min(1, U[0]))) | vol(h, at, rz), rgb(226, 128, 34), 0.07, 0.5), nm + "_broth"),
+  nm_(gl(join([sphere(1, segs=16, rings=8) | scale(r, r, 0.0011) | move(x, y, 0.0797 - 0.03*(1 - min(1, U[0]))) for (x, y, r) in [(-0.076,-0.058,0.008),(-0.058,-0.075,0.005),(-0.088,-0.036,0.0045),(0.004,-0.098,0.006),(-0.022,-0.095,0.0085),(0.030,-0.094,0.004),(-0.094,0.022,0.007),(-0.044,-0.088,0.0035)]]) | vol(h, at, rz), rgb(255, 196, 70), 0.05, 0.1), nm + "_oil")] if U[0] > 0.02 else [])
+  + ([nm_(gl(join(_nA, _nC) | _up(U[1]) | vol(h, at, rz) | smooth(80), NOOD, 0.24, 0.7), nm + "_na")] if U[1] > 0.02 else []) + ([nm_(gl(_nB | _up(U[2]) | vol(h, at, rz) | smooth(80), rgb(255, 222, 134), 0.24, 0.7), nm + "_nb")] if U[2] > 0.02 else [])
+  + (eggh_(_egq((0.052,-0.030,0.112, -14,8,-24,1,1.0), at, h, rz, U[3]), nm + "_e1") if U[3] > 0.02 else []) + (eggh_(_egq((0.086,0.012,0.108, -18,16,-52,1,1.0), at, h, rz, U[4]), nm + "_e2") if U[4] > 0.02 else [])
+  + ([nm_(cl(join([ring_(0.0062 + 0.0022*rand(i, seed=5), 0.006) | rot(50*rand(i, seed=1) - 25, 50*rand(i, seed=2) - 25, 0) | move(-0.036 + 0.046*(rand(i, seed=3) - 0.5), -0.046 + 0.040*(rand(i, seed=4) - 0.5), 0.1235 - 0.003*(i % 4)) for i in range(15) if i % 2 == g]) | _up(U[5]) | vol(h, at, rz), GRN if g else GRNL, 0.4, 0.8), nm + "_s" + str(g)) for g in (0, 1)] if U[5] > 0.02 else [])
+  + ([nm_(cl(_naru | rot(62, 0, -16) | move(-0.078, 0.030, 0.110) | _up(U[6]) | vol(h, at, rz), rgb(255, 250, 244), 0.45, 0.8), nm + "_nw"), nm_(cl(_naruS | rot(62, 0, -16) | move(-0.078, 0.030, 0.110) | _up(U[6]) | vol(h, at, rz), rgb(240, 104, 140), 0.45, 0.5), nm + "_ns")] if U[6] > 0.02 else [])
+  + ([nm_(cl(join([sheet(rows=[[(-0.024 + 0.0096*i + 0.040*j, 0.003*sin(i*1.4 + j*2) , 0.0096*k) for i in range(6)] for k in range(8)], t=0.0022) | rot(-14 - 4*j, 0, -22 - 14*j) | move(0.028, 0.066 - 0.012*j, 0.082) for j in (0, 1)]) | _up(U[7]) | vol(h, at, rz), rgb(34, 84, 56), 0.5, 2), nm + "_nori")] if U[7] > 0.02 else [])
+  + ([nm_(cl(_lemR | rot(66, 0, 14) | move(-0.036, 0.060, 0.120) | _up(U[8]) | vol(h, at, rz), YEL, 0.4, 1), nm + "_lr"), nm_(cl(_lemP | rot(66, 0, 14) | move(-0.036, 0.060, 0.120) | _up(U[8]) | vol(h, at, rz), rgb(255, 248, 220), 0.5, 0.5), nm + "_lp"), nm_(gl(_lemS | rot(66, 0, 14) | move(-0.036, 0.060, 0.120) | _up(U[8]) | vol(h, at, rz), rgb(255, 222, 66), 0.15, 0.5), nm + "_ls")] if U[8] > 0.02 else []))
+# --- the dry instant noodle brick
+_brick = join([tube([(-0.052 + 0.0052*i, -0.034 + 0.0097*j + 0.0042*(1 if (i + j) % 2 else -1), -0.012 + 0.0105*k + 0.0022*sin(i*2.2 + j + k)) for i in range(21)], 0.0032, segs=6, cap=round) for j in range(8) for k in range(3)])
+def brick_(at=(0,0,0), r=(0,0,0), h=1, nm="brick") = [nm_(cl(_brick | scale(1/sqrt(h), 1/sqrt(h), h) | rot(r[0], r[1], r[2]) | move(at[0], at[1], at[2]), rgb(240, 200, 110), 0.55, 0.6), nm)]
+# --- a scroll of clay steam: root at z=0, height 1 unit = l metres
+def curl_(l, dir=1, ph=0, r=0.0075) = tube([(dir*l*0.17*sin(i/40*7.6 + ph*0.35)*(0.35 + 0.65*i/40), 0, l*i/40) for i in range(41)], [r*(0.16 + 0.98*sin(pi*(0.04 + 0.92*(i/40)**0.8))) for i in range(41)], segs=14, cap=round)      # a soft wavy lick of clay, thin at both ends
+STEAM = rgb(236, 240, 246)
+def steam_(S, nm="steam") = [nm_(cl(join([curl_(l, d, ph, r) | rot(0, 0, a) | move(x, y, z) for (x, y, z, l, d, ph, r, a) in S]) | smooth(80), STEAM, 0.7, 1.0), nm)]
+# --- hot plate and pot, base on z=0
+def plate_(h=1, at=(0,0,0), rz=0, nm="hp") = [nm_(cl(den(box(0.200, 0.200, 0.036, z0=0.006) | bevel(vertical, 0.022, segs=5) | bevel(top_rim, 0.006, segs=3), 0.0014) | vol(h, at, rz), CREAMC, 0.5), nm + "_b"),
+  nm_(mat(join(torus(0.066, 0.004, segs=40, rings=8), torus(0.046, 0.004, segs=36, rings=8)) | move(0, 0, 0.043) | vol(h, at, rz), color=(0.9,0.2,0.05), emissive=(1,0.25,0.05), emission=2.0, roughness=0.6, wear=0, vary=0), nm + "_g"), nm_(cl(cyl(0.078, 0.006, segs=40) | move(0, 0, 0.041) | vol(h, at, rz), rgb(60, 56, 66), 0.5), nm + "_d"),
+  nm_(cl(join(cyl(0.013, 0.012, axis=y, segs=20) | bevel(all, 0.003, segs=2) | move(0.052, -0.104, 0.024), box(0.004, 0.006, 0.020) | move(0.052, -0.111, 0.024), sphere(0.0035) | move(0.022, -0.100, 0.024)) | vol(h, at, rz), RED, 0.4), nm + "_k")]
+_pot = revolve([(0,0),(0.066,0),(0.074,0.006),(0.077,0.020),(0.078,0.082),(0.083,0.086),(0.082,0.091),(0.075,0.090),(0.072,0.082),(0.071,0.014),(0,0.010)], segs=48) | smooth(55)
+def pot_(h=1, at=(0,0,0), rz=0, bub=0, nm="pot") = [nm_(gl(den(_pot, 0.0016) | vol(h, at, rz), YEL, 0.26, 1.6), nm + "_b"), nm_(cl(join([den(tube([(s*0.074,-0.020,0.066),(s*0.100,-0.016,0.070),(s*0.104,0,0.071),(s*0.100,0.016,0.070),(s*0.074,0.020,0.066)], 0.0062, segs=10, cap=round), 0.0006) for s in (-1,1)]) | vol(h, at, rz), RED, 0.4), nm + "_h"),
+  nm_(gl(cyl(0.0712, 0.01, segs=40) | move(0, 0, 0.074) | vol(h, at, rz), rgb(232, 146, 48), 0.10, 0.5), nm + "_br"),
+  nm_(gl(join([sphere(0.006 + 0.008*rand(i, seed=bub), segs=14, rings=10) | move(0.052*sqrt(rand(i, seed=bub+9))*cos(i*2.4 + bub), 0.052*sqrt(rand(i, seed=bub+9))*sin(i*2.4 + bub), 0.080) for i in range(11)]) | vol(h, at, rz), rgb(250, 190, 90), 0.12, 0.4), nm + "_bb")]
+# --- empty noodle cup, no lettering
+_cup = revolve([(0,0),(0.032,0),(0.034,0.003),(0.046,0.098),(0.050,0.101),(0.048,0.106),(0.043,0.104),(0.031,0.008),(0,0.006)], segs=40) | smooth(50)
+def cup_(h=1, at=(0,0,0), rz=0, tip=(0,0), nm="cup") = [nm_(cl(den(_cup, 0.0012) | vol(h, at, rz, tip), rgb(255, 250, 240), 0.5), nm + "_c"), nm_(cl(join([revolve([(a,z),(a+0.0016,z),(b+0.0016,z+d),(b,z+d),(a,z)], segs=40) for (z,d) in [(0.022,0.016),(0.046,0.007),(0.076,0.012)] for a in [0.034 + 0.1263*(z-0.003) - 0.0004] for b in [0.034 + 0.1263*(z+d-0.003) - 0.0004]]) | vol(h, at, rz, tip), rgb(236, 110, 60), 0.5), nm + "_r"),
+  nm_(cl(sheet(rows=[[(0.044*cos(radians(a))*q, 0.048 + 0.0*q + 0.044*sin(radians(a))*q + 0.02, 0.108 + 0.040*(q*sin(radians(a)) + 1)*0.8) for q in (0.02, 0.5, 1)] for a in range(0, 360, 24)], t=0.0016, wrap_u=false) | vol(h, at, rz, tip), rgb(250, 226, 190), 0.4), nm + "_l")]
+# --- pendant lamp, wall clock, window (in front of the wall, wall at y=YW)
+YW = 0.404
+def lamp_(at, sw=0, on=1, h=1, nm="lamp") = [nm_(cl(den(revolve([(0.016,0.090),(0.030,0.082),(0.060,0.040),(0.088,0),(0.084,-0.002),(0.056,0.036),(0.026,0.076),(0,0.080)], segs=44) | smooth(50), 0.0016) | scale(1/sqrt(h),1/sqrt(h),h) | rot(0, sw, 0, origin=(0,0,0.5)) | move(at[0], at[1], at[2]), rgb(236, 96, 74), 0.4), nm + "_s"),
+  nm_(cl(tube([(0,0,0.086),(0,0,0.3),(0,0,0.8)], 0.0045, segs=8) | rot(0, sw, 0, origin=(0,0,0.5)) | move(at[0], at[1], at[2]), rgb(40, 44, 66), 0.6), nm + "_c"),
+  nm_(mat(sphere(0.026, segs=24, rings=16) | move(0, 0, 0.018) | rot(0, sw, 0, origin=(0,0,0.5)) | move(at[0], at[1], at[2]), color=(1,0.93,0.75), emissive=(1,0.80,0.46), emission=0.05 + 6*on, roughness=0.5, wear=0, vary=0), nm + "_b")]
+def clock_(x, z, k=1, a=0, nm="clk") = [nm_(cl(den(revolve([(0,0),(0.064,0),(0.071,0.006),(0.072,0.016),(0.066,0.022),(0.060,0.018),(0.058,0.012),(0,0.012)], segs=48) | smooth(45), 0.0012) | rot(90, a, 0) | scale(1/sqrt(k), k, 1/sqrt(k)) | move(x, YW, z), YEL, 0.42), nm + "_r"), nm_(cl(cyl(0.0585, 0.004, axis=y, segs=44) | move(0, -0.0125, 0) | scale(1/sqrt(k), k, 1/sqrt(k)) | move(x, YW, z), rgb(255, 250, 238), 0.55), nm + "_f"),
+  nm_(cl(join([box(0.005 if i % 3 else 0.0075, 0.004, 0.009 if i % 3 else 0.014) | move(0, 0, 0.047) | rot(0, 30*i, 0) for i in range(12)] + [box(0.0085, 0.005, 0.034) | bevel(all, 0.002, segs=2) | move(0, -0.003, 0.014) | rot(0, 30, 0), box(0.0062, 0.005, 0.050) | bevel(all, 0.002, segs=2) | move(0, -0.006, 0.021), sphere(0.006) | move(0, -0.007, 0)]) | move(0, -0.0155, 0) | rot(0, a, 0) | scale(1/sqrt(k), k, 1/sqrt(k)) | move(x, YW, z), rgb(40, 44, 66), 0.5, 0.6), nm + "_h")]
+_WX = -0.175
+_WZ = 0.655
+def _wt_(m, a) = m if a == 0 else m | rot(a, 0, 0, origin=(0, YW, _WZ - 0.17)) | move(0, -0.03, -0.004*a)
+def window_(k=1, nm="win", a=0) = [nm_(cl(box(0.262, 0.010, 0.312) | move(0, 0.006, 0) | move(_WX, YW, _WZ) | _wt_(a), rgb(28, 42, 104), 0.4, 3), nm + "_n"),
+  nm_(cl(den(join([box(0.030, 0.030, 0.360) | bevel(all, 0.006, segs=2) | move(s*0.140, 0, 0) for s in (-1,1)] + [box(0.306, 0.030, 0.030) | bevel(all, 0.006, segs=2) | move(0, 0, s*0.166) for s in (-1,1)] + [box(0.013, 0.016, 0.32) | bevel(all, 0.004, segs=2), box(0.27, 0.016, 0.013) | bevel(all, 0.004, segs=2) | move(0, 0, -0.01), box(0.36, 0.060, 0.022) | bevel(all, 0.007, segs=2) | move(0, -0.018, -0.186)]), 0.0016) | scale(1, k, 1) | move(_WX, YW - 0.010, _WZ) | _wt_(a), rgb(92, 170, 164), 0.5), nm + "_f"),
+  nm_(mat(den(sphere(0.040, segs=36, rings=24) | scale(1, 0.30, 1), 0.0016, 40) | scale(1, k, 1) | move(_WX - 0.062, YW, _WZ + 0.082) | _wt_(a), "clay", color=rgb(255, 244, 206), emissive=(1,0.93,0.72), emission=0.55, roughness=0.6, bump_tex=_TX + "thumb" + str(wb_) + ".png", tscale=0.16, bump=2, vary=0, wear=0), nm + "_m"),
+  nm_(mat(join([sphere(0.0044, segs=8, rings=6) | scale(1, 0.5, 1) | move(_WX + x, YW, _WZ + z) for (x, z) in [(0.03,0.115),(0.085,0.075),(0.055,0.035),(0.105,0.135),(-0.10,0.01),(-0.03,0.02),(0.09,-0.06),(-0.06,-0.07)]]) | _wt_(a), color=rgb(255,240,190), emissive=(1,0.92,0.7), emission=0.7, roughness=0.6, wear=0, vary=0), nm + "_s")]
+# --- desert things
+def cactus_(h=1, at=(0,0,0), rz=0, tip=(0,0), k=1, nm="cac") = [nm_(cl(den(join([_rib([(0,0,-0.01),(0.002,0,0.07),(-0.002,0,0.14),(0,0,0.205)], 0.030, 9), _rib([(0.012,0,0.075),(0.052,0,0.080),(0.070,0,0.100),(0.071,0,0.150)], 0.0175, 8), _rib([(-0.012,0,0.105),(-0.048,0,0.108),(-0.064,0,0.126),(-0.065,0,0.165)], 0.0155, 8)]), 0.0014, 24) | scale(k) | vol(h, at, rz, tip) | smooth(70), rgb(86, 160, 92), 0.55, 1.6), nm + "_g"),
+  nm_(cl(join([cone(0.0016, 0.0002, 0.011, segs=5) | rot(0, 90, 0) | move(r, 0, 0) | rot(0, 0, 40*i + 20*(j%2)) | move(x, 0, z) for (x, z0, m, r) in [(0, 0.02, 9, 0.031), (0.071, 0.11, 3, 0.0185), (-0.065, 0.13, 3, 0.0165)] for j in range(m) for i in range(9) for z in [z0 + 0.0195*j]]) | scale(k) | vol(h, at, rz, tip), CREAMC, 0.6, 0), nm + "_t"),
+  nm_(cl(join([sphere(0.0085, segs=12, rings=8) | scale(1,0.55,1) | move(0.011*cos(radians(72*i)), 0.011*sin(radians(72*i)), 0) for i in range(5)] + [sphere(0.0065, segs=10, rings=8)]) | rot(14, 12, 0) | move(0.004, 0, 0.212) | scale(k) | vol(h, at, rz, tip), rgb(244, 110, 142), 0.5, 1), nm + "_f")]
+def _rib(P, r, m) = tube(resample(spline(P, 6), 22), [r*min(1, 0.25 + sqrt(max(0, 1 - max(0, (i - 17)/5)**2))*0.75) for i in range(23)], segs=36, cap=round) | deform(noise, amount=r*0.10, scale=0.6/r, seed=m, octaves=1)
+def bcactus_(h=1, at=(0,0,0), rz=0, k=1, nm="bca") = [nm_(cl(revolve([(0,-0.02),(0.03,-0.018),(0.046,0.006),(0.050,0.030),(0.043,0.056),(0.024,0.072),(0,0.074)], segs=48) | smooth(60) | scale(k) | vol(h, at, rz), rgb(70, 142, 96), 0.55, 1.6), nm + "_g"),
+  nm_(cl(join([tube([(0.0315*q*cos(radians(24*i)) if q < 1 else 0.0505*sin(radians(a))*cos(radians(24*i)), 0.0505*sin(radians(a))*sin(radians(24*i)), 0.026 + 0.0485*cos(radians(a))) for q in [1] for a in range(16, 116, 12)], 0.0042, segs=8, cap=round) for i in range(15)]) | scale(k) | vol(h, at, rz), rgb(122, 186, 108), 0.55, 1), nm + "_r"),
+  nm_(cl(join([sphere(0.008, segs=10, rings=8) | move(0.010*cos(radians(72*i)), 0.010*sin(radians(72*i)), 0.079) for i in range(5)]) | scale(k) | vol(h, at, rz), YEL, 0.5, 1), nm + "_f")]
+_tw = join([tube([(0.044*sin(radians(a))*cos(radians(a*1.7 + 40*i)) + 0.004*sin(a + i), 0.044*cos(radians(a))*cos(radians(23*i)) - 0.044*sin(radians(a))*sin(radians(a*1.7 + 40*i))*sin(radians(23*i)), 0.044*cos(radians(a))*sin(radians(23*i)) + 0.044*sin(radians(a))*sin(radians(a*1.7 + 40*i))*cos(radians(23*i))) for a in range(0, 361, 24)], 0.0026, segs=6) for i in range(13)])
+def tumble_(at, turn, h=1, k=1, nm="tw") = [nm_(cl(_tw | scale(k) | rot(0, turn, 20) | scale(1/sqrt(h), 1/sqrt(h), h) | move(at[0], at[1], at[2] + 0.046*k*h), rgb(176, 120, 60), 0.75, 0.6), nm)]
+def grass_(at, h=1, g=1, co=STRAW, tip=(0,0), nm="gr") = [nm_(cl(join([tube([(0.055*q[0], 0.055*q[1], 0.05), (0.070*q[0] + 0.006*q[2], 0.070*q[1], 0.050 + 0.045*q[3]*g), (0.088*q[0] - 0.006*q[2], 0.088*q[1] + 0.005*q[2], 0.050 + 0.092*q[3]*g)], [0.0046, 0.0040, 0.0030], segs=7, cap=round) for q in [(1.15*(rand(i, seed=61) - 0.5)*2*0.8, (rand(i, seed=62) - 0.5)*2*0.8, 2*rand(i, seed=63) - 1, 0.62 + 0.5*rand(i, seed=64)) for i in range(34)]]) | vol(h, at, 0, tip), co, 0.75, 0.8), nm)]
+def dust_(P, c=SANDC, nm="dust") = [nm_(cl(join([sphere(max(0.0005, r), segs=14, rings=10) | move(x, y, z) for (x, y, z, r) in P]) | deform(noise, amount=0.002, scale=50, seed=wb_, octaves=1), c, 0.8, 1.2), nm)] if len(P) > 0 else []
+# --- a chunk of the counter that pushes the bottle up, and a mint that stays pure white in hot light
+def mesa_(at=(0,0,0), h=1) = [nm_(cl(den(join([cyl(r, 0.0135, segs=30) | deform(noise, amount=0.007, scale=14, seed=k + 3, octaves=2) | bevel(all, 0.003, segs=2) | move(0.002*(k % 2), 0, 0.006 + 0.0125*k) for (k, r) in [(0,0.082),(2,0.074)]]), 0.0012) | scale(1, 1, h) | move(at[0], at[1], at[2]), rgb(196, 112, 62), 0.7, 2), "mesa_a"),
+  nm_(cl(den(join([cyl(r, 0.0135, segs=30) | deform(noise, amount=0.007, scale=14, seed=k + 3, octaves=2) | bevel(all, 0.003, segs=2) | move(-0.002, 0, 0.006 + 0.0125*k) for (k, r) in [(1,0.079),(3,0.070)]]), 0.0012) | scale(1, 1, h) | move(at[0], at[1], at[2]), rgb(238, 186, 116), 0.7, 2), "mesa_b")]
+def wmint_(at, turn, size=0.040) = [nm_(mat(_mshape | rot(turn[0],turn[1],turn[2]) | scale(size) | move(at[0],at[1],at[2]), "clay", color=(0.99,0.99,0.985), emissive=(0.92,0.97,1), emission=0.30, roughness=0.5, wear=0, vary=0, dirt=0), "mint")]

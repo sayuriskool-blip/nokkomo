@@ -1,0 +1,309 @@
+# ================= video 6, group-chat-lore: the scene =================   units: metres, page plane y = 0, camera at -y
+t0 = 0
+n = 240
+w_ = 540
+spp_ = 16
+st_ = 0
+tl_ = [0, 0.75, 1.55, 2.9]
+render(size=(w_, w_*16/9), spp=spp_, frames=n, fps=24, bounces=(5 if pass_ == "light" else 1), ground=false, tonemap=none, exposure=0, bloom=0, denoise=(pass_ == "light"))
+T = tl_[frame % len(tl_)] if st_ else t0 + t
+Tl = T if T < 5 else T - 10                           # panel 1 runs through the loop point
+_on = 1 if pass_ == "light" else 0
+_lw = keys(T, [(6.40,1),(7.6,0.66),(8.44,0.66),(8.76,0.85),(9.40,0.85),(9.85,1)]) if T > 6.3 else 1      # thinner lines while the page is far away
+def pg(a, b) = T >= a and T < b
+def rnd_(i, s, a, b) = a + (b - a)*rand(i, seed=s)
+def tex_(m, file, o, i, l) = (m | mat(color=(0,0,0), texture=_R + "tex/" + file, emissive=(1,1,1), emission=1, roughness=1, ior=1, wear=0, vary=0)) if pass_ == "col" else ink(m, (1,1,1), o, i, l)
+def card(file, w, h, o, i, l, nm, X=0, y=0, turn=0) = I(_out(load(_R + "mesh/quad.obj") | scale(w,1,h) | rot(0,turn,0) | move(0,y,0), X) | tex_(file, o, i, l), nm)
+def wob(x, f, d) = exp(-d*x)*sin(f*x) if x > 0 else 0           # a damped wobble after x = 0
+# mouth: syllables open the beak
+def talk(x, S, w=0.055) = max([0] + [exp(-((x-s-0.045)/w)**2) for s in S])
+
+# ------------------------------------------------- camera: [position, look, fov]
+def mc(A, B, k, kf=-1) = [mixt(A[0],B[0],k), mixt(A[1],B[1],k), lerp(A[2],B[2],(k if kf < 0 else kf))]
+def cam1(x) = [mixt((-0.262,-0.505,0.479),(-0.292,-0.425,0.489),ease(clamp(x/1.1,0,1))), mixt((-0.322,0,0.5105),(-0.334,0,0.509),ease(clamp(x/1.1,0,1))), lerp(36.2,38.5,ease(clamp((x-0.1)/0.6,0,1)))]
+def cam2(x) = [mixt((0.272,-0.44,0.105),(0.286,-0.395,0.110),clamp((x-1.3)/0.85,0,1)), (0.324,0,0.172), 41]
+_cA = [(0.05,-1.0,0.235),(0,0,0.300),45]
+_cX = [(0.03,-0.62,0.360),(0.0,-0.10,0.490),52]                       # the burst: Noki comes at the lens
+_cK = [(-0.030,-0.98,0.285),(-0.026,0,0.292),40]                      # the duck picture, first pass
+_cL = [(0.030,-0.98,0.285),(0.026,0,0.292),40]
+_fz = (0.80*clamp((T-2.70)/0.40,0,1)*(1-clamp((T-2.70)/0.40,0,1)) - 0.20) if T > 2.90 else 0        # the lens follows the fall
+_cY = [(0.03,-0.62,0.360 + 0.55*_fz),(0.0,-0.10,0.490 + 1.0*_fz),52]
+_cC = [(0.10,-0.905,0.225),(0.030,-0.10,0.294),45]
+_cD = [(0.06,-0.93,0.215),(0.030,-0.10,0.268),45]
+_cE = [(0.018,-0.83,0.210),(0.004,-0.10,0.2215),43]
+_cF = [(0.010,-0.80,0.210),(0.003,-0.10,0.2300),41.5]
+_cG = [(-0.092,-0.985,0.215),(-0.070,-0.12,0.206),37.6]
+_cH = [(-0.05,-0.90,0.228),(-0.042,-0.10,0.228),37]
+_cI = [(0.0,-0.80,0.20),(0.0,-0.08,0.280),45]
+_cJ = [(0.0,-2.78,0.404),(0,0,0.404),31.35]
+def between(a, b) = clamp((T-a)/(b-a),0,1)
+def whip(A, B, k, up, bk) = [[(p[0], p[1] - bk*sin(pi*k), p[2] + up*sin(pi*k)) for p in [mixt(A[0],B[0],k)]][0], mixt(A[1],B[1],k), lerp(A[2],B[2],k)]
+_pb = 1 - (1 - between(6.38,8.26))**2.7
+_dv = keys(T,[(9.36,0),(9.96,1,"smooth"),(10,1)]) if T > 9 else 0
+_C1 = cam1(Tl)
+_cN = (0, -1.845, 0.273)                                                                      # close on the centre panel: the duck, the cookie, the neighbours' faces
+_nk = ease(between(8.44,8.76))
+_cW = mixt((0.10*ease(between(8.26,9.0)), -2.78 + 0.02*wob(T-8.26,40,10), 0.404), (_cN[0], _cN[1] + 0.05*between(8.76,9.36), _cN[2]), _nk)
+cam_ = (cam1(T) if T < 1.06 else whip(cam1(T), _cK, ease(between(1.06,1.20)), 0.0, 0.0) if T < 1.20 else mc(_cK, _cL, between(1.20,1.32)) if T < 1.32 else whip(_cL, cam2(T), ease(between(1.32,1.45)), 0.0, 0.0) if T < 1.45 else
+  cam2(T) if T < 2.13 else whip(cam2(T), _cL, ease(between(2.13,2.23)), 0.0, 0.0) if T < 2.23 else mc(_cL, _cK, 0.5*between(2.23,2.33)) if T < 2.33 else mc(mc(_cL,_cK,0.5), _cA, ease(between(2.33,2.46))) if T < 2.46 else
+  mc(_cA, _cX, ease(between(2.66,2.90))) if T < 2.90 else mc(_cY, _cC, ease(between(2.95,3.36))) if T < 3.45 else mc(_cC, _cD, ease(between(3.45,4.05))) if T < 4.05 else mc(_cD, _cE, ease(between(4.05,4.62))) if T < 4.62 else mc(_cE, _cF, between(4.62,5.26)) if T < 5.26 else
+  mc(_cF, _cG, ease(between(5.26,5.52))) if T < 5.52 else mc(_cG, _cH, ease(between(5.90,6.32))) if T < 6.32 else _cI if T < 6.38 else
+  [(0.30*sin(pi*_pb)*(1-_pb)*1.6 + 0.0, lerp(-0.80,-2.78,_pb), lerp(0.20,0.404,_pb) - 0.42*sin(pi*_pb)*(1-_pb)), (0,0,lerp(0.245,0.404,ease(_pb))), keys(T,[(6.38,44),(6.75,50,"out"),(8.26,31.35)])] if T < 8.26 else
+  [_cW, (0,0,lerp(0.404,_cN[2],_nk)), 31.35] if T < 9.36 else
+  [(lerp(_cW[0],_C1[0][0],_dv), _cW[1]*(abs(_C1[0][1]/_cW[1]))**_dv, lerp(_cW[2],_C1[0][2],_dv)), mixt((0,0,_cN[2]),_C1[1],ease(clamp(_dv*1.45,0,1))), lerp(31.35,_C1[2],_dv)])
+_cd = [cam_[1][k] - cam_[0][k] for k in range(3)]
+_cq = sqrt(_cd[0]**2 + _cd[1]**2 + _cd[2]**2)
+_cf = [q/_cq for q in _cd]                                                                    # where the camera looks
+_ch = tan(radians(cam_[2]/2))
+def scr(u, v, d) = (cam_[0][0] + _cf[0]*d + 0.5625*_ch*d*u*_cf[1], cam_[0][1] + _cf[1]*d - 0.5625*_ch*d*u*_cf[0], cam_[0][2] + _cf[2]*d + _ch*d*v)      # a place in the picture: u, v -1..1, d metres in front of the lens
+
+# ------------------------------------------------- the page: where every panel is (one wave drives it)
+_Cz = 0.31
+pt_ = [(q if q < 6.5 else 6.66 + (q - 6.66)*0.93) for q in pt_]
+_om = keys(T, [(6.3,-26),(8.15,0,"out")]) if T > 5 and T < 8.2 else 0                       # the whole page turns into place
+_st = 8.24                                                                                   # the stamp: a ripple runs through the page
+def _rip(d) = (0.030*wob(T - _st - 0.22*d, 26, 9) if T > _st else 0)
+def XF(i, D=0.86) = [
+  (lerp(0.10,1,ease(clamp(u/0.62,0,1)))*(clamp((ds*e - 0.20)/0.09, 0.03, 1) if i > 5 else 1), ph, -ta, _om + sp, r[0], y - hd*w*sin(radians(ta)) - _rip(sqrt((px_[i])**2 + (pz_[i]-_Cz)**2)) - 0.012*abs(wob(T-pt_[i], 34, 13)), r[2] + _Cz)
+  for u in [clamp((T - pt_[i] + D)/D, 0, 1) if T > 5 else 1]
+  for e in [1 - (1 - clamp(u/0.80,0,1))**2.4]
+  for v in [clamp((u - 0.56)/0.44, 0, 1)]
+  for ta in [104*(1 - v**2.3) + 300*(1 - clamp(u/0.60,0,1))**1.6 if u < 1 else 0]
+  for w in [ease(clamp((u - 0.35)/0.25,0,1))]
+  for sp in [rnd_(i, 3, -120, 120)*(1-clamp(u/0.7,0,1))**2]
+  for dx in [px_[i] + (0.0001 if i == 0 else 0)] for dz in [pz_[i] - _Cz] for ds in [sqrt(dx*dx + dz*dz) + 0.0001]
+  for hd in [min(pw_[i]*ds/(abs(dx)+0.0001), ph_[i]*ds/(abs(dz)+0.0001))]
+  for q in [ds*e - hd*w*(1-cos(radians(ta)))]
+  for y in [-(0.42 + 0.30*rand(i, seed=5))*sin(pi*clamp(u/0.86,0,1)**0.85)]
+  for r in [_ry((dx/ds*q, 0, dz/ds*q), _om)]
+  for ph in [degrees(atan2(r[2], r[0] + 0.00001))]][0]
+def far_(i, D) = sqrt(px_[i]**2 + (pz_[i]-_Cz)**2)*(1 - (1 - clamp((T - pt_[i] + D)/D/0.80,0,1))**2.4)
+def seen(i, D=0.86) = T < 5 or (T >= 6.40 and (far_(i, D) > 0.232 if i > 5 else T > pt_[i] - D + 0.145))
+_rk = 0.9955 if T > 6 and T < 9.6 else 1                # a hair of air between neighbours, or their side faces fight
+def ringg(i, X, o, p, l, t=0.022, c=(1,1,1)) = G(yz(extrude2d([([(x*_rk, z*_rk) for (x,z) in po_[i]] if i > 0 else po_[i]), pi_[i]], -0.008, t-0.008)), c, o, p, l, pn_[i] + "r", X)
+def backk(i, X, l=0.6, y=0.0085) = I(_out(load(_R + "mesh/back_" + pn_[i] + ".obj") | scale(1.005) | move(0,y,0), X) | tex_(["back-a.png","back-b.png","back-c.png"][i % 3], 30, 1, l), pn_[i] + "k")
+def wallss(i, X, c, d, o=7, l=0.7) = G(yz(extrude2d([[(x*1.03, z*1.02) for (x,z) in pi_[i]], pi_[i]], -d, -0.006)), c, o, 2, l, pn_[i] + "w", X)
+
+def roomb(i, k, d, X, nm) = I(_out(load(_R + "mesh/pic_" + pn_[i] + ".obj") | scale(1.04,1,1.03) | move(0,d,0), X) | tex_("room/" + pn_[i] + "_" + str(int(k)) + ".png", 6, 30, 0.7), nm)
+
+# ------------------------------------------------- small living panels
+_ki = int(clamp(floor((T - 6.3)*12 + 0.001), 0, 44))
+def clear_(i, X) = [min(clamp(max(abs(x) - 0.15 - 0.75*hx, abs(z - 0.19) - 0.17 - 0.75*hz)/0.05,0,1), 1 if (abs(x) > 0.43 + hx or abs(z-0.31) > 0.36 + hz) else clamp((abs(cos(radians(X[2]))) - 0.22)/0.15,0,1)) if X[5] > cam_[0][1] + 0.12 else 0
+  for k in [cam_[0][1]/(cam_[0][1] - X[5] - 0.00001)] for x in [cam_[0][0] + (X[4] - cam_[0][0])*k] for z in [cam_[0][2] + (X[6] - cam_[0][2])*k] for hx in [pw_[i]*X[0]*k] for hz in [ph_[i]*X[0]*k]][0]
+def XS(i) = [(X[0]*max(c,0.02), X[1], X[2], X[3], X[4], X[5], X[6]) for X in [XF(i)] for c in [clear_(i, X) if T < 8.3 else 1]][0]
+def shown(i) = seen(i) and (T >= 8.3 or T < 5 or clear_(i, XF(i)) > 0.3)
+small = [q for i in range(6, len(pn_)) if T > 6 and shown(i) for X in [XS(i)] for q in [ringg(i, X, 28, 1 + i % 5, 0.62, 0.016),
+   I(_out(load(_R + "mesh/pic_" + pn_[i] + ".obj") | move(0,0.0035,0), X) | tex_("pic/" + pn_[i] + "_" + str(_ki) + ".png", 29, 30, 0), pn_[i] + "c"), backk(i, X)]]
+# title band: the caption sits on it. It is there from the start
+_Xt = XS(5) if T > 6 else XF(5)
+title = [ringg(5, _Xt, 8, 6, 0.8), I(_out(load(_R + "mesh/pic_TT.obj") | move(0,0.004,0), _Xt) | tex_("bg-title.png", 29, 30, 0), "ttc"), backk(5, _Xt)] if (T < 2.75 or (T > 6 and shown(5))) else []
+
+# ------------------------------------------------- panel 1: the whisper
+_x1 = XF(1)
+_s1 = [0.40,0.52,0.63,0.76,0.86,0.98]
+_g1 = keys(Tl, [(-1.34,0),(-1.30,0),(-1.22,1,"out"),(-0.80,1),(-0.62,0)])                     # joins the big gasp, then back to business
+_in1 = keys(Tl, [(0.24,0),(0.40,1,"out"),(1.1,1.12)])                                          # leans in to tell
+_tu1 = keys(Tl, [(-0.62,0),(-0.46,26,"out"),(-0.26,24),(-0.10,-25,"out"),(0.10,-25),(0.24,22,"out"),(0.31,22),(0.42,-3,"out"),(1.2,-5)])
+_no1 = 5*exp(-((Tl-0.18)/0.05)**2) + 5*exp(-((Tl+0.18)/0.06)**2)                              # head dips when it turns: an arc
+p1 = [ringg(1, _x1, 8, 1, 1), roomb(1, 0, 0.13, _x1, "p1b"), wallss(1, _x1, (0.20,0.10,0.45), 0.13), backk(1, _x1, 0.8, 0.131)] if (T < 2.6 or (T > 5 and seen(1))) else []
+n1 = noki(at=(0.004 + 0.014*_in1, 0.035 - 0.012*_in1, -0.142), size=0.66, yaw=lerp(10,4,_in1), head=(3 + 5*_in1 + _no1 - 13*_g1 + 2*sin(Tl*22)*talk(Tl,_s1), -8 - 3*_in1 + 0.12*_tu1, _tu1*(1-_g1)), bend=(5 + 9*_in1 - 9*_g1, -4, -5 + 0.10*_tu1), lean=(3*_in1, 0, 0),
+  wing_r=mixt((-30,122,0),(140,0,20),_g1), wing_l=mixt((26,18,0),(140,0,20),_g1), tip_r=-6*_in1, gaze=(clamp(_tu1/18,-1,1),0.05), wide=1 + 0.10*_g1, gape=max(0.42*talk(Tl,_s1), 0.95*_g1), beakw=0.72, low=0.16*(1-_g1),
+  lid=keys(Tl,[(-0.52,0),(-0.47,1),(-0.40,0),(0.14,0),(0.18,1),(0.21,1),(0.27,0),(1.0,0)]), squash=1 - 0.05*_in1 + 0.12*_g1 + 0.012*sin(Tl*22)*talk(Tl,_s1), hair=(6 + 10*_in1 - 14*_g1, -0.45*_tu1), obj=2, line=1, nm="n1", X=_x1) if len(p1) > 0 else []
+_b1 = pop(Tl, 0.44, 0.20)*(1 if T < 2 else 0)
+def bubble(at, r, o, l, nm, X=0, tail=(-0.62,-0.95), c=(1,1,1), th=0.006) = [G(yz(join([extrude2d(ell2(1,0.74), 0, th/r), extrude2d([(tail[0]*0.55-0.16,-0.50),(tail[0]*0.55+0.22,-0.58),(tail[0],tail[1])], 0, th/r*0.98)])) | scale(r) | move(at[0],at[1],at[2]), c, o, 1, l, nm + "b", X)]
+b1 = (bubble((0.040, -0.078, 0.036 + 0.002*sin(Tl*9)), 0.030*_b1, 19, 0.8, "b1", _x1) + cookie(at=(0.040,-0.085,0.037 + 0.002*sin(Tl*9)), r=0.0135*_b1, turn=10*sin(Tl*9), l=0.55, nm="c1", X=_x1)) if _b1 > 0.01 else []
+
+# ------------------------------------------------- panel 2: the gasp
+_x2 = XF(3)
+_tg = T - 0.08 if T < 3 else T
+_a2 = keys(_tg, [(1.20,0),(1.36,1,"out"),(1.42,1),(1.48,0,"in")])
+_o2 = keys(_tg, [(1.42,0),(1.50,1.16,"out"),(1.60,0.97),(1.68,1.02),(2.02,1),(2.2,0.82)]) if T < 5 else keys(T, [(6.9,0.35),(7.3,0.2),(8.66,0.1),(8.71,-0.4),(8.78,1.15,"out"),(8.9,1),(9.6,1)])
+_ch2 = (0.5+0.5*sin(T*19)) if T > 6 and T < 8.6 else 0
+_q2 = 0.011*sin(T*58)*(1 if pg(1.63,2.13) or pg(8.8,9.4) else 0)
+p2 = [ringg(3, _x2, 8, 3, 1), roomb(3, floor(T*12+0.001) % 33, 0.13, _x2, "p2b"), wallss(3, _x2, (0.80,0.26,0.08), 0.13), backk(3, _x2, 0.8, 0.131)] if (pg(1.0,2.6) or (T > 5 and seen(3))) else []
+n2 = noki(at=(0,0.012,-0.139), size=0.56, yaw=-5, squash=1 - 0.20*_a2 + 0.13*max(0,_o2) + _q2, head=(9*_a2 - 7*_o2, 3*_o2, 4), bend=(8*_a2 - 6*_o2,0,0), wing_l=(34 + 24*_a2 + 104*_o2 + 22*_ch2, -26*_a2 + 10*_ch2 + 22*_o2, 20*_o2), wing_r=(34 + 24*_a2 + 104*_o2 + 22*_ch2, -26*_a2 + 22*_o2, 20*_o2), tip_l=14*_a2 - 16*(_o2 if _tg < 1.6 else 0.3), tip_r=14*_a2 - 16*(_o2 if _tg < 1.6 else 0.3),
+  gape=max(1.05*max(0,_o2) - 0.1*_a2, 0.5*_ch2), beakw=1 - 0.22*max(0,_o2), wide=1 + 0.13*max(0,_o2), gaze=(0,0.25*_o2), hair=(12*_a2 - 4*_o2 + 16*wob(_tg-1.5,24,6), 5*_o2), foot_l=(0.01*_o2,0,0,0), foot_r=(-0.01*_o2,0,0,0), obj=3, line=1, nm="n2", X=_x2) if len(p2) > 0 else []
+_s2 = pop(_tg, 1.46, 0.16)*(1 if T < 3 else 0)
+s2 = ([G(yz(extrude2d(star2(14, 0.098*_s2, 0.62, 0.1 + 0.05*sin(T*50)), 0, 0.004)) | move(0,0.085,0.008), (1,0.95,0.55), 17, 30, 0.9, "s2a", _x2)]
+  + [G(yz(join([extrude2d(L, 0, 0.42) for L in w_gasp])) | rot(0, -7 + 3*wob(_tg-1.5,40,8), 0) | rot(14,0,0) | scale(0.0235*pop(_tg, 1.48 , 0.15)) | move(-0.004,-0.085,-0.066), (1,0.16,0.30), 16, 1, 1.0, "s2t", _x2)]) if _s2 > 0.01 else []
+
+# ------------------------------------------------- the picture on the curtain: who really has the cookie
+_pd = 11*max(0, T - 2.36)**2
+_xd = -0.045 + 0.105*(T - 1.18)/1.12
+_st6 = sin((T-1.1)*2*pi*4.2)
+def legs(at, size, yaw, nm) = [G(join([q | move(s*0.13, -0.10*(s*_st6), 0.20*max(0, s*_st6)) for s in (-1,1) for q in [cyl(0.030,0.26,segs=10) | move(0,0.02,-0.08), sphere(0.10,segs=16,rings=8) | scale(1.0,1.5,0.26) | move(0,-0.06,-0.21)]]) | rot(0,0,yaw) | scale(size) | move(at[0],at[1],at[2]), (0.97,0.45,0.10), 26, 8, 0.9, nm)]
+sneak = ([G(yz(extrude2d([[(-0.195,-0.205),(0.195,-0.195),(0.190,0.205),(-0.200,0.195)], [(-0.176,-0.186),(0.177,-0.177),(0.172,0.186),(-0.181,0.177)]], -0.004, 0.014)) | move(0,-0.17,0.315 - _pd), (1,1,1), 8, 6, 1, "snr"),
+   I(load(_R + "mesh/quad.obj") | scale(0.372,1,0.378) | move(0,-0.168,0.315 - _pd) | tex_("bg-r5.png", 6, 30, 0.6), "snb"),
+   G(yz(extrude2d([(-0.180,-0.185),(0.178,-0.176),(0.177,-0.130),(-0.179,-0.138)], 0, 0.002)) | move(0,-0.171,0.315 - _pd), (0.03,0.42,0.46), 7, 30, 0.6, "snf")]
+  + legs((_xd, -0.215, 0.190 + 0.006*abs(_st6) - _pd), 0.185, 62, "snl") + duck(at=(_xd, -0.215, 0.190 + 0.006*abs(_st6) - _pd), size=0.185, yaw=62, look=(-58 if T > 1.8 else -44 + 8*_st6), wide=1.2, nm="sd", l=1)
+  + cookie(at=(_xd - 0.062, -0.250, 0.300 + 0.008*abs(_st6) - _pd), r=0.046, bite=1, turn=-14 + 7*_st6, l=0.9, nm="sc")) if pg(1.0,2.56) else []
+
+# ------------------------------------------------- the two other real rooms (closed covers until the page unfolds)
+_x5 = XF(2)
+_x4 = XF(4)
+_g5 = keys(T, [(8.66,0),(8.72,-0.5),(8.79,1.1,"out"),(8.9,1)])
+_j5 = abs(sin(T*7.2))*(1-clamp(_g5,0,1))
+r5 = [ringg(2, _x5, 8, 2, 1)] + ([roomb(2, floor(T*12+0.001) % 31, 0.13, _x5, "r5b"), wallss(2, _x5, (0.03,0.42,0.46), 0.13), backk(2, _x5, 0.8, 0.131)] if T > 5 else [card("back-b.png", 0.165, 0.32, 6, 2, 0.8, "r5b", _x5, 0.002)]) if (pg(1.0,2.6) or (T > 5 and seen(2))) else []
+n5 = noki(at=(0,0.0,-0.150 + 0.052*_j5), size=0.58, yaw=8, squash=0.86 + 0.24*_j5**0.7 + 0.1*max(0,_g5), wing_l=(118 + 30*cos(T*14.4),0,20), wing_r=(118 + 30*cos(T*14.4),0,20), head=(-8,0,4), gape=0.75, eyes=(1 if _g5 <= 0 else 0), wide=1.1, foot_l=(0,0,-0.004,-24*_j5), foot_r=(0,0,-0.004,-24*_j5), hair=(18*cos(T*14.4),0), obj=4, nm="n5", X=_x5) if T > 5 and len(r5) > 0 else []
+r4 = [ringg(4, _x4, 8, 4, 1)] + ([roomb(4, 0, 0.13, _x4, "r4b"), wallss(4, _x4, (0.62,0.10,0.32), 0.13), backk(4, _x4, 0.8, 0.131)] if T > 5 else [card("back-a.png", 0.165, 0.32, 6, 4, 0.8, "r4b", _x4, 0.002)]) if (T < 2.6 or (T > 5 and seen(4))) else []
+_g4 = keys(T, [(8.70,0),(8.76,-0.5),(8.83,1.1,"out"),(8.94,1)])
+_l4 = sin(T*21)*(1-clamp(_g4,0,1))
+n4 = noki(at=(0,0.0,-0.150), size=0.62, yaw=-6, roll=5*sin(T*5.2)*(1-clamp(_g4,0,1)), eyes=(1 if _g4 <= 0 else 0), wide=1.1, gape=0.72 + 0.14*_l4 + 0.25*max(0,_g4), beakw=1 - 0.22*max(0,_g4), head=(-10 + 5*_l4, 8, -4), bend=(-4 + 5*_l4,0,0), squash=0.97 + 0.03*_l4 + 0.12*max(0,_g4), wing_l=mixt((30,70 + 10*_l4,0),(138,0,20),clamp(_g4,0,1)), wing_r=mixt((60 + 9*_l4,24,0),(138,0,20),clamp(_g4,0,1)), hair=(12*sin(T*21-1),0), obj=5, nm="n4", X=_x4) if T > 5 and len(r4) > 0 else []
+
+# ------------------------------------------------- panel 3: stage, desert, gold
+_x3 = (1,0,0,0,0,-_rip(0),_Cz)
+_leap = clamp((T-2.70)/0.40, 0, 1)
+_fall = clamp((T-3.86)/0.17, 0, 1)                                                            # the back wall of the stage falls over
+_dz = T > 3.80 and T < 6.32                                                                   # desert
+_en = T >= 6.40                                                                               # the page
+_im = T >= 6.32 and T < 6.40                                                                  # two impact frames
+_cu = keys(T, [(2.36,0),(2.60,1,"out")])                                                      # curtains
+stage = ([I(load(_R + "mesh/quad.obj") | scale(1.5,1,1.1) | move(0,0,0.53) | rot(-90*_fall**2,0,0) | move(0,0.42,0) | tex_("bg-stage.png", 6, 30, 0.8), "stb"),
+   G(box(1.4,0.86,0.02) | move(0,0.02 + 0.0,-0.0105), (0.62,0.30,0.52), 9, 1, 0, "stf"),
+   G(join([box(0.004,0.86,0.001) | rot(0,0,0) | move(x*0.09,0.02,0.0002) for x in range(-7,8)]), (0.42,0.16,0.38), 9, 1, 0, "stl")] if pg(1.0,4.05) else [])
+_spot = keys(T, [(2.40,0),(2.50,1,"out"),(3.75,1),(3.85,0)])
+stage2 = ([G(yz(extrude2d([(-0.03+0.10*_leap,0.62),(0.03+0.10*_leap,0.62),(0.17,0.0),(-0.17,0.0)],0,0.002)) | move(0,0.40,0), (0.93,0.42,0.62), 6, 30, 0, "spc"),
+   G(cyl(0.17,0.002) | scale(1,0.55,1) | move(0,lerp(0.17,-0.10,_leap),0.0012), (1,0.80,0.62), 9, 1, 0, "spd")] if _spot > 0.02 and T < 3.86 else [])
+curt = [G(load(_R + "mesh/curtain.obj") | scale(lerp(0.245,0.052,_cu), 0.16 + 0.10*_cu, 0.70) | move((-0.235 if s < 0 else lerp(-0.005,0.183,_cu)) + s*0.13*ease(clamp((T-2.79)/0.20,0,1)), 0.035 + 0.30*ease(clamp((T-2.75)/0.06,0,1)), -0.02 + 0.012*wob(T-2.55,22,5)), (0.86,0.12,0.34), 27, (1 if s < 0 else 2), 0.4, "cu" + str(s+1)) for s in (-1,1)] if pg(1.0,3.9) else []
+
+# the frame of panel 3: whole, smashed, whole again
+_sm = 2.80
+_c0 = mc(_cA, _cX, ease((2.80-2.66)/0.24))
+_c0h = tan(radians(_c0[2]/2))
+frame3 = ([ringg(0, _x3, 8, 5, 1.1)] if (pg(1.0,_sm) or _en) else
+  [G(yz(extrude2d(s[2], -0.012, 0.014)) | rot(rnd_(i,11,-420,420)*q, rnd_(i,12,-45,45)*q, rnd_(i,13,-300,300)*q) | scale(lerp(1.15,0.85,q/L)) | move(P[0],P[1],P[2]), (1,1,1), 18, 1 + i % 6, 1, "sh" + str(i))
+    for i in range(len(shard_)) for s in [shard_[i]] for q in [T - _sm] for L in [rnd_(i,15,0.44,0.60)] if q < 0.78*L
+    for u0 in [clamp((s[0] - _c0[0][0])/(-_c0[0][1])/(0.5625*_c0h),-1.02,1.02)] for v0 in [clamp(((_Cz + s[1] - _c0[0][2])/(-_c0[0][1]) - (_c0[1][2]-_c0[0][2])/(_c0[1][1]-_c0[0][1]))/_c0h,-1.0,0.95)] for m in [max(abs(u0),abs(v0),0.2)] for g in [rnd_(i,16,1.02,1.28)]
+    for o in [1 + 1.5*clamp((q/L - 0.50)/0.28,0,1)**1.4] for P in [scr(lerp(u0,u0/m*g,q/L)*o, lerp(v0,v0/m*g,q/L)*o, -_c0[0][1]*(1 - q/L))]] if pg(_sm,3.36) else [])
+_sk = pop(T, _sm - 0.01, 0.12)*(1 - pulse(T, 3.02, 3.14))
+boomst = [G(yz(extrude2d(star2(13, 0.42*_sk, 0.60, 0.3), 0, 0.004)) | scale(1,1,0.80) | move(0,0.21,0.345), (1,0.90,0.25), 17, 2, 1, "bo1"), G(yz(extrude2d(star2(13, 0.24*_sk, 0.60, 0.5), 0, 0.004)) | scale(1,1,0.86) | move(0,0.20,0.33), (1,1,1), 17, 3, 0.6, "bo2")] if pg(_sm - 0.01, 3.14) and _sk > 0.01 else []
+
+wind_ = []
+
+# Noki, the hero
+_an = keys(T, [(2.40,0),(2.60,1,"out"),(2.68,1),(2.74,0,"in")])
+_fly = keys(T, [(2.66,0),(2.76,1,"out"),(3.02,1),(3.10,0)])
+_ld = keys(T, [(3.08,0),(3.14,1,"out"),(3.28,0)])
+_he = keys(T, [(3.12,0),(3.28,1.1,"out"),(3.36,1),(3.50,1.06),(3.72,1),(4.05,0)])                  # the hero pose
+_cr = keys(T, [(3.48,0),(3.53,1,"out"),(3.70,0.9),(3.82,0.55),(4.0,0.35)])                           # nothing comes out
+_dr = keys(T, [(3.88,0),(4.25,1,"smooth"),(5.40,1),(5.62,0.55),(5.92,0.35),(6.02,0)])                # dry
+_su = keys(T, [(3.62,0),(3.74,1,"out"),(3.95,1),(4.1,0)])                                             # huh? looks up at the bubble
+_lo = keys(T, [(5.36,0),(5.50,1,"out"),(5.72,1),(5.96,0)])                                            # finds the bottle
+_ea = keys(T, [(5.74,0),(5.86,1,"out"),(5.985,1),(6.03,0,"in")])                                      # beak open for the mint
+_gu = keys(T, [(6.0,0),(6.05,1,"out"),(6.13,0.3),(6.17,0.6),(6.23,0)])                               # gulp
+_ih = keys(T, [(6.12,0),(6.26,1,"out"),(6.30,1),(6.34,0,"in")])                                      # the breath before the storm
+_sh = keys(T, [(6.30,0),(6.35,1.12,"out"),(6.50,1),(6.95,1),(7.10,0.35),(7.3,0)]) if T > 6 else 0
+_t3 = [7.14,7.30,7.44,7.60,7.72,7.86,8.02,8.14]
+_ga = (keys(T, [(7.05,0),(7.2,1),(8.14,1),(8.28,0)]) if T > 6 else 0)                                 # telling, big arms
+_po = (keys(T, [(8.14,0),(8.30,-0.35),(8.44,1.12,"out"),(8.54,1),(10,1)]) if T > 6 else 0)               # it was the duck!
+_la = 1 if T > 8.98 else 0
+_sw = sin((T-7.05)*2*pi/0.62)
+_wn = _he*(1 if T < 3.95 else 0)
+_jt = 0.010*sin(T*62)*(1 if pg(3.50,3.72) or pg(6.42,6.95) else 0)
+_hry = lerp(0.17,-0.10,1 - (1 - clamp((T-2.70)/0.22,0,1))**1.6) if T < 6.35 else keys(T,[(6.35,-0.10),(6.6,-0.035,"out")])
+_hz = 0.80*_leap*(1-_leap)
+hero = noki(at=(0, _hry, _hz), yaw=(-14*_wn + 8*_su*0 - 8*_lo*0 + 6*_ga*_sw*0 + 10*_po), size=1,
+  squash=1 - 0.20*_an + 0.16*_fly - 0.20*_ld + 0.05*_he + 0.04*_cr - 0.06*_dr - 0.09*_gu - 0.17*_ih + 0.15*_sh + 0.03*_ga*sin((T-7.05)*20) + 0.05*max(0,_po) - 0.08*max(0,-_po)*2 + _jt + 0.006*_dr*sin(T*5) + (0.03*sin(T*24) if _la else 0),
+  lean=(-6*_an + 10*_fly - 3*_he + 2*_cr, 6*_wn - 5*_ga*_sw + 4*_po, -8*_ga*_sw), bend=(-8*_an - 8*_fly + 8*_ld - 7*_he + 5*_cr + 8*_dr*(1-_ea) - 7*_ih - 7*_sh + 2*_po, 4*_wn - 4*_ga*_sw, 0),
+  head=(8*_an - 8*_fly + 8*_ld - 12*_he + 6*_cr - 9*_su + 3*_dr*(1-_lo) + 6*_lo - 15*_ea + 9*_gu - 8*_ih - 12*_sh - 5*_ga + 4*_ga*abs(_sw) + 7*_po - (9*_po - 4*sin(T*24) if _la else 0), 5*_he + 7*_dr*(1-_lo) - 7*_lo + 8*_ga*_sw + 9*_po, 14*_he + 13*_su - 28*_lo - 14*_ea + 14*_ga*_sw + 21*_po),
+  wing_l=mixt(mixt(mixt(mixt((34 + 22*_an + 46*_fly + 20*_ld,-30*_an - 6*_fly,0), (128,-6,-30), clamp(_he,0,1.1)), (16,8,0), _dr), (66 + 44*_sh*0 + 56*_ga + 44*_ga*_sw, -22*_sh + 20*_ga, 0), clamp(_sh + _ga,0,1.1)), (62,42,0), clamp(_po,0,1.1)),
+  wing_r=mixt(mixt(mixt(mixt((34 + 22*_an + 46*_fly + 20*_ld,-30*_an - 6*_fly,0), (58,-30,0), clamp(_he,0,1.1)), (16,8,0), _dr), (66 + 56*_ga - 44*_ga*_sw, -22*_sh + 20*_ga, 0), clamp(_sh + _ga,0,1.1)), (20,66,0), clamp(_po,0,1.1)),
+  tip_l=12*_an - 16*(1 if pg(2.72,2.9) else 0) - 10*_ga*cos((T-7.05)*2*pi/0.62), tip_r=12*_an - 16*(1 if pg(2.72,2.9) else 0) + 10*_ga*cos((T-7.05)*2*pi/0.62) + 8*_wn*sin(T*40),
+  foot_l=(0.006*_he,0,0,-26*_fly), foot_r=(-0.006*_he - 0.0,0,0,-26*_fly),
+  gape=clamp(0.9*_fly + 0.62*_he*(1-_cr)*(0.4 + 0.6*talk(T,[3.16,3.26,3.36],0.05)) + 0.95*_cr*(1-_dr) + 0.6*_dr*(1-_lo) + 0.25*_lo*(1-_ea) + 0.95*_ea - 0.2*_gu + 0.12*_ih + 1.15*_sh + _ga*0.8*talk(T,_t3,0.06) + 0.75*max(0,_po), 0, 1.2),
+  beakw=1 + 0.08*_sh - 0.12*_cr, tongue=keys(T,[(4.05,0),(4.22,1.08,"out"),(4.3,1),(5.42,1),(5.56,0,"in"),(6,0)]), dry=(1 if pg(3.95,5.60) else 0),
+  wide=1 + 0.06*_an + 0.08*_su + 0.10*_lo + 0.12*_ea + 0.13*(1 if pg(6.06,6.34) else 0), eyes=_la, gaze=(0.5*_he + 0.7*_su - 0.8*_lo + 0.8*_po, 0.5*_he + 0.7*_su - 0.4*_dr*(1-_lo) + 0.3*_sh - 0.5*_po),
+  lid=max(keys(T,[(2.42,0),(2.47,1),(2.51,1),(2.58,0),(3.40,0),(3.60,0),(3.90,0),(4.18,0.52),(4.74,0.52),(4.86,0.70),(4.96,0.70),(5.10,0.50),(5.36,0.50),(5.46,0,"out")]), keys(T,[(6.0,0),(6.05,1),(6.10,1),(6.15,0),(7.0,0),(7.05,1),(7.08,1),(7.16,0),(8.24,0),(8.29,1),(8.32,1),(8.38,0)]) if T > 5.9 else 0), lidtilt=9*_dr,
+  hair=(12*_an + 6*_fly + 18*_ld + 16*_dr*(1-_lo) + 10*_gu - 20*_sh - 8*_he, -24*_wn - 5*_wn*sin(T*46) + 9*_dr - 10*_ga*cos((T-7.05)*2*pi/0.62) + 12*wob(T-8.44,22,6)), obj=1, line=1.05, nm="n3") if T > 1.0 else []
+
+# the third bubble: grows, cracks, crumbles
+_bp = (0.122, -0.075, 0.362)
+_br = 0.084*pop(T, 3.16, 0.26)*(1 + 0.10*pulse(T,3.40,3.52))
+_ck3 = [3.56, 3.62, 3.68, 3.73, 3.77]
+_dry3 = pulse(T, 3.62, 3.86)
+_bc = lerp((1,1,1), (0.93,0.80,0.55), _dry3)
+def tcr(i) = 3.80 + 0.42*clamp(0.5 + 0.45*bub_[i][0] - 0.35*bub_[i][1] + 0.15*(rand(i,seed=31)-0.5), 0, 1)       # it goes from the tail end up
+bub3 = ((bubble(_bp, _br, 19, 1, "b3", 0, (-0.80,-0.98)) if T < 3.56 else
+   [G(yz(extrude2d(b[2], 0, 0.006/0.084)) | scale(q[1]) | rot(60*q[0]*(rand(i,seed=33)-0.5)*8, 40*q[0]*(rand(i,seed=34)-0.5)*8, 0) | scale(_br) | move(_bp[0] + _br*b[0], _bp[1] - 0.02*q[0], _bp[2] + _br*b[1] - 1.9*q[0]**2), _bc, 19, 1 + (i % 7 if T > 3.80 else 0), (0.75 if T > 3.80 else 1), "b3s" + str(i)) for i in range(len(bub_)) for b in [bub_[i]] for q in [(max(0,T - tcr(i)), 1.012 - clamp((T - tcr(i))/0.34,0,1)*0.8)] if T < tcr(i) + 0.33]
+   + ([G(yz(extrude2d([(-0.80*0.55-0.16,-0.50),(-0.80*0.55+0.22,-0.58),(-0.80,-0.98)], 0, 0.07)) | scale(_br) | move(_bp[0],_bp[1],_bp[2]), _bc, 19, 1, 1, "b3t")] if T < 3.82 else [])
+   + ([G(yz(join([extrude2d([(x*k, y*k) for (x,y) in crack_[j]] if false else crack_[j], 0.072, 0.080) for j in range(5) for k in [1] if T > _ck3[j]])) | scale(_br) | move(_bp[0],_bp[1],_bp[2]), (0.16,0.10,0.10), 19, 30, 0, "b3c")] if T > _ck3[0] and T < 3.86 else []))
+  if pg(3.17,4.6) else [])
+_qf = max(0, T - 3.84)
+sym3 = ([G(yz(join([extrude2d(L, 0, 0.12) for L in w_q])) | rot(0,-8 + 8*sin(T*12)*(1 if T < 3.5 else 0) + 260*_qf,0) | scale(0.062*pop(T,3.24,0.2)) | move(_bp[0] + 0.040, _bp[1] - 0.012, _bp[2] - 2.0*_qf**2), (0.93,0.16,0.36), 16, 2, 0.8, "q3")]
+  + cookie(at=(_bp[0] - 0.034, _bp[1] - 0.012, _bp[2] - 2.0*max(0,_qf-0.05)**2), r=0.027*pop(T,3.20,0.2), bite=1, turn=8*sin(T*12) - 200*max(0,_qf-0.05), l=0.8, nm="c3")) if pg(3.2,4.25) else []
+# sand: grains fall out of every piece, then a last thin trickle in the stillness
+_gr = [p for i in range(len(bub_)) for j in range(11) for q in [T - tcr(i) - 0.018*j] if q > 0 for z in [_bp[2] + 0.084*bub_[i][1] - 0.02*j*0.2 - 1.9*q*q] if z > 0.004 and q < 0.6 for p in [(_bp[0] + 0.084*bub_[i][0] + (rand(i*7+j,seed=41)-0.5)*0.05, _bp[1] + (rand(i*7+j,seed=42)-0.5)*0.03 - 0.05*q, z)]]
+sand1 = [G(icosphere(0.0030, 1, at=_gr), (0.90,0.66,0.30), 22, 30, 0.12, "sa1")] if pg(3.8,4.9) and len(_gr) > 0 else []
+_tr = [(0.108 + 0.007*sin(j*2.3)*(0.4+q*3), -0.125 + 0.004*cos(j*1.7), z) for j in range(70) for q in [((T*1.0 + (j+0.8*rand(j,seed=44))/70*0.42) % 0.42)] for z in [0.375 - 1.9*q*q] if z > 0.004 and (T - q > 4.2) and (T - q < 4.92)]
+sand2 = [G(icosphere(0.0026, 1, at=_tr), (0.90,0.66,0.30), 22, 30, 0.12, "sa2")] if pg(4.2,5.4) and len(_tr) > 0 else []
+_pi = clamp((T-4.0)/0.6,0,1)
+pile = [G(cone(0.075,0.006,0.040,segs=26) | scale(_pi, _pi*0.8, _pi) | move(0.115,-0.11,0.016*_pi), (0.97,0.80,0.45), 22, 3, 0.7, "pil")] if _dz and _pi > 0.02 else []
+
+# the desert
+_up = 1 - keys(T,[(3.84,0),(4.10,1,"out")]) if _dz else 1
+def dune(x, y, a, b) = a*(0.5 + 0.5*sin(3.1*x + b + 0.9*sin(2.2*y + b)))*(1-exp(-(max(0,y-0.32)*4.5)**2)) + 0.25*max(0,y-0.35)
+des = ([I(load(_R + "mesh/quad.obj") | scale(5.2,1,5.2) | move(0,3.1,1.02) | tex_("bg-desert.png", 0, 1, 0), "sky"),
+  G(sheet(rows=[[(x, y, dune(x,y,0.20,0.4) - 0.03 - 0.3*_up) for x in [-1.8 + 0.09*i for i in range(41)]] for y in [0.30 + 0.09*j for j in range(24)]], t=0.004) | smooth(80), (0.98,0.76,0.36), 11, 1, 0.8, "du1"),
+  G(sheet(rows=[[(x, y, 0.52*dune(x+0.7,y+0.6,0.26,2.2) + 0.30*(y-1.5) + 0.10 - 0.4*_up) for x in [-2.4 + 0.12*i for i in range(41)]] for y in [1.5 + 0.12*j for j in range(12)]], t=0.004) | smooth(80), (0.95,0.62,0.30), 12, 1, 0.6, "du2"),
+  G(box(3.4,1.6,0.01) | move(0,-0.1,-0.021), (0.62,0.36,0.18), 13, 1, 0, "ea0"),
+  G(load(_R + "mesh/earth.obj") | scale(1,1,1) | move(0,0,-0.035*_up), (0.93,0.70,0.42), 13, 2, 0.45, "ea1")] if _dz else [])
+def cactus(at, k, nm, l=1, turn=0) = [G(join([cyl(0.042,0.24,segs=22) | move(0,0,0.12), sphere(0.042,segs=22,rings=12) | move(0,0,0.24), tube([(0,0,0.10),(0.075,0,0.105),(0.088,0,0.125),(0.088,0,0.20)],r=0.022,segs=14,cap=round), tube([(0,0,0.07),(-0.066,0,0.075),(-0.080,0,0.09),(-0.080,0,0.150)],r=0.020,segs=14,cap=round)]) | rot(0,0,turn) | scale(k) | move(at[0],at[1],at[2]), (0.20,0.66,0.40), 14, 1, l, nm + "a"),
+  G(join([box(0.0035,0.0035,0.011) | move(x,-0.043+abs(x)*0.35,z) for (x,z) in [(0,0.06),(0.02,0.10),(-0.02,0.13),(0.005,0.17),(0.024,0.21),(-0.018,0.225),(0.0,0.25),(-0.024,0.05)]] + [box(0.003,0.003,0.010) | move(x,-0.021,z) for (x,z) in [(0.088,0.15),(0.09,0.185),(-0.08,0.12),(-0.077,0.145)]]) | rot(0,0,turn) | scale(k) | move(at[0],at[1],at[2]), (0.86,0.97,0.70), 14, 1, 0, nm + "s"),
+  G(join([sphere(0.017,segs=10,rings=6) | scale(1,0.6,1) | move(0.016*cos(i*1.257),-0.01,0.284+0.016*sin(i*1.257)) for i in range(5)]) | rot(0,0,turn) | scale(k) | move(at[0],at[1],at[2]), (1,0.36,0.55), 14, 3, l*0.6, nm + "f")]
+_c1 = pop(T, 4.02, 0.26)
+_c2 = pop(T, 4.12, 0.24)
+cact = (cactus((0.215,0.24,-0.005), 1.05*_c1, "k1", 1) + cactus((-0.36,0.75,0.03), 1.0*_c2, "k2", 0.7, 20)) if _dz and _c1 > 0.01 else []
+_tw = clamp((T-4.46)/0.78,0,1)
+_tx = lerp(0.24,-0.26,_tw)
+_tzz = 0.027 + 0.017*abs(sin(_tw*pi*3.0))
+tumb = [G(sphere(0.0235,segs=24,rings=16) | move(_tx, -0.212, _tzz), (0.80,0.56,0.27), 15, 2, 0.5, "tuc"),
+  G(join([torus(0.0262*(1-0.03*(i%4)),0.00125,segs=28,rings=6) | move(0,0,0.0035*((i%3)-1)) | rot(rnd_(i,51,0,180), rnd_(i,52,0,180), rnd_(i,53,0,180)) for i in range(17)]
+   + [cyl(0.0010,0.014,segs=6) | move(0,0,0.029) | rot(rnd_(i,54,0,360), rnd_(i,55,0,360), 0) for i in range(12)]) | rot(0,-820*_tw,0) | move(_tx, -0.212, _tzz), (0.42,0.24,0.10), 15, 1, 0.30, "tu")] if pg(4.46,5.24) else []
+# little sand puffs: from the beak, from the falling wall, from the bottle
+def puff(c, t1, k, m, s, nm, col=(0.99,0.88,0.62)) = [G(join([sphere(k*(0.5+0.6*rand(i,seed=s))*sin(pi*clamp(q/0.5,0.02,0.98)), segs=14, rings=8) | move(c[0] + (rand(i,seed=s+1)-0.5)*k*9*q**0.6, c[1] - rand(i,seed=s+2)*k*5*q, c[2] + rand(i,seed=s+3)*k*6*q**0.7) for i in range(m)]), col, 23, 1 + (s % 5), 0.6, nm) for q in [T - t1] if q > 0.0 and q < 0.48]
+def cloud(t1, d, k, vx, vz, far, sd, nm) = [G(join([sphere(k*r*g, segs=22, rings=14) | scale(1.08,0.8,0.92) | move(x*k*g, y*k*g, z*k*g) for (x,y,z,r) in [(0,0,0,0.80),(-0.72,0.1,-0.10,0.56),(0.74,0.1,-0.06,0.60),(-0.30,0,0.48,0.54),(0.36,0,0.42,0.50),(0.05,0,-0.42,0.52)]]) | rot(0,sd,0) | move(0.024 + vx*w, -0.122 - far*w, 0.180 + vz*w - 0.022*q*q), c, 25, p, 0.22, nm + str(p))
+  for q in [(T - t1)/d] if q > 0.02 and q < 0.83 for w in [1 - (1-q)**2.6] for g in [lerp(0.35,1,w)*clamp((1-q)/0.42,0.05,1)**0.7] for c in [(0.95,0.79,0.48)] for p in [30]]
+def lite(t1, d, k, vx, vz, far, sd, nm) = [G(join([sphere(k*r*g*0.74, segs=22, rings=14) | scale(1.08,0.8,0.92) | move(x*k*g*0.74, y*k*g, z*k*g*0.74) for (x,y,z,r) in [(0,0,0,0.80),(-0.72,0.1,-0.10,0.56),(0.74,0.1,-0.06,0.60),(-0.30,0,0.48,0.54),(0.36,0,0.42,0.50)]]) | rot(0,sd,0) | move(0.024 + vx*w - 0.16*k*g, -0.122 - far*w - 0.55*k*g, 0.180 + vz*w - 0.022*q*q + 0.20*k*g), (1.0,0.93,0.72), 25, 29, 0, nm + "l")
+  for q in [(T - t1)/d] if q > 0.02 and q < 0.83 for w in [1 - (1-q)**2.6] for g in [lerp(0.35,1,w)*clamp((1-q)/0.42,0.05,1)**0.7]]
+_cough = [(3.50,0.44,0.036,-0.030,-0.070,0.160,11,"pf1"),(3.52,0.41,0.029,0.026,-0.052,0.125,38,"pf2"),(3.55,0.36,0.024,-0.020,-0.034,0.085,72,"pf6"),(3.58,0.30,0.018,0.002,-0.020,0.050,20,"pf7")]
+puffs = [x for a in _cough for x in cloud(a[0],a[1],a[2],a[3],a[4],a[5],a[6],a[7]) + lite(a[0],a[1],a[2],a[3],a[4],a[5],a[6],a[7])] + puff((-0.25,0.05,0.0), 4.02, 0.040, 8, 71, "pf3", (0.97,0.80,0.48)) + puff((0.25,0.05,0.0), 4.02, 0.040, 8, 75, "pf4", (0.97,0.80,0.48)) + puff((-0.150,-0.10,0.0), 5.40, 0.018, 7, 81, "pf5") if pg(3.5,5.9) else []
+
+# the bottle and the one mint
+_bt = keys(T,[(5.34,-0.20),(5.48,0.030,"out"),(5.56,0,"in")])
+_bo = (-0.150, -0.165, _bt)
+_bk6 = keys(T,[(5.60,0),(5.68,118,"out"),(5.74,112)])
+bott = bottle("passionfruit", at=_bo, yaw=5 + 5*wob(T-5.5,20,5), tilt=(0, 5*wob(T-5.48,24,6) - 5*wob(T-5.68,30,9)), size=0.185, open=_bk6, obj=20, line=0.9) if pg(5.33,6.32) else []
+_mq = clamp((T-5.70)/0.285, 0, 1)
+_m0 = (-0.150,-0.165,0.155)
+_m1 = (-0.012,-0.205,0.178)
+# pure white, no shade, and no shadow on the head (it read as a hole): the mint is not in the light pass
+mnt = [I(_mshape | rot(-62 + 0*_mq, 330*_mq, 0) | scale(0.042) | move(lerp(_m0[0],_m1[0],_mq), lerp(_m0[1],_m1[1],_mq) - 0.03*sin(pi*_mq), lerp(_m0[2],_m1[2],_mq) + 0.60*_mq*(1-_mq)) | ink((1,1,1), 21, 30, 0.9), "mint")] if pg(5.68,5.99) and pass_ != "light" else []
+# comic bubbles: first a few from the beak, then a burst
+def fizz(P, nm) = [G(join([sphere(r,segs=18,rings=12) | move(x,y,z) for (x,y,z,r) in P]), (0.66,0.93,1), 23, 7, 0.7, nm + "a"), G(join([sphere(r*0.26,segs=8,rings=6) | move(x-r*0.42,y-r*0.80,z+r*0.42) for (x,y,z,r) in P]), (1,1,1), 23, 30, 0, nm + "h")] if len(P) > 0 else []
+_fz1 = [(0.05*sin(i*2.4+T*3) + rnd_(i,91,-0.07,0.07)*min(1,q*4), -0.235 - 0.05*rand(i,seed=92), 0.17 + 0.55*q + 0.0*i, rnd_(i,93,0.006,0.014)*min(1,q*7)) for i in range(16) for q in [T - 6.03 - i*0.018] if q > 0.01] if pg(6.03,6.33) else []
+_fz2 = [(cos(a)*v*w, -0.12 - rnd_(i,96,0.2,1.7)*w, 0.24 + sin(a)*v*w + 0.12*w*w, rnd_(i,97,0.012,0.040)*(1-0.5*w)*(1 if q < rnd_(i,98,0.7,1.5) and v*w > 0.17 else 0.01)) for i in range(46) for a in [i*2.399] for v in [rnd_(i,95,0.45,1.15)] for q in [T-6.36] for w in [1-exp(-2.4*max(0,q))]] if pg(6.40,7.9) else []
+fz = fizz(_fz1, "fa") + fizz([p for p in _fz2 if p[3] > 0.004], "fb")
+# rush lines around the camera while it flies back
+rush = [G(join([cone(0.0036,0.0004,0.9,segs=5) | rot(90,0,0) | move(cam_[0][0] + cos(a)*r, -0.4 - ((rnd_(i,101,0,2.6) + (T-6.4)*4.2) % 2.6), cam_[0][2] + sin(a)*r) for i in range(44) for a in [i*2.399+0.3] for r in [rnd_(i,102,0.34,0.95)]]), (1,0.97,0.80), 22, 30, 0, "ru")] if pg(6.40,7.25) else []
+impact = [card("bg-impact.png", 3.4, 3.4, 0, 2, 0, "imp", (1,0,0,0,0,0.5,0.25))] if _im else []
+# the centre panel on the page
+_xg = _x3
+gold = [roomb(0, floor(T*24+0.001) % 28, 0.17, _xg, "gob"), wallss(0, _xg, (0.90,0.42,0.10), 0.17, 7, 0.9), G(yz(extrude2d(rect2d(0.44,0.17),-0.001,0.001)) | rot(-90,0,0) | move(0,0.085,-0.3085), (1.0,0.62,0.16), 7, 3, 0.6, "gof", _xg)] if _en else []
+# the hero of the lore
+_dk = keys(T,[(8.44,-0.16),(8.54,0.026,"out"),(8.61,-0.004),(8.67,0)]) if T > 8 else -1
+_dl = keys(T,[(8.5,0),(8.62,0),(8.74,34,"out"),(8.92,34),(9.02,-34,"out"),(9.3,-30)]) if T > 8 else 0
+duk = (duck(at=(0.136,-0.118,0.000 + _dk), size=0.150, yaw=-12, look=_dl, squash=1 - 0.12*wob(T-8.54,26,7), wide=1.2, o=26, l=0.9, nm="dk", open=0.6) + cookie(at=(0.066,-0.172,0.037 + _dk), r=0.040, bite=1, turn=-24, l=0.8, nm="c4", yaw=-14)) if T > 8.44 else []
+_exb = pop(T, 8.74, 0.14)*(1 - pulse(T, 9.28, 9.36)) if T > 8.7 and T < 9.36 else 0
+bang = [G(yz(join([extrude2d(L, 0, 0.35) for L in w_bang])) | rot(0,9 + 4*wob(T-8.8,40,8),0) | rot(10,0,0) | scale(0.10*_exb) | move(-0.165,-0.10,0.44), (1,0.16,0.30), 16, 3, 1, "bang")] if _exb > 0.01 else []
+backd = [I(load(_R + "mesh/quad.obj") | scale(7,1,7) | rot(0,(T*6 if T > 5 else 0),0) | move(0,1.3,0.4) | tex_("bg-purple.png", 0, 3, 0), "bgp")] if (T < 3.9 or _en) else []
+
+# ------------------------------------------------- light: one sun from the upper left, as in the approved still
+light("sun", dir=(0.62,0.86,-0.62), power=2.6*_on + 0.0001, color=(1,0.96,0.90), angle=7)
+light("sun", dir=(-0.8,0.7,-0.25), power=0.5*_on + 0.0001, color=(0.9,0.95,1), angle=20)
+world(color=(0.86,0.91,0.96), strength=(0.28 + (keys(T,[(6.38,0),(6.42,0.34),(8.4,0.24),(9.5,0)]) if T > 6 else 0))*_on + 0.00001)
+
+_shk = 0.010*wob(T-2.80,60,9) + 0.006*wob(T-4.03,60,12) + 0.012*wob(T-6.34,60,8) + 0.010*wob(T-8.24,55,10)
+camera((cam_[0][0] + _shk, cam_[0][1], cam_[0][2] + _shk*0.7), (cam_[1][0] + _shk*0.6, cam_[1][1], cam_[1][2] - _shk), fov=cam_[2])
+_ws = max([0] + [sin(pi*clamp((T-a)/(b-a),0,1)) for (a,b) in [(1.06,1.22),(1.31,1.46),(2.12,2.25),(2.32,2.46)]])
+speed = [G(join([cone(0.0016*(0.5+rand(i,seed=113)), 0.0001, 0.16*(0.5+rand(i,seed=114)), segs=5) | rot(0,(90 if T < 2 else -90) + 24,0) | move(P[0],P[1],P[2]) for i in range(22)
+   for v in [(1 if i % 2 == 0 else -1)*(0.42 + 0.56*rand(i,seed=111))] for u in [((rand(i,seed=112)*2.6 + T*(9 if T < 2 else -9)*(-1)) % 2.6) - 1.3] for P in [scr(u, v, 0.30)]]), (1,1,1), 22, 30, 0, "spl")] if _ws > 0.35 else []

@@ -1,0 +1,30 @@
+# Nokkomo 3D preview template. Copy into your own folder. Units are free: the bottle is 1.0 high, front faces -Y, base on z=0.
+t0 = 0                       # start second:  --set t0=4.2 --set n=1  renders one still of that moment
+n = 240                      # frames:        --set t0=5 --set n=120  renders the second half
+spp_ = 16
+w_ = 540
+render(size=(w_, w_*16/9), spp=spp_, frames=n, fps=24, tonemap="aces", ground=false)
+T = t0 + t                   # drive EVERYTHING with T, never with t or frame
+
+_K = "C:/Users/PC/Nokkomo-3D/shared/"
+def white(m) = mat(m, "plastic", color=(0.95,0.955,0.96), roughness=0.25)
+# --- bottle: flavour = "lemon" | "strawberry" | "passionfruit". lo/ is 3x faster per frame and looks the same up to ~540 px wide
+flavour = "lemon"
+open = keys(T, [(0,0),(1,0),(1.4,115,"out"),(8.6,115),(8.9,0,"in")])   # lid angle, 0 = shut, 115 = wide open
+def seat(m) = m | scale(1) | move(0,0,0)                                  # place the whole bottle here
+b_body = seat(load(_K + "lo/bottle-body-" + flavour + ".obj") | mat("plastic", texture=_K + "lo/label-" + flavour + ".png", roughness=0.3))
+b_inner = seat(load(_K + "lo/bottle-inner.obj") | white())
+b_collar = seat(load(_K + "lo/bottle-collar.obj") | white())
+b_lid = seat(load(_K + "lo/bottle-lid.obj") | rot(-open,0,0,origin=(0,0.2474,0.8137)) | white())
+# --- the mint: 1.0 long, 0.7 wide, 0.38 thick, lying flat, centred. vary=0 and wear=0 keep it pure white
+def mint_shape(s=64) = revolve([(0,-0.19),(0.09,-0.188),(0.18,-0.182),(0.26,-0.171),(0.33,-0.155),(0.39,-0.136),(0.44,-0.115),(0.485,-0.09),(0.5,-0.075),(0.5,0.075),(0.485,0.09),(0.44,0.115),(0.39,0.136),(0.33,0.155),(0.26,0.171),(0.18,0.182),(0.09,0.188),(0,0.19)],segs=s) | scale(1,0.7,1) | smooth(50)
+def mintmat(m) = mat(m, "ceramic", color=(0.97,0.97,0.965), roughness=0.35, wear=0, vary=0)
+hero = mint_shape() | scale(0.16) | rot(70,0,25) | move(0.42,-0.3,0.08) | mintmat()
+# --- a thing that exists only part of the time: swap in a speck far overhead
+flash = (sphere(0.1) if T > 1.2 and T < 2 else sphere(0.001) | move(0,0,900)) | move(-0.5,0,0.5) | mat("neon", emissive=(1,0.8,0.4), emission=5)
+
+floor = box(60,60,0.2,z0=-0.2) | mat(color=(0.72,0.72,0.74), roughness=0.6)
+light("area", at=(-2.2,-1.6,2.0), look=(0,0,0.5), power=140, size=1.2)
+light("area", at=(2.2,-0.8,1.0), look=(0,0,0.5), power=60, size=1.0)
+light("area", at=(0.5,-3.4,3.0), look=(0,0,0.5), power=90, size=1.6)
+camera(keys(T, [(0,(0,-4.6,0.72)),(5,(1.2,-4.2,1.6)),(9.5,(0,-4.6,0.72))]), (0,0,0.42), fov=24)

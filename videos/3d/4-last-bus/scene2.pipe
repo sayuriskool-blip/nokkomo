@@ -1,0 +1,204 @@
+# ---------------- the bus from outside (shots 2 and 4)
+_brk = 1 if _s == 4 and T > tring(16.75) else 0                                                        # brake lights
+_dive = keys(T, [(7.86,0),(8.02,-2.6,"out"),(8.16,1.2),(8.28,-0.4),(8.4,0)]) if _s == 4 else 0.5*sin(T*17)
+_dop = keys(T, [(8.36,0),(8.58,1,"out")])
+_wsp = -(_yB/0.155)*57.3
+_Bz = 0.006*sin(T*31) if not _brk else 0
+def BB(m) = m | rot(_dive,0,0,origin=(0,-1.05,0.16)) | move(_xB,_yB,_Bz)
+def BW(m) = m | move(_xB,_yB,0)
+_bon = 1 if _s == 2 or _s == 4 else 0
+bus = [_i(m, "bus", k) for (k,m) in [
+  ("lo", BB(load(_A + "bus-lo.obj")) | smooth(40) | mat(color=(0.93,0.60,0.10), roughness=0.28, clearcoat=0.6, wear=0, vary=0)),
+  ("hi", BB(load(_A + "bus-hi.obj")) | smooth(40) | mat(color=(0.94,0.89,0.78), roughness=0.28, clearcoat=0.6, wear=0, vary=0)),
+  ("trim", BB(join(box(0.715,0.02,0.035, at=(0,-0.002,0.52)), box(0.02,1.72,0.03, at=(0.352,-1.05,0.52)), box(0.02,0.42,0.03, at=(-0.352,-0.40,0.52)), box(0.02,0.72,0.03, at=(-0.352,-1.52,0.52)), box(0.62,0.05,0.09, at=(0,0.012,0.175)) | bevel(all,0.02), cyl(0.022,0.12,axis=y,segs=14) | move(0.2,0.03,0.12)))| mk((0.16,0.36,0.27), 0.35)),
+  ("floor", BB(join(box(0.62,2.0,0.02, at=(0,-1.05,0.215)), join([box(0.20,0.05,0.26, at=(x,y,0.42)) | bevel(all,0.02) for x in (-0.18,0.18) for y in (-0.22,-0.55,-1.35,-1.65) ]))) | mk((0.60,0.20,0.22), 0.7)),
+  ("ceil", BB(box(0.40,1.7,0.02, at=(0,-1.05,0.88))) | glow((1,0.78,0.46), 2.6)),
+  ("sign", BB(box(0.50,0.03,0.115, at=(0,0.004,0.885)) | bevel(all,0.012)) | mk((0.02,0.02,0.025), 0.4)),
+  ("led", BB(text3d("LAST BUS", size=0.072, depth=0.006) | rot(90,0,180) | move(0,0.021,0.850)) | glow((1,0.62,0.12), 7)),
+  ("tail", BB(join([box(0.085,0.03,0.14, at=(q*0.275,0.004,0.36)) | bevel(all,0.014,segs=2) for q in (-1,1)] + [box(0.20,0.02,0.022, at=(0,0.006,0.815))])) | glow((1,0.05,0.03), 26 if _brk else 5)),
+  ("wheels", BW(join([cyl(0.155,0.10,axis=x,segs=28) | rot(_wsp,0,0) | move(q*0.30,y,0.155) for q in (-1,1) for y in (-0.42,-1.66)])) | smooth(40) | mk((0.045,0.045,0.05), 0.8)),
+  ("hubs", BW(join([join(cyl(0.085,0.108,axis=x,segs=20), box(0.114,0.15,0.03), box(0.114,0.03,0.15)) | rot(_wsp,0,0) | move(q*0.30,y,0.155) for q in (-1,1) for y in (-0.42,-1.66)])) | mk((0.75,0.74,0.70), 0.35)),
+  ("dframe", BB(join(tube([(-0.352,-0.745,0.20),(-0.352,-0.745,0.80),(-0.352,-1.115,0.80),(-0.352,-1.115,0.20)], 0.011, segs=8), box(0.12,0.34,0.03, at=(-0.31,-0.93,0.20)))) | mk((0.10,0.09,0.10), 0.35)),
+  ("door", BB(join([join(box(0.018,0.175,0.60) | cut(box(0.05,0.125,0.42, at=(0,0,0.04)) | bevel(vertical,0.01)), box(0.008,0.125,0.42, at=(0,0,0.04)) | scale(1,0.02,1)) | rot(0,0,q*-80*_dop) | move(-0.348 - 0.05*_dop, -0.93 + q*(0.0885 + 0.105*_dop), 0.505) for q in (-1,1)])) | mk((0.90,0.84,0.72), 0.35)),
+  ("dglass", BB(join([box(0.006,0.13,0.43, at=(0,0,0.04)) | rot(0,0,q*-80*_dop) | move(-0.348 - 0.05*_dop, -0.93 + q*(0.0885 + 0.105*_dop), 0.505) for q in (-1,1)])) | glow((1,0.72,0.38), 0.9)),
+  ("pole", BB(join(cyl(0.010,0.66,at=(-0.17,-0.80,0.55),segs=10), cyl(0.010,0.66,at=(-0.17,-1.06,0.55),segs=10))) | mk((0.95,0.72,0.15), 0.3))]] if _bon else []
+bussnow = [_i(BB(box(0.60,1.95,0.10, at=(0,-1.05,1.005)) | bevel(all,0.045,segs=3) | deform(noise,amount=0.035,scale=5,subdivs=2)) | smooth(70) | snw(), "bus", "snow")] if _bon and not _brk else []
+
+# ---------------- shots 1 and 5: out of the back window of the bus. camera at the local origin
+_wallY = 0.45
+_cz1 = 0.245
+_jx = 0.0016*sin(T*2*pi*3) + 0.0010*sin(T*2*pi*7) if _u < 0.95 and _s == 1 or T > _sw_ else 0
+_jz = 0.0022*sin(T*2*pi*4 + 1) + 0.0012*sin(T*2*pi*9) if _s == 1 or T > _sw_ else 0
+def IN(m) = m | move(_jx*0.5, _yW - _wallY, _cz1 + _jz*0.5)
+def _rr(w, h, r) = rect2d(w, h, r=r, segs=8)
+_ins = 1 if _s == 1 or _s == 5 else 0
+_sw = 6*sin(T*2*pi*0.8) if _ins else 0                      # 0.8 Hz: 8 whole swings in 10 s
+inside = [_i(m, "in", k) for (k,m) in [
+  ("wall", IN(extrude2d(rect2d(0.9,1.3) | cut2d(_rr(0.216,0.192,0.045)), -0.02, 0.02) | rot(90,0,0) | move(0,_wallY,-0.024)) | mk((0.13,0.24,0.26), 0.55)),
+  ("rub", IN(tube([(x, 0, y) for (x,y) in _rr(0.216,0.192,0.045) + [_rr(0.216,0.192,0.045)[0]]], 0.0062, segs=10) | move(0,_wallY-0.02,-0.024)) | mk((0.05,0.05,0.055), 0.45)),
+  ("rail", IN(join(cyl(0.0055,0.6,axis=x,segs=12) | move(0,_wallY-0.055,-0.143), cyl(0.006,1.2,segs=12) | move(-0.118,0.33,0), cyl(0.006,1.2,segs=12) | move(0.118,0.33,0))) | smooth(40) | mat(color=(0.95,0.66,0.12), roughness=0.28, clearcoat=0.5, wear=0, vary=0)),
+  ("seat", IN(join([box(0.105,0.03,0.16) | bevel(all,0.014,segs=4) | rot(6,0,0) | move(x,0.30,-0.178) for x in (-0.062,0.062)])) | smooth(60) | mk((0.72,0.16,0.20), 0.8)),
+  ("pipe", IN(join([tube([(x-0.045,0.283,-0.20),(x-0.045,0.283,-0.106),(x-0.036,0.283,-0.0975),(x+0.036,0.283,-0.0975),(x+0.045,0.283,-0.106),(x+0.045,0.283,-0.20)], 0.0026, segs=8) for x in (-0.062,0.062)])) | mk((0.95,0.90,0.80), 0.5)),
+  ("led", IN(box(0.165,0.012,0.034, at=(0,_wallY-0.03,0.186)) | bevel(all,0.004)) | mk((0.015,0.015,0.02), 0.4)),
+  ("ledt", IN(text3d("LAST BUS", size=0.020, depth=0.002) | rot(90,0,0) | move(0,_wallY-0.037,0.176)) | glow((1,0.60,0.12), 4)),
+  ("strap", IN(join([join(box(0.010,0.003,0.09, at=(0,0,-0.045)), torus(0.017,0.0036,segs=24,rings=8) | rot(90,0,0) | move(0,0,-0.105)) | rot(0,_sw*(1+0.3*k),0) | move(x,0.36,0.262) for (k,x) in [(0,-0.088),(1,0.088)]])) | mk((0.90,0.86,0.78), 0.5))]] if _ins else []
+
+# ---------------- falling snow: constant arrangement, moved by a wrapped clock with whole turns in 10 s
+_tw = T/10
+_fy0 = _yN - 0.55 if _s != 4 else 0
+_flk = [(-1.5 + 3*rand(i,seed=41) + 0.05*sin(2*pi*(3*_tw + rand(i,seed=44))), -1.6 + 6.5*rand(i,seed=42)**1.3, 1.9*((rand(i,seed=43) - _tw*(2 + int(3*rand(i,seed=45)))) % 1), 0.0042 + 0.0050*rand(i,seed=46)**2) for i in range(620)]
+_fa = 1 if _s <= 2 or _s == 5 else 1 - ss((T-2.75)/0.8) if _s == 3 else ss((T-8.0)/0.8)
+_fsg = -1 if _s == 2 or _s == 4 else 1
+_fo = 0 if _s == 3 or _s == 1 or _s == 5 else 1.4 if _s == 2 else -15.6
+flakes = manys(icosphere(1,1) | mat(color=(0.95,0.97,1), emissive=(0.75,0.85,1), emission=0.35, roughness=0.8, wear=0, vary=0), [(p[0], _fo + _fsg*p[1], p[2]) for p in _flk if not (_ins and (_fsg*p[1] < _yW + 0.06)) and not (_s == 3 and sqrt((p[0]+0.62)**2 + (p[1]+1.58)**2 + (p[2]-0.15)**2) < 0.34) and not (_s == 2 and p[0] < 0.12 and abs(_fo - p[1] - _yN - 0.10) < 0.62)], [(p[3]*_fa,p[3]*_fa,p[3]*_fa) for p in _flk if not (_ins and (_fsg*p[1] < _yW + 0.06)) and not (_s == 3 and sqrt((p[0]+0.62)**2 + (p[1]+1.58)**2 + (p[2]-0.15)**2) < 0.34) and not (_s == 2 and p[0] < 0.12 and abs(_fo - p[1] - _yN - 0.10) < 0.62)], "flake") if _fa > 0.05 else []
+
+# ---------------- snow kicked up by every planted foot, and the big spray of the skid
+_steps = [(k, (k/2 - 0.15)/3.0) for k in range(-2, 12)]
+def _kick(tk, i, sd) = [(sd*0.049 + 0.10*(rand(i,seed=51+int(tk*60))-0.5)*(1+3*q), yrun(tk) - 0.075 + (0.30*rand(i,seed=52+int(tk*60)) + 0.05)*q, 0.008 + (0.75*rand(i,seed=53+int(tk*60))+0.35)*q - 4.0*q*q, 0.0085*(1 - q/0.40)*(0.6+0.8*rand(i,seed=54))) for q in [_u - tk]][0]
+_kk = [_kick(tk, i, (1 if k % 2 == 0 else -1)) for (k,tk) in _steps if tk < 1.74 and _u - tk > 0 and _u - tk < 0.36 for i in range(12)] if (_s <= 2 or T > _sw_) else []
+_sk = [[((0.049 if i % 2 else -0.049) + 0.75*(rand(i,seed=61)-0.5)*q*2, yn(1.74 + 0.30*rand(i,seed=62)) - 0.09 - (0.9*rand(i,seed=63)+0.25)*q, 0.01 + (1.35*rand(i,seed=64)+0.3)*q - 4.2*q*q, 0.0070*(1 - q/0.55)*(0.35+1.1*rand(i,seed=65)**2)) for q in [T - 1.74 - 0.30*rand(i,seed=62)]][0] for i in range(260) if T - 1.74 - 0.30*rand(i,seed=62) > 0 and T - 1.74 - 0.30*rand(i,seed=62) < 0.5] if T > 1.7 and T < 2.6 else []
+kicks = manys(icosphere(1,1) | snw(), [(p[0],p[1],p[2]) for p in _kk + _sk if p[2] > 0 and p[1] > -0.85 and (_s != 2 or p[1] < _yN - 0.06 or p[2] < 0.03)], [(p[3],p[3],p[3]) for p in _kk + _sk if p[2] > 0 and p[1] > -0.85 and (_s != 2 or p[1] < _yN - 0.06 or p[2] < 0.03)], "kick")
+
+_bil = join([icosphere(q,3) | deform(noise,amount=0.42*q,scale=1.7,seed=8+k,octaves=2) for (k,q) in [(0,1),(1,0.84),(2,0.68),(3,0.5)]]) | smooth(180)      # soft: more shells to cross in the middle than at the rim
+# ---------------- dust from the beak (shot 3): the failed shout, and a small cough
+_bk0 = noki_pt("beak", at=(0,0,0), squash=1.08, lean=(9,0,0), bend=(5,0,0), head=(-7,0,0), gape=1)
+def _puff(i, t1, N, v, big) = [[(_bk0[0] + (rand(i,seed=71)-0.5)*(0.016 + 0.17*e)*v, _bk0[1] - 0.020 - (0.12 + 0.24*rand(i,seed=72))*e*v, _bk0[2] - 0.036 - (0.045 + 0.075*rand(i,seed=73))*e*v - 0.20*q*q, big*(0.14 + 1.15*e)*(0.45+0.75*rand(i,seed=74))*(1 - ss((q-0.22)/((0.40+0.45*rand(i,seed=75))*(1 if v == 1 else 0.6))))) for e in [1 - exp(-5.5*q)]][0] for q in [T - t1 - 0.12*rand(i,seed=76)]][0]
+_pf = [p for p in ([_puff(i, 2.67, 46, 1, 0.034) for i in range(46) if T > 2.67 + 0.12*rand(i,seed=76)] + [_puff(i, 3.36, 14, 0.55, 0.024) for i in range(14) if T > 3.36 + 0.12*rand(i,seed=76)]) if p[3] > 0.001] if _s == 3 and T < 4.5 else []
+puffs = manys(_bil | mat(color=(0.84,0.70,0.52), roughness=1, alpha=0.20, wear=0, vary=0), [(p[0],p[1],p[2]) for p in _pf], [(p[3],p[3],p[3]) for p in _pf], "puff")
+_gr = [[(_bk0[0] + (rand(i,seed=81)-0.5)*0.30*q*2, _bk0[1] - 0.02 - (0.15+0.55*rand(i,seed=82))*q, _bk0[2] - 0.02 + (0.5*rand(i,seed=83)-0.1)*q - 2.2*q*q, 0.0022+0.002*rand(i,seed=84)) for q in [T - 2.655 - 0.2*rand(i,seed=85)]][0] for i in range(60) if T - 2.655 - 0.2*rand(i,seed=85) > 0] if _s == 3 and T < 3.6 else []
+grains = manys(icosphere(1,1) | mk((0.72,0.50,0.28),0.9), [(p[0],p[1],p[2]) for p in _gr if p[2] > 0], [(p[3],p[3],p[3]) for p in _gr if p[2] > 0], "grain")
+# desert props: cactus pops up, tumbleweed rolls past, sand drifts in the wind
+_cp = keys(T, [(3.62,0),(3.78,1.18,"out"),(3.88,0.94),(3.98,1)]) if _s == 3 else 0
+_cx = join(tube([(0,0,-0.05),(0,0,0.10),(0,0,0.215)], 0.032, segs=18, cap=round), tube(spline([(0,0,0.09),(0.055,0,0.10),(0.062,0,0.165)],6), 0.018, segs=14, cap=round), tube(spline([(0,0,0.06),(-0.050,0,0.07),(-0.056,0,0.125)],6), 0.017, segs=14, cap=round))
+cactus = [_i(_cx | smooth(60) | scale(1.15/sqrt(max(_cp,0.05)), 1.15/sqrt(max(_cp,0.05)), 1.15*max(_cp,0.05)) | rot(0, -9*cl((T-5.42)/0.4)*(1 if T < 6.02 else -2), 0) | move(-0.235, 0.42, 0.0) | mat(color=(0.20,0.47,0.24), roughness=0.7, shader="stripes", color2=(0.15,0.38,0.19), scale=60, wear=0, vary=0), "cac", "a"), _i(sphere(0.017,segs=14,rings=10) | scale(1,1,0.8) | move(0,0,0.29*_cp) | rot(0, -9*cl((T-5.42)/0.4)*(1 if T < 6.02 else -2), 0) | move(-0.235, 0.42, 0.0) | mk((0.95,0.32,0.45),0.6), "cac", "f")] if _cp > 0.02 else []
+_tq = cl((T-3.50)/1.15)
+_tx = 0.75 - 1.5*_tq
+_tz = 0.10 + 0.16*abs(sin(pi*(3*_tq + 0.15)))
+weed = [_i(join([tube(spline([(0.10*rand(i*9+k,seed=91)**0.3*sin(6.28*rand(i*9+k,seed=92))*sin(3.14*rand(i*9+k,seed=93)), 0.10*rand(i*9+k,seed=91)**0.3*cos(6.28*rand(i*9+k,seed=92))*sin(3.14*rand(i*9+k,seed=93)), 0.10*rand(i*9+k,seed=91)**0.3*cos(3.14*rand(i*9+k,seed=93))) for k in range(6)], 5), 0.0021, segs=5) for i in range(34)]) | rot(0, -900*_tq, 20) | move(_tx, 0.62, _tz) | mk((0.47,0.31,0.15),0.9), "weed", "a")] if _s == 3 and _tq > 0 and _tq < 1 else []
+_sa = ss((T-3.0)/0.6)*(1 - ss((T-5.75)/0.2)) if _s == 3 else 0
+_snd = [(1.2 - 2.4*((rand(i,seed=101) + (0.35+0.35*rand(i,seed=102))*(T-3)) % 1), 0.16 + 2.6*rand(i,seed=103), 0.02 + 0.75*rand(i,seed=104)**1.8 + 0.02*sin(5*T+i), (0.0012+0.0022*rand(i,seed=105))*_sa) for i in range(260)] if _sa > 0.05 else []
+_inh = ss((T-5.45)/0.12)*(1-ss((T-5.80)/0.08)) if _s == 3 else 0
+_mth = pt("mouth") if _inh > 0.02 else (0,0,0)
+sandair = manys(icosphere(1,1) | mk((0.88,0.66,0.40),0.9), [(p[0],p[1],p[2]) for p in _snd], [(p[3]*2.2,p[3],p[3]) for p in _snd], "sandair")
+# the breath: everything loose is sucked into the beak along curling lines
+_sd = [[(_mth[0] + 0.62*(1-q)**1.4*cos(6.28*rand(i,seed=112) + 2.2*q), _mth[1] - 0.02 - 0.36*(1-q)**1.2*(0.4+rand(i,seed=113)), _mth[2] - 0.004 + 0.40*(1-q)**1.4*sin(6.28*rand(i,seed=112) + 2.2*q), 0.0040*(0.5+rand(i,seed=114))*sin(pi*cl(q*1.02))**0.6) for q in [(rand(i,seed=111) + 2.6*(T-5.45)) % 1]][0] for i in range(130)] if _inh > 0.02 else []
+suck = manys(icosphere(1,1) | mat(color=(0.95,0.85,0.70), emissive=(1,0.85,0.65), emission=0.3, roughness=0.9, wear=0, vary=0), [(p[0],p[1],max(p[2],0.004)) for p in _sd], [(p[3]*_inh+0.0001,p[3]*_inh+0.0001,p[3]*_inh+0.0001) for p in _sd], "suck")
+# the fizz: bubbles out of the closed beak and round the head
+_fz = [[((1 if i % 2 else -1)*(0.030 + (0.14 + 0.24*rand(i,seed=121))*q**0.5) + 0.010*sin(9*q+i), -0.125 - 0.05*rand(i,seed=122) + 0.02*q, 0.150 + (0.12 + 0.38*rand(i,seed=123))*q**1.15, (0.006 + 0.014*rand(i,seed=124)**2)*(0.35 + 0.65*ss(q/0.22))*ss(q/0.08)*(1 if q < 0.35 + 0.35*rand(i,seed=125) else 0)) for q in [T - 5.15 - 0.42*rand(i,seed=126)]][0] for i in range(46) if T - 5.15 - 0.42*rand(i,seed=126) > 0] if _s == 3 and T > 5.15 and T < 6.0 else []
+fizz = manys(sphere(1,segs=20,rings=14) | mat("glass", color=(1,0.94,0.96), roughness=0.02, ior=1.12, emissive=(1,0.75,0.82), emission=0.10, wear=0, vary=0), [(p[0],p[1],p[2]) for p in _fz if p[3] > 0.0005], [(p[3],p[3],p[3]) for p in _fz if p[3] > 0.0005], "fizz")
+
+# ---------------- THE RING: bright core, a refracting lens behind it, two echoes, and the wall of snow and sand it throws up
+_ron = 1 if _d > 0 and _d < 18.1 and (_s == 3 or _s == 4) else 0
+_rgz = lerp(0.185, 0.17, cl(_d/1.2)) if _s == 3 else 0.36
+def r3(d) = 0.045 + 0.22*max(d,0)
+_rr0 = r3(_d) if _s == 3 else keys(_d, [(1.2,0.74),(3.0,1.28),(5.5,1.74),(10,2.14),(17,2.6)], ease="linear")
+_rf = 1 - ss((_d-16.75)/1.6)
+def RG(R, r, lag) = torus(max(R,0.01), r, segs=96, rings=10) | rot(90,0,0) | scale(1.12, 1, 0.82) | move(0, -max(_d - lag, 0) - 0.12*(1-cl(_d/1.5)), _rgz)
+ringp = [_i(m, "ring", k) for (k,m) in [
+  ("core", RG(_rr0, (0.006 + 0.016*cl(_d) if _s == 3 else 0.013 + 0.010*cl(_d/6)), 0) | glow((1,0.86,0.90), (15 if _s == 3 else 22)*_rf + 0.3)),
+  ("halo", RG(_rr0*0.965, (0.016 + 0.030*cl(_d) if _s == 3 else 0.036 + 0.026*cl(_d/6)), (0.05 if _s == 3 else -0.07)) | smooth(80) | mat("glass", color=(1,0.86,0.92), roughness=0.03, ior=1.22, emissive=(1,0.45,0.62), emission=0.35*_rf, wear=0, vary=0)),
+  ("echo1", RG((r3(_d-0.22) if _s == 3 else _rr0*0.88), (0.005 if _s == 3 else 0.0075), (0.22 if _s == 3 else 0.30*cl(_d))) | glow((1,0.50,0.66), 7*_rf + 0.1)),
+  ("echo2", RG((r3(_d-0.48) if _s == 3 else _rr0*0.76), (0.004 if _s == 3 else 0.0050), (0.48 if _s == 3 else 0.66*cl(_d))) | glow((1,0.42,0.60), 3.5*_rf + 0.1))]] if _ron else []
+# loose snow and sand: every grain waits at its own place and is thrown when the ring gets there
+_ND = 5400
+_gn = [[(i, y, T - tring(y), rand(i,seed=131)) for y in [-17.6*(i + rand(i,seed=132))/_ND]][0] for i in range(_ND)] if _s == 4 else []
+_gl = [(i,y,q,z) for (i,y,q,z) in _gn if q > -0.02 and q < 0.42 + 0.45*rand(i,seed=133)]
+def _gpos(i, y, q, z) = [(x0 + (rand(i,seed=135)-0.5)*1.7*q, y - (2.5+7.5*rand(i,seed=136))*max(q,0)*(1 - 0.5*q), max(0.005, z0 + (0.5+3.0*rand(i,seed=137)*(1 if z < 0.62 else 0.35))*q - 4.4*q*q)) for (x0,z0) in [(((rand(i,seed=134)-0.5)*2.9, 0.03) if z < 0.62 else ((1.45 if rand(i,seed=134) > 0.5 else -1.45)*(0.9+0.12*rand(i,seed=138)), 0.5 + 1.7*rand(i,seed=139)))]][0]
+def _gsz(i, q) = (0.0035 + 0.019*rand(i,seed=140)**3)*(1 - cl(q/(0.42+0.45*rand(i,seed=133))))**0.6 + 0.0004
+def _gsand(i, y) = 1 if rand(i,seed=141) < 0.62*(1 - ss((abs(y)-7.5)/4)) else 0
+_gA = [g for g in _gl if not _gsand(g[0],g[1]) or g[3] >= 0.62]
+_gB = [g for g in _gl if _gsand(g[0],g[1]) and g[3] < 0.62]
+spraysnow = manys(icosphere(1,1) | mat(color=(0.93,0.95,1), roughness=0.8, wear=0, vary=0), [_gpos(g[0],g[1],g[2],g[3]) for g in _gA], [(_gsz(g[0],g[2]),_gsz(g[0],g[2]),_gsz(g[0],g[2])) for g in _gA], "spraysnow")
+spraysand = manys(icosphere(1,1) | mk((0.86,0.60,0.34),0.9), [_gpos(g[0],g[1],g[2],g[3]) for g in _gB], [(_gsz(g[0],g[2]),_gsz(g[0],g[2]),_gsz(g[0],g[2])) for g in _gB], "spraysand")
+# powder: soft see-through billows that roll with the front
+_pw = [[(c, y, q) for c in [rand(i,seed=151)] for y in [-17.4*(i + rand(i,seed=152))/560] for q in [T - tring(y)]][0] for i in range(560)] if _s == 4 else []
+_pwl = [[(( (c-0.5)*2.9, y - 3.6*(1-exp(-2.4*q)), 0.04 + 0.80*(1-exp(-4*q))*rand(i,seed=153)**1.4 + 0.9*ss((abs(c-0.5)-0.36)/0.1)*rand(i,seed=154)), (0.055+0.17*rand(i,seed=155)**1.5)*(0.35 + 1.5*(1-exp(-5*q)))*(1 - ss((q-0.10)/(0.26+0.28*rand(i,seed=156)))), _gsand(i,y)) for (c,y,q) in [_pw[i]]][0] for i in range(len(_pw)) if _pw[i][2] > 0 and _pw[i][2] < 0.8]
+powder = [m for (k,c) in [(0,(0.92,0.94,1)),(1,(0.90,0.72,0.50))] for m in manys(_bil | mat(color=c, roughness=1, alpha=0.10, wear=0, vary=0), [p[0] for p in _pwl if p[2] == k and p[1] > 0.004], [(p[1],p[1],p[1]) for p in _pwl if p[2] == k and p[1] > 0.004], "powder" + str(k))]
+# door hiss
+_hi = [[(-0.36 - (0.25+0.5*rand(i,seed=161))*(1-exp(-4*q)), _yB - 0.93 + (rand(i,seed=162)-0.5)*(0.35+0.4*q), 0.12 + 0.10*rand(i,seed=163) + 0.10*q, 0.075*(0.3+1.6*(1-exp(-5*q)))*(0.5+rand(i,seed=164))*(1-ss((q-0.08)/0.36))) for q in [T - 8.37 - 0.10*rand(i,seed=165)]][0] for i in range(26) if T - 8.37 - 0.10*rand(i,seed=165) > 0] if _s == 4 and T > 8.37 else []
+hiss = manys(_bil | mat(color=(0.95,0.98,1), emissive=(0.85,0.93,1), emission=0.13, roughness=1, alpha=0.085, wear=0, vary=0), [(p[0],p[1],p[2]) for p in _hi if p[3] > 0.003], [(p[3],p[3],p[3]) for p in _hi if p[3] > 0.003], "hiss")
+# the gust that carries the film back to its first frame
+_ge = ss((T-9.545)/0.065)*(1 - ss((T-9.675)/0.075)) if _s == 5 else 0                    # how much of the window the gust fills: full for two frames only
+_gs = [[(-0.9 + 1.8*((rand(i,seed=171) + (4.2+2.2*rand(i,seed=175))*(T-9.5)) % 1), _yW + 0.07 + 0.30*rand(i,seed=172), 0.005 + 0.56*rand(i,seed=173) + 0.02*sin(9*T+i), 0.05 + 0.16*rand(i,seed=174)**2, 0.0016 + 0.010*rand(i,seed=176)**3, i % 3, 3 + 9*rand(i,seed=177))][0] for i in range(1500) if rand(i,seed=178) < _ge] if _ge > 0.02 else []
+gust = [m for (k,e) in [(0,0.55),(1,0.95),(2,1.7)] for m in manys(sphere(1,segs=12,rings=8) | mat(color=(0.95,0.97,1), emissive=(0.88,0.94,1), emission=e, roughness=1, wear=0, vary=0), [(p[0],p[1],p[2]) for p in _gs if p[5] == k], [(p[3],p[4],p[4]) for p in _gs if p[5] == k], "gust" + str(k))]
+_gf = [[(-0.9 + 1.8*((rand(i,seed=181) + 3.6*(T-9.45)*(0.7+0.6*rand(i,seed=182))) % 1), _yW + 0.08 + 0.6*rand(i,seed=183), 0.01 + 0.56*rand(i,seed=184) + 0.03*sin(20*T+i), (0.0018 + 0.0050*rand(i,seed=185)**2)*ss((T-9.44)/0.10)*(1 - ss((T-9.80)/0.15)))][0] for i in range(900)] if T > 9.45 and T < 9.94 else []
+gustf = manys(icosphere(1,1) | mat(color=(0.95,0.97,1), emissive=(0.85,0.92,1), emission=0.9, roughness=0.9, wear=0, vary=0), [(p[0],p[1],p[2]) for p in _gf if p[3] > 0.0003], [(p[3]*4.5,p[3],p[3]*0.9) for p in _gf if p[3] > 0.0003], "gustflake")
+gcard = [inst(box(1.6,0.01,1.6, at=(0,_yW+0.385,0.3)) | mat(color=(0.95,0.97,1), emissive=(0.90,0.95,1), emission=1.0, roughness=1, wear=0, vary=0), at=[(0,0,0)], name="gustcard")] if _ge > 0.985 else []
+# the shout blows the sand away round Noki's feet (still in shot 3)
+_bq = T - 6.035
+_ba = [[(cos(a)*(0.10 + v*q), sin(a)*(0.10 + v*q), 0.01 + (0.25 + 1.5*rand(i,seed=193))*q - 3.2*q*q, (0.003 + 0.009*rand(i,seed=194)**2)*(1 - cl(q/0.55))) for a in [6.2832*rand(i,seed=191)] for v in [1.0 + 2.4*rand(i,seed=192)] for q in [_bq]][0] for i in range(320)] if _s == 3 and _bq > 0 else []
+blast = manys(icosphere(1,1) | mk((0.88,0.64,0.38),0.9), [(p[0],p[1],p[2]) for p in _ba if p[2] > 0 and p[1] > -0.95], [(p[3],p[3],p[3]) for p in _ba if p[2] > 0 and p[1] > -0.95], "blast")
+_bd = [[(cos(a)*(0.16 + 1.5*(1-exp(-3*q))*(0.6+0.5*rand(i,seed=196))), sin(a)*(0.16 + 1.5*(1-exp(-3*q))*(0.6+0.5*rand(i,seed=196))), 0.03 + 0.25*q, (0.05 + 0.20*(1-exp(-6*q)))*(0.6+0.6*rand(i,seed=197))*(1 - ss((q-0.12)/0.36))) for a in [6.2832*(i + rand(i,seed=195))/44] for q in [_bq]][0] for i in range(44)] if _s == 3 and _bq > 0 else []
+blastd = manys(_bil | mat(color=(0.92,0.72,0.48), roughness=1, alpha=0.13, wear=0, vary=0), [(p[0],p[1],p[2]) for p in _bd if p[3] > 0.004 and p[1] > -0.45], [(p[3],p[3],p[3]*0.7) for p in _bd if p[3] > 0.004 and p[1] > -0.45], "blastdust")
+_az2 = keys(T, [(1.10,67),(1.72,61),(2.05,55)])
+_ds2 = keys(T, [(1.10,0.66),(1.72,0.68),(2.05,0.74)])
+_cam2 = (-_ds2*sin(radians(_az2)), _yN + _ds2*cos(radians(_az2)) + keys(T, [(1.10,0.05),(1.72,0.0),(2.05,-0.03)]), 0.185)
+_k2 = [[((0.049 if k % 2 == 0 else -0.049) - (0.05+0.7*rand(i,seed=211+k))*q, yrun(tk) + 0.02 + (0.35+1.25*rand(i,seed=231+k))*q, 0.012 + (0.45+1.35*rand(i,seed=251+k))*q - 3.9*q*q, (0.0016 + 0.0052*rand(i,seed=271+k)**3)*(1 - q/0.5)) for q in [_u - tk]][0] for (k,tk) in _steps if tk < 1.75 and _u - tk > 0 and _u - tk < 0.48 for i in range(190)] if _s == 2 else []
+_k2b = [p for p in _k2 if p[2] > 0.004 and (p[2] < 0.045 or abs(-(p[0]-_cam2[0])*cos(radians(_az2)) - (p[1]-_cam2[1])*sin(radians(_az2))) > 0.235*((p[0]-_cam2[0])*sin(radians(_az2)) - (p[1]-_cam2[1])*cos(radians(_az2)))) and sqrt((p[0]-_cam2[0])**2 + (p[1]-_cam2[1])**2 + (p[2]-_cam2[2])**2) > 0.10]
+kick2 = manys(icosphere(1,1) | snw(), [(p[0],p[1],p[2]) for p in _k2b], [(p[3],p[3],p[3]) for p in _k2b], "kicklens")
+# warm light from the open door, lying on the wet street: a soft pool of nested see-through shapes
+_dl = _dop if _s == 4 and T > 8.36 else 0
+pool = [_i(load(_A + "pool.obj") | move(0,_yB-0.93,-0.0030) | mat(color=(0.02,0.02,0.02), texture=_A + "pool.png", emissive=(1,1,1), emission=2.2*_dl, roughness=0.16, wear=0, vary=0), "pool", "a")] if _dl > 0.03 else []
+_cl2 = [(-1.0 + 1.25*rand(i,seed=301), -1.2 + 2.6*rand(i,seed=302), 0.004 + 0.013*rand(i,seed=303)**3) for i in range(420)] if _s == 2 else []
+clods = manys(icosphere(1,2) | deform(noise,amount=0.35,scale=1.6,seed=5) | smooth(70) | snw(), [(p[0],p[1],hsnow(abs(p[0]),p[0],p[1])+0.2*p[2]) for p in _cl2], [(p[2],p[2],p[2]*0.8) for p in _cl2], "clod") if _s == 2 else []
+# prints in the snow: two tyre tracks and the small three-toed trail behind Noki (shots 1, 2 and the end)
+_prs = [((0.049 if k % 2 == 0 else -0.049), yrun((k/2 - 0.15)/3.0)) for k in range(-34, 12) if (k/2 - 0.15)/3.0 < _u - 0.10 and (k/2 - 0.15)/3.0 < 1.70] if _s == 2 or _s == 1 or (_s == 5 and T > _sw_) else []
+sidew = [m for m in [_pane | scale(0.05,w,h) | rot(0,0,90) | move(x,-1.262,z) | mat(color=(0.02,0.02,0.02), texture=_A + "win" + str(v) + ".png", emissive=(1,1,1), emission=1.6, roughness=0.3, wear=0, vary=0) for (x,z,w,h,v) in [(1.80,1.02,0.23,0.33,0),(2.22,1.02,0.23,0.33,2),(1.80,0.42,0.30,0.36,1),(2.22,0.42,0.30,0.36,3)]]] if _s == 2 else []
+_trk = [(_xB + q*0.27, 3.0 - 0.045*i) for q in (-1,1) for i in range(150) if 3.0 - 0.045*i > _yB] if _s == 2 else []
+tracks = many(join(box(0.075,0.022,0.006), box(0.012,0.046,0.004) | move(0.036,0,0), box(0.012,0.046,0.004) | move(-0.036,0,0)) | mat(color=(0.42,0.52,0.78), roughness=0.9, wear=0, vary=0), [(p[0],p[1],hsnow(abs(p[0]),p[0],p[1])+0.0015) for p in _trk], "track") if len(_trk) > 0 else []
+prints = [many(join(sphere(1,segs=14,rings=8) | scale(0.017,0.024,0.006), join([sphere(1,segs=12,rings=8) | scale(0.0085,0.016,0.006) | rot(0,0,-24*j) | move(0.013*j,-0.027,0) for j in (-1,0,1)])) | smooth(60) | mat(color=(0.40,0.50,0.76), roughness=0.9, wear=0, vary=0), [(p[0],p[1],0.0055) for p in _prs], "print")] if len(_prs) > 0 else []
+
+# ---------------- light. key and rims travel with Noki
+def mixc(a, b, k) = (lerp(a[0],b[0],k), lerp(a[1],b[1],k), lerp(a[2],b[2],k))
+_nl = (0, _yN, 0)
+def L3(dx, dy, z, pw, sz, c) = light("area", at=(dx, _yN + dy, z), look=(0, _yN, 0.18), size=sz, power=pw, color=c)
+if3 = 1
+_k3 = (1 if _s == 3 else 0) + (0.9 if _s == 1 or _s == 5 else 0) + (0.62 if _s == 2 else 0) + (0.6 if _s == 4 and T < 7.0 else 0)
+light("area", at=(-0.80, _yN - 1.0, 0.95), look=(0,_yN,0.2), size=0.6, power=max(0.001, _k3*(13 if _s == 3 else 13)*(1 - 0.35*_dz)), color=mixc((1,0.86,0.70),(1,0.88,0.70),_dz))
+light("area", at=(0.95, _yN - 0.85, 0.40), look=(0,_yN,0.17), size=0.8, power=max(0.001, _k3*3.2), color=mixc((0.80,0.88,1),(1,0.82,0.60),_dz))
+_bk = 0.22 if _s == 2 or _s == 4 else 1
+light("area", at=(0.50, _yN + 0.70, 0.85), look=(0,_yN,0.2), size=0.4, power=max(0.001, _k3*24*_bk), color=mixc((0.62,0.78,1),(1,0.80,0.52),_dz))
+light("area", at=(-0.62, _yN + 0.66, 0.66), look=(0,_yN,0.2), size=0.4, power=max(0.001, _k3*15*_bk), color=mixc((0.55,0.72,1),(1,0.72,0.42),_dz))
+light("area", at=(0, _yW + 0.02, 0.16), look=(0,_yW+1,0.14), size=(0.5,0.1), power=(0.75*(1 - ss((T-9.42)/0.08)*(1-ss((T-9.84)/0.08))) + 0.0001 if _ins else 0.0001), color=(1,0.20,0.10))
+light("area", at=(0, _yW - 0.62, 0.52), look=(0,_yW,0.18), size=0.25, power=(0.65 if _ins else 0.0001), color=(1,0.78,0.50))
+light("area", at=(0.62, _yN - 0.10, 0.52), look=(0,_yN,0.20), size=0.35, power=(27 if _s == 2 else 80 if _s == 4 and T < 7 else 0.0001), color=(1,0.66,0.36))
+light("area", at=(-0.60, _yN - 0.06, 0.56), look=(0,_yN,0.21), size=0.35, power=(8 if _s == 2 else 80 if _s == 4 and T < 7 else 0.0001), color=((0.45,0.66,1) if _s == 2 else (1,0.50,0.62)))
+_bw8 = ss((T-4.46)/0.16)*(1 - ss((T-5.30)/0.14)) if _s == 3 else 0       # neutral light on bottle and mint, so that white stays white in the desert
+light("area", at=(_bot[0] + 0.02, _bot[1] - 0.42, _bot[2] + 0.42) if _bw8 > 0 else (0,-3,3), look=(_bot[0] - 0.03, _bot[1], _bot[2] + 0.14) if _bw8 > 0 else (0,0,0), size=0.25, power=max(0.0001, 4.0*_bw8), color=(0.62,0.80,1))
+light("area", at=(0.42, _yN - 0.30, 0.86), look=(0, _yN - 0.02, 0.34), size=0.25, power=(36 if _s == 2 else 0.0001), color=(1,0.86,0.70))
+light("sun", dir=(0.55, 0.75, -0.62), power=max(0.0001, 1.9*_dz if _s == 3 else 0.5*_dz), color=(1,0.74,0.42))
+light("point", at=(_xB, _yB + 0.25, 0.38), power=(9 if _brk else 1.6 if _bon else 0.0001), color=(1,0.08,0.05), radius=0.12)
+light("area", at=(-0.30, _yB - 0.93, 0.74), look=(-1.1, _yB - 0.90, 0.0), size=0.3, power=max(0.0001, 20*_dop if _s == 4 else 0), color=(1,0.76,0.42))
+light("point", at=(_xB, _yB - 1.0, 0.72), power=(5 if _bon else 0.0001), color=(1,0.78,0.48), radius=0.15)
+light("point", at=(0, -_d - 0.15, 0.55), power=max(0.0001, (10 + 26*cl(_d/2))*_rf if _ron else 0), color=(1,0.72,0.80), radius=0.3)
+_lq = [(q,y,k) for (k,q,y) in _lp if (_fr > 0 and y < 7) or (_s == 2 and y > -6 and y < 0.5) or (_s == 4 and y < _cy and y > _cy - 11)]
+for_ = [light("point", at=lpt(q,y,1.22), power=(13 if lon(y,k) == 1 else 26 if lon(y,k) == 2 else 0.001), color=(1,0.70,0.38), radius=0.06) for (q,y,k) in _lq]
+
+# ---------------- air and camera
+_dk = _dz
+world(top=mixc((0.055,0.10,0.30),(0.46,0.30,0.20),_dk), horizon=mixc((0.32,0.40,0.68),(0.86,0.62,0.38),_dk), bottom=mixc((0.10,0.13,0.25),(0.55,0.36,0.20),_dk), strength=lerp(0.62,0.50,_dk), fog=lerp(0.018,0.045,_dk), fog_color=mixc((0.22,0.28,0.52),(0.78,0.55,0.34),_dk), fog_height=3)
+_kc = 1.5*exp(-5.5*max(0,T-6.04))*(1 if T > 6.04 else 0)
+_shx = 0.045*_kc*sin((T-6.04)*62) + (0.02*exp(-6*max(0,T-7.88))*sin((T-7.88)*70) if T > 7.88 and T < 8.6 else 0)
+_shz = 0.040*_kc*sin((T-6.04)*77 + 1) + (0.02*exp(-6*max(0,T-7.88))*sin((T-7.88)*83) if T > 7.88 and T < 8.6 else 0)
+_c1 = (_jx, _yW - _wallY, _cz1 + _jz)
+_c2 = _cam2
+_f2 = radians(keys(T, [(1.10,53),(1.72,47.5),(2.05,43)]))
+_l2 = (_cam2[0] + sin(_f2), _cam2[1] - cos(_f2), _cam2[2] + 0.265)
+_c3 = keys(T, [(2.05,(-0.62,-1.60,0.15)),(2.62,(-0.58,-1.50,0.16)),(3.10,(-0.50,-1.50,0.17)),(4.05,(0.02,-1.00,0.215)),(4.30,(0.03,-0.99,0.215)),(4.62,(0.055,-1.09,0.20)),(5.02,(0.055,-1.06,0.20)),(5.36,(0.03,-1.12,0.19)),(5.90,(0.0,-1.24,0.15)),(6.03,(0,-1.22,0.15)),(6.12,(0,-1.45,0.16),"out"),(6.46,(0,-1.27,0.155))])
+_l3 = keys(T, [(2.05,(0,0,0.205)),(2.62,(0,0,0.215)),(3.10,(0,0,0.215)),(4.05,(0,0,0.262)),(4.30,(0.01,0,0.262)),(4.62,(0.062,0,0.262)),(5.02,(0.060,0,0.266)),(5.36,(0.035,0,0.262)),(5.90,(0,0,0.225)),(6.12,(0,0,0.225)),(6.46,(0,0,0.222))])
+_c4 = keys(T, [(6.25,(0.17,1.18,0.34)),(6.60,(0.17,1.16,0.44)),(6.76,(0.13,0.55,0.62),"in"),(6.90,(0.07,-0.75,0.84),"linear"),(7.05,(0.03,-2.35,0.97),"linear"),(7.25,(0.0,-4.7,1.02),"linear"),(7.50,(0.0,-8.0,1.02),"linear"),(7.70,(0.0,-11.0,0.98),"linear"),(7.88,(0.02,-13.5,0.88),"linear"),(8.22,(-0.10,-14.9,0.55),"out"),(8.54,(-1.16,-16.35,0.36),"out"),(8.85,(-1.44,-17.12,0.34),"out")])
+_fv4 = keys(T,[(6.25,52),(6.7,60),(7.2,72),(7.9,72),(8.3,58),(8.85,50)])
+_hy4 = (_rgz + 0.82*_rr0 + 0.03 - _c4[2])/max(0.3, _d + _c4[1])                              # slope from the lens to the top of the arch
+_pt4 = tan(min(radians(9), atan(_hy4) - atan(0.283*tan(radians(_fv4/2)))))                  # puts it at y 344 of 960
+_l4a = (_c4[0]*0.3, _c4[1] - 5, _c4[2] + 5*_pt4)
+_l4b = keys(T, [(7.85,(0,-17.4,0.95)),(8.16,(-0.05,-17.4,0.60)),(8.54,(-0.34,-17.85,0.40)),(8.85,(-0.37,-17.96,0.38))])
+_kb4 = ss((T-7.86)/0.16)
+_l4u = (_l4a[0]-_c4[0], _l4a[1]-_c4[1], _l4a[2]-_c4[2])
+_n4 = sqrt((_l4b[0]-_c4[0])**2 + (_l4b[1]-_c4[1])**2 + (_l4b[2]-_c4[2])**2)
+_l4 = [_c4[k] + lerp(_l4u[k]/5, (_l4b[k]-_c4[k])/_n4, _kb4) for k in range(3)]
+_cam = _c1 if _ins else _c2 if _s == 2 else _c3 if _s == 3 else _c4
+_lk = (_jx, _yW - _wallY + 1, _cz1 + _jz + 0.0087) if _ins else _l2 if _s == 2 else _l3 if _s == 3 else _l4
+_fv = 50 if _ins else 89 if _s == 2 else keys(T,[(2.05,38),(4.05,36),(6.0,36),(6.11,45,"out"),(6.46,41)]) if _s == 3 else _fv4
+camera((_cam[0]+_shx, _cam[1], _cam[2]+_shz), (_lk[0]+_shx*0.6, _lk[1], _lk[2]+_shz*0.6), fov=_fv, aperture=(0.0035 if _ins else 0.004 if _s == 3 else 0.002), focus=(_yN - _cam[1] if _ins else _ds2*0.95 if _s == 2 else abs(_yN - 0.08 - _cam[1]) if _s == 3 else 4))
+
+if4 = [print("F", _F, "T", T, "d", _d, "cam", _c4, "arch y", 480 - 480*tan(atan(_hy4) - atan((_l4[2]-_c4[2])/sqrt((_l4[1]-_c4[1])**2+(_l4[0]-_c4[0])**2)))/tan(radians(_fv4/2)), "horizon", 480 + 480*(_l4[2]-_c4[2])/sqrt((_l4[1]-_c4[1])**2+(_l4[0]-_c4[0])**2)/tan(radians(_fv4/2)), "legs", 1.12*_rr0/max(0.3,_d+_c4[1])/(0.5625*tan(radians(_fv4/2))))] if dbg_ and _s == 4 else []

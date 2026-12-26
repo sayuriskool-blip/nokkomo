@@ -1,0 +1,145 @@
+# ======================= NOKI, animatable (see README.md) =======================
+# Put this file in front of your scene:  cat noki.pipe my-scene.pipe > full.pipe     Units: metres, Noki is 0.32 tall, feet on z=0, faces -Y.
+look_ = "toon"                # "fur" (video 4) | "clay" (video 5) | "toon" (video 6)
+lo_ = 1                      # 1 = light meshes for previews, 0 = full meshes for finals and close-ups
+furd = 1                     # fur density factor: 1 = as approved; 0.35 is fine for blocking stills
+pass_ = "light"              # toon only: "ids" | "col" | "light", the three passes for ink_seq.py
+_N = "C:/Users/PC/Nokkomo-3D/shared-noki/mesh/"
+_NQ = _N + ("lo/" if lo_ else "")
+
+# --- skeleton. l = Noki's left = +x. The *f bones only keep the skin of head and belly stiff, so that the painted face and beak never slide.
+_rig = skeleton([("hips",(0,0,0.02),(0,0,0.075),0), ("chest",(0,0,0.075),(0,0,0.135),"hips"), ("skull",(0,0,0.135),(0,0,0.25),"chest")]
+  + [("sf" + str(i), (0.09*sin(radians(60*i)), -0.078*cos(radians(60*i)), 0.176), (0.10*sin(radians(60*i)), -0.085*cos(radians(60*i)), 0.25), "skull") for i in range(6)]
+  + [("cf" + str(i), (0.085*sin(radians(60*i)), -0.075*cos(radians(60*i)), 0.114), (0.088*sin(radians(60*i)), -0.077*cos(radians(60*i)), 0.104), "chest") for i in range(6)]
+  + [("hf" + str(i), (0.078*sin(radians(60*i)), -0.067*cos(radians(60*i)), 0.042), (0.065*sin(radians(60*i)), -0.056*cos(radians(60*i)), 0.028), "hips") for i in range(6)]
+  + [("tail",(0,0.09,0.045),(0,0.12,0.058),"hips"),
+     ("shol",(0.088,-0.008,0.138),(0.088,-0.008,0.134),"chest"), ("arml",(0.088,-0.008,0.134),(0.088,-0.008,0.092),"shol"), ("tipl",(0.088,-0.008,0.092),(0.088,-0.008,0.052),"arml"),
+     ("shor",(-0.088,-0.008,0.138),(-0.088,-0.008,0.134),"chest"), ("armr",(-0.088,-0.008,0.134),(-0.088,-0.008,0.092),"shor"), ("tipr",(-0.088,-0.008,0.092),(-0.088,-0.008,0.052),"armr"),
+     ("bup",(0,-0.0896,0.182),(0,-0.13,0.18),"skull"), ("blo",(0,-0.0896,0.180),(0,-0.125,0.175),"skull"),
+     ("t1",(0,-0.0896,0.177),(0,-0.120,0.177),"blo"), ("t2",(0,-0.120,0.177),(0,-0.132,0.177),"t1"), ("t3",(0,-0.132,0.177),(0,-0.155,0.177),"t2"),
+     ("hs1",(0,0,0.309),(-0.004,0,0.328),"skull"), ("hs2",(-0.004,0,0.328),(-0.013,0,0.349),"hs1"),
+     ("hl1",(0,0,0.309),(0.006,0,0.333),"skull"), ("hl2",(0.006,0,0.333),(0.021,0,0.352),"hl1"), ("hl3",(0.021,0,0.352),(0.042,0,0.359),"hl2")])
+_skin = ["hips","chest","skull","tail"] + [a + str(i) for a in ("sf","cf","hf") for i in range(6)]
+
+# --- parts at rest
+_ex = 0.057
+_ez = 0.219
+_ey = -0.08992
+_er = 0.0225 * (0.96 if look_ == "clay" else 1.06)
+_ef = 0.62 if look_ == "clay" else 0.5
+def _face(m, s) = m | rot(0, 0, s * 23.9) | move(s * _ex, _ey, _ez)
+_bk = 1.05 if look_ == "clay" else 1.0
+_hk = 1.15 if look_ == "clay" else 1.1 if look_ == "toon" else 1.0
+_fk = 1.12 if look_ == "clay" else 1.08 if look_ == "toon" else 1.0
+_r_body = load(_NQ + look_ + ".obj")
+_r_foot = load(_NQ + "foot.obj")
+_r_up = load(_NQ + "beak-up.obj")
+_r_lo = load(_NQ + "beak-lo.obj")
+_r_tong = load(_NQ + "tongue.obj")
+_pad = sphere(1, segs=(28 if lo_ else 56), rings=(20 if lo_ else 40)) | scale(0.0135, 0.026, 0.047) | move(0, 0, -0.036)
+def _clump(m, k=0.0022) = (m | deform(noise, amount=k, scale=45, seed=3, octaves=2)) if look_ == "clay" else m
+_r_hs = tube(resample(spline([(0.002,0,-0.006),(-0.005,0,0.012),(-0.013,0,0.034)], 8), 16), [0.0040 + 0.0036*sin(pi*(i/16)**1.1*0.88) for i in range(17)], segs=(14 if lo_ else 24), cap=round) | scale(_hk, 0.75*_hk, _hk) | move(0, 0, 0.315)
+_r_hl = tube(resample(spline([(-0.001,0,-0.006),(0.006,0,0.018),(0.021,0,0.037),(0.042,0,0.044)], 8), 20), [0.0042 + 0.0050*sin(pi*(i/20)**1.3*0.85) for i in range(21)], segs=(14 if lo_ else 24), cap=round) | scale(_hk, 0.75*_hk, _hk) | move(0, 0, 0.315)
+_half = sphere(_er*1.09, segs=32, rings=20) | bisect((0,-1,0), 0)
+
+# --- looks. k = size of this Noki (fur length grows with it)
+def _fl(m, c, id) = mat(m, color=(0,0,0), emissive=(c if pass_ == "col" else id), emission=1, roughness=1, ior=1, wear=0, vary=0) if pass_ != "light" else mat(m, color=(0.7,0.7,0.7), roughness=1, wear=0, vary=0)
+# id colour for ink_seq.py: object 0..30, part 0..30, line weight 0..2 (1 = as approved for a Noki that fills the frame, 0 = no line)
+def ink_id(obj, part=1, line=1) = ((obj*8 + 4)/255, (part*8 + 4)/255, line*120/255)
+_lw = 1
+def ink(m, c, obj, part=1, line=1) = _fl(m, c, ink_id(obj, part, line*_lw))
+def _clay(m, c) = mat(m, "clay", color=c, roughness=0.62, sheen=0.15, subsurface=0.18, sss_radius=0.003, shader="noise", color2=(c[0]*0.93, c[1]*0.93, c[2]*0.93), scale=110, bump=0.10, dirt=0.15, vary=0)
+def _m_body(m, k, o, l) = (m | smooth(80) | mat(color=(1,1,1), texture=_NQ + "fur.png", roughness=0.9, wear=0, vary=0) | fur(length=0.0105*k, density=5*furd, thick=0.00022*k/max(0.4,furd)**0.7, lift=0.42, clump=0.32, jitter=0.45, lie=(0,0,-1))) if look_ == "fur" else (m | smooth(80) | mat("clay", color=(1,1,1), texture=_NQ + "clay.png", bump_tex=_NQ + "clay_bump.png", bump=2.2, roughness=0.62, sheen=0.15, subsurface=0.12, sss_radius=0.003, dirt=0.15, vary=0)) if look_ == "clay" else (m | smooth(80) | mat(color=(0,0,0), texture=_NQ + "toon.png", emissive=(1,1,1), emission=1, roughness=1, ior=1, wear=0)) if pass_ == "col" else ink(m | smooth(80), (1,1,1), o, 1, l)
+_ink = (46/255, 46/255, 50/255)
+def _m_dark(m, k, o, i, l) = (m | mat(color=(0.051,0.051,0.067), roughness=0.9, wear=0, vary=0) | fur(length=0.008*k, density=5*furd, thick=0.00022*k/max(0.4,furd)**0.7, lift=0.35, clump=0.3, jitter=0.4)) if look_ == "fur" else _clay(m, (0.105,0.105,0.125)) if look_ == "clay" else ink(m, _ink, o, i, l)
+def _m_hair(m, k, o, i, l) = (m | mat(color=(0.045,0.045,0.06), roughness=0.7, wear=0, vary=0) | fur(length=0.0032*k, density=7*furd, thick=0.0002*k/max(0.4,furd)**0.7, lift=0.22, lie=(0.5,0,1))) if look_ == "fur" else _clay(m, (0.105,0.105,0.125)) if look_ == "clay" else ink(m, _ink, o, i, l)
+def _m_eye(m, o, i, l) = mat(m, color=(0.016,0.014,0.018), roughness=0.33, ior=1.35, wear=0, vary=0) if look_ == "fur" else mat(m, color=(0.03,0.03,0.035), roughness=0.28, wear=0, vary=0) if look_ == "clay" else ink(m, (0.03,0.03,0.035), o, i, l)
+def _m_spark(m, o, i) = mat(m, color=(1,1,1), emissive=(1,1,1), emission=1.1, roughness=0.3, wear=0, vary=0) if look_ == "fur" else mat(m, "clay", color=(0.97,0.96,0.93), roughness=0.6, vary=0) if look_ == "clay" else ink(m, (1,1,1), o, i, 0)
+def _m_up(m, k, o, l) = mat(m, color=(0.96,0.55,0.12), roughness=0.38, clearcoat=0.3, subsurface=0.35, sss_radius=0.004*k, wear=0, vary=0) if look_ == "fur" else _clay(m, (0.93,0.52,0.15)) if look_ == "clay" else ink(m, (0.98,0.60,0.16), o, 7, l)
+def _m_lo(m, k, o, l) = mat(m, color=(0.90,0.46,0.09), roughness=0.4, clearcoat=0.3, subsurface=0.35, sss_radius=0.004*k, wear=0, vary=0) if look_ == "fur" else _clay(m, (0.86,0.43,0.11)) if look_ == "clay" else ink(m, (0.93,0.49,0.10), o, 8, l)
+def _m_feet(m, k, o, l) = mat(m, color=(0.95,0.53,0.12), roughness=0.5, subsurface=0.35, sss_radius=0.004*k, wear=0, vary=0) if look_ == "fur" else _clay(m, (0.92,0.50,0.14)) if look_ == "clay" else ink(m, (0.98,0.60,0.16), o, 9, l)
+def _m_mouth(m, o, l) = mat(m, color=(0.36,0.045,0.06), roughness=0.55, wear=0, vary=0) if look_ != "toon" else ink(m, (0.42,0.06,0.09), o, 10, l*0.6)
+def _m_tong(m, dry, k, o, l) = (m | mat(color=(1,1,1), texture=_NQ + ("tongue-dry.png" if dry > 0.5 else "tongue-wet.png"), roughness=(0.85 if dry > 0.5 else 0.3), wear=0, vary=0)) if look_ != "toon" else (m | mat(color=(0,0,0), texture=_NQ + ("tongue-dry.png" if dry > 0.5 else "tongue-wet.png"), emissive=(1,1,1), emission=1, roughness=1, ior=1, wear=0)) if pass_ == "col" else ink(m, (1,1,1), o, 11, l*0.6)
+def _m_lid(m, k, o, l) = (m | mat(color=(244/255,243/255,240/255), roughness=0.9, wear=0, vary=0) | fur(length=0.0022*k, density=5*furd, thick=0.0002*k, lift=0.3, clump=0.2)) if look_ == "fur" else _clay(m, (248/255,242/255,230/255)) if look_ == "clay" else ink(m, (1,1,1), o, 1, l)
+
+# --- where Noki stands: at=, yaw= (0 faces -Y, 90 faces +X), roll= (+ tips to Noki's right), pitch= (+ falls forward), squash= (1 = none, 0.8 squashed, 1.2 stretched; keeps volume), size=
+# X = (k, phi, tau, spin, x, y, z): panel transform (scale, fold direction, fold angle, spin in the panel's plane, place). 0 = none
+def _out(m, X) = m if str(X) == "0" else (m | scale(X[0]) | move(X[4], X[5], X[6])) if (X[2] == 0 and X[3] == 0) else (m | scale(X[0]) | rot(0, X[1]+X[3], 0) | rot(0, 0, X[2]) | rot(0, -X[1], 0) | move(X[4], X[5], X[6]))
+def _put(m, W) = _out(m | scale(W[8]/sqrt(W[7]), W[8]/sqrt(W[7]), W[8]*W[7]) | rot(W[5], W[4], 0) | rot(0, 0, W[3]) | move(W[0], W[1], W[2]), W[9])
+def _rx(p, a) = (p[0], p[1]*cos(radians(a)) - p[2]*sin(radians(a)), p[1]*sin(radians(a)) + p[2]*cos(radians(a)))
+def _ry(p, a) = (p[0]*cos(radians(a)) + p[2]*sin(radians(a)), p[1], -p[0]*sin(radians(a)) + p[2]*cos(radians(a)))
+def _rz(p, a) = (p[0]*cos(radians(a)) - p[1]*sin(radians(a)), p[0]*sin(radians(a)) + p[1]*cos(radians(a)), p[2])
+def _putp(p, W, q=0) = [(r[0]+W[0], r[1]+W[1], r[2]+W[2]) for r in [_rz(_ry(_rx((p[0]*W[8]/sqrt(W[7]), p[1]*W[8]/sqrt(W[7]), p[2]*W[8]*W[7]), W[5]), W[4]), W[3])]][0]
+
+_hx = 0.0262 if look_ == "fur" else 0.0235      # the hole in the skin behind the beak, and how far out the bag lies in front of skin and fur
+_hu = 0.0200 if look_ == "fur" else 0.0120
+_hd = 0.0135 if look_ == "fur" else 0.0100
+_hy = -0.0125 if look_ == "fur" else -0.0100
+# --- mouth pocket: a dark bag between the two halves of the beak, computed for each gape
+def _rim(f, W, D, dr, z0, g) = [_rx((0.88*W*cos(q)*(1 if f > 0 else -1), -0.93*D*sin(q)**(2/1.7), 0.004*cos(q)**2 + z0 - dr*0.93*D*sin(q)**(2/1.7)), g) for q in [(1-abs(f))*pi/2]][0]
+def _bag(gu, gl, wd) = sheet(rows=[[(lerp(a[0],b[0],v), lerp(a[1],b[1],v)*(1-k) + k*lerp(0.004, (-0.0170 if look_ == "fur" and v < 0.4 else _hy), ease(clamp(((abs(lerp(a[0],b[0],v))/_hx)**3 + (abs(lerp(a[2],b[2],v) - 0.001)/(_hu if lerp(a[2],b[2],v) > 0.001 else _hd))**3 - 0.12)/0.4, 0, 1))), lerp(a[2],b[2],v)) for f in [i/12 - 1 for i in range(25)] for a in [_rim(f, 0.0325*wd, 0.042, 0.13, 0.0004, -gu)] for b in [_rim(f, 0.0305*wd*(1 + 0.08*gl/46), 0.0365*(1 + 0.12*gl/46), 0.17, -0.0012, gl)]] for j in range(13) for v in [j/12] for k in [(1 - abs(2*v-1)**5)]], t=0.0005)
+
+# ------------------------------------------------------------------------------------------------
+# me = noki(...)   every argument has a rest value; drive them with keys(T, [...])
+#  at, yaw, roll, pitch, squash, size : whole body (above)      lean=(fwd,side,twist) from the hips   bend=(fwd,side,twist) from the chest
+#  head=(nod,tilt,turn): + nod looks down, + tilt drops the head to Noki's left (+x), + turn looks to Noki's left (+x)
+#  wing_l / wing_r=(up,fwd,twist): up 0 hangs, 34 rest, 90 straight out, 125 wave with twist -68, 165 overhead; fwd + swings to the front; tip_l/tip_r: bend of the tip, + lags down
+#  foot_l / foot_r=(dx,dy,dz,pitch): from its rest place; + pitch lifts the toes
+#  gape 0..1 beak opening (0.35 talk, 0.7 laugh, 1 full shout), beakw width of the beak (0.6 = small "o"), tongue 0..1 how far it hangs out, dry 0|1 cracked tongue
+#  gaze=(x,z) -1..1 eye direction (+x = Noki's left), wide eye size, lid 0..1 upper lid (0.5 droopy, 1 shut), lidtilt (+ sad outward, - angry), low 0..1 lower lid, eyes 0 normal | 1 happy arcs | 2 squint > <
+#  hair=(fwd,side): lag of the two strands, degrees      obj, line: toon ids and line weight
+# --- waddle walk. ph = cycles so far (2 steps each). Feet stay planted if Noki moves forward walk_m(ph) metres: at=(0, y0 - walk_m(ph), 0) for yaw=0
+def _step(u, S, h) = (0, lerp(-S/2, S/2, u/0.56), 0, 0) if u < 0.56 else [(0, lerp(S/2, -S/2, ease(x)), h*sin(pi*x), 26*sin(pi*x)*(2*x-0.7)) for x in [(u-0.56)/0.44]][0]
+def walk_m(ph, S=0.075) = ph*S/0.56
+def wfoot_l(ph, S=0.075, h=0.024) = _step(ph % 1, S, h)
+def wfoot_r(ph, S=0.075, h=0.024) = _step((ph + 0.5) % 1, S, h)
+def wlean(ph, a=9, fwd=5) = (fwd + 1.5*cos(4*pi*(ph-0.1)), a*cos(2*pi*(ph-0.28)), -0.9*a*cos(2*pi*ph))          # sways over the foot that carries
+def whead(ph, a=9, nod=-3) = (nod + 2*cos(4*pi*(ph-0.2)), -0.75*a*cos(2*pi*(ph-0.36)), 0.6*a*cos(2*pi*ph))       # the head stays level, a little late
+def wsquash(ph, a=0.035) = 1 + a*cos(4*pi*(ph-0.28))
+def wwing_l(ph, up=58, a=14) = (up + a*cos(2*pi*(ph-0.80)), 10*cos(2*pi*ph), 0)
+def wwing_r(ph, up=58, a=14) = (up + a*cos(2*pi*(ph-0.30)), -10*cos(2*pi*ph), 0)
+def whair(ph, a=9) = (6*cos(4*pi*(ph-0.42)), -1.1*a*cos(2*pi*(ph-0.42)))
+def _pose(lean, bend, head, wing_l, wing_r, tip_l, tip_r, gape, tongue, hair) = pose(_rig, hips=(lean[0],lean[1],lean[2]), chest=(bend[0],bend[1],bend[2]), skull=(head[0],head[1],head[2]), shol=(-wing_l[1],-wing_l[0],0), arml=(0,0,wing_l[2]), tipl=(0,tip_l,0), shor=(-wing_r[1],wing_r[0],0), armr=(0,0,-wing_r[2]), tipr=(0,-tip_r,0), bup=(-20*gape,0,0), blo=(46*gape,0,0), t1=(-2*gape,0,0), t2=(34*tongue,0,0), t3=(30*tongue,0,0), hs1=(hair[0]*0.5,hair[1]*0.5,0), hs2=(hair[0]*0.6,hair[1]*0.6,0), hl1=(hair[0]*0.5,hair[1]*0.5,0), hl2=(hair[0]*0.6,hair[1]*0.6,0), hl3=(hair[0]*0.7,hair[1]*0.7,0))
+def _i(m, a, b) = inst(m, at=[(0,0,0)], name=a + "_" + b)
+def noki(at=(0,0,0), yaw=0, roll=0, pitch=0, squash=1, size=1, lean=(0,0,0), bend=(0,0,0), head=(0,0,0), wing_l=(34,0,-8), wing_r=(34,0,-8), tip_l=0, tip_r=0, foot_l=(0,0,0,0), foot_r=(0,0,0,0),
+  gape=0, beakw=1, tongue=0, dry=0, gaze=(0,0), wide=1, lid=0, lidtilt=0, low=0, eyes=0, hair=(0,0), obj=1, line=1, nm="noki", X=0,
+  W=[at[0],at[1],at[2],yaw,roll,pitch,0,squash,size,X],
+  p=_pose(lean, bend, head, wing_l, wing_r, tip_l, tip_r, gape, tongue, hair),
+  g=(gaze[0]*0.0042, gaze[1]*0.0036), a=175*lid, b=175*low, ey=(1 if eyes == 0 and lid > 0.74 else eyes)) = ([
+  _i(_m_body(_r_body | bind(p, _skin) | _put(W), size, obj, line), nm, "body"),
+  _i(_m_dark(_clump(_pad | move(0.088,-0.008,0.134)) | bind(p, ["arml","tipl"]) | _put(W) | smooth(60), size, obj, 2, line), nm, "wl"),
+  _i(_m_dark(_clump(_pad | move(-0.088,-0.008,0.134)) | bind(p, ["armr","tipr"]) | _put(W) | smooth(60), size, obj, 3, line), nm, "wr"),
+  _i(_m_hair(join(_clump(_r_hs, 0.0008) | bind(p, ["hs1","hs2"]), _clump(_r_hl, 0.0008) | bind(p, ["hl1","hl2","hl3"])) | _put(W) | smooth(60), size, obj, 4, line), nm, "hair"),
+  _i(_m_up(_r_up | scale(beakw*_bk, _bk, _bk) | move(0,-0.09158,0.182) | bind(p, "bup") | _put(W) | smooth(70), size, obj, line), nm, "up"),
+  _i(_m_lo(_r_lo | scale(beakw*_bk*(1+0.08*gape), _bk*(1+0.12*gape), _bk*(1+0.15*gape)) | move(0,-0.09158,0.182) | bind(p, "blo") | _put(W) | smooth(70), size, obj, line), nm, "lo"),
+  _i(_m_feet(join([_r_foot | scale(_fk) | rot(-f[3],0,0) | rot(0,0,s*16) | move(s*0.049 + f[0], -0.034 + f[1], 0.0115*_fk + f[2]) for (s,f) in [(1,foot_l),(-1,foot_r)]]) | _put([W[0],W[1],W[2],W[3],W[4],W[5],0,lerp(1,W[7],0.35),W[8],W[9]]) | smooth(80), size, obj, line), nm, "feet")]
+  + ([_i(_m_mouth(_bag(20*gape, 46*gape, beakw) | scale(_bk) | move(0,-0.09158,0.182) | bind(p, "skull") | _put(W) | smooth(60), obj, line), nm, "mouth"),
+      _i(_m_tong(_r_tong | scale(1.15, 0.028 + 0.040*tongue, 1.5 - 0.5*tongue) | move(0,-0.0900,0.1832) | bind(p, ["t1","t2","t3"]) | _put(W) | smooth(60), dry, size, obj, line), nm, "tongue")] if gape > 0.04 else [])
+  + ([_i(_m_eye(join([sphere(_er*wide, segs=(40 if lo_ else 64), rings=(28 if lo_ else 40)) | scale(1,_ef,1.04) | move(g[0],0,g[1]) | _face(s) for s in (-1,1)]) | bind(p, "skull") | _put(W), obj, 5, line), nm, "ey"),
+      _i(_m_spark(join([sphere(_er*wide*q*(1-0.4*lid)*clamp((0.9-lid)*5,0.02,1), segs=24, rings=14) | scale(1,0.24,1) | move(x, -_er*wide*_ef*(0.012 + sqrt(max(0.02, 1 - (x*x + z*z/1.08)/(_er*wide)**2))), z) | move(g[0],0,g[1]) | _face(s) for s in (-1,1) for (q,x,z) in [(0.30, _er*wide*(0.30 + 0.16*gaze[0]), _er*wide*(0.36 + 0.14*gaze[1] - 1.6*max(0,lid-0.15))), (0.15, _er*wide*(-0.34 + 0.16*gaze[0]), _er*wide*(-0.42 + 0.14*gaze[1] - 0.25*max(0,lid-0.15)))]]) | bind(p, "skull") | _put(W), obj, 6), nm, "spark")] if ey == 0 else
+     [_i(_m_eye(join([tube(([(0.0145*cos(radians(t)), -0.0095 + 0.0025*cos(radians(t))**2, 0.0125*sin(radians(t)) - 0.006) for t in range(8,173,12)] if ey == 1 else [(-s*0.0125,-0.0085,0.009),(s*0.011,-0.0095,0),(-s*0.0125,-0.0085,-0.009)]), 0.0034, segs=12, cap=round) | _face(s) for s in (-1,1)]) | bind(p, "skull") | _put(W) | smooth(60), obj, 5, line*0.4), nm, "arcs")])
+  + ([_i(_m_lid(join([_half | scale(wide) | rot(a,0,0) | scale(1,_ef,1.04) | rot(0,s*lidtilt,0) | move(g[0],0,g[1]) | _face(s) for s in (-1,1)]) | bind(p, "skull") | _put(W) | smooth(50), size, obj, line), nm, "lid"),
+      _i(_m_eye(join([torus(_er*(1.05 if look_ == "fur" else 1.115)*wide, 0.0021, segs=40, rings=8) | rot(90+a,0,0) | scale(1,_ef*1.06,1.04) | rot(0,s*lidtilt,0) | move(g[0],0,g[1]) | _face(s) for s in (-1,1)]) | bind(p, "skull") | _put(W) | smooth(80), obj, 5, line*0.4), nm, "lash")] if lid > 0.06 and ey == 0 else [])
+  + ([_i(_m_lid(join([_half | scale(wide) | rot(-b,0,0) | scale(1,_ef,1.04) | move(g[0],0,g[1]) | _face(s) for s in (-1,1)]) | bind(p, "skull") | _put(W) | smooth(50), size, obj, line), nm, "low")] if low > 0.06 and ey == 0 else []))
+
+# ================= the bottle (real label) and the mint, in the same three looks =================
+_S = "C:/Users/PC/Nokkomo-3D/shared/"
+_SQ = "lo/" if lo_ else ""
+def _lab(f) = ("C:/Users/PC/Nokkomo-3D/shared-noki/" if f == "watermelon" else _S) + _SQ
+def _bput(m, at, yaw, tilt, size) = m | rot(tilt[0], tilt[1], 0) | rot(0, 0, yaw) | scale(size) | move(at[0], at[1], at[2])
+def _m_label(m, f, o, l) = mat(m, "plastic", color=(1,1,1), texture=_lab(f) + "label-" + f + ".png", roughness=(0.3 if look_ == "fur" else 0.6), wear=0, vary=0) if look_ != "toon" else mat(m, color=(0,0,0), texture=_lab(f) + "label-" + f + ".png", emissive=(1,1,1), emission=1, roughness=1, ior=1, wear=0) if pass_ == "col" else ink(m, (1,1,1), o, 1, l)
+def _m_cap(m, o, i, l) = mat(m, "plastic", color=(0.95,0.955,0.96), roughness=0.25, wear=0, vary=0) if look_ == "fur" else _clay(m, (0.95,0.945,0.93)) if look_ == "clay" else ink(m, (0.97,0.98,1), o, i, l)
+# bottle(...): size = its height, at = middle of its base, label faces -Y at yaw 0, open 0..115 lid angle, tilt=(fwd,side) degrees about the base
+def bottle(flavour="watermelon", at=(0,0,0), yaw=0, tilt=(0,0), size=0.2, open=0, obj=20, line=1, nm="bottle") = [
+  _i(_m_label(load(_lab(flavour) + "bottle-body-" + flavour + ".obj") | _bput(at,yaw,tilt,size), flavour, obj, line), nm, "label"),
+  _i(_m_cap(load(_S + _SQ + "bottle-inner.obj") | _bput(at,yaw,tilt,size), obj, 2, line), nm, "inner"),
+  _i(_m_cap(load(_S + _SQ + "bottle-collar.obj") | _bput(at,yaw,tilt,size), obj, 3, line), nm, "collar"),
+  _i(_m_cap(load(_S + _SQ + "bottle-lid.obj") | rot(-open,0,0,origin=(0,0.2474,0.8137)) | _bput(at,yaw,tilt,size), obj, 4, line), nm, "lid")]
+_mshape = revolve([(0,-0.19),(0.09,-0.188),(0.18,-0.182),(0.26,-0.171),(0.33,-0.155),(0.39,-0.136),(0.44,-0.115),(0.485,-0.09),(0.5,-0.075),(0.5,0.075),(0.485,0.09),(0.44,0.115),(0.39,0.136),(0.33,0.155),(0.26,0.171),(0.18,0.182),(0.09,0.188),(0,0.19)], segs=48) | scale(1,0.7,1) | smooth(50)
+def mintmat(m, obj=21, line=1) = mat(m, "ceramic", color=(0.97,0.97,0.965), roughness=0.35, wear=0, vary=0) if look_ == "fur" else mat(m, "clay", color=(0.975,0.975,0.97), roughness=0.6, wear=0, vary=0, dirt=0) if look_ == "clay" else ink(m, (1,1,1), obj, 1, line)
+# mint(...): pure white oval; size = its length, lying flat at turn 0. One size that reads next to Noki: 0.035
+def mint(at=(0,0,0), turn=(0,0,0), size=0.035, obj=21, line=1, nm="mint") = [_i(mintmat(_mshape | rot(turn[0],turn[1],turn[2]) | scale(size) | move(at[0],at[1],at[2]), obj, line), nm, "m")]
+# noki_pt(part, ...same arguments as noki()...): where that part is in the scene, to throw a mint into the beak, let dust come out of it or put a thing on a flipper
+#  part: "mouth" (inside the open beak) | "beak" (its tip) | "tip_l" | "tip_r" (flipper tips) | "top" (root of the hair) | "belly"
+_ptb = [("mouth","t1",0.8), ("beak","bup",1), ("tip_l","tipl",1), ("tip_r","tipr",1), ("top","hs1",0), ("belly","cf0",1)]
+def noki_pt(part="mouth", at=(0,0,0), yaw=0, roll=0, pitch=0, squash=1, size=1, lean=(0,0,0), bend=(0,0,0), head=(0,0,0), wing_l=(34,0,-8), wing_r=(34,0,-8), tip_l=0, tip_r=0, gape=0, tongue=0) = [_putp(bone(_pose(lean, bend, head, wing_l, wing_r, tip_l, tip_r, gape, tongue, (0,0)), b, along=k), [at[0],at[1],at[2],yaw,roll,pitch,0,squash,size]) for (n,b,k) in _ptb if n == part][0]

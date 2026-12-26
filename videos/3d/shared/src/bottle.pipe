@@ -1,0 +1,13 @@
+flavour = "lemon"
+open = 0
+_K = "C:/Users/PC/Nokkomo-3D/shared/"
+def white(m) = mat(m, "plastic", color=(0.93,0.935,0.94), roughness=0.28)
+b_body = load(_K + "bottle-body-" + flavour + ".obj") | mat("plastic", texture=_K + "label-" + flavour + ".png", roughness=0.3)
+b_inner = load(_K + "bottle-inner.obj") | white()
+b_collar = load(_K + "bottle-collar.obj") | white()
+b_lid = load(_K + "bottle-lid.obj") | rot(-open,0,0,origin=(0,0.2474,0.8137)) | white()
+mint = revolve([(0,-0.19),(0.18,-0.182),(0.33,-0.155),(0.44,-0.115),(0.485,-0.09),(0.5,-0.075),(0.5,0.075),(0.485,0.09),(0.44,0.115),(0.33,0.155),(0.18,0.182),(0,0.19)],segs=64) | scale(1,0.7,1) | smooth(50) | scale(0.2) | rot(90,0,20) | move(0.42,-0.25,0.071) | mat("ceramic", color=(0.97,0.97,0.965), roughness=0.35, wear=0)
+light("area", at=(-1.6,-2.2,2.2), look=(0,0,0.45), power=90, size=1.4)
+light("area", at=(2,-1,1.2), look=(0,0,0.5), power=30, size=1)
+camera((0,-4.2,0.75), (0,0,0.5), fov=18)
+render(size=(540,720), spp=64)

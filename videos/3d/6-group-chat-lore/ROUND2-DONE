@@ -1,0 +1,29 @@
+Video 6, round 2: all eight notes are worked in, the new preview has replaced the old one.
+
+Files
+- C:\Users\PC\Nokkomo-3D\previews\6-group-chat-lore-preview.mp4
+- C:\Users\PC\Nokkomo-3D\previews\6-group-chat-lore-sheet.png
+- C:\Users\PC\Nokkomo-3D\6-group-chat-lore\PLAN.md (shot list and sound times updated), STATE.md updated
+- Round 1 is kept in C:\Users\PC\Nokkomo-3D\6-group-chat-lore\backup\
+
+What changed
+1. Tumbleweed: smaller, a closed ball of twigs with a sand-coloured heart, no hole. It rolls past the feet (4.5 to 5.0 s) and never reaches the face.
+2. Dust: one cough of a few larger two-tone clouds out of the open beak (3.5 to 3.9 s), forward and down, thin line, clear of eyes and cheeks.
+3. Dry push-in: stops with both eyes and the blush inside with air; the hair ends just under the caption.
+4. Burst: Noki leaps at the lens and fills about 77 % of the width (panel 2: about 62 %, both read off the strips). Pieces of frame fly past on all sides for 8 frames.
+5. Whips: a picture on the curtain shows the duck tiptoeing off with the cookie, in both whips, with speed lines. The gasp moved 0.08 s later to make room.
+6. Ending: the page now lands at 8.24 s; push in until the centre panel is 80 to 82 % wide, close on duck and cookie 8.76 to 9.36 s (0.6 s), then the dive. The duck is 20 % bigger.
+7. Stray bits: small panels are hidden while they cross in front of Noki or stand edge-on over the middle of the page. The long line at Noki's feet was a speed line; those now stay around the lens and have no outline. Fizz bubbles no longer cover the face.
+8. Panels 1 and 2 sit lower; the hair is clear of the caption there.
+
+Checked: 540x960, 24 fps, 240 frames, 10.000 s, H.264 yuv420p + AAC; audio mean -17.4 dB, max -2.4 dB; loop SSIM 0.969. Strips of the film from 1.0 s on every 3 frames, consecutive frames of the burst (67 to 79) and of the pull-back (154 to 178). Sound against the scene's times: smash, landing, cough, wall, bottle, lid, mint, shout and stamp within 0.01 s.
+
+Weak or not checked
+- Nobody has listened to the sound; it is only measured.
+- The caption crosses moving panel borders from about 6.5 to 7.9 s and is harder to read there.
+- The dust cloud lies in front of the white belly and could still be taken for something to eat on a first look.
+- In the duck close-up the neighbours at the sides are only slivers; the visible gasping faces are the two rows below.
+- The hair still touches the caption at the top of the leap (about 3.0 s) and in the bottle shot, which I left alone as asked.
+- The duck in the first whip is on screen for only about 4 frames before the camera moves on.
+- Slight line crawl on some panel edges in the pull-back remains.
+- The 1080x1920 time (45 s a frame, at most 3 hours for the film) is from round 1; I did not measure it again.

@@ -1,0 +1,13 @@
+Video 5, ramen-show, round 2: done. New film and sheet are in previews\ (5-ramen-show-preview.mp4, 5-ramen-show-sheet.png); PLAN.md and STATE.md updated. Round 1 is kept in 5-ramen-show\work\r1\.
+
+1. Bubbles: nothing white rests on the beak any more. In poses 74 and 75 a string of 4, then 8 bubbles leaves beside the cheek and climbs through the gap next to the bottle; in 76 and 77 they are already beside the head.
+2. Noodles: new. 8, 9, then 10 thin separate strands with different sag, draped over both flippers with loose ends; flippers and tips stay visible. Full stretch is one curtain in front of the belly, the slap lies flat on the counter. No flour.
+3. Dry beat: about 1.6 s instead of 1.0 s, time line unmoved. The sentence falters at 3.6 s, lids sink, lips smack, the cracked tongue is out from pose 49 (4.1 s). The camera starts to push in around pose 45 and runs without a cut into the close-up. Voice changed to match.
+4. Egg: the halves open below the beak; yolks and face are free.
+5. Hair: better, not fully solved. Lowered in the noodle, chop, egg and dry shots, but the target of 330 is missed: the tips there now stand at 310 or lower. Still higher: the opening shot (296 to 328) and the hero shot (280 to 328), because the loop frame and the bowl were not to be touched, and single wave poses (lowest number 270, pose 88). They reach the last caption line; the face is always clear.
+
+Rendered again: poses 1 to 63, 74 to 77, 101 to 110. Untouched: the rest of the wave, the bottle, the slurp, the loop frame. In 101 to 110 only Noki's stretch and hair changed, not the bowl.
+
+Checked: strip of the changed shots and enlarged crops; 540x960, 24 fps, 240 frames, H.264 yuv420p + AAC; loop SSIM 0.964; mean -16.4 dB, peak -3.1 dB; slaps, chops, smacks, lid and ting within 13 ms of their pose, egg measured 18 ms early.
+
+Weak or not checked: nobody has listened to the sound, it is only measured. In the slap poses (12, 15, 18) the strands beside the body bunch together again. In pose 34 the squashed face still touches the egg for one pose. The food on the chopping block sits about 13 px lower than before, just into the bottom fifth. The 1080x1920 time in PLAN.md is from round 1; the changes do not touch that shot.

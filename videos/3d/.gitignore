@@ -1,0 +1,10 @@
+# Rebuilt by the scripts, or too big for git. Full copy: the GitHub release "3d-working-files".
+.venv/
+work/
+build/
+backup/
+mesh/
+*.y4m
+*.raw
+*.pyc
+!/shared-noki/mesh/

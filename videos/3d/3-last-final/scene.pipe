@@ -1,0 +1,382 @@
+# LAST FINAL (Nokkomo Passion Fruit), stage-1 preview. Desk top is z=0, camera looks toward +y. make-audio.mjs reads the T_... times below.
+t0 = 0
+n = 240
+spp_ = 32
+w_ = 540
+full = 0                      # 1 = full-resolution bottle set
+sh_ = 0                       # shutter, only for the timing test
+render(size=(w_, w_*16/9), spp=spp_, frames=n, fps=24, tonemap="aces", ground=false, exposure=0, bloom=0.35, shutter=sh_)
+T = t0 + t
+
+# ---------- event times (seconds) ----------
+T_CLICK = 0.50
+T_LIFT = 0.80
+T_OPEN = [1.0, 1.75]                                      # ceiling petals
+T_DOWN = 4.60                                             # end of the wide orbit
+T_LAMP = 5.4167
+T_LAPTOP = 5.625
+T_SHUT = 5.8333
+T_BOOKS = [6.125, 6.375, 6.5833, 6.75, 6.875]
+T_STICKY = [6.25, 6.4792, 6.6667, 6.8125, 6.9375, 7.0417]
+T_MUG = 7.125
+T_PENCILS = [7.25, 7.3333, 7.4167, 7.4792, 7.5417]
+T_CARDS = [7.46, 7.92]                                    # 30 cards riffle into two decks, speeding up
+T_LASTCARD = 8.0
+T_BOTTLE = 8.1667
+T_MINT = 8.4167
+T_LID = 8.625
+T_OFF = 9.2917
+T_CUT = 9.4167
+T_SCREEN = 9.5417
+T_ON = 9.5417
+T_POPS = [4.72, 4.84, 4.95, 5.05, 5.14]                   # bubble planets pop on the dive
+
+E = T if T < T_CUT else T - 10                            # after the hidden cut we are in the run-up to frame 0
+A_ = "C:/Users/PC/Nokkomo-3D/3-last-final/"
+_K = "C:/Users/PC/Nokkomo-3D/shared/" + ("" if full else "lo/")
+
+# ---------- helpers ----------
+def c01(x) = clamp(x, 0, 1)
+def sm(a, b, x) = ease(c01((x-a)/(b-a)), "smooth")
+def quint(x, u=clamp(x,0,1)) = u*u*u*(u*(u*6-15)+10)
+def cosd(a) = cos(radians(a))
+def sind(a) = sin(radians(a))
+def rx3(p, a) = (p[0], p[1]*cosd(a)-p[2]*sind(a), p[1]*sind(a)+p[2]*cosd(a))
+def ry3(p, a) = (p[0]*cosd(a)+p[2]*sind(a), p[1], -p[0]*sind(a)+p[2]*cosd(a))
+def rz3(p, a) = (p[0]*cosd(a)-p[1]*sind(a), p[0]*sind(a)+p[1]*cosd(a), p[2])
+def xf(q, p, r=rz3(ry3(rx3(p, q[3]), q[4]), q[5]), s=q[6]) = (r[0]*s+q[0], r[1]*s+q[1], r[2]*s+q[2])   # a point carried by pose q
+def put(m, q) = m | scale(q[6]) | rot(q[3], q[4], q[5]) | move(q[0], q[1], q[2])
+# smooth, never-overshooting curve through keys (pchip)
+def _pm(h0, h1, d0, d1) = 0 if d0*d1 <= 0 else 3*(h0+h1)/((2*h1+h0)/d0+(h1+2*h0)/d1)
+def _dl(ts, vs, i) = (vs[i+1]-vs[i])/(ts[i+1]-ts[i])
+def _sl(ts, vs, i, m=len(ts)-1) = _dl(ts, vs, 0) if i == 0 else (0 if i == m else _pm(ts[i]-ts[i-1], ts[i+1]-ts[i], _dl(ts, vs, i-1), _dl(ts, vs, i)))
+def _hm(x, h, a, b, ma, mb) = a*(1+2*x)*(1-x)*(1-x) + b*x*x*(3-2*x) + h*ma*x*(1-x)*(1-x) - h*mb*x*x*(1-x)
+def _ix(ts, x) = min(max(sum([1 if q <= x else 0 for q in ts])-1, 0), len(ts)-2)
+def cur(x, ts, vs, i=_ix(ts, x)) = vs[0] if x <= ts[0] else (vs[len(vs)-1] if x >= ts[len(ts)-1] else _hm((x-ts[i])/(ts[i+1]-ts[i]), ts[i+1]-ts[i], vs[i], vs[i+1], _sl(ts, vs, i), _sl(ts, vs, i+1)))
+def cur3(x, ts, ps) = (cur(x, ts, [p[0] for p in ps]), cur(x, ts, [p[1] for p in ps]), cur(x, ts, [p[2] for p in ps]))
+
+# ---------- the orbital system: one centre, one spread, one turning angle ----------
+MOON = (0, 3.2, 14.6)
+CEN = cur3(E, [0.8, 1.45, 1.95, 2.45, 4.6, 5.2, 5.55], [(0,0,2.7), (0,-0.2,4.8), (0,0.4,11.6), MOON, MOON, (0,-0.3,5.1), (0,0,3.08)])
+Q = cur(E, [0.8, 1.45, 1.95, 2.35, 2.95, 4.6, 5.2, 5.75], [0, 0.0, 0.22, 0.42, 1, 1, 0.25, 0])            # 0 = swirl over the desk, 1 = full orbits
+def gaf(x) = 20*x + 120*sm(1.1, 2.95, x)                 # degrees turned at time x
+def gac(x) = gaf(x) + 120*sm(4.5, 6.6, x)                 # the card ring keeps spinning on the way down
+GA = gaf(E)
+G38 = gaf(3.8)                                            # phases below are the angles seen in the middle of the wide hold
+def orb(rh, rw, th, tx, ty, zo=0, r=lerp(rh, rw, Q), x=cosd(th), y=sind(th), y1=sind(th)*cosd(tx), z1=sind(th)*sind(tx)) = (CEN[0]+r*(x*cosd(ty)+z1*sind(ty)), CEN[1]+r*y1, CEN[2]+r*(-x*sind(ty)+z1*cosd(ty))+zo)
+TX = lerp(104, 31, sm(2.0, 2.95, E))                      # the rings stand up like a halo on the climb, then lie down as the camera cranes over
+def fwd(p, d=0.40) = (p[0], p[1]-d*Q, p[2]+0.25*d*Q)             # a little toward the camera
+def near(a, ref) = a + 360*round((ref-a)/360)
+R1 = 3.05                                                 # ring 1: flashcards
+R2 = 4.35                                                 # ring 2: books, laptop, bottle, lamp
+R3 = 5.75                                                 # ring 3: bubbles, pencils, notes, mug
+def th2(p) = p + 0.85*(GA-G38)
+def th3(p) = p + 0.7*(GA-G38)
+MS = cur(E, [1.9,2.9,4.6,5.2,5.6,7.42,7.88], [2.3,3.7,3.7,1.5,1.0,0.92,0.30])
+# side lanes: on the way down things stream past left and right, each one peels off when its turn comes
+def lane(sd, d, x=1.72, y=-1.35, v=2.5) = (sd*x, y, 2.35 + v*(d-0.55-E))
+# one object: messy -> floats up -> orbit -> side lane -> hover -> snaps home, small bounce, settles.
+# s lift-off, w start of the climb, rl release from the orbit, d dock, sn = where it snaps from
+def fly(mp, mr, op, orr, os, lp, lr, ls, dp, dr, s, rl, d, sn, dur=0.60, sp=0.14, lev=1.75, bow=0,
+  a=quint((E-T_LIFT-0.40-3.4*(s-T_LIFT))/1.10), l=ease(c01((E-s)/0.95),"out"), c=quint((E-rl)/0.85), u=c01((E-(d-dur))/(dur-sp)),
+  b=quint(u/0.80)+0.05*sin(pi*c01((u-0.70)/0.30))*sin(pi*c01((u-0.70)/0.30)), f=c01((E-(d-sp))/sp), q=c01((E-d)/0.17), w=c01((E-d)/0.30),
+  k=(1-f*f)+0.13*sin(pi*q), rock=2.2*sin(2*pi*w)*(1-w), L=(lev+1.3*mp[2])*l*(1-a), wob=((7 if lev > 1.3 else 13)*sin((E-s)*3.1+mp[0]*3)*l*(1-a)),
+  p=lerp(lerp(lerp((mp[0],mp[1],mp[2]+L), op, a), lp, c), (dp[0]+sn[0]*k, dp[1]+sn[1]*k, dp[2]+sn[2]*k), b),
+  o=lerp(lerp(lerp((mr[0]+wob,mr[1]+wob*0.7,mr[2]), orr, a), lr, c), (dr[0]+rock,dr[1]+rock*0.6,dr[2]), b),
+  S=lerp(lerp(lerp(1, os, a), ls, c), 1, c01(b)),
+  dm=sqrt((p[0]-MOON[0])*(p[0]-MOON[0])+(p[1]-MOON[1])*(p[1]-MOON[1])+(p[2]-MOON[2])*(p[2]-MOON[2])), g=max(0, (0.5*MS+0.55)/max(dm,0.05)-1) if E > 1.5 and E < 4.6 else 0) = [p[0]+(p[0]-MOON[0])*g+bow*sin(pi*c01(c))*(1-b), p[1]+(p[1]-MOON[1])*g, p[2]+(p[2]-MOON[2])*g+0.30*sin(pi*c01(b)), o[0], o[1], o[2], S]
+
+# ---------- books: closed = spine toward -x, lying flat round z=0; o = 1 lies open with the pages up ----------
+B = [(2.30,1.62,0.28), (2.05,1.48,0.26), (1.80,1.34,0.22), (1.55,1.20,0.19), (1.30,1.06,0.16)]      # length, depth, thickness
+_bz = [0.17+0.14, 0.17+0.28+0.13, 0.17+0.54+0.11, 0.17+0.76+0.095, 0.17+0.95+0.08]
+BTOP = 0.17+1.11
+_bm = [((2.05,0.55,0.14),(0,0,78)), ((1.95,0.45,0.41),(0,0,104)), ((-1.45,-1.25,0.11),(0,0,-13)), ((2.05,0.5,0.635),(0,0,64)), ((1.75,-1.75,0.08),(0,0,14))]
+_bo = [0, 0, 1, 0, 1]                                                                                  # open in the mess?
+_bph = [158, 338, 113, 23, 203]
+_bsd = [-1, 1, -1, 1, -1]
+def bq(i, th=th2(_bph[i])) = fly(_bm[i][0], _bm[i][1], orb(2.4, R2, th, TX, -10), (48+8*sin(E*2+i*1.7), 9*sin(E*1.6+i*2.3), 38*cosd(th)+10*sin(i*2)), 0.98, lane(_bsd[i], T_BOOKS[i], 1.74, -1.35, 3.0), (16+5*sin(E*3+i), -8*_bsd[i], 90-16*_bsd[i]), 0.74, (0,0,_bz[i]), (0,0,90), T_LIFT+[0.05,0.07,0.0,0.03,0.02][i], T_DOWN+0.05*i, T_BOOKS[i], (0,0,0.62), 0.52, 0.14, 1.75, 1.3*_bsd[i])
+bookq = [bq(i) for i in range(5)]
+def flap(i) = 0.66 + 0.2*sin(E*6.0+i*1.9)
+def bopen(i) = lerp(lerp(_bo[i], flap(i), quint((E-T_LIFT-0.1-0.05*i)/1.0)), 0, sm(T_BOOKS[i]-1.05, T_BOOKS[i]-0.45, E))
+bo = [bopen(i) for i in range(5)]
+# a half of the book turned by a, then the whole turned so that it lies, then centred
+def bturn(m, i, a, o=bo[i]) = m | rot(0, a, 0) | rot(0, -90*o, 0) | move(-B[i][1]/2*(1-o), 0, 0)
+def cover(i, L=B[i][0], W=B[i][1], h=B[i][2], o=bo[i]) = put(join(
+  box(W, L, 0.028, at=(W/2, 0, h/2-0.014)) | bturn(i, -90*o), box(W, L, 0.028, at=(W/2, 0, -h/2+0.014)) | bturn(i, 90*o),
+  cyl(h/2, L, axis=y, segs=20) | scale(0.5,1,1) | bturn(i, 0)), bookq[i])
+def pblock(i, L=B[i][0]-0.09, W=B[i][1]-0.07, h=B[i][2]/2-0.028, o=bo[i]) = put(join(
+  box(W, L, h, at=(W/2+0.01, 0, h/2)) | bturn(i, -90*o), box(W, L, h, at=(W/2+0.01, 0, -h/2)) | bturn(i, 90*o),
+  [box(W-0.02, L-0.02, 0.006, at=(W/2, 0, 0)) | bturn(i, 90*o*lerp(1.03 if k > 0 else -1.03, 0.36*k+0.10*sin(E*8+k*2+i), quint((E-T_LIFT-0.05)/0.9))) for k in (-2,-1.1,-0.2,0.7,1.6)]), bookq[i])
+def pface(i, up, L=B[i][0]-0.09, W=B[i][1]-0.07, o=bo[i]) = put(load(A_+("mesh/pageL.obj" if up else "mesh/pageR.obj")) | scale(W,L,1) | move(0.01, 0, -0.004 if up else 0.004) | bturn(i, -90*o if up else 90*o), bookq[i])
+def spine(i, o=bo[i]) = put(load(A_+"mesh/spine"+str(i)+".obj") | scale(B[i][2],B[i][0],B[i][2]) | bturn(i, 0), bookq[i])
+def front(i, o=bo[i]) = put(load(A_+"mesh/cover"+str(i)+".obj") | scale(B[i][1]-0.01,B[i][0]-0.01,1) | move(0,0,B[i][2]/2+0.003) | bturn(i, -90*o), bookq[i])
+def bookm(m) = mat(m, texture=A_+"tex/books.png", roughness=0.5, vary=0, wear=0)
+def cloth(m, c) = mat(m, color=c, roughness=0.55, vary=0, wear=0)
+def paperm(m) = mat(m, color=(0.97,0.93,0.82), roughness=0.9, vary=0, wear=0)
+bk0 = cover(0) | cloth((0.10,0.24,0.62))
+bk1 = cover(1) | cloth((0.05,0.55,0.52))
+bk2 = cover(2) | cloth((0.88,0.27,0.20))
+bk3 = cover(3) | cloth((0.42,0.17,0.68))
+bk4 = cover(4) | cloth((0.98,0.68,0.10))
+bp = join(pblock(0), [pblock(i) for i in range(1,5)]) | paperm()
+_pt = A_ + "tex/pages.png"
+def pagem(m) = mat(m, texture=_pt, roughness=0.9, vary=0, wear=0)
+pr0 = pface(0, true) | pagem()
+pr1 = pface(1, true) | pagem()
+pr2 = pface(2, true) | pagem()
+pr3 = pface(3, true) | pagem()
+pr4 = pface(4, true) | pagem()
+pl0 = pface(0, false) | pagem()
+pl1 = pface(1, false) | pagem()
+pl2 = pface(2, false) | pagem()
+pl3 = pface(3, false) | pagem()
+pl4 = pface(4, false) | pagem()
+sp0 = spine(0) | bookm()
+sp1 = spine(1) | bookm()
+sp2 = spine(2) | bookm()
+sp3 = spine(3) | bookm()
+sp4 = spine(4) | bookm()
+fc0 = front(0) | bookm()
+fc1 = front(1) | bookm()
+fc2 = front(2) | bookm()
+fc3 = front(3) | bookm()
+fc4 = front(4) | bookm()
+
+# ---------- laptop (origin: middle of the base, underside) ----------
+_lth = th2(248)
+lapq = fly((0.05,0.15,0), (0,0,5), fwd(orb(2.3, R2+0.75, _lth, TX, -10, -0.75), 0.55), (14+5*sin(E*1.7), 6*sin(E*1.3), 34*cosd(_lth)), 0.86, (-0.15, -1.2, 2.2+2.2*(5.12-E)), (12,0,6), 0.8, (0,0,0), (0,0,0), T_LIFT, T_DOWN, T_LAPTOP, (0,0,0.7), 0.60, 0.14, 1.35)
+lid_a = lerp(lerp(lerp(108, 118, sm(T_LIFT, 2.2, E)), 72, sm(T_DOWN+0.3, T_LAPTOP-0.1, E)), 0, ease(c01((E-T_LAPTOP-0.02)/(T_SHUT-T_LAPTOP-0.02)), "in"))
+def lapm(m) = mat(m, "plastic", color=(0.62,0.64,0.72), roughness=0.35, metallic=0.5, vary=0, wear=0)
+def hinge(m) = m | rot(90-lid_a, 0, 0, origin=(0, 0.86, 0.11))
+lapbase = put(box(2.6, 1.8, 0.10, z0=0.0) | bevel(vertical, 0.10, segs=5), lapq) | lapm()
+laplid = put(box(2.6, 0.06, 1.74, at=(0, 0.89, 0), z0=0.11) | hinge(), lapq) | lapm()
+scr_on = 1 if T < T_OFF-9 or E < T_SHUT else 0
+_pressed = E >= T_CLICK-0.02 and E < T_CLICK+0.13
+_ticked = E >= T_CLICK+0.13
+DARK = T >= T_OFF and T < T_ON
+SCR = (0 if DARK else 1) * keys(E, [(0,1.0),(T_CLICK,1.0),(T_CLICK+0.08,0.7),(T_CLICK+0.16,3.6,"out"),(1.25,1.3)])
+lapscr = put(load(A_+"mesh/pic.obj") | scale(2.44, 1, 1.56) | move(0, 0.855, 0.98) | hinge(), lapq) | mat("screen", texture=A_+"tex/screen_"+("c" if _ticked else ("b" if _pressed else "a"))+".png", emissive=(1,1,1), emission=SCR, roughness=0.4, vary=0, wear=0)
+_key = box(0.17, 0.15, 0.03) | bevel(top_rim, 0.02)
+lapkeys = put(join(_key, [_key | move(-1.1+0.2*c, 0.55-0.19*r, 0.115) for r in range(4) for c in range(12) if not (r == 2 and c > 9)], [box(0.9,0.15,0.03) | move(-0.1, -0.21, 0.115)]) , lapq) | mat("keycaps", color=(0.10,0.10,0.17), roughness=0.5, vary=0, wear=0)
+_dip = keys(E, [(0,0),(T_CLICK-0.10,0),(T_CLICK,0.045,"in"),(T_CLICK+0.10,0.045),(T_CLICK+0.22,0,"out")])
+KG = keys(E, [(0,1.4),(T_CLICK-0.02,1.4),(T_CLICK,7),(T_CLICK+0.5,1.2),(5,0.8)]) * (0 if DARK else 1)
+enterkey = put(box(0.40, 0.19, 0.075) | bevel(top_rim, 0.025) | move(1.0, 0.17, 0.15-_dip), lapq) | mat("enter", color=(1,0.66,0.1), emissive=(1,0.55,0.08), emission=KG, roughness=0.4, vary=0, wear=0)
+pad = put(box(0.95, 0.42, 0.012) | bevel(vertical, 0.05, segs=4) | move(-0.05, -0.62, 0.104), lapq) | mat("trackpad", color=(0.45,0.47,0.56), roughness=0.3, vary=0, wear=0)
+
+# ---------- desk lamp (origin: middle of the foot) ----------
+_fth = th2(68)
+lampq = fly((-2.45,1.15,0), (0,0,-38), orb(2.7, R2, _fth, TX, -10, -1.1), (10*sin(E*1.1), 10*sin(E*1.4), 30*cosd(_fth)-20), 0.95, (-1.9,-0.4,4.0), (0,8,-10), 0.95, (-1.80,-0.30,0), (0,0,lerp(26, -44, sm(7.86, 8.28, E))), T_LIFT+0.03, T_DOWN-0.05, T_LAMP, (0,0,0.6), 0.55)
+def lampm(m) = mat(m, "plastic", color=(0.98,0.62,0.08), roughness=0.3, vary=0, wear=0)
+LT = sm(T_DOWN+0.2, T_LAMP-0.1, E)                         # the gooseneck: low in the mess, tall when docked
+LR = LT*sm(7.86, 8.28, E)                                  # and it leans in to light the bottle
+_n0 = [(0,0,0.08), (-0.10,0,0.9), (-0.02,0,1.75), (0.35,0,2.22), (0.78,0,2.18), (1.0,0,1.98)]
+_n1 = [(0,0,0.08), (-0.10,0,1.3), (-0.02,0,2.45), (0.28,0,2.98), (0.66,0,3.02), (0.86,0,2.86)]
+_n2 = [(0,0,0.08), (-0.10,0,1.3), (0.02,0,2.50), (0.42,0,3.02), (0.92,0,3.08), (1.16,0,2.92)]
+_neck = spline([lerp(lerp(_n0[i], _n1[i], LT), _n2[i], LR) for i in range(6)], 7)
+_hd = lerp(lerp(_n0[5], _n1[5], LT), _n2[5], LR)
+_ha = lerp(lerp(-22, -34, LT), -50, LR)                    # head tilt, and its own turn on the neck
+_hy = 76*LR
+_hs = lerp(1, 0.82, LT)
+lampbody = put(join(revolve([(0,0),(0.46,0),(0.46,0.05),(0.40,0.10),(0.10,0.14),(0,0.14)], segs=40), tube(_neck, 0.042, segs=10),
+  revolve([(0.05,0.02),(0.13,0),(0.20,-0.10),(0.36,-0.30),(0.47,-0.46),(0.45,-0.46),(0.34,-0.29),(0.18,-0.08),(0.05,-0.02)], segs=40) | scale(_hs) | rot(0,_ha,0) | rot(0,0,_hy) | move(_hd[0],0,_hd[2])), lampq) | smooth(40) | lampm()
+LON = (1 if T < T_OFF else 0) if T < T_ON else keys(T, [(T_ON,1.35),(T_ON+0.08,0.9),(T_ON+0.2,1)])
+def hp(d, e=rz3(ry3((0,0,-d), _ha), _hy)) = (_hd[0]+e[0], e[1], _hd[2]+e[2])      # a point d below the head along its axis
+_b = hp(0.28*_hs)
+bulb = put(sphere(0.13*_hs, segs=20) | move(_b[0],_b[1],_b[2]), lampq) | mat("bulb", color=(1,0.95,0.85), emissive=(1,0.80,0.48), emission=11*LON, vary=0, wear=0)
+_lp = xf(lampq, hp(0.46*_hs))
+_ld = lerp(lerp(xf(lampq, (1.95,-0.35,0)), (0.1,-0.3,0.9), LT), (0.05,-0.42,1.95), LR)
+light("spot", at=_lp, look=_ld, power=max(LON*lerp(lerp(760,430,LT),150,LR),0.001), angle=lerp(62,80,LT), blend=0.7, radius=0.12, color=(1,0.76,0.44))
+light("point", at=_lp, power=max(lerp(26,16,LT)*LON,0.001), radius=0.15, color=(1,0.72,0.4))
+
+# ---------- mug ----------
+_mth = th3(300)
+MUG = (1.62, 1.05)
+mugq = fly((1.95,-0.62,0), (0,0,-35), orb(2.5, R3, _mth, TX, -10, -0.4), (20*sin(E*1.5), 14+12*sin(E*1.2), 30*sin(E*0.8)), 1.35, lane(1, T_MUG), (24,-12,20), 0.95, (MUG[0],MUG[1],0), (0,0,-25), T_LIFT+0.03, T_DOWN+0.18, T_MUG, (0,0,0.6), 0.6, 0.14, 1.9, 1.2)
+mug = put(join(revolve([(0,0),(0.30,0),(0.345,0.05),(0.36,0.72),(0.32,0.72),(0.305,0.08),(0,0.08)], segs=40), arc_tube(center=(0.33,0,0.38), rx=0.24, rz=0.23, start=-90, end=90, r=0.05)), mugq) | smooth(40) | mat("mug_ceramic", color=(0.12,0.70,0.68), roughness=0.25, vary=0, wear=0)
+
+# ---------- pencils (axis z, eraser at the bottom, 1.35 long) ----------
+_pm_ = [((-0.55,-1.55,0.05),(0,90,24)), ((0.55,-1.30,0.05),(0,90,-33)), ((-2.15,-0.35,0.05),(0,90,70)), ((1.05,-2.25,0.05),(0,90,8)), ((-0.35,-2.20,0.05),(0,90,-12))]
+_pph = [40, 120, 180, 262, 340]
+_psd = [1, -1, -1, 1, 1]
+def pth(i, x=E) = _pph[i] + 0.7*(gaf(x)-G38)
+def pq(i, th=pth(i)) = fly(_pm_[i][0], (0, 90, near(_pm_[i][1][2], pth(i, 1.6)+90)), orb(2.3, R3, th, TX, -10), (0, 78+8*sin(E*2.2+i), th+90), 1.45, lane(_psd[i], T_PENCILS[i], 1.45+0.12*i, -0.6), (0,24,near(0, pth(i, T_DOWN+0.5)+90)), 1.0, (MUG[0]+0.10*(i-2), MUG[1]+(0.05 if i%2 == 0 else -0.05), 0.09), (0,3.5*(i-2),near(0, pth(i, T_DOWN+0.5)+90)), T_LIFT+0.02*i, T_DOWN+0.2+0.03*i, T_PENCILS[i], (0,0,1.0), 0.60, 0.13, 1.75, 1.9*_psd[i])
+penq = [pq(i) for i in range(5)]
+def pbody(i) = put(cyl(0.05, 1.0, segs=6, z0=0.14), penq[i])
+def penm(m, c) = mat(m, "plastic", color=c, roughness=0.35, vary=0, wear=0)
+pen0 = pbody(0) | penm((1,0.76,0.08))
+pen1 = pbody(1) | penm((0.9,0.25,0.35))
+pen2 = pbody(2) | penm((1,0.76,0.08))
+pen3 = pbody(3) | penm((0.2,0.5,0.9))
+pen4 = pbody(4) | penm((1,0.76,0.08))
+pentip = join(put(cone(0.05,0.012,0.17,z0=1.14), penq[0]), [put(cone(0.05,0.012,0.17,z0=1.14), penq[i]) for i in range(1,5)]) | mat("wood_tip", color=(0.93,0.76,0.53), roughness=0.7, vary=0, wear=0)
+penlead = join(put(cone(0.015,0.002,0.05,z0=1.30), penq[0]), [put(cone(0.015,0.002,0.05,z0=1.30), penq[i]) for i in range(1,5)]) | mat("lead", color=(0.12,0.12,0.14), vary=0, wear=0)
+penend = join(put(cyl(0.05,0.10,segs=14,z0=0), penq[0]), [put(cyl(0.05,0.10,segs=14,z0=0), penq[i]) for i in range(1,5)]) | mat("eraser", color=(0.98,0.55,0.62), roughness=0.8, vary=0, wear=0)
+penband = join(put(cyl(0.054,0.06,segs=14,z0=0.09), penq[0]), [put(cyl(0.054,0.06,segs=14,z0=0.09), penq[i]) for i in range(1,5)]) | mat("gold", vary=0, wear=0)
+
+# ---------- 32 flashcards: a carousel round the moon, then one deck ----------
+NC = 32
+_cm = [((-1.95,-2.15,0.02),(0,0,31)), ((-1.2,-2.3,0.03),(0,0,-18)), ((0.15,-1.75,0.02),(0,0,12)), ((0.75,-1.85,0.03),(0,0,-26)), ((0.35,-2.35,0.04),(0,0,4)), ((-0.55,-1.95,0.03),(0,0,-41)),
+ ((1.3,-1.15,0.02),(0,0,48)), ((-2.35,-1.0,0.02),(0,0,-62)), ((-1.75,-1.35,0.27),(3,2,22)), ((-1.15,-1.05,0.26),(-4,3,-28)), ((1.55,-1.7,0.21),(4,-5,33)), ((2.05,-1.45,0.22),(2,4,-15)),
+ ((0.95,-0.95,0.13),(6,-4,-20)), ((-0.75,-0.95,0.13),(5,8,17)), ((2.1,0.4,0.75),(3,3,-30)), ((1.75,0.7,0.77),(2,-4,25)), ((0.1,-2.75,0.03),(0,0,-12)), ((-0.9,-2.8,0.02),(0,0,28)),
+ ((1.0,-2.75,0.03),(0,0,19)), ((-1.75,-2.75,0.03),(0,0,-8)), ((1.85,-2.6,0.03),(0,0,-34)), ((-2.5,-1.8,0.03),(0,0,12)), ((2.5,-1.1,0.03),(0,0,71)), ((-0.05,-1.25,0.02),(0,0,-6)),
+ ((-1.6,0.1,0.02),(0,0,40)), ((-1.7,0.55,0.03),(0,0,-15)), ((-2.5,0.2,0.02),(0,0,9)), ((0.55,-2.05,0.05),(0,0,38)), ((-0.2,-2.1,0.05),(0,0,63)), ((-1.45,-1.9,0.05),(0,0,75)),
+ ((1.35,-2.15,0.05),(0,0,-3)), ((0.05,-1.5,0.05),(0,0,21))]
+# dock order k: even = left deck, odd = right deck; the ring unzips from both ends
+def cdock(k) = T_LASTCARD if k == NC-1 else lerp(T_CARDS[0], T_CARDS[1], sqrt(k/(NC-2)))
+def cph(k) = (180 if k%2 == 0 else 360) - 360/NC*(k//2)
+def cth(k, x=E) = cph(k) + gac(x) - gac(T_CARDS[0])
+DECK = (1.66, -1.22)
+RH1 = lerp(2.0, 1.5, sm(4.6, 5.6, E))
+def cq(k, th=cth(k), m=_cm[(k*11+4)%NC]) = fly(m[0], (m[1][0], m[1][1], near(m[1][2], near(0,cth(k,2.7)+90))), orb(RH1, R1, th, TX-lerp(1, 19, sm(4.75,5.5,E)), lerp(-10, -13, sm(4.75,5.5,E))), (90+10*sin(E*2.4+k*1.1)*(1-Q)*(1-sm(4.6,5.4,E)), 0, lerp(near(0,cth(k,2.7)+90)+14*sin(E*1.7+k*2.1), th+90+16*Q, sm(2.15,2.9,E))), lerp(lerp(1,0.50,sm(4.6,5.6,E)), 0.98, Q), (0,0,0), (0,0,0), 1,
+  (DECK[0]*(-1 if k%2 == 0 else 1), DECK[1], 0.008+0.0135*(k//2)), (0,0,near(0, cth(k,cdock(k)-0.2)+90)), T_LIFT+0.012*((k*5)%11), 99, cdock(k), (0,0,0.55), 0.46 if k < NC-1 else 0.60, 0.11, 0.55+1.9*rand(k,seed=31))
+cardq = [cq(k) for k in range(NC)]
+def cset(j, ks) = inst(load(A_+"mesh/card"+str(j)+".obj") | mat("card", texture=A_+"tex/cards.png", roughness=0.7, vary=0, wear=0), at=[(cardq[k][0],cardq[k][1],cardq[k][2]) for k in ks], rot=[(cardq[k][3],cardq[k][4],cardq[k][5]) for k in ks], scale=[(cardq[k][6],cardq[k][6],cardq[k][6]) for k in ks])
+def kset(j) = [k for k in range(NC) if (k//2*3)%8 == j]      # both decks end on A+
+card0 = cset(0, kset(0))
+card1 = cset(1, kset(1))
+card2 = cset(2, kset(2))
+card3 = cset(3, kset(3))
+card4 = cset(4, kset(4))
+card5 = cset(5, kset(5))
+card6 = cset(6, kset(6))
+card7 = cset(7, kset(7))
+
+# ---------- sticky notes: on everything, then a square grid on the wall ----------
+_sm = [((1.06,0.90,1.93),(4,6,-3)), ((1.02,0.80,0.52),(-18,0,4)), ((-2.15,2.52,3.42),(0,7,0)), ((2.15,2.52,3.36),(0,-9,0)), ((-0.62,-0.42,0.14),(-84,0,14)), ((0.85,2.52,3.50),(0,5,0))]
+_sph = [20, 100, 140, 200, 231, 320]
+_ssd = [1, 1, -1, -1, -1, 1]
+def sq(i, th=th3(_sph[i])) = fly(_sm[i][0], _sm[i][1], fwd(orb(2.6, R3, th, TX, -10)), (10*sin(E*2+i), 8*sin(E*1.5+i*2), 26*cosd(th)), 1.5, (_ssd[i]*(2.15+0.3*(i%2)), 1.9, 3.1+2.2*(T_STICKY[i]-0.45-E)), (0,10*sin(E*3+i),0), 1.0, (2.32+0.60*(i%2), 2.52, 3.0-0.60*(i//2)), (0,0,0), T_LIFT+0.02*i, T_DOWN+0.1+0.05*i, T_STICKY[i], (0,-0.55,0), 0.5, 0.14, 1.75, 1.6*_ssd[i])
+stq = [sq(i) for i in range(6)]
+def stick(i) = put(load(A_+"mesh/sticky"+str(i)+".obj"), stq[i])
+def stm(m) = mat(m, texture=A_+"tex/stickies.png", roughness=0.8, vary=0, wear=0)
+st0 = stick(0) | stm()
+st1 = stick(1) | stm()
+st2 = stick(2) | stm()
+st3 = stick(3) | stm()
+st4 = stick(4) | stm()
+st5 = stick(5) | stm()
+
+# ---------- crumpled paper turns into fizz-bubble planets ----------
+_wm = [(-0.95,-0.15,0.24), (1.22,1.10,0.26), (-2.35,-0.75,0.25), (0.95,-1.55,0.24), (2.45,1.35,0.9)]
+_wr = [0.27, 0.30, 0.27, 0.25, 0.27]
+_wph = [0, 80, 160, 220, 280]
+_ws = [0.66, 0.52, 0.60, 0.70, 0.56]
+def wq(i, th=th3(_wph[i])) = fly(_wm[i], (40*i,20*i,70*i), orb(2.4, R3, th, TX, -10), (40*i+60*E, 20*i, 70*i+40*E), 1, (0,0,0), (0,0,0), 1, (0,0,20), (0,0,0), T_LIFT+0.02*i, 99, 99, (0,0,0))
+wadq = [wq(i) for i in range(5)]
+def wsz(i) = c01(1-sm(1.9+0.12*i, 2.35+0.12*i, E))
+wads = join(put(icosphere(0.27,3) | deform(noise, amount=0.17, scale=5, seed=3, octaves=3) | scale(max(wsz(0),0.001)), wadq[0]), [put(icosphere(_wr[i],3) | deform(noise, amount=0.17, scale=5, seed=3+i, octaves=3) | scale(max(wsz(i),0.001)), wadq[i]) for i in range(1,5)]) | flat() | mat("crumple", color=(0.96,0.94,0.90), roughness=0.95, vary=0, wear=0)
+def bsz(i) = 0.0005 if E < 1.85+0.12*i or E > T_POPS[i] else _ws[i]*keys(E, [(1.85+0.12*i,0.05),(2.9+0.1*i,1,"spring")])*(1+0.18*c01((E-T_POPS[i]+0.08)/0.08))
+def bubm(m, c) = mat(m, "glass", color=c, ior=1.06, roughness=0, transmission=0.92, clearcoat=1, vary=0, wear=0)
+def planet(i) = sphere(1, segs=40, rings=24) | smooth(60) | scale(bsz(i)) | move(wadq[i][0], wadq[i][1], wadq[i][2])
+pl_0 = planet(0) | bubm((1,0.84,0.55))
+pl_1 = planet(1) | bubm((1,0.70,0.90))
+pl_2 = planet(2) | bubm((0.80,0.75,1))
+pl_3 = planet(3) | bubm((0.70,0.95,1))
+pl_4 = planet(4) | bubm((1,0.80,0.62))
+# fizz: little bubbles rise off the desk at lift-off, and stream round the moon
+NF = 46
+def fzt(k) = E - (T_CLICK + 0.05 + 1.5*rand(k, seed=4))
+def fzp(k, u=fzt(k)) = (-2.6+5.2*rand(k,seed=1)+0.15*sin(u*5+k), -2.4+4.4*rand(k,seed=2), 0.05+u*u*1.1*(0.6+rand(k,seed=3))+u*0.5)
+fizz = inst(sphere(1,segs=14,rings=8) | smooth(60) | mat("fizz_glass", color=(1,0.95,1), ior=1.12, roughness=0, transmission=0.9, vary=0, wear=0), at=[(fzp(k) if fzt(k) > 0 and E < 3.4 else (0,-300,-300)) for k in range(NF)], scale=[(0.03+0.07*rand(k,seed=6)*c01(fzt(k)*4+0.05),0.03+0.07*rand(k,seed=6)*c01(fzt(k)*4+0.05),0.03+0.07*rand(k,seed=6)*c01(fzt(k)*4+0.05)) for k in range(NF)])
+
+# ---------- the mint: a moon, then a mint again ----------
+def mint_shape(s=64) = revolve([(0,-0.19),(0.09,-0.188),(0.18,-0.182),(0.26,-0.171),(0.33,-0.155),(0.39,-0.136),(0.44,-0.115),(0.485,-0.09),(0.5,-0.075),(0.5,0.075),(0.485,0.09),(0.44,0.115),(0.39,0.136),(0.33,0.155),(0.26,0.171),(0.18,0.182),(0.09,0.188),(0,0.19)],segs=s) | scale(1,0.7,1) | smooth(50)
+MT = (0, -0.02)
+# the mint waits as a little moon over the pile, steps aside for the bottle, then hops in
+_mx = cur(E, [7.42, 7.88, 8.20, T_MINT], [0, 0.66, 0.66, 0])
+_my = cur(E, [7.42, 7.88, 8.20, T_MINT], [0, -1.0, -1.0, -0.02])
+_mz = keys(E, [(5.75,3.18),(6.6,3.24),(7.42,3.24),(7.88,3.02),(8.18,3.0),(8.30,3.30,"out"),(T_MINT,BTOP+1.42,"in"),(T_MINT+0.08,BTOP+0.35,"linear")])
+mintp = MOON if E < 4.6 else (CEN[0]+_mx, CEN[1]+_my, CEN[2]+0.10*sm(5.1,5.6,E) if E < 5.75 else _mz)
+mint = mint_shape() | scale(MS) | rot(lerp(lerp(114,66,sm(2.05,2.95,E)),90,sm(8.2,8.4,E)), 0, 0) | rot(0, lerp(-12,90,sm(8.2,8.4,E)), 0) | rot(0,0,10*sin(E*0.9)*(1-sm(7.6,8.2,E))) | move(mintp[0],mintp[1],mintp[2]) | mat("mint_ceramic", color=(0.97,0.97,0.965), roughness=0.35, emissive=(1,1,1), emission=lerp(lerp(0.60,0.42,sm(2.3,3.0,E)),0.30,sm(5.2,6.2,E)), wear=0, vary=0)
+
+# ---------- the bottle ----------
+_oth = th2(293)
+BS = 1.7
+botq = fly((1.46,1.72,0), (0,4,6), orb(2.6, R2, _oth, TX, -10, -1.1), (6*sin(E*1.6), 6*sin(E*1.3+1), 14*cosd(_oth)), 1.32, lane(1, T_BOTTLE, 1.9, -0.2, 2.2), (0,-14,0), 0.9, (0,-0.02,BTOP), (0,0,0), T_LIFT+0.04, T_DOWN+0.25, T_BOTTLE, (0,0,0.30), 0.62, 0.12, 1.5, 1.6)
+lid_o = keys(E, [(0,0),(T_BOTTLE-0.30,0),(T_BOTTLE+0.02,115,"out"),(T_LID-0.15,115),(T_LID,0,"in"),(T_LID+0.06,3,"out"),(T_LID+0.13,0,"in")])
+def seat(m) = put(m | scale(BS), botq)
+def white(m) = mat(m, "plastic", color=(0.95,0.955,0.96), roughness=0.25, vary=0, wear=0)
+b_body = seat(load(_K + "bottle-body-passionfruit.obj")) | mat("plastic", texture=_K + "label-passionfruit.png", roughness=0.3)
+b_inner = seat(load(_K + "bottle-inner.obj")) | white()
+b_collar = seat(load(_K + "bottle-collar.obj")) | white()
+b_lid = seat(load(_K + "bottle-lid.obj") | rot(-lid_o,0,0,origin=(0,0.2474,0.8137))) | white()
+
+# ---------- the dorm room ----------
+desk = box(8.4, 6.4, 0.18, at=(0,-0.95,0), z0=-0.18) | mat("walnut", color=(0.46,0.27,0.17), scale=1.6, roughness=0.42, vary=0)
+wall = box(14, 0.2, 14, at=(0,2.65,0), z0=-7) | mat("plaster", color=(0.17,0.15,0.36), roughness=0.9, vary=0, wear=0)
+wall_l = box(0.2, 14, 14, at=(-7,-4.2,0), z0=-7) | mat("plaster2", color=(0.15,0.13,0.33), roughness=0.9, vary=0, wear=0)
+wall_r = box(0.2, 14, 14, at=(7,-4.2,0), z0=-7) | mat("plaster3", color=(0.15,0.13,0.33), roughness=0.9, vary=0, wear=0)
+base = box(14, 14, 0.2, at=(0,-4.2,0), z0=-7) | mat("rug", color=(0.30,0.14,0.36), roughness=0.95, vary=0, wear=0)
+CD = sm(2.0, 3.0, E)                                        # out of sight it hops from the crooked spot to the straight one
+CF = quint((E-T_LIFT)/0.9)
+calendar = load(A_+"mesh/pic.obj") | scale(1.18,1,1.18) | rot(0,lerp(-4-14*CF,0,CD),0) | move(lerp(-0.72,-2.56,CD),lerp(2.53-0.5*CF,2.53,CD),lerp(3.55+2.6*CF,2.40,CD)) | mat("cal", texture=A_+"tex/calendar.png", roughness=0.8, vary=0, wear=0)
+# fairy lights: a wire and warm bulbs
+def fl(x) = 4.62 - 0.40*abs(sin(x*1.15)) 
+_fx = [-6+0.4*k for k in range(31)]
+wire = tube([(x, 2.48, fl(x)) for x in linspace(-6.5,6.5,90)], 0.012, segs=5) | mat("wire", color=(0.08,0.07,0.12), vary=0)
+bulbs = inst(sphere(0.055,segs=12,rings=8) | mat("fairy", color=(1,0.8,0.5), emissive=(1,0.66,0.28), emission=(0 if DARK else 5), vary=0, wear=0), at=[(x, 2.46, fl(x)-0.07) for x in _fx])
+
+# ---------- ceiling that opens like a passion flower ----------
+FC = (0, -4.0, 7.0)
+FR = 6.8
+NP = 12
+ceil = extrude2d(rect2d(14.2, 14.2, at=(0,-0.2)) | cut2d(circle2d(FR, segs=84)), 0, 0.22) | move(FC[0],FC[1],FC[2]) | mat("ceiling", color=(0.26,0.12,0.42), roughness=0.8, vary=0, wear=0)
+def pop_(i) = keys(E, [(0,0),(T_OPEN[0]+0.03*i,0),(T_OPEN[1]+0.03*i,1.0),(5.35,1.0),(6.1,0)])
+_hw = 180/NP
+# each petal is a wedge in two pieces, so it curls as it opens: root (hinged on the rim) and tip (hinged on the root)
+_RM = 0.55                                                # where the tip starts, part of the radius
+def wedge(k, z0_, z1_, tip, R=FR, c=cosd(180/NP*k), v=sind(180/NP*k)) = extrude2d([(0.02,0),(R*_RM*c,-R*_RM*v),(R*_RM*c,R*_RM*v)] if tip else [(R*_RM*c,-R*_RM*v),(R*c,-R*v),(R*1.0,0),(R*c,R*v),(R*_RM*c,R*_RM*v)], z0_, z1_)
+def _open1(m, i) = m | rot(0, 118*pop_(i), 0, origin=(FR,0,0.1)) | rot(0,0,360/NP*i+15) | move(FC[0],FC[1],FC[2])
+def _tip(m, i) = m | rot(0, 38*pop_(i), 0, origin=(FR*_RM*cosd(180/NP),0,0.05))
+def pet(k, z0_, z1_, i) = join(_open1(wedge(k, z0_, z1_, false), i), _open1(_tip(wedge(k, z0_, z1_, true), i), i))
+def ribs(i) = join(_open1(box(FR*(0.97-_RM), 0.09, 0.05, at=(FR*(0.97+_RM)/2, 0, -0.02)), i), _open1(_tip(box(FR*(_RM-0.1), 0.07, 0.05, at=(FR*(_RM+0.1)/2, 0, -0.02)), i), i))
+petals_in = join(pet(0.985, 0.0, 0.06, 0), [pet(0.985, 0.0, 0.06, i) for i in range(1,NP)]) | mat("petal_in", color=(0.70,0.22,0.74), roughness=0.6, vary=0, wear=0)
+petals_out = join(pet(0.985, 0.06, 0.12, 0), [pet(0.985, 0.06, 0.12, i) for i in range(1,NP)]) | mat("petal_out", color=(0.36,0.13,0.58), roughness=0.6, vary=0, wear=0)
+petal_rib = join(ribs(0), [ribs(i) for i in range(1,NP)]) | mat("petal_rib", color=(1,0.72,0.2), emissive=(1,0.6,0.15), emission=0.9*sm(1.1,1.8,E), roughness=0.5, vary=0, wear=0)
+goldrim = torus(FR, 0.09, segs=96, rings=10) | move(FC[0],FC[1],FC[2]+0.2) | mat("rim", color=(1,0.75,0.25), emissive=(1,0.62,0.18), emission=1.6*sm(1.0,1.8,E), roughness=0.4, vary=0, wear=0)
+# thin gold orbit lines draw the three rings
+OL = 0.030*sm(2.35, 2.95, E)*(1-sm(4.6, 4.9, E))
+def oline(R) = torus(lerp(2.3, R, Q), max(OL,0.0005), segs=160, rings=6) | rot(TX, 0, 0) | rot(0, -10, 0) | move(CEN[0],CEN[1]+0.95,CEN[2]-0.29 if OL > 0 else -300)   # pushed back along the view: always behind the objects
+orbits = join(oline(R2), oline(R3)) | mat("orbit_line", color=(1,0.8,0.35), emissive=(1,0.72,0.28), emission=2.2, vary=0, wear=0)
+# the pulse: a ring of light runs out over the desk when SUBMIT is pressed
+PU = c01((E-T_CLICK-0.06)/0.62)
+pulse = torus(0.5+7.0*ease(PU,"out"), max(0.055*(1-PU),0.0005), segs=120, rings=8) | scale(1,1,0.6) | move(0.05,-0.1,0.10 if PU > 0 and PU < 1 else -300) | mat("pulse", color=(1,0.85,0.5), emissive=(1,0.80,0.42), emission=9*(1-PU), vary=0, wear=0)
+
+# ---------- nebula ----------
+NEB = 0.62*cur(E, [0.95,1.4,3.0,5.2,6.1], [0.0,1.0,1.0,1.0,0.0])
+_sky = NEB > 0.002
+dome = load(A_+"mesh/dome.obj") | rot(0,-20,0) | scale(260 if _sky else 0.001) | rot(-6,0,0) | move(0,0,(0 if _sky else -400)) | mat("nebula", texture=A_+"tex/nebula.png", emissive=(1,1,1), emission=NEB, roughness=1, vary=0, wear=0)
+NS = 90
+def sd(k, a=-62+124*rand(k,seed=21), e=-34+100*rand(k,seed=22), r=30+34*rand(k,seed=23)) = (r*sind(a)*cosd(e), -8+r*cosd(a)*cosd(e), 12+r*sind(e))
+seeds = inst(revolve([(0,-1),(0.34,-0.80),(0.50,-0.42),(0.46,0.0),(0.28,0.5),(0.10,0.86),(0,1)],segs=10) | smooth(60) | mat("seed", color=(1,0.75,0.3), emissive=(1,0.70,0.26), emission=2.2, vary=0, wear=0), at=[(sd(k) if _sky else (0,0,-400)) for k in range(NS)], rot=[(360*rand(k,seed=24)+20*E,360*rand(k,seed=25),40*E) for k in range(NS)], scale=[(0.10+0.16*rand(k,seed=26),0.10+0.16*rand(k,seed=26),0.10+0.16*rand(k,seed=26)) for k in range(NS)])
+
+# ---------- light ----------
+NIGHT = keys(T, [(0,1),(T_OFF-0.001,1),(T_OFF,0.10),(T_CUT-0.04,0.012),(T_CUT,0.012),(T_ON-0.04,0.10),(T_ON,1)])
+WIDE = sm(1.9, 3.0, E)*(1-sm(4.7, 5.6, E))
+GLOW = sm(0.95, 1.45, E)*(1-sm(1.9, 2.5, E))               # purple light pours through the opening ceiling
+GLO2 = sm(5.2, 5.5, E)*(1-sm(5.5, 6.3, E))
+PILE = sm(5.2, 5.7, E)
+PUL = keys(E, [(0,0),(T_CLICK+0.04,0),(T_CLICK+0.14,1,"out"),(T_LIFT,0.7),(1.3,0.45),(1.9,0)])
+HERO = sm(7.6, 8.3, E)
+world(color=(0.10,0.08,0.20), strength=0.22*NIGHT)
+light("area", at=(4.5,-7.5,5.5), look=(0,0,0.8), power=max(330*NIGHT,0.001), size=3, color=(0.50,0.46,1))                       # moonlight-violet fill in the room
+light("area", at=(-3.6,-3.0,4.6), look=(0,0,1.0), power=max(150*NIGHT,0.001), size=1.5, color=(1,0.80,0.58))                    # warm kick from the lamp side
+light("point", at=xf(lapq, (0,-0.35,1.05)), power=max(300*PUL,0.001), radius=0.3, color=(1,0.80,0.50))                          # the pulse from the screen
+LIFTG = sm(T_LIFT-0.06, T_LIFT+0.12, E)*(1-sm(1.45, 1.95, E))
+light("point", at=(0,-1.3,1.0), power=max(150*LIFTG,0.001), radius=1.0, color=(1,0.72,0.42))      # gravity lets go: gold light from under the mess
+light("area", at=(0,-3.5,13), look=(0,-0.6,0), power=max(2500*GLOW,0.001), size=5, color=(0.76,0.40,1))                       # first glow of the opening sky
+light("area", at=(0.5,-1.6,6.7), look=(0,-0.2,1.0), power=max(260*GLO2,0.001), size=4, color=(0.74,0.36,1))                     # last of it on the way back
+light("area", at=(-3.0,-6.5,4.2), look=(0,0,1.0), power=max(330*PILE*NIGHT,0.001), size=2.0, color=(1,0.82,0.62))                # warm front light on the pile
+light("area", at=(-2.6,-4.6,3.6), look=(0,-0.3,1.95), power=max(200*HERO*LON*NIGHT,0.001), size=1.2, color=(1,0.86,0.68))        # lamp light carried onto the label
+light("area", at=(-9,-10,26), look=MOON, power=max(5200*max(WIDE, sm(1.6,2.1,E)*(1-sm(4.7,5.6,E))),0.001), size=5, color=(1,0.985,0.96))                              # white key on the moon
+light("area", at=(13,12,18), look=MOON, power=max(5200*WIDE,0.001), size=5, color=(1,0.66,0.28))                                # gold rim
+light("point", at=(0,-1.5,3.5), power=max(2300*WIDE*(1-sm(4.5,4.95,E)),0.001), radius=0.8, color=(1,0.66,0.32))                                    # the room glows inside its flower
+
+# ---------- camera: one move ----------
+_ck = [(-0.6, (0.25,-8.0,4.0), (0.05,0,0.95)), (0.0, (0.25,-8.0,4.0), (0.05,0,0.95)), (0.8, (0.08,-7.6,3.6), (0.03,0,1.05)), (1.25, (0,-8.5,3.35), (0,0,1.45)), (1.6, (-0.1,-9.3,2.8), (0,0.3,3.7)),
+ (2.0, (-0.2,-9.5,3.7), (0,1.6,11.4)), (2.35, (-0.2,-10.3,9.0), (0,2.8,14.2)), (2.65, (-0.9,-15.5,16.4), (0,3.2,14.3)), (3.05, (-2.2,-23.8,21.6), (0,3.2,14.85)), (4.6, (2.4,-23.8,21.0), (0,3.2,14.85)), (5.08, (0.9,-12.3,11.2), (0,1.0,7.6)), (5.25, (0.45,-10.2,7.7), (0,0.4,4.7)),
+ (5.5, (0.1,-9.9,4.6), (0,0,1.95)), (6.9, (0,-9.5,3.7), (0,0,1.75)), (7.6, (0,-8.8,3.45), (0,0,1.85)), (8.45, (0,-5.6,2.95), (0,0,2.46)), (9.42, (0,-5.35,2.9), (0,0,2.48))]
+CP = cur3(E, [k[0] for k in _ck], [k[1] for k in _ck])
+CL = cur3(E, [k[0] for k in _ck], [k[2] for k in _ck])
+KN = sum([0.016*sin((E-d)*55)*exp(-(E-d)*13) if E >= d and E < d+0.35 else 0 for d in [T_LAMP, T_LAPTOP, T_SHUT, T_BOOKS[0], T_BOOKS[1], T_BOOKS[2], T_BOOKS[3], T_BOOKS[4], T_BOTTLE, T_LID]])
+camera((CP[0], CP[1], CP[2]-KN), (CL[0], CL[1], CL[2]-KN), fov=46)

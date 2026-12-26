@@ -1,0 +1,9 @@
+# Second start: work so that a cut-off never leaves nothing to show
+The first round was stopped by a usage limit. You take over a folder that is well advanced. **Build on it; do not start over and do not redesign.** The kit in `shared-noki\` is approved and frozen.
+
+1. **Watchable MP4 first.** Your first goal is a complete 10 s `previews\N-<slug>-preview.mp4` with picture, caption and sound, made from the scene as it stands (540x960, low samples, fix only what breaks or misleads). Only then improve it, one shot at a time. Never take a better file away: write the new one next to it, check it, then replace.
+2. **One command makes the film.** Early on write `make.sh` in your folder: it takes the frames that exist, grades (fur, clay), mixes the sound, adds the caption and writes the MP4 and the contact sheet. Render shots into `work\shots\<shot>_####.png`, so that one shot can be replaced without the others.
+3. **Renders survive you.** Start long renders detached: `nohup bash ../tools/gpu-render.sh ... > work/x.log 2>&1 &`, two or three pieces side by side, then wait in the foreground with one `until` loop per call (up to 9.5 minutes, `timeout` 600000; sleep 15 between looks). Do useful work (sound, make.sh, PLAN.md) while they run.
+4. **`STATE.md` in your folder**, ten lines, updated after every milestone: what is done, what is next, the commands that matter. Somebody who has only that file must be able to continue.
+5. **Spend sparingly.** Every call sends your whole history again. Put several commands in one call; print little (`| tail -5`); never print whole scene files twice; do not read a file again unless it changed. Look at **contact strips** (12 to 16 frames in one image about 1400 px wide), not at single frames; one enlarged crop only where something is suspicious. Aim for at most about 60 calls and 15 images in all.
+6. When the film is good, stop. Report as asked in AGENT-RULES.md; keep the report short.

@@ -17,6 +17,7 @@ Open **[Video Studio](studio/README.md)** for the local webpage that creates, ed
 | &nbsp;&nbsp;↳ [`brand-kit/`](brand/brand-kit) | Logo, product photos, brand brief, signs |
 | 📁 [`videos/`](videos) | Every video project (the source that renders the MP4s) |
 | &nbsp;&nbsp;↳ [`noki-shorts/`](videos/noki-shorts) | The 9-second Noki series, numbered `1-8am-lecture`, `2-grandmas-house`, … and `_shared/` (the engine) |
+| &nbsp;&nbsp;↳ [`3d/`](videos/3d) | Six 3D videos made with Bob (previews so far). Previews and all working files: release `3d-working-files` |
 | &nbsp;&nbsp;↳ [`one-offs/`](videos/one-offs) | Standalone ads: trick-or-treat, cotton mouth, the first Nokkomo ad |
 | &nbsp;&nbsp;↳ [`ai-experiments/`](videos/ai-experiments) | Early AI / old-penguin experiments (not used for new work) |
 | 📁 [`workflow/`](workflow) | The automation: idea → video → brand check → deliver → post. Start at [`workflow/README.md`](workflow/README.md) |
