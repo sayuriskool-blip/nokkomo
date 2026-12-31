@@ -110,7 +110,7 @@ Nokkomo's feedback on the posted reels ("Great job"), which Sayuri shared as a s
 
 ## 2026-10-25: Meta API blocked; GitHub repo; reorganized folders
 - **Posting:** Sayuri couldn't finish Meta developer registration (the SMS code never arrived), so the API route in `SETUP-instagram.md` was never set up. Until 10-29 she posted from her phone. Since then, every batch's videos are sent in one `SendUserFile` call so she can download them from the conversation, and finished videos wait in `Noki videos/Not posted yet/` until `mark_posted.sh` moves them to `Posted/`. Research notes: `reports/Meta developer SMS verification fix.md`.
-- **GitHub:** the folder became the private repo `sayuriskool-blip/nokkomo` (one repo for everything; videos are git-ignored). After every batch: commit, push, and a release `batch-<MM-DD>` with that batch's videos.
+- **GitHub:** the folder became the repo `sayuriskool-blip/nokkomo`, public since Dec 2026 (one repo for everything; videos are git-ignored). After every batch: commit, push, and a release `batch-<MM-DD>` with that batch's videos.
 - **Folders:** reorganized into `brand/`, `videos/`, `workflow/` and `docs/`.
 
 ## 2026-10-24: the workflow's first decisions

@@ -74,7 +74,7 @@ Sayuri's internship AI project; it runs from this folder in any fresh session. S
 - The University portal is pending its platform and authorization; published-link export is available in the meantime.
 
 ## Folders
-This folder is the private GitHub repo `sayuriskool-blip/nokkomo`; keep this layout (details in `README.md`):
+This folder is the public GitHub repo `sayuriskool-blip/nokkomo`; keep this layout (details in `README.md`):
 ```
 brand/         noki-kit/ (Noki kit + "Sayuri_s work" delivery folder) · brand-kit/ (logo, photos, brief)
 videos/        noki-shorts/ (the 9 s series; _shared/ = engine + BRIEF.md + subtypes/) · one-offs/ · ai-experiments/ (old, not for new work)

@@ -1,6 +1,6 @@
 # Nokkomo
 
-Everything for Nokkomo **Mouth Watering Mints** content: the Noki character and brand kits, every video project, and the automation that makes new videos. Private repo.
+Everything for Nokkomo **Mouth Watering Mints** content: the Noki character and brand kits, every video project, and the automation that makes new videos. Public repo.
 
 **Looking for the finished videos?** They're under **[Releases](../../releases)**, one per batch (e.g. "10-22 batch"), ready to download.
 
